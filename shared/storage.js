@@ -366,10 +366,39 @@
     if (p !== 'granted') throw storageError('permission', '폴더 사용을 허용하지 않았습니다.');
     return handle;
   }
+  // 지금 화면을 연 폴더 위치 (내 PC에서 파일로 열었을 때만)
+  //   file:///C:/Users/.../smartfarm/app/index.html → C:\Users\...\smartfarm
+  function openedFrom() {
+    try {
+      if (location.protocol !== 'file:') return '';
+      let p = decodeURIComponent(location.pathname).replace(/\/app\/[^/]*$/, '');
+      if (/^\/[A-Za-z]:/.test(p)) p = p.slice(1).replace(/\//g, '\\');
+      return p;
+    } catch (e) { return ''; }
+  }
+  // 고른 폴더가 바로 그 폴더가 아니어도 한 단계 아래에서 찾아 준다
+  //   (상위 폴더를 고른 경우, 압축이 smartfarm\smartfarm 처럼 겹쳐 풀린 경우)
+  async function findProject(handle) {
+    if (await isProjectRoot(handle)) return handle;
+    try {
+      for await (const h of handle.values()) {
+        if (h.kind === 'directory' && await isProjectRoot(h)) return h;
+      }
+    } catch (e) { /* 못 찾음 */ }
+    return null;
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   async function pickFolder() {
-    const handle = await window.showDirectoryPicker({ id: 'smartfarm', mode: 'readwrite' });
-    if (!(await isProjectRoot(handle))) {
-      throw storageError('not_project', '"' + handle.name + '"은(는) 스마트팜 폴더가 아닙니다. 안에 app과 library 폴더가 들어 있는 smartfarm 폴더를 골라 주세요.');
+    const picked = await window.showDirectoryPicker({ id: 'smartfarm', mode: 'readwrite' });
+    const handle = await findProject(picked);
+    if (!handle) {
+      const inner = ['app', 'library', 'shared', 'journal', 'backup', 'varieties', 'portfolios', 'photos'].includes(picked.name);
+      const where = openedFrom();
+      throw storageError('not_project',
+        `고른 “<b>${esc(picked.name)}</b>” 폴더에는 앱 파일(app, library)이 없습니다.`
+        + (inner ? '<br>그 폴더의 <b>한 단계 위</b> 폴더를 골라 주세요.' : '')
+        + (where ? `<br><br>골라야 할 폴더 (지금 이 화면을 연 폴더)<br><b class="text-emerald-700 break-all">${esc(where)}</b>`
+                 : '<br>압축을 푼 smartfarm 폴더(안에 app, library가 있는 폴더)를 골라 주세요.'));
     }
     const p = await handle.requestPermission({ mode: 'readwrite' });
     if (p !== 'granted') throw storageError('permission', '폴더 사용을 허용하지 않았습니다.');
@@ -382,7 +411,7 @@
     dirAt, fileAt, exists, readText, readJSON, writeText, writeJSON, writeData, listNames,
     moveFile, backupFile, writeJSONWithBackup,
     loadSchema, readVariety, listVarieties, rebuildIndex, saveVariety, approveVariety, deleteVariety,
-    isSupported, isProjectRoot, connect, reconnect, pickFolder,
+    isSupported, isProjectRoot, connect, reconnect, pickFolder, openedFrom,
     _contentOf: contentOf
   };
 

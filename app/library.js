@@ -55,13 +55,26 @@
   let rememberedHandle = null;
 
   window.gateReconnect = async function () {
-    try { await S.reconnect(rememberedHandle); await useFolder(rememberedHandle); }
+    try {
+      await S.reconnect(rememberedHandle);
+      if (!(await S.isProjectRoot(rememberedHandle))) {
+        const where = S.openedFrom();
+        showGate(`기억된 “<b>${rememberedHandle.name}</b>” 폴더에는 앱 파일(app, library)이 없습니다.<br>“폴더 선택”으로 다시 골라 주세요.`
+          + (where ? `<br><br><b class="text-emerald-700 break-all">${where.replace(/[&<>"]/g, '')}</b>` : ''), { pick: true });
+        return;
+      }
+      await useFolder(rememberedHandle);
+    }
     catch (e) { showToast(e.message, 'error'); }
   };
   window.connectLocalDirectory = async function () {
     if (!S.isSupported()) { showToast('이 브라우저는 폴더 저장을 지원하지 않습니다. Chrome 또는 Edge로 열어 주세요.', 'error'); return; }
     try { await useFolder(await S.pickFolder()); }
-    catch (e) { if (e.name !== 'AbortError') showToast(e.message, 'error'); }
+    catch (e) {
+      if (e.name === 'AbortError') return;
+      if (e.code === 'not_project') { showGate(e.message, { pick: true }); showToast('다른 폴더를 골랐습니다. 안내를 확인해 주세요.', 'error'); return; }
+      showToast(e.message, 'error');
+    }
   };
   window.disconnectLocalDirectory = function () {
     localDirHandle = null;
@@ -169,8 +182,17 @@
     if ((c.state === 'unsupported' || c.state === 'none') && await loadPublished()) return;
     if (c.state === 'unsupported') { showGate('이 브라우저는 폴더 저장을 지원하지 않습니다.<br><b>Chrome 또는 Edge</b>로 열어 주세요.', {}); return; }
     if (c.state === 'granted') { await useFolder(c.handle); return; }
-    if (c.state === 'prompt') { rememberedHandle = c.handle; showGate(`기억된 폴더: <b>${c.handle.name}</b><br>보안상 “다시 연결”을 한 번 눌러 주세요.`, { reconnect: true, pick: true }); return; }
-    showGate('처음 사용합니다. <b>smartfarm 폴더</b>를 골라 주세요.', { pick: true });
+    const where = S.openedFrom();
+    const whereHtml = where ? `<b class="text-emerald-700 break-all">${where.replace(/[&<>"]/g, '')}</b>` : '';
+    if (c.state === 'prompt') {
+      rememberedHandle = c.handle;
+      showGate(`기억된 폴더: <b>${c.handle.name}</b><br>보안상 “다시 연결”을 한 번 눌러 주세요.`
+        + (where ? `<br><br><span class="text-xs">다른 폴더라면 “폴더 선택”으로 이 폴더를 고르세요<br>${whereHtml}</span>` : ''), { reconnect: true, pick: true });
+      return;
+    }
+    showGate(where
+      ? `처음 사용합니다.<br>“폴더 선택”을 누르고 <b>지금 이 화면을 연 폴더</b>를 골라 주세요.<br><br>${whereHtml}`
+      : '처음 사용합니다. <b>smartfarm 폴더</b>를 골라 주세요.', { pick: true });
   };
 
   // 웹 공개판(읽기 전용): 폴더 연결 없이 library/index.json 목록의 품종을 읽어 보여 준다.
