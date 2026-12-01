@@ -1,0 +1,378 @@
+{
+  "id": "가지_일반",
+  "status": "draft",
+  "name": "가지 (일반)",
+  "aliases": [
+    "가지",
+    "eggplant",
+    "Solanum melongena"
+  ],
+  "categories": [
+    "과채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "고온성 과채류로 생육 적온은 22~30°C이며 17°C 이하에서 생육이 떨어지고 7~8°C 이하면 저온 피해를 입는다. 비료 요구량이 많고, 시설 촉성재배로 겨울~이듬해 여름까지 길게 수확한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 8,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "80% 이상 (일반)",
+    "method": "파종 후 접목(대목)해 포트 육묘",
+    "media": "원예용 상토 (흙:피트모스 3:1 등)",
+    "depth": "5 ~ 10mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "변온(30°C 16시간·20°C 8시간)에서 발아 촉진",
+    "moisture": "발아까지 변온 관리하며 마르지 않게 하고, 정식 약 10일 전부터 관수를 줄여 순화한다"
+  },
+  "durations": {
+    "germination": "7일",
+    "seedling": "75일",
+    "transplant": "10일",
+    "growth": "40일",
+    "harvest": "180일",
+    "total": "약 312일",
+    "note": "첫 꽃 피기 1~2일 전 정식. 촉성은 9월 하순~10월 접수 파종·1월 정식, 2~7월 수확"
+  },
+  "spacing": {
+    "plant": "60~70 (4줄 유인)",
+    "row": "200 (이랑 사이, 3.3m²당 2.5주 이하)"
+  },
+  "harvestInfo": {
+    "criteria": "과실이 품종 고유 크기·광택일 때 수확 (늦으면 씨가 굳고 광택 감소) (일반)"
+  },
+  "region": "경남·전북 등 시설재배 (일반)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": {
+      "germ": [
+        1.0,
+        1.5
+      ],
+      "grow": [
+        2.0,
+        2.5
+      ],
+      "harvest": [
+        2.0,
+        2.5
+      ]
+    },
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        600,
+        1000
+      ],
+      "harvest": [
+        600,
+        1000
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.0
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        25,
+        30
+      ],
+      "grow": [
+        25,
+        28
+      ],
+      "harvest": [
+        25,
+        28
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        18,
+        20
+      ],
+      "grow": [
+        18,
+        20
+      ],
+      "harvest": [
+        18,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "ph",
+      "ec",
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습 (겨울철 밀폐 하우스) (일반)",
+      "symptom": "꽃·과실 끝이 물러지고 잿빛 곰팡이",
+      "prevention": "환기·제습, 시든 꽃잎 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "풋마름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온(병원균 적온 35~37°C)·다습",
+      "symptom": "잎이 푸른 채 시들어 죽음",
+      "prevention": "저항성 대목 접목, 배수",
+      "control": "병든 포기 즉시 제거"
+    },
+    {
+      "type": "병해",
+      "name": "반쪽시들음병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "토양 전염, 저온기 연작지 (일반)",
+      "symptom": "잎 한쪽부터 누렇게 시듦",
+      "prevention": "접목 재배, 토양 소독",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온 건조기 시설 안 (일반)",
+      "symptom": "잎에 흰 반점, 누렇게 말라 감",
+      "prevention": "예찰, 천적(칠레이리응애)",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "총채벌레·가루이",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄~가을 시설 안 (일반)",
+      "symptom": "과실 표면 흠집, 즙 흡즙",
+      "prevention": "청색·황색 끈끈이 트랩, 방충망",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "석과·곡과 (착과 불량)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "15~17°C 이하 저온·35°C 이상 고온으로 수정 불량",
+      "symptom": "씨 없는 딱딱한 과실, 뭉툭하거나 굽은 과실",
+      "prevention": "주간 35°C 넘지 않게, 야간 18~20°C 유지",
+      "control": "불량 과실 일찍 제거"
+    },
+    {
+      "type": "생리장해",
+      "name": "저온장해",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "7~8°C 이하",
+      "symptom": "잎이 처지고 생육 정지",
+      "prevention": "보온·난방, 야간 최저 온도 관리",
+      "control": "보온 보강"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이131 가지 p.30~31 - 생육 적온 22~30°C, 저온 피해 7~8°C, 과실 발육 주간 25~28·야간 18~20°C, 변온 발아",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이131 가지 p.44 - 시비량 (10a당 N 30~37·P 15~20·K 27~35kg)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이131 가지 p.47~48 - 육묘 상토, 순화, 정식 시기 (첫 꽃 개화 1~2일 전)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이131 가지 p.62 - 촉성재배 재식밀도 (이랑 2m, 3.3m²당 2.5주 이하, 4줄 유인 주간 60~70cm)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.78 - 가짓과 풋마름병",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경남 진주시 시설하우스",
+    "facility": "스마트 연동형 온실 (유리/비닐)",
+    "croppingType": "촉성 시설재배 (10월 파종·1월 정식·2~7월 수확)",
+    "startDate": "2027-10-01",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·접목 육묘 (82일)",
+        "startMonth": 10,
+        "durationMonths": 3,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 및 생육 (50일)",
+        "startMonth": 1,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "연속 수확 (180일)",
+        "startMonth": 2,
+        "durationMonths": 6,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 13.5,
+        "P": 17.5,
+        "K": 12.5
+      },
+      "top": {
+        "N": 20.0,
+        "P": 0,
+        "K": 18.5
+      },
+      "compost": 2000,
+      "note": "교본 총량(N30~37·P15~20·K27~35) 가운데값. 인산 전량·질소·칼리 약 40% 밑거름. 퇴비 일반값"
+    },
+    "nutrient": {
+      "source": "야마자키 배양액 · 토마토 (과채류 대표 처방) (일반)",
+      "ec": 1.1,
+      "targets": {
+        "NO3": 7,
+        "NH4": 0.67,
+        "P": 0.67,
+        "K": 4,
+        "Ca": 1.5,
+        "Mg": 1,
+        "S": 1,
+        "Fe": 53.7,
+        "Cu": 0.3,
+        "B": 46.3,
+        "Mn": 9.1,
+        "Zn": 0.8,
+        "Mo": 0.1
+      }
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

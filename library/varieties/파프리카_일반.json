@@ -1,0 +1,392 @@
+{
+  "id": "파프리카_일반",
+  "status": "draft",
+  "name": "파프리카 (일반)",
+  "aliases": [
+    "파프리카",
+    "착색단고추",
+    "paprika",
+    "bell pepper",
+    "Capsicum annuum"
+  ],
+  "categories": [
+    "과채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "단맛이 강하고 과육이 두꺼운 대과종 착색 단고추로, 국내에서는 주로 유리온실 암면 수경재배로 장기 생산한다. 영양생장이 지나치면 수량이 줄어 착과 위치와 온도로 초세를 조절한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 10,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "80~85% (정식 주수보다 15~20% 더 파종)",
+    "method": "240공 암면 플러그 파종, 약 2주 뒤 암면 블록에 이식",
+    "media": "암면 플러그·블록 (EC 1.6~2.0, pH 5.5 양액으로 적심)",
+    "depth": "5 ~ 10mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4~7일 (발아 적온 25°C)",
+    "moisture": "플러그가 마르지 않게 하되 공중 습도 65%·플러그 습도 70% 유지, 두상관수 대신 저면관수"
+  },
+  "durations": {
+    "germination": "7일",
+    "seedling": "28일",
+    "transplant": "14일",
+    "growth": "60일",
+    "harvest": "240일",
+    "total": "약 349일",
+    "note": "7월 파종·8월 정식(묘 35~50일). 초세가 강하면 2~3분지에 첫 착과, 10월~이듬해 6월 수확 (일반)"
+  },
+  "spacing": {
+    "plant": "m²당 2~4주 (줄기 6~8개/m²)",
+    "row": "베드 간격 160 (일반)"
+  },
+  "harvestInfo": {
+    "criteria": "과실 착색(빨강·노랑·주황)이 90% 이상일 때 수확 (일반)"
+  },
+  "region": "전남·경남·강원 유리온실 수경 단지 (일반)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.2,
+        5.5
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": {
+      "germ": [
+        2.0,
+        3.0
+      ],
+      "grow": [
+        2.7,
+        3.0
+      ],
+      "harvest": [
+        2.3,
+        3.5
+      ]
+    },
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        700,
+        900
+      ],
+      "harvest": [
+        700,
+        900
+      ]
+    },
+    "pf": null,
+    "humidity": {
+      "germ": [
+        65,
+        70
+      ],
+      "grow": [
+        65,
+        75
+      ],
+      "harvest": [
+        65,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        23,
+        25
+      ],
+      "grow": [
+        21,
+        25
+      ],
+      "harvest": [
+        21,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        18,
+        23
+      ],
+      "grow": [
+        18,
+        20
+      ],
+      "harvest": [
+        18,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "역병",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "과습, 물·배지로 빠르게 전염",
+      "symptom": "줄기 밑동이 검게 썩고 포기가 시듦",
+      "prevention": "두상관수 피하기, 이식 후 예방 관주, 배지·자재 소독",
+      "control": "병든 포기 즉시 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "풋마름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온(병원균 적온 35~37°C)·다습, 근권 pH가 낮을 때",
+      "symptom": "잎이 푸른 채로 갑자기 시들어 죽음",
+      "prevention": "근권 pH 5.5~6.5 유지, 고온기 배지 온도 관리",
+      "control": "병든 포기 제거, 양액·배지 소독"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "시설 안 건조, 낮밤 습도 차가 클 때 (일반)",
+      "symptom": "잎 뒷면 흰 곰팡이, 잎이 노랗게 떨어짐",
+      "prevention": "습도 급변 피하기, 통풍",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "저온다습 (겨울철 밀폐 온실) (일반)",
+      "symptom": "꽃·과실 꼭지에 잿빛 곰팡이, 과실 무름",
+      "prevention": "환기·제습, 시든 꽃잎 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "꽃노랑총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄~가을 꽃 속에서 번식 (일반)",
+      "symptom": "과실 흠집, 반점위조바이러스 전염",
+      "prevention": "청색 끈끈이 트랩, 천적(으뜸애꽃노린재)",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "21~26°C, 습도 60~80% (일반)",
+      "symptom": "새잎 오그라듦, 그을음, 바이러스 전염",
+      "prevention": "방충망, 천적(콜레마니진디벌)",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "배꼽썩음과",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "칼슘 흡수 부족 (고온·건조·배지 EC 과다)",
+      "symptom": "과실 끝이 검게 함몰",
+      "prevention": "배지 EC를 급액 EC +1.0~1.5로 유지, 고른 급액",
+      "control": "피해 과실 제거, 칼슘 공급"
+    },
+    {
+      "type": "생리장해",
+      "name": "과번무·착과 불량",
+      "stages": [
+        "grow"
+      ],
+      "condition": "7월 10일 이전 파종처럼 영양생장이 지나칠 때",
+      "symptom": "줄기·잎만 무성하고 착과가 늦거나 적음",
+      "prevention": "2분지 착과로 초세 조절, 온도·EC 조절",
+      "control": "착과 위치 조정, 적엽"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이071 수경재배 p.108 - 파프리카 수경재배 현황 (2020년 528ha)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.110 - 파종 (정식 28~35일 전, 240공 암면 플러그, 발아 25°C, m²당 2~4주)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.111 - 파프리카 육묘 관리 표 (단계별 주·야간 온도, 급액 EC, pH), 습도 65%",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.113 - 이식 후 관리 (주간 25°C·야간 22°C, 습도 65%, 정식기 EC 3.0)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.114 - 분지 착과와 파종 시기 (7월 10일 이전 파종 시 2분지)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.118 - 계절별 급액·배지 EC, 생육 단계별 급액 EC, EC 편차 1.0~1.5",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.121 - 양액 pH 5.5~6.5",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.123 - 온도 (주간 25°C 이하, 야간 18°C 이상, 일평균 19.0~21.5°C)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.68·78 - 가짓과 역병, 풋마름병 (적온 35~37°C)",
+      "url": null
+    },
+    {
+      "title": "Wageningen UR (네덜란드) - General Cultivation Manual Jordan, Report WPR-896 p.35~36 Table 6 파프리카 (CO₂ 낮 700~900ppm, 습도 90% 초과·50% 미만 장시간 피하기)",
+      "url": "https://edepot.wur.nl/507532"
+    }
+  ],
+  "plan": {
+    "region": "전남 화순군 유리온실",
+    "facility": "스마트 연동형 온실 (유리/비닐)",
+    "croppingType": "장기 수경재배 (7월 파종·8월 정식·10월~이듬해 6월 수확)",
+    "startDate": "2027-07-05",
+    "targetYield": "",
+    "systems": [
+      "고형 배지경"
+    ],
+    "hydroSubtypes": [
+      "점적식"
+    ],
+    "media": [
+      "암면(락울)",
+      "코코피트"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (35일)",
+        "startMonth": 7,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 및 생육 (74일)",
+        "startMonth": 8,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "수확 전기 (10~1월, 120일)",
+        "startMonth": 10,
+        "durationMonths": 4,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "수확 후기 (2~6월, 120일)",
+        "startMonth": 2,
+        "durationMonths": 5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {},
+    "nutrient": {
+      "source": "네덜란드 배양액 · 파프리카(암-순)",
+      "ec": 1.7,
+      "targets": {
+        "NO3": 12.75,
+        "NH4": 1.25,
+        "P": 1,
+        "K": 5.75,
+        "Ca": 3.25,
+        "Mg": 1.125,
+        "S": 1,
+        "Fe": 15,
+        "Cu": 0.75,
+        "B": 25,
+        "Mn": 10,
+        "Zn": 4,
+        "Mo": 0.5
+      }
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

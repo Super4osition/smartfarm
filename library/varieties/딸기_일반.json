@@ -1,0 +1,498 @@
+{
+  "id": "딸기_일반",
+  "status": "verified",
+  "name": "딸기 (일반)",
+  "aliases": [
+    "딸기",
+    "strawberry",
+    "Fragaria × ananassa"
+  ],
+  "categories": [
+    "과채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "장미과 여러해살이 저온성 과채류로, 씨앗이 아닌 런너(기는줄기)에서 나온 자묘로 번식한다. 저온·짧은 낮 조건에서 꽃눈이 생기며, 9월 정식·11월 첫 수확의 촉성재배가 주 작형이다. 국내 재배 면적의 약 88%가 설향이다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "단일성 (짧은 낮에 개화)"
+  },
+  "tempLimit": {
+    "min": 3,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "영양번식",
+    "rate": "자묘 활착률 90% 이상 (런너 자묘 번식, 종자 번식은 하지 않음) (일반)",
+    "method": "모주(어미묘) 런너에서 나온 자묘를 포트에 받아 발근 (모주 1주당 자묘 20주 목표, 모주 간격 20cm)",
+    "media": "원예용 상토 (육묘 포트), 고설 육묘는 코코피트·펄라이트 혼합",
+    "depth": "0 ~ 5mm, 관부(크라운)가 묻히지 않게 얕게 고정 (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7~14일 (자묘 발근)",
+    "moisture": "자묘 발근까지 포트가 마르지 않게 관수. 화아분화 유도기(8월 하순~9월)에는 질소를 낮추고 과습을 피함. 런너 절단은 정식 5~10일 전(8월 하순 이후)이 탄저병 예방에 유리"
+  },
+  "durations": {
+    "germination": "14일",
+    "seedling": "150일",
+    "transplant": "15일",
+    "growth": "45일",
+    "harvest": "135일",
+    "total": "약 359일",
+    "note": "3월 모주 정식→8월까지 자묘 육묘(포트묘 70일묘 이상)→9월 중순 정식→11월 하순~4월 1~4화방 수확"
+  },
+  "spacing": {
+    "plant": "16~18",
+    "row": "20~25 (2줄 심기) (일반)"
+  },
+  "harvestInfo": {
+    "criteria": "과실 착색 80% (상온 유통) ~ 90% (저온 유통)일 때 수확"
+  },
+  "region": "충남 논산, 경남 진주·산청, 전남 담양 등 전국 시설재배 (국산 설향이 재배 면적의 83% 이상)",
+  "writtenDate": "2026-11-28",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.8,
+        6.2
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": {
+      "germ": [
+        0.6,
+        0.8
+      ],
+      "grow": [
+        0.7,
+        1
+      ],
+      "harvest": [
+        1.2,
+        1.4
+      ]
+    },
+    "co2": {
+      "germ": [
+        400,
+        500
+      ],
+      "grow": [
+        400,
+        800
+      ],
+      "harvest": [
+        800,
+        1000
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.5,
+        1.8
+      ],
+      "grow": [
+        1.7,
+        2
+      ],
+      "harvest": [
+        1.7,
+        2
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        85
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        25
+      ],
+      "grow": [
+        25,
+        30
+      ],
+      "harvest": [
+        20,
+        23
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        13
+      ],
+      "grow": [
+        8,
+        12
+      ],
+      "harvest": [
+        5,
+        7
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        50000
+      ],
+      "harvest": [
+        30000,
+        50000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "여름 육묘기 고온다습, 비·머리 위 관수로 잎이 젖을 때",
+      "symptom": "런너·잎자루에 검은 반점, 관부(크라운)가 썩어 포기 전체가 시듦",
+      "prevention": "비가림 육묘, 점적 관수(머리 위 관수 피하기), 런너 절단은 정식 5~10일 전(8월 하순 이후)",
+      "control": "병든 포기 즉시 제거, 등록 약제 예방 살포"
+    },
+    {
+      "type": "병해",
+      "name": "시들음병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "과습한 하우스, 노지는 봄~초여름, 하우스는 저온기·장마기. 흙으로 전염",
+      "symptom": "새잎이 작고 노랗게 뒤틀리며 포기가 시들어 죽음",
+      "prevention": "무병 모주 사용, 토양 소독, 과습 피하기, 연작지는 고설 배지경",
+      "control": "병든 포기와 흙 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "15~22°C의 낮은 온도 + 높은 습도 (겨울 밀폐 하우스)",
+      "symptom": "과실·꽃받침에 잿빛 곰팡이가 피고 과실이 무름",
+      "prevention": "환기·제습, 시든 잎·병든 과실을 바로 치우기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습한 하우스 (겨울~봄)",
+      "symptom": "잎 뒷면·과실에 흰 가루 모양 곰팡이, 잎이 위로 말림",
+      "prevention": "통풍, 질소 과다 피하기",
+      "control": "발생 초기 예방적 등록 약제 살포"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "건조한 하우스, 봄 기온 상승기에 급증",
+      "symptom": "잎에 작은 흰 반점이 생기고 누렇게 변해 말라 죽음, 심하면 거미줄",
+      "prevention": "황색 끈끈이 트랩으로 예찰, 천적(칠레이리응애) 방사",
+      "control": "발생 초기 등록 약제 (계통을 바꿔 가며)"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "21~26°C, 습도 60~80%",
+      "symptom": "새잎·꽃에 모여 즙을 빨고, 배설물로 그을음이 생김. 바이러스 옮김",
+      "prevention": "방충망, 천적(콜레마니진디벌) 이용",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "총채벌레",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "봄 기온 상승기, 꽃 속에서 번식",
+      "symptom": "꽃잎·과실 표면이 갈색으로 변하고 과실 광택이 없어짐",
+      "prevention": "청색 끈끈이 트랩으로 예찰, 하우스 주변 잡초 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "기형과",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "겨울 저온·일조 부족으로 수정이 잘 안 될 때",
+      "symptom": "과실 모양이 일그러지고 씨가 없는 부분이 자라지 않음",
+      "prevention": "개화기 꿀벌 방사, 야간 5°C 이상 보온, 개화기 낮 25°C 유지",
+      "control": "기형과는 일찍 따 내고 다음 화방 관리"
+    },
+    {
+      "type": "생리장해",
+      "name": "칼슘 결핍 (팁번)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "설향에서 자주 발생. 고온·과습 또는 건조로 칼슘 흡수가 막힐 때",
+      "symptom": "새잎 끝이 갈색으로 타들어 가고 꽃받침이 마름",
+      "prevention": "칼슘 시비, 급격한 수분 변화 피하기, 습도 관리",
+      "control": "칼슘제 엽면 살포"
+    },
+    {
+      "type": "생리장해",
+      "name": "고온 장해 (꽃눈 분화 지연)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "보온 초기 낮 30°C 이상·밤 13°C 이상",
+      "symptom": "꽃눈 분화가 늦어져 개화·첫 수확이 늦어짐",
+      "prevention": "육묘 후기 질소 줄이기, 보온 초기 환기로 낮 30°C·밤 12°C 이하 유지",
+      "control": "차광·환기로 온도를 낮춤"
+    }
+  ],
+  "references": [
+    {
+      "title": "원예학 교재 p.197 - 국내 딸기 품종 특성 (매향·금향 등)",
+      "url": null
+    },
+    {
+      "title": "원예학 교재 p.201 - 모주 간격·자묘 수 (모주 1주당 자묘 20주 이하)",
+      "url": null
+    },
+    {
+      "title": "원예학 교재 p.217 - 화아분화 조건 (10~25°C·단일, 육묘 후기 질소 낮게)",
+      "url": null
+    },
+    {
+      "title": "원예학 교재 p.225 - 정식 시기·간격 (9월 중순, 16~18cm, 두둑 30~50cm)",
+      "url": null
+    },
+    {
+      "title": "원예학 교재 p.241 - 전조처리 (설향 12월 중순~, 1시간에 10분 이상)",
+      "url": null
+    },
+    {
+      "title": "원예학 교재 p.245 - 모주 월동·토양소독 (시들음병)",
+      "url": null
+    },
+    {
+      "title": "농사로 - 딸기 촉성재배 육묘 관리 (포트 육묘, 모주당 자묘 20주)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/937/100188_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농촌진흥청 - 딸기 촉성재배 (70일묘 이상 포트 육묘, 재배기간 9~5월)",
+      "url": "https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1993"
+    },
+    {
+      "title": "농사로 영상 - 딸기 고설재배 양액 관리 (단계별 EC 0.7→1.4, pH)",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=1515"
+    },
+    {
+      "title": "설향 모주 정식 시기 효과 연구 (공주대)",
+      "url": "https://koreascience.kr/article/JAKO201608450940551.pdf"
+    },
+    {
+      "title": "국립원예특작과학원 - 런너 절단 시기가 생육·수량에 미치는 영향 (매향·설향)",
+      "url": "https://koreascience.or.kr/article/JAKO201213459004424.page?lang=en"
+    },
+    {
+      "title": "설향 정식 시기별 생육 비교 (강진군)",
+      "url": "https://koreascience.kr/article/JAKO201718836883730.pdf"
+    },
+    {
+      "title": "딸기 생육 적온 18~23°C·최저 한계 3°C 및 하우스 온도 관리 연구",
+      "url": "https://koreascience.kr/article/JAKO201415641085274.pdf"
+    },
+    {
+      "title": "농촌진흥청 웹진 - 딸기 병해충 관리",
+      "url": "https://www.rda.go.kr/webzine/2020/02/sub3-4.html"
+    },
+    {
+      "title": "농촌진흥청 농사로 DB - 딸기 병해충 (탄저병·시들음병)",
+      "url": "https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1779"
+    },
+    {
+      "title": "농사로 - 딸기 병해충 자료 (잿빛곰팡이병 15~22°C 다습)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/136/88823_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농사로 - 딸기 해충 자료 (진딧물 21~26°C·습도 60~80%, 끈끈이 트랩 예찰)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/136/88822_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "겨울철 저온과 딸기 기형과 발생 연구",
+      "url": "https://koreascience.kr/article/JAKO201912261949289.pdf"
+    },
+    {
+      "title": "설향 딸기 착색 정도별 수확과 유통 중 상품성 (착색 80%·90%)",
+      "url": "https://koreascience.or.kr/article/JAKO202006533664627.page"
+    },
+    {
+      "title": "농촌진흥청 웹진 - 국산 딸기 품종 점유율 (설향 87.6%)",
+      "url": "https://www.rda.go.kr/webzine/2020/02/sub1-5.html"
+    },
+    {
+      "title": "농업기술길잡이40 딸기 p.126 - 촉성 정식 포장 시비량 (총 9.6-4.9-7.4, 밑거름 3.5-4.9-5.6, 완숙퇴비 3~4t)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "충남 논산시 시설하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "촉성재배 (고설 배지경, 9월 정식·11월 하순 첫 수확)",
+    "startDate": "2027-03-15",
+    "targetYield": "",
+    "systems": [
+      "고형 배지경",
+      "토양 재배"
+    ],
+    "hydroSubtypes": [
+      "점적식"
+    ],
+    "media": [
+      "코코피트",
+      "펄라이트",
+      "피트모스"
+    ],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장 + 전조처리 (12월 중순부터, 1시간에 10분 이상 점등)",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "모주 정식 및 자묘 육묘 (3~8월, 150일)",
+        "startMonth": 3,
+        "durationMonths": 6,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "본포 정식 및 활착 (9월 중순, 15일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "1화방 출뢰·개화 (45일)",
+        "startMonth": 10,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "1~2화방 수확 (11월 하순~1월)",
+        "startMonth": 11,
+        "durationMonths": 3,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "3~4화방 연속 수확 및 마무리 (2~4월)",
+        "startMonth": 2,
+        "durationMonths": 3,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 3.5,
+        "P": 4.9,
+        "K": 5.6
+      },
+      "top": {
+        "N": 6.1,
+        "P": 0,
+        "K": 1.8
+      },
+      "compost": 3500,
+      "note": "촉성 토경 기준(총 9.6-4.9-7.4). 석회고토 100~150kg 밑거름. 고설 배지경은 배양액으로 관리"
+    },
+    "nutrient": {
+      "source": "네덜란드 배양액 · 딸기(순)",
+      "ec": 1.5,
+      "targets": {
+        "NO3": 10,
+        "NH4": 0.5,
+        "P": 1.25,
+        "K": 5.25,
+        "Ca": 2.75,
+        "Mg": 1.125,
+        "S": 1.125,
+        "Fe": 20,
+        "Cu": 0.75,
+        "B": 20,
+        "Mn": 10,
+        "Zn": 4,
+        "Mo": 0.5
+      }
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  },
+  "verified": {
+    "date": "2026-11-29T05:30:54+09:00"
+  }
+}

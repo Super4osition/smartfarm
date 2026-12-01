@@ -1,0 +1,3412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <title>스마트팜 재배 라이브러리</title>
+  <script src="../shared/vendor/tailwind-3.4.17.js"></script>
+  <style>
+    :root{color-scheme:light;}
+    html{background:#f8fafc;color-scheme:light;}
+    /* 어두운 배경 + 어두운 글자 방지: 입력 요소의 기본 색을 명시 (Tailwind 클래스가 있으면 클래스가 우선) */
+    html body :where(input, select, textarea){background-color:#fff;color:#0f172a;}
+    html body option{background-color:#fff;color:#0f172a;}
+    html body input[type="range"]{background-color:transparent;}
+    html body table{color:#1e293b;}
+    #photo-dropzone.drag-over{background-color:#f3e8ff;border-color:#9333ea;box-shadow:0 0 0 3px rgba(147,51,234,.2);}
+    body {
+      font-family: 'Malgun Gothic', '맑은 고딕', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .card-shadow {
+      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+    }
+    .gantt-bar {
+      transition: all 0.2s ease;
+    }
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 2rem;
+      }
+      .card-shadow {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .print-page-break {
+        page-break-before: always;
+      }
+    }
+  </style>
+  <style>
+    /* ===== 인쇄 전용 (A4): 화면 디자인은 그대로 두고 종이에 맞게만 바꿈 ===== */
+    .print-value { display: none; }
+    #nutri-card.nutri-none > :not(:first-child) { display: none !important; }
+    /* 검증 완료(보기 전용): 흐리게 바뀌지 않고 그대로 보이게 */
+    #tab-variety.is-locked :disabled { opacity: 1; cursor: default; }
+    @page { size: A4; margin: 10mm; }
+    @media print {
+      html { font-size: 11px !important; }
+      html, body, main { background: #ffffff !important; }
+      body { min-height: 0 !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      main { max-width: none !important; padding: 0 !important; }
+      main > * + *, .space-y-6 > * + *, .space-y-8 > * + * { margin-top: 10px !important; }
+      .card-shadow { padding: 10px 12px !important; }
+      /* 넓은 화면 배치를 그대로 (종이 폭이 좁아도 2~4열 유지) */
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .sm\:grid-cols-3, .md\:grid-cols-3, .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+      .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+      .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+      .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
+      .md\:col-span-2, .lg\:col-span-2 { grid-column: span 2 / span 2 !important; }
+      .lg\:col-span-4 { grid-column: span 4 / span 4 !important; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8 !important; }
+      .lg\:col-span-12 { grid-column: span 12 / span 12 !important; }
+      .sm\:flex-row, .md\:flex-row, .lg\:flex-row { flex-direction: row !important; }
+      .lg\:flex { display: flex !important; }
+      .md\:inline { display: inline !important; }
+      .sm\:block { display: block !important; }
+      .sm\:table-cell, .md\:table-cell { display: table-cell !important; }
+      .md\:hidden, .lg\:hidden { display: none !important; }
+      .lg\:w-\[420px\] { width: 420px !important; }
+      /* 잘림 방지 */
+      .rounded-2xl, .rounded-xl, tr, article { break-inside: avoid; page-break-inside: avoid; }
+      .overflow-x-auto, .overflow-hidden, .overflow-y-auto { overflow: visible !important; }
+      table[class*="min-w-"] { min-width: 0 !important; }
+      /* 입력칸 → 값 글자로 (글이 잘리지 않게) */
+      .pv-src { display: none !important; }
+      .print-value { display: block !important; white-space: pre-wrap; word-break: keep-all; font-weight: 600; color: #0f172a; padding: 2px 0; }
+      .print-value.inline { display: inline !important; }
+      input[type="range"] { display: none !important; }
+      /* 글자 겹침 방지: 인쇄 시 브라우저가 작은 글자를 최소 크기로 키워도 줄 간격이 함께 늘도록 (글자 크기 비례) */
+      body, body * { line-height: 1.4 !important; }
+      /* 잘림 방지: 계기판 카드 값은 칸 안에서 줄바꿈, 긴 숫자(광 lux)는 조금 작게 */
+      #guide-cards .print-value { display: block !important; flex: 1 1 0%; min-width: 0; text-align: right; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; font-size: 0.95rem; }
+      /* 월 머리글(10월·11월·12월)이 두 줄로 깨지지 않게 */
+      #tab-plan th { white-space: nowrap; }
+      /* 고르지 않은 선택지는 인쇄하지 않음 */
+      label:has(input[type="checkbox"]:not(:checked)), label:has(input[type="radio"]:not(:checked)) { display: none !important; }
+      #p-soil-types button.bg-white { display: none !important; }
+      /* 인쇄 범위: 서식(품종 정보서+재배계획서) 또는 포트폴리오(조회한 글) 중 하나. 참고 자료는 인쇄 안 함 */
+      #tab-refs, body.print-docs #tab-portfolio, body.print-pf #tab-variety, body.print-pf #tab-plan { display: none !important; }
+      body.print-pf #tab-portfolio { page-break-before: auto !important; }
+      /* 포트폴리오: 게시판 대신 조회된 게시글 */
+      #portfolio-list-container { display: none !important; }
+      #pf-print-all { display: block !important; }
+      /* 참고 자료: 주소도 함께 */
+      #refs-list a::after { content: "  " attr(href); display: block; font-size: 8px; font-weight: 400; color: #64748b; word-break: break-all; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 알림 토스트 컨테이너 -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 no-print"></div>
+
+  <!-- 커스텀 확인 모달 (confirm 대체) -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <div class="flex items-center gap-3 text-amber-600 mb-3">
+        <span class="text-xl not-italic leading-none" aria-hidden="true">⚠️</span>
+        <h3 id="confirm-title" class="text-lg font-bold text-slate-900">확인</h3>
+      </div>
+      <p id="confirm-message" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirm-cancel" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">취소</button>
+        <button id="confirm-ok" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 라이브러리 관리: 전체 품종 조회·분류별 검색·내 목록 편집·보관함 이동 -->
+  <div id="add-crop-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4 bg-slate-50/70">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2"><span aria-hidden="true">📚</span>품종 라이브러리</h3>
+          <p class="text-xs text-slate-500 mt-0.5">전체 품종을 분류별로 찾고, 위쪽 품종 선택 목록에 보일 “내 목록”을 고릅니다. 새 품종은 Claude 창에서 <code>/품종 작물 품종</code>으로 만듭니다.</p>
+        </div>
+        <button onclick="closeAddCropModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/60" aria-label="닫기">✕</button>
+      </div>
+      <div class="flex flex-wrap gap-2 px-6 pt-4">
+        <div class="relative flex-1 min-w-[200px]">
+          <span class="text-slate-400 text-sm absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">🔍</span>
+          <input type="text" id="lib-q" oninput="renderLibraryManager()" placeholder="작물명·품종명·동의어 검색" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
+        </div>
+        <select id="lib-cat" onchange="renderLibraryManager()" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"></select>
+        <select id="lib-status" onchange="renderLibraryManager()" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+          <option value="ALL">전체 상태</option><option value="verified">검증 완료</option><option value="draft">AI 초안</option>
+        </select>
+        <select id="lib-mine" onchange="renderLibraryManager()" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+          <option value="ALL">전체 품종</option><option value="mine">내 목록만</option>
+        </select>
+      </div>
+      <p id="lib-count" class="px-6 pt-2 text-xs text-slate-500"></p>
+      <div class="flex-1 overflow-y-auto px-6 pb-6 pt-2">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 text-xs text-slate-500 sticky top-0"><tr>
+            <th class="py-2 px-2 w-20 text-center"><label class="inline-flex flex-col items-center gap-0.5 cursor-pointer" title="지금 조회된 품종 전체를 내 목록에 넣거나 뺍니다"><input type="checkbox" id="lib-all" onchange="toggleAllMyList(this.checked)" class="w-4 h-4 rounded text-emerald-600" aria-label="전체 선택"><span>전체 선택</span></label></th><th class="py-2 px-2 text-left">품종</th><th class="py-2 px-2 text-left">대분류</th>
+            <th class="py-2 px-2 text-left hidden sm:table-cell">목적</th><th class="py-2 px-2 text-left">상태</th><th class="py-2 px-2 text-right w-36"></th>
+          </tr></thead>
+          <tbody id="lib-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 인쇄 전용 문서 헤더 -->
+  <div class="hidden print-only border-b-2 border-slate-800 pb-3 mb-6">
+    <div class="flex justify-between items-end">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">SMART FARM CULTIVATION RECORD</span>
+        <h1 class="text-2xl font-bold text-slate-900">스마트팜 통합 재배 관리 서식</h1>
+      </div>
+      <div class="text-right text-xs text-slate-600">
+        <p id="print-crop-title" class="font-bold text-sm text-slate-900"></p>
+        <p id="print-date"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상단 고정 헤더 (내비게이션 & 컨트롤) -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+        <!-- 브랜드 & 타이틀 -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-sm">
+              <span class="text-lg not-italic leading-none" aria-hidden="true">🌿</span>
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">스마트팜 재배 라이브러리</h1>
+              <p class="text-xs text-slate-500 hidden sm:block">품종 정보서 · 재배계획서 · 재배 포트폴리오</p>
+            </div>
+          </div>
+          <!-- 모바일 인쇄 버튼 -->
+          <button onclick="prepareAndPrint()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200" title="인쇄하기">
+            <span class=" not-italic leading-none" aria-hidden="true">🖨</span>
+          </button>
+        </div>
+
+        <!-- 작물 검색/선택 및 유틸리티 툴바 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 로컬 폴더 직접 연동 버튼 (File System Access API) -->
+          <button id="local-folder-btn" onclick="connectLocalDirectory()" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold border border-indigo-200 transition flex items-center gap-1.5" title="내 PC 폴더를 지정해 품종 라이브러리(JSON)와 사진 파일을 직접 저장/불러옵니다">
+            <span class="text-indigo-600 not-italic leading-none" aria-hidden="true">📂</span>
+            <span id="local-folder-status">로컬 폴더 연결</span>
+          </button>
+
+          <!-- 작물 검색 및 선택기 -->
+          <div class="relative flex-1 sm:flex-initial min-w-[200px]">
+            <div class="flex items-center bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100">
+              <span class="text-slate-400 text-xs mr-2 not-italic leading-none" aria-hidden="true">🔍</span>
+              <select id="crop-selector" onchange="selectCrop(this.value)" class="bg-transparent text-sm font-semibold text-slate-800 w-full focus:outline-none cursor-pointer">
+                <!-- JS로 동적 렌더링 -->
+              </select>
+            </div>
+          </div>
+
+          <button onclick="openLibraryManager()" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold border border-emerald-200 transition flex items-center gap-1.5">
+            <span class=" not-italic leading-none" aria-hidden="true">📚</span><span>라이브러리</span>
+          </button>
+
+          <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+
+          <button onclick="prepareAndPrint()" class="hidden lg:flex px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition items-center gap-1.5 shadow-sm">
+            <span class=" not-italic leading-none" aria-hidden="true">🖨</span><span>인쇄 / PDF 출력</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 로컬 폴더 연동 상태 안내 배너 (연결 시 표시) -->
+      <div id="local-sync-bar" class="hidden py-1.5 px-3 mb-2 rounded-xl bg-indigo-50/80 border border-indigo-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-indigo-900">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span><strong>폴더에 자동 저장 중:</strong> <code id="local-dir-name" class="bg-white px-1.5 py-0.5 rounded border border-indigo-200 font-bold"></code></span>
+          <span class="text-indigo-600 hidden md:inline">(품종: <code>library/varieties/작물_품종.json</code> · 일지: <code>journal/portfolios/</code> · 사진: <code>journal/photos/</code>)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="syncFromLocalDirectory()" class="px-2 py-0.5 rounded bg-white border border-indigo-300 hover:bg-indigo-100 font-semibold text-indigo-800">
+            <span class="mr-1 not-italic leading-none" aria-hidden="true">🔄</span>폴더에서 다시 읽기
+          </button>
+          <button onclick="disconnectLocalDirectory()" class="text-indigo-500 hover:text-rose-600 underline">연결 해제</button>
+        </div>
+      </div>
+
+      <!-- 3대 핵심 서식 탭 내비게이션 -->
+      <nav class="flex gap-1 sm:gap-2 overflow-x-auto pt-1 -mb-px">
+        <button onclick="switchTab('tab-variety')" id="btn-tab-variety" class="tab-btn active px-4 py-2.5 text-sm font-bold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap flex items-center gap-2 transition">
+          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 text-xs flex items-center justify-center font-bold">1</span>
+          품종 정보서 <span class="text-xs font-normal text-slate-400 hidden md:inline">(기준 데이터)</span>
+        </button>
+        <button onclick="switchTab('tab-plan')" id="btn-tab-plan" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center gap-2 transition">
+          <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">2</span>
+          재배계획서 <span class="text-xs font-normal text-slate-400 hidden md:inline">(연간 일정 & 환경·배양액)</span>
+        </button>
+        <button onclick="switchTab('tab-portfolio')" id="btn-tab-portfolio" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center gap-2 transition">
+          <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">3</span>
+          재배 포트폴리오 <span class="text-xs font-normal text-slate-400 hidden md:inline">(일지 게시판)</span>
+        </button>
+        <button onclick="switchTab('tab-refs')" id="btn-tab-refs" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center gap-2 transition">
+          <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">4</span>
+          참고 자료 <span class="text-xs font-normal text-slate-400 hidden md:inline">(출처)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 영역 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- ===================================================================== -->
+    <!-- [탭 1] 품종 정보서 (기준 데이터 대시보드)                                -->
+    <!-- ===================================================================== -->
+    <section id="tab-variety" class="tab-panel space-y-6">
+      <!-- 상단 요약 배너 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">서식 01 · 품종 기준 데이터</span>
+            <span id="v-status-badge"></span>
+            <button type="button" id="v-approve-btn" onclick="approveCurrentCrop()" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold border border-emerald-300 text-emerald-700 bg-white hover:bg-emerald-50 no-print">✔ 검증 완료로 승인</button>
+            <span id="v-source-badge" class="hidden"></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <input type="text" id="v-crop-name" onchange="updateVarietyField('name', this.value)" class="text-xl sm:text-2xl font-bold text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-emerald-500 focus:outline-none">
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">표준 재배 기준 데이터입니다. 체크 및 수치 수정 시 자동 저장되며 재배계획서로 연동됩니다.</p>
+          <label class="block text-[11px] font-bold text-slate-500 mt-3 mb-1">품종 특성</label>
+          <textarea id="v-description" rows="2" onchange="setVarietyValue('description', this.value)" placeholder="형태·맛·용도·재배 특징 1~3문장" class="w-full md:min-w-[420px] text-sm text-slate-800 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 resize-y"></textarea>
+        </div>
+        <div class="flex flex-wrap gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+          <div class="text-center px-3 border-r border-slate-200">
+            <span class="block text-[11px] text-slate-500">총 표준 재배기간</span>
+            <span id="v-summary-days" class="text-base font-bold text-emerald-700">-</span>
+          </div>
+          <div class="text-center px-3 border-r border-slate-200">
+            <span class="block text-[11px] text-slate-500">생육 한계 온도</span>
+            <span id="v-summary-germ-temp" class="text-base font-bold text-slate-800">-</span>
+          </div>
+          <div class="text-center px-3">
+            <span class="block text-[11px] text-slate-500">주요 적응 지역</span>
+            <span id="v-summary-region" class="text-sm font-bold text-slate-800">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 재배 핵심 지표 (생애 주기별 계기판 카드) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2"><span aria-hidden="true">📟</span>재배 핵심 지표 <span class="text-xs font-normal text-slate-400">(생애 주기별 목표 범위)</span></h2>
+            <p class="text-xs text-slate-500 mt-0.5 no-print">발아·육묘 / 생육 / 수확 단계별 목표 범위입니다. 숫자를 눌러 고칠 수 있습니다 (예: 5.8~6.2, 해당 없으면 -).</p>
+          </div>
+          <div id="guide-stage-days" class="text-xs text-slate-500"></div>
+        </div>
+        <div id="guide-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- 1. 분류 · 재배 목적 (카드 하나) -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 card-shadow">
+        <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+          <span class="text-emerald-600 not-italic leading-none" aria-hidden="true">🏷</span>1. 분류 · 재배 목적 <span class="text-xs font-normal text-slate-400">(해당 항목 모두 체크)</span>
+        </h2>
+        <p class="text-xs text-slate-500 mb-3 no-print">대분류는 1개 이상 고릅니다 (예: 바질 = 엽채류 + 허브류).</p>
+        <div id="v-categories-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+        <div class="mt-2 flex items-center gap-2">
+          <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+            <input type="checkbox" id="v-cat-etc-check" onchange="toggleEtcField('categories', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+            <span>기타:</span>
+          </label>
+          <input type="text" id="v-cat-etc-text" placeholder="직접 입력" onchange="updateEtcText('categoryEtc', this.value)" class="flex-1 px-3 py-1 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500">
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-600 mr-1"><span aria-hidden="true">🎯</span> 재배 목적</span>
+          <div id="v-purposes-grid" class="flex flex-wrap gap-2"></div>
+          <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer ml-2">
+            <input type="checkbox" id="v-purp-etc-check" onchange="toggleEtcField('purposes', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+            <span>기타:</span>
+          </label>
+          <input type="text" id="v-purp-etc-text" placeholder="직접 입력" onchange="updateEtcText('purposeEtc', this.value)" class="w-40 px-3 py-1 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500">
+        </div>
+      </div>
+
+      <!-- 2. 기본 작물 특성 (생육 광 / 온도 / 뿌리 특성) -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 card-shadow">
+        <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+          <span class="text-emerald-600 not-italic leading-none" aria-hidden="true">🧬</span>2. 기본 작물 생리 특성
+        </h2>
+        <p class="text-xs text-slate-500 mb-4">생육 단계의 광 요구도(호광성)와 종자 발아 시 광 조건(광발아/암발아)은 구분하여 관리합니다.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- 생육 광 특성 -->
+          <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-100">
+            <label class="block text-xs font-bold text-amber-900 mb-2"><span class="text-amber-500 mr-1.5 not-italic leading-none" aria-hidden="true">☀️</span>생육 광 특성</label>
+            <div class="flex flex-col gap-2" id="v-trait-light">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+          <!-- 온도 특성 -->
+          <div class="p-4 rounded-xl bg-rose-50/50 border border-rose-100">
+            <label class="block text-xs font-bold text-rose-900 mb-2"><span class="text-rose-500 mr-1.5 not-italic leading-none" aria-hidden="true">🌡</span>온도 적응 특성</label>
+            <div class="flex flex-col gap-2" id="v-trait-temp">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+          <!-- 뿌리 특성 -->
+          <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-100">
+            <label class="block text-xs font-bold text-emerald-900 mb-2"><span class="text-emerald-600 mr-1.5 not-italic leading-none" aria-hidden="true">🌾</span>뿌리 발달 특성</label>
+            <div class="flex flex-col gap-2" id="v-trait-root">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+          <!-- 일장 반응 -->
+          <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100">
+            <label class="block text-xs font-bold text-indigo-900 mb-2"><span class="mr-1.5 not-italic leading-none" aria-hidden="true">🌗</span>일장 반응</label>
+            <div class="flex flex-col gap-2" id="v-trait-photo">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+          <span class="text-xs font-bold text-slate-700"><span class="mr-1.5" aria-hidden="true">🧊</span>생육 한계 온도</span>
+          <span class="text-xs text-slate-500">최저 <input type="text" id="v-limit-min" onchange="setTempLimit('min', this.value)" class="w-16 text-center font-bold text-slate-900 text-sm bg-white px-2 py-1 rounded-lg border border-slate-200"> °C</span>
+          <span class="text-xs text-slate-500">최고 <input type="text" id="v-limit-max" onchange="setTempLimit('max', this.value)" class="w-16 text-center font-bold text-slate-900 text-sm bg-white px-2 py-1 rounded-lg border border-slate-200"> °C</span>
+          <span class="text-[11px] text-slate-400">이 범위를 벗어나면 생육 장해·피해가 생깁니다.</span>
+        </div>
+      </div>
+
+      <!-- 3. 발아 정보 (생육 정보와 완전 분리된 전용 카드) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border-2 border-teal-100 card-shadow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 mb-4 gap-2">
+          <div>
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-teal-800">번식 방식
+              <select id="g-propagation" onchange="updateGermField('propagation', this.value)" class="px-2 py-0.5 rounded bg-teal-100 text-teal-900 text-[11px] font-bold border border-teal-200">
+                <option value="종자">종자</option><option value="영양번식">영양번식 (자묘·삽목·포기나누기)</option><option value="접목묘">접목묘</option><option value="종균">종균 (버섯)</option>
+              </select></label>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1 flex items-center gap-2">
+              <span class="text-teal-600 not-italic leading-none" aria-hidden="true">🌱</span><span id="g-title">3. 번식·육묘 기준</span>
+            </h2>
+          </div>
+          <span id="g-sub" class="text-xs text-slate-500 no-print">번식 방식에 따라 칸 이름이 바뀝니다.</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <label id="g-l1" class="block text-xs font-semibold text-slate-500 mb-1">1) 기본 발아율 (%)</label>
+            <input type="text" id="g-rate" onchange="updateGermField('rate', this.value)" class="w-full font-bold text-slate-900 text-sm bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <label id="g-l2" class="block text-xs font-semibold text-slate-500 mb-1">2) 파종 방식</label>
+            <input type="text" id="g-method" onchange="updateGermField('method', this.value)" placeholder="점파, 줄파, 산파 등" class="w-full font-semibold text-slate-900 text-sm bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <label id="g-l3" class="block text-xs font-semibold text-slate-500 mb-1">3) 파종 매체 (배지)</label>
+            <input type="text" id="g-media" onchange="updateGermField('media', this.value)" placeholder="펄라이트, 육묘상토, 암면 등" class="w-full font-semibold text-slate-900 text-sm bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <label id="g-l4" class="block text-xs font-semibold text-slate-500 mb-1">4) 파종 깊이 (mm)</label>
+            <input type="text" id="g-depth" onchange="updateGermField('depth', this.value)" class="w-full font-semibold text-slate-900 text-sm bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <label id="g-l5" class="block text-xs font-semibold text-slate-500 mb-1">5) 발아 광 조건</label>
+            <select id="g-light-cond" onchange="updateGermField('lightCondition', this.value)" class="w-full font-semibold text-slate-900 text-sm bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+              <option value="광발아 (복토 얇게/무복토)">광발아 (빛 필요)</option>
+              <option value="암발아 (충분한 복토/차광)">암발아 (빛 억제)</option>
+              <option value="광 영향 적음 (중간성)">광 영향 적음</option>
+            </select>
+          </div>
+          <div class="hidden">
+            <label class="block text-xs font-semibold text-slate-500 mb-1">발아기 권장 광량 (lux)</label>
+            <input type="text" id="g-lux" onchange="updateGermField('lux', this.value)" class="w-full font-semibold text-slate-900 text-sm bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <label id="g-l6" class="block text-xs font-semibold text-slate-500 mb-1">6) 발아 소요일 (일)</label>
+            <input type="text" id="g-temp-days" onchange="updateGermField('days', this.value)" placeholder="예: 4~7일" class="w-full font-semibold text-slate-900 text-sm bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+          </div>
+          <div class="hidden">
+            <label class="block text-xs font-semibold text-slate-500 mb-1">발아기 EC · pH 기준</label>
+            <input type="text" id="g-ec-ph" onchange="updateGermField('ecPh', this.value)" class="w-full font-semibold text-slate-900 text-sm bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+          </div>
+        </div>
+        <div class="mt-4 p-3.5 rounded-xl bg-teal-50/60 border border-teal-100">
+          <label class="block text-xs font-bold text-teal-900 mb-1"><span class="text-teal-600 mr-1.5 not-italic leading-none" aria-hidden="true">💧</span><span id="g-l7">7) 발아기 수분 관리 핵심 지침</span></label>
+          <input type="text" id="g-moisture" onchange="updateGermField('moisture', this.value)" class="w-full text-sm text-slate-800 bg-white px-3 py-2 rounded-lg border border-teal-200/70">
+        </div>
+      </div>
+
+      <!-- 4. 총생육기간 및 단계별 기준 기간 + 적응 지역/출처 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+        <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+          <span class="text-emerald-600 not-italic leading-none" aria-hidden="true">⏳</span>4. 단계별 표준 생육 기간 · 재식 · 수확 및 주요 재배 지역
+        </h2>
+        <p class="text-xs text-slate-500 mb-4">발아·육묘 기간을 분리하여 표시하며, 이 기준 기간이 재배계획서 일정 산출의 기초가 됩니다.</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-5">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-xs text-slate-500 mb-1">발아 기간</span>
+            <input type="text" id="d-germ" onchange="updateDurationField('germination', this.value)" class="w-full font-bold text-sm text-slate-900 bg-white px-2.5 py-1 rounded border border-slate-200">
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-xs text-slate-500 mb-1">육묘 기간 (분리)</span>
+            <input type="text" id="d-seedling" onchange="updateDurationField('seedling', this.value)" class="w-full font-bold text-sm text-slate-900 bg-white px-2.5 py-1 rounded border border-slate-200">
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-xs text-slate-500 mb-1">정식 · 활착</span>
+            <input type="text" id="d-transplant" onchange="updateDurationField('transplant', this.value)" class="w-full font-bold text-sm text-slate-900 bg-white px-2.5 py-1 rounded border border-slate-200">
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-xs text-slate-500 mb-1">생육 · 개화</span>
+            <input type="text" id="d-growth" onchange="updateDurationField('growth', this.value)" class="w-full font-bold text-sm text-slate-900 bg-white px-2.5 py-1 rounded border border-slate-200">
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-xs text-slate-500 mb-1">수확 기간</span>
+            <input type="text" id="d-harvest" onchange="updateDurationField('harvest', this.value)" class="w-full font-bold text-sm text-slate-900 bg-white px-2.5 py-1 rounded border border-slate-200">
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="block text-xs font-bold text-emerald-800 mb-1">총 표준 재배기간</span>
+            <input type="text" id="d-total" onchange="updateDurationField('total', this.value)" class="w-full font-bold text-sm text-emerald-900 bg-white px-2.5 py-1 rounded border border-emerald-300">
+          </div>
+        </div>
+        <!-- 기간 타임라인 (단계별 비율) + 비고 한 줄 -->
+        <div id="d-timeline" class="flex w-full h-7 rounded-lg overflow-hidden border border-slate-200 mb-2 text-[11px] font-bold text-white"></div>
+        <div class="flex items-center gap-2 mb-5">
+          <span class="text-xs font-semibold text-slate-500 shrink-0">비고</span>
+          <input type="text" id="d-note" onchange="setVarietyValue('durations.note', this.value)" placeholder="기간 설명 한 줄 (예: 봄·가을 60일, 여름 40~45일)" class="flex-1 text-sm text-slate-800 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5 pt-3 border-t border-slate-100">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-xs text-slate-500 mb-1">재식 밀도 · 포기 간격 (cm)</span>
+            <input type="text" id="v-spacing-plant" onchange="setVarietyValue('spacing.plant', this.value)" placeholder="예: 16~18" class="w-full font-semibold text-slate-900 text-sm bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-xs text-slate-500 mb-1">재식 밀도 · 줄 간격 (cm)</span>
+            <input type="text" id="v-spacing-row" onchange="setVarietyValue('spacing.row', this.value)" placeholder="예: 25~30" class="w-full font-semibold text-slate-900 text-sm bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+          </div>
+          <div class="col-span-2 lg:col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-xs text-slate-500 mb-1">수확 기준</span>
+            <input type="text" id="v-harvest-criteria" onchange="setVarietyValue('harvestInfo.criteria', this.value)" placeholder="예: 과실 80% 이상 착색" class="w-full font-semibold text-slate-900 text-sm bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 pt-3 border-t border-slate-100">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1"><span class="text-emerald-600 mr-1.5 not-italic leading-none" aria-hidden="true">📍</span>주요 · 적응 재배 지역 (참고)</label>
+            <input type="text" id="v-region" onchange="updateVarietyField('region', this.value)" class="w-full text-sm text-slate-800 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+          </div>
+          <div class="hidden">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">기준 데이터 출처 및 작성 기준일</label>
+            <input type="text" id="v-source" onchange="updateVarietyField('source', this.value)" class="w-full text-sm text-slate-800 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 병해충·생리장해 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border-2 border-rose-100 card-shadow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 mb-4 gap-2">
+          <div>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">병해 · 해충 · 생리장해</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1 flex items-center gap-2"><span aria-hidden="true">🐛</span>5. 병해충 · 생리장해</h2>
+          </div>
+          <span id="pest-count" class="text-xs text-slate-500"></span>
+        </div>
+        <p class="text-xs text-slate-500 mb-3 no-print">잘 생기는 시기와 조건, 증상, 예방·방제를 기록합니다. 약제는 상품명 대신 “등록 약제”로 적고, 실제 약제는 농약안전정보시스템에서 확인하세요.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[900px] text-sm">
+            <thead class="bg-slate-50 text-xs text-slate-500"><tr>
+              <th class="py-2 px-2 text-left w-24">구분</th><th class="py-2 px-2 text-left w-32">이름</th><th class="py-2 px-2 text-left w-28">잘 생기는 시기</th>
+              <th class="py-2 px-2 text-left">잘 생기는 조건</th><th class="py-2 px-2 text-left">증상</th><th class="py-2 px-2 text-left">예방</th><th class="py-2 px-2 text-left">방제</th><th class="py-2 px-2 w-10 no-print"></th>
+            </tr></thead>
+            <tbody id="pest-tbody"></tbody>
+          </table>
+        </div>
+        <button type="button" onclick="addPest()" class="mt-3 px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 bg-rose-50 hover:bg-rose-100 text-xs font-bold no-print">＋ 병해충 추가</button>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- [탭 2] 재배계획서 (맞춤형 일정 & 환경·배양액 설계)                    -->
+    <!-- ===================================================================== -->
+    <section id="tab-plan" class="tab-panel hidden space-y-6 print-page-break">
+      <!-- 상단 계획 기본 조건 설정 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">서식 02 · 맞춤형 재배계획서</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">재배 작형 및 현장 조건 설정</h2>
+          </div>
+          <span class="text-xs text-slate-500">실제 재배 지역과 시설 유형에 맞춰 계획 값을 조정하세요.</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">실제 재배 지역</label>
+            <input type="text" id="p-region" onchange="updatePlanField('region', this.value)" placeholder="예: 충남 논산시, 경기 화성시" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">시설 환경 유형</label>
+            <select id="p-facility" onchange="updatePlanField('facility', this.value)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-emerald-500">
+              <option value="스마트 연동형 온실 (유리/비닐)">스마트 연동형 온실 (유리/비닐)</option>
+              <option value="완전제어형 식물공장 (수직농장)">완전제어형 식물공장 (수직농장)</option>
+              <option value="단동 비닐하우스">단동 비닐하우스</option>
+              <option value="노지 재배">노지 재배</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">재배 작형</label>
+            <input type="text" id="p-cropping-type" onchange="updatePlanField('croppingType', this.value)" placeholder="예: 촉성재배, 연중 다기작" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">재배 시작일 (파종/입식일)</label>
+            <input type="date" id="p-start-date" onchange="updatePlanField('startDate', this.value)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-rose-700 mb-1">목표 수량 (kg/10a)</label>
+            <input type="text" id="p-target-yield" onchange="setVarietyValue('plan.targetYield', this.value)" placeholder="예: 3,500~4,500" class="w-full px-3.5 py-2 rounded-xl border border-rose-300 text-sm font-bold text-rose-900 focus:outline-none focus:border-rose-500">
+          </div>
+        </div>
+      </div>
+
+      <!-- 1년(12개월) 수평 바 스케줄 차트 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="text-emerald-600 not-italic leading-none" aria-hidden="true">📅</span>1. 연간(12개월) 단계별 · 화방별 재배 스케줄
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">시작 월과 기간(개월)을 조절하면 수평 막대가 즉시 반영되며, 실제 관측일을 함께 기록해 비교할 수 있습니다.</p>
+          </div>
+          <button onclick="addScheduleStage()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold border border-emerald-200 transition self-start sm:self-auto no-print">
+            <span class="mr-1 not-italic leading-none" aria-hidden="true">＋</span>단계/화방 추가
+          </button>
+        </div>
+
+        <!-- 월별 가로 막대 테이블 -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-xs text-left border-collapse min-w-[780px]">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-44">생육 단계 / 화방 구분</th>
+                <th class="py-2.5 px-1 text-center font-semibold w-10">1월</th>
+                <th class="py-2.5 px-1 text-center font-semibold w-10">2월</th>
+                <th class="py-2.5 px-1 text-center font-semibold w-10">3월</th>
+                <th class="py-2.5 px-1 text-center font-semibold w-10">4월</th>
+                <th class="py-2.5 px-1 text-center font-semibold w-10">5월</th>
+                <th class="py-2.5 px-1 text-center font-semibold w-10">6월</th>
+                <th class="py-2.5 px-1 text-center font-semibold w-10">7월</th>
+                <th class="py-2.5 px-1 text-center font-semibold w-10">8월</th>
+                <th class="py-2.5 px-1 text-center font-semibold w-10">9월</th>
+                <th class="py-2.5 px-1 text-center font-semibold w-10">10월</th>
+                <th class="py-2.5 px-1 text-center font-semibold w-10">11월</th>
+                <th class="py-2.5 px-1 text-center font-semibold w-10">12월</th>
+                <th class="py-2.5 px-3 font-bold w-36 text-center">실제 관측일 (실적)</th>
+                <th class="py-2.5 px-2 text-center w-10 no-print">삭제</th>
+              </tr>
+            </thead>
+            <tbody id="gantt-tbody" class="divide-y divide-slate-200">
+              <!-- JS로 동적 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 mt-3 text-xs text-slate-500">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span>육묘·준비</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>정식·영양생장</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>개화·화방별 수확</span>
+          <span class="ml-auto text-[11px] text-slate-400 no-print">* 각 행의 시작월/기간을 클릭해 조정할 수 있습니다.</span>
+        </div>
+      </div>
+
+      <!-- 2. 재배 방식 & 재배 매체 & 조건부 동적 패널 (토양/아쿠아포닉스) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 재배 방식 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 card-shadow space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="text-blue-600 not-italic leading-none" aria-hidden="true">🌊</span>2. 재배 방식 <span class="text-xs font-normal text-slate-400">(복수 선택)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">토양 재배 또는 아쿠아포닉스 체크 시 전용 관리 패널이 하단에 활성화됩니다.</p>
+          </div>
+
+          <div id="p-systems-grid" class="grid grid-cols-2 gap-2">
+            <!-- JS 렌더링 -->
+          </div>
+
+          <!-- 수경재배 세부 방식 -->
+          <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
+            <span class="block text-xs font-bold text-blue-900 mb-2">수경 재배 세부 방식 (해당 시 체크)</span>
+            <div id="p-hydro-sub-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+
+          <!-- [조건부 패널 A] 토양 재배 선택 시 활성화 -->
+          <div id="soil-dynamic-panel" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3">
+            <h4 class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+              <span class="text-amber-700 not-italic leading-none" aria-hidden="true">⛰</span>토양 재배 전용 특성 (토성)
+            </h4>
+            <div>
+              <span class="block text-[11px] font-semibold text-amber-800 mb-1.5">토성 분류</span>
+              <div id="p-soil-types" class="flex flex-wrap gap-2">
+                <!-- JS 렌더링 -->
+              </div>
+            </div>
+            <p class="text-[11px] text-amber-800">토양 수분 목표(pF)는 품종 정보서의 <b>재배 핵심 지표</b>를 따릅니다.</p>
+            <div class="hidden">
+              <div>
+                <label class="block text-[11px] font-semibold text-amber-800 mb-1">위조점 (Wilting Point, %)</label>
+                <input type="text" id="p-wilting-point" onchange="updatePlanSoilField('wiltingPoint', this.value)" placeholder="예: 12%" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-amber-800 mb-1">포장용수량 (Field Capacity, %)</label>
+                <input type="text" id="p-field-capacity" onchange="updatePlanSoilField('fieldCapacity', this.value)" placeholder="예: 28%" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg">
+              </div>
+            </div>
+          </div>
+
+          <!-- [조건부 패널 B] 아쿠아포닉스 선택 시 활성화 -->
+          <div id="aquaponics-dynamic-panel" class="hidden p-4 rounded-xl bg-cyan-50 border border-cyan-200 space-y-3">
+            <h4 class="text-xs font-bold text-cyan-900 flex items-center gap-1.5">
+              <span class="text-cyan-700 not-italic leading-none" aria-hidden="true">🐟</span>아쿠아포닉스 수조·순환 수질 관리 기준
+            </h4>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div class="hidden">
+                <label class="block text-[11px] font-semibold text-cyan-800 mb-1">수온 (°C)</label>
+                <input type="text" id="p-aqua-temp" onchange="updatePlanAquaField('waterTemp', this.value)" placeholder="22~26°C" class="w-full px-2.5 py-1.5 text-xs bg-white border border-cyan-300 rounded-lg">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-cyan-800 mb-1">용존산소 DO (mg/L)</label>
+                <input type="text" id="p-aqua-do" onchange="updatePlanAquaField('do', this.value)" placeholder="6.0 이상" class="w-full px-2.5 py-1.5 text-xs bg-white border border-cyan-300 rounded-lg">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-cyan-800 mb-1">암모니아 NH₃ (ppm)</label>
+                <input type="text" id="p-aqua-nh3" onchange="updatePlanAquaField('ammonia', this.value)" placeholder="0.5 미만" class="w-full px-2.5 py-1.5 text-xs bg-white border border-cyan-300 rounded-lg">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-cyan-800 mb-1">아질산염 NO₂ (ppm)</label>
+                <input type="text" id="p-aqua-no2" onchange="updatePlanAquaField('nitrite', this.value)" placeholder="0.5 미만" class="w-full px-2.5 py-1.5 text-xs bg-white border border-cyan-300 rounded-lg">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 재배 매체 & 생육 환경 목표치 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 card-shadow space-y-5">
+          <div id="p-media-block">
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <span class="text-emerald-600 not-italic leading-none" aria-hidden="true">🗂</span>3. 재배 매체(배지) <span class="text-xs font-normal text-slate-400">(복수 선택)</span>
+            </h3>
+            <div id="p-media-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+
+          <div id="p-light-block" class="pt-4 border-t border-slate-100">
+            <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <span class="text-emerald-600 not-italic leading-none" aria-hidden="true">🎚</span>4. 광 환경 (보광·LED 설정)
+            </h3>
+            <p class="text-[11px] text-slate-500 -mt-2 mb-3">광 목표(lux)·온도·습도·CO₂·EC·pH 목표는 품종 정보서의 <b>재배 핵심 지표</b>가 기준입니다. 여기는 보광·LED 설정값입니다 (노지·자연광은 “자연광”).</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="hidden">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">주간 / 야간 온도 (°C)</label>
+                <input type="text" id="env-temp" onchange="updateEnvField('temp', this.value)" class="w-full text-xs font-bold text-slate-900 bg-white px-2.5 py-1.5 rounded border border-slate-200">
+              </div>
+              <div class="hidden">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">CO₂ 농도 (ppm)</label>
+                <input type="text" id="env-co2" onchange="updateEnvField('co2', this.value)" class="w-full text-xs font-bold text-slate-900 bg-white px-2.5 py-1.5 rounded border border-slate-200">
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">보광·LED 광량 PPFD (µmol/m²/s)</label>
+                <input type="text" id="env-ppfd" onchange="updateEnvField('ppfd', this.value)" class="w-full text-xs font-bold text-slate-900 bg-white px-2.5 py-1.5 rounded border border-slate-200">
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">일장 (명기/암기 h)</label>
+                <input type="text" id="env-photoperiod" onchange="updateEnvField('photoperiod', this.value)" class="w-full text-xs font-bold text-slate-900 bg-white px-2.5 py-1.5 rounded border border-slate-200">
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">광 스펙트럼 (적색:청색)</label>
+                <input type="text" id="env-spectrum" onchange="updateEnvField('spectrum', this.value)" placeholder="예: R:B = 7:3" class="w-full text-xs font-bold text-slate-900 bg-white px-2.5 py-1.5 rounded border border-slate-200">
+              </div>
+              <div class="hidden">
+                <label class="block text-[11px] font-bold text-emerald-800 mb-1">목표 EC (dS/m) · pH</label>
+                <input type="text" id="env-ec-ph" onchange="updateEnvField('ecPh', this.value)" class="w-full text-xs font-bold text-emerald-950 bg-white px-2.5 py-1.5 rounded border border-emerald-300">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 토양 시비 기준 (재배 방식에 토양 재배가 있을 때만) -->
+      <div id="p-fert-card" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><span aria-hidden="true">🧺</span>5. 토양 시비 기준 <span class="text-xs font-normal text-slate-400">(성분량 kg/10a)</span></h3>
+        <p class="text-xs text-slate-500 mt-1 mb-3 no-print">토양 재배의 비료 기준입니다. 토양 검정 결과가 있으면 그 값을 우선합니다.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="py-2 px-2 text-left w-28">구분</th><th class="py-2 px-2">질소 (N)</th><th class="py-2 px-2">인산 (P₂O₅)</th><th class="py-2 px-2">칼리 (K₂O)</th></tr></thead>
+            <tbody id="p-fert-tbody"></tbody>
+          </table>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">퇴비 (kg/10a)</label>
+            <input type="text" id="p-fert-compost" onchange="setFert('compost', this.value)" class="w-full text-sm font-bold text-slate-900 bg-white px-2.5 py-1.5 rounded border border-slate-200">
+          </div>
+          <div class="sm:col-span-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">비고 (웃거름 시기·횟수 등)</label>
+            <input type="text" id="p-fert-note" onchange="setFert('note', this.value)" class="w-full text-sm text-slate-800 bg-white px-2.5 py-1.5 rounded border border-slate-200">
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. 배양액 레시피 및 시비량 계산기 (목표농도 → 100배액 A/B/C탱크 시비량) -->
+      <div id="nutri-card" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span id="nutrient-recipe-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">-</span>
+              <span id="nutri-ec" class="text-xs text-slate-500"></span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><span aria-hidden="true">🧪</span>6. 배양액 레시피 및 시비량 계산기</h3>
+            <p class="text-xs text-slate-500 mt-1">이 품종에 저장된 배양액 목표 농도(mM·μM)로 비료 시비량을 계산합니다. 농축액 용량과 희석 배율을 바꾸면 시비량이 자동 환산됩니다.</p>
+          </div>
+          <div class="w-full lg:w-[420px] p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-[11px] font-semibold text-slate-500 mb-0.5">이 품종의 배양액 레시피 (품종 기본 데이터)</span>
+            <span id="nutri-source" class="block text-sm font-bold text-slate-800">-</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-xs font-semibold text-slate-500 mb-1">희석 배율 (배액)</span>
+            <input type="number" id="nutri-dil" min="1" value="100" onchange="nutriSetDil(this.value)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-sm font-bold bg-white">
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 md:col-span-2">
+            <span class="block text-xs font-semibold text-slate-500 mb-1">원액 만들 양 (A·B 각각)</span>
+            <div class="flex items-center gap-3">
+              <input type="range" id="tank-volume-slider" min="50" max="5000" step="50" value="1000" oninput="updateTankVolume(this.value)" class="flex-1 accent-emerald-600">
+              <div class="flex items-center gap-1"><input type="number" id="tank-volume-input" min="1" value="1000" oninput="updateTankVolume(this.value)" class="w-24 px-2 py-1.5 rounded-lg border border-slate-200 text-sm font-bold bg-white text-right"><span class="text-sm text-slate-500">L</span></div>
+            </div>
+            <span id="tank-ratio-display" class="block text-[11px] text-slate-500 mt-1"></span>
+          </div>
+        </div>
+        <div>
+          <span class="block text-xs font-bold text-slate-700 mb-2">목표 농도(설정)와 계산된 시비 농도</span>
+          <div id="nutri-targets" class="overflow-x-auto"></div>
+        </div>
+        <div id="nutri-warn" class="space-y-1.5"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-rose-200 overflow-hidden"><div class="px-3 py-2 bg-rose-50 text-xs font-bold text-rose-800 flex justify-between"><span>🅰 A 탱크</span><span class="font-normal">인산·황산염과 혼합 금지</span></div>
+            <table class="w-full text-sm"><tbody id="tank-a-tbody"></tbody></table></div>
+          <div class="rounded-xl border border-blue-200 overflow-hidden"><div class="px-3 py-2 bg-blue-50 text-xs font-bold text-blue-800 flex justify-between"><span>🅱 B 탱크</span><span class="font-normal">A액과 별도 희석</span></div>
+            <table class="w-full text-sm"><tbody id="tank-b-tbody"></tbody></table></div>
+          <div class="rounded-xl border border-amber-200 overflow-hidden"><div class="px-3 py-2 bg-amber-50 text-xs font-bold text-amber-800">C 탱크 (산·알칼리)</div>
+            <table class="w-full text-sm"><tbody id="tank-c-tbody"></tbody></table></div>
+        </div>
+        <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-100">
+          <p class="text-xs text-indigo-900 mb-3">원수 성분은 반영하지 않는 계산입니다. 조제 후 EC·pH는 단순 비례하지 않으므로 직접 측정해 기록하세요.</p>
+          <div class="grid grid-cols-2 gap-3 max-w-md">
+            <label class="block"><span class="block text-[11px] font-semibold text-slate-600 mb-1">실측 EC (dS/m)</span><input type="text" id="measured-ec" onchange="updatePlanNutrientMeasure('measuredEc', this.value)" placeholder="예: 1.45" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white"></label>
+            <label class="block"><span class="block text-[11px] font-semibold text-slate-600 mb-1">실측 pH</span><input type="text" id="measured-ph" onchange="updatePlanNutrientMeasure('measuredPh', this.value)" placeholder="예: 5.8" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white"></label>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400">목표 농도를 고치면 이 품종의 기본 데이터가 바뀝니다 (검증 완료 품종은 AI 초안으로 돌아감). 몰질량은 기존 배양액 계산 프로그램 값에 맞췄습니다.</p>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- [탭 3] 재배 포트폴리오 (일지 기록 & AI 리포트 자동 정리)                -->
+    <!-- ===================================================================== -->
+    <section id="tab-portfolio" class="tab-panel hidden space-y-6 print-page-break">
+      <!-- 상단 배너 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800">서식 03 · 반복 활용형 재배 포트폴리오</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">재배 포트폴리오 게시판 (작성 · 저장 · 열람)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">글쓰기로 사진·측정값·관찰 메모를 저장하면 게시글로 쌓이고, 제목을 눌러 열람·수정·삭제할 수 있습니다. 글과 사진은 연결한 폴더에 저장됩니다.</p>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="text-xs text-slate-500">누적 포트폴리오 일지</span>
+          <p id="portfolio-count-badge" class="text-2xl font-bold text-emerald-700">0건</p>
+        </div>
+      </div>
+
+      <!-- 오늘의 재배 일지 입력 폼 (인쇄 시 숨김) -->
+      <div id="pf-form-card" class="hidden bg-white rounded-2xl p-5 sm:p-6 border-2 border-purple-100 card-shadow no-print">
+        <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="text-purple-600 not-italic leading-none" aria-hidden="true">✏️</span><span id="pf-form-title">새 재배 활동 일지 작성</span>
+        </h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- 좌측: 기본 정보 및 측정값 -->
+          <div class="lg:col-span-2 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">기록 날짜 *</label>
+                <input type="date" id="log-date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-purple-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">현재 생육 단계 *</label>
+                <select id="log-stage" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-purple-500">
+                  <option value="파종 및 발아기">파종 및 발아기</option>
+                  <option value="육묘기">육묘기</option>
+                  <option value="본포 정식 및 활착기">본포 정식 및 활착기</option>
+                  <option value="영양생장기">영양생장기</option>
+                  <option value="개화 및 착과기 (1~2화방)">개화 및 착과기 (1~2화방)</option>
+                  <option value="수확기 (후기 화방)">수확기 (후기 화방)</option>
+                  <option value="병해충 방제 및 환경 점검">병해충 방제 및 환경 점검</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">주요 작업명 *</label>
+                <input type="text" id="log-task" placeholder="예: 본포 정식 및 1차 양액 공급" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-purple-500">
+              </div>
+            </div>
+
+            <!-- 환경 측정값 입력 -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="block text-xs font-bold text-slate-700 mb-2"><span class="text-emerald-600 mr-1.5 not-italic leading-none" aria-hidden="true">📊</span>현장 실측 환경 데이터 (선택 입력)</span>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                <div>
+                  <label class="block text-[11px] text-slate-500">온도 (°C)</label>
+                  <input type="number" step="0.1" id="log-temp" placeholder="23.5" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">습도 (%)</label>
+                  <input type="number" step="1" id="log-humidity" placeholder="65" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">EC (dS/m)</label>
+                  <input type="number" step="0.05" id="log-ec" placeholder="1.4" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">pH</label>
+                  <input type="number" step="0.1" id="log-ph" placeholder="5.8" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">CO₂ (ppm)</label>
+                  <input type="number" step="10" id="log-co2" placeholder="800" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
+                </div>
+              </div>
+            </div>
+
+            <!-- 관찰 메모 및 문제/조치 사항 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">생육 관찰 메모 (사실 기록) *</label>
+                <textarea id="log-memo" rows="3" placeholder="예: 본엽 4매 전개 확인, 뿌리 활착 양호하며 신초 생장 속도가 빠름." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-purple-500"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">특이사항 / 문제 및 조치 내역</label>
+                <textarea id="log-issue" rows="3" placeholder="예: 하엽 일부 팁번 징후 관찰되어 야간 습도 상향 및 칼슘 엽면시비 실시." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-purple-500"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 우측: 현장 사진 업로드 및 AI 생성 버튼 -->
+          <div class="flex flex-col justify-between bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-2"><span class="text-purple-600 mr-1.5 not-italic leading-none" aria-hidden="true">📷</span>현장 관찰 사진 업로드</label>
+              <label id="photo-dropzone" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-300 rounded-xl bg-white hover:bg-purple-50/40 hover:border-purple-400 transition cursor-pointer overflow-hidden relative">
+                <div id="log-photo-placeholder" class="text-center p-4">
+                  <span class="text-2xl text-slate-400 mb-1 not-italic leading-none" aria-hidden="true">☁️</span>
+                  <p class="text-xs font-medium text-slate-600">사진을 끌어다 놓거나 클릭해서 고르기 (여러 장 가능)</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">복사한 사진은 Ctrl+V로 붙여넣기 · 최대 10장 · 자동으로 줄여 폴더에 저장</p>
+                </div>
+                <input type="file" id="log-photo-input" accept="image/*" multiple onchange="handlePhotoUpload(event)" class="hidden">
+              </label>
+              <div id="pf-photo-grid" class="grid grid-cols-3 gap-2 mt-2"></div>
+              <button id="clear-photo-btn" onclick="clearUploadedPhoto()" class="hidden mt-1.5 text-xs text-rose-600 hover:underline">사진 제거</button>
+            </div>
+
+            <button onclick="generateAIPortfolioEntry()" class="mt-4 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <span class=" not-italic leading-none" aria-hidden="true">💾</span>
+              <span id="pf-submit-label">포트폴리오 저장</span>
+            </button>
+            <button id="pf-cancel-btn" type="button" onclick="pfCloseForm()" class="mt-2 w-full py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-medium hover:bg-slate-50 transition">취소</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 누적 AI 포트폴리오 타임라인 & 리포트 목록 -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-slate-200 card-shadow">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="text-emerald-600 not-italic leading-none" aria-hidden="true">🔖</span>재배 포트폴리오 게시판
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">품종별로 <code>journal/portfolios/</code>에 글, <code>journal/photos/</code>에 사진이 저장됩니다.</p>
+          </div>
+          <!-- 포트폴리오 리스트 검색 및 단계 필터 -->
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onclick="pfOpenForm()" class="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5"><span aria-hidden="true">✏️</span>글쓰기</button>
+            <select id="portfolio-stage-filter" onchange="pfPage=1;renderPortfolioView()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-purple-500">
+              <option value="ALL">전체 생육 단계</option>
+              <option value="파종 및 발아기">파종 및 발아기</option>
+              <option value="육묘기">육묘기</option>
+              <option value="본포 정식 및 활착기">본포 정식 및 활착기</option>
+              <option value="영양생장기">영양생장기</option>
+              <option value="개화 및 착과기 (1~2화방)">개화 및 착과기</option>
+              <option value="수확기 (후기 화방)">수확기</option>
+              <option value="병해충 방제 및 환경 점검">병해충/점검</option>
+            </select>
+            <div class="relative">
+              <span class="text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 not-italic leading-none" aria-hidden="true">🔍</span>
+              <input type="text" id="portfolio-search-input" oninput="pfPage=1;renderPortfolioView()" placeholder="작업명·메모·날짜 검색..." class="pl-8 pr-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-purple-500 w-44 sm:w-52">
+            </div>
+          </div>
+        </div>
+
+        <div id="pf-print-all" class="hidden space-y-3"></div>
+        <div id="portfolio-list-container" class="space-y-5">
+          <!-- JS로 게시판 목록/상세 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- [탭 4] 참고 자료 (품종 데이터 출처) -->
+    <section id="tab-refs" class="tab-panel hidden space-y-6 print-page-break">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">참고 자료</span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">품종 데이터 출처</h2>
+        <p id="refs-meta" class="text-xs text-slate-500 mt-0.5"></p>
+        <ol id="refs-list" class="mt-4 space-y-2"></ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><span class="text-indigo-600 mr-1.5 not-italic leading-none" aria-hidden="true">💾</span>모든 내용은 연결한 <strong>smartfarm 폴더</strong>에 자동 저장되며, 이전 내용은 <code>backup/</code>에 보관됩니다.</p>
+      <p class="font-medium text-slate-600">스마트팜 개발자 과정 통합 재배 서식 시스템</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 기준 상수 및 기본 내장 데이터 정의 (품종 4종 + 대분류 기본 양액 레시피)
+    // =========================================================================
+    const STORAGE_KEY = 'smartfarm_integrated_dashboard_v1';
+
+    const ALL_CATEGORIES = ['엽채류', '과채류', '근채류', '인경채류', '화채류', '줄기채소류', '허브류', '관엽식물', '과수', '버섯류', '두류'];
+    const ALL_PURPOSES = ['식용', '향신·약용', '관상용', '교육·실험용'];
+    const LIGHT_TRAITS = ['호광성 (강광 선호)', '반음지성 (중광 적응)', '음지성 (약광 적응)'];
+    const TEMP_TRAITS = ['호냉성 (15~20°C 선호)', '중간성 (18~25°C 적응)', '호온성 (22~30°C 선호)'];
+    const ROOT_TRAITS = ['천근성 (표층 분포)', '중근성 (중간 깊이)', '심근성 (깊은 뿌리)'];
+
+    const CULTIVATION_SYSTEMS = ['토양 재배', '고형 배지경', '수경 재배', '분무경(에어로포닉스)', '아쿠아포닉스'];
+    const HYDRO_SUBTYPES = ['담액식(DWC)', '박막수경(NFT)', '점적식', '담수·배액식(Ebb&Flow)', '심지식'];
+    const GROWING_MEDIA = ['코코피트', '피트모스', '바이오차', '펄라이트', '버미큘라이트', '암면(락울)', '경량점토볼', '모래·자갈', '원예용 상토', '재배용 상토', '매체 없음(수경)'];
+    const SOIL_TYPES = ['사토', '사양토', '양토', '식양토', '식토'];
+
+    // 대분류별 기본 배양액 레시피 (1,000L 기준) - 품종 맞춤 레시피가 없을 때 자동 매칭
+    const CATEGORY_DEFAULT_RECIPES = {
+      '엽채류': {
+        recipeName: '야마자키 엽채류 표준처방 (1,000L 기준)',
+        isCustom: false,
+        targetEcPh: 'EC 1.2 ~ 1.6 dS/m · pH 5.8 ~ 6.2',
+        sourceNote: '출처: 농촌진흥청 스마트팜 수경재배 표준 양액조성표 (엽채류 범용)',
+        elements: [
+          { name: 'NO₃-N', val: '8.0 meq/L' }, { name: 'NH₄-N', val: '0.7 meq/L' },
+          { name: 'P', val: '2.0 meq/L' }, { name: 'K', val: '4.0 meq/L' },
+          { name: 'Ca', val: '4.0 meq/L' }, { name: 'Mg', val: '2.0 meq/L' },
+          { name: 'S', val: '2.0 meq/L' }, { name: 'Fe/미량', val: '2.0 ppm' }
+        ],
+        tankA: [
+          { name: '질산칼슘 (4수염)', grams1000L: 472 },
+          { name: '질산칼륨 (A분배분)', grams1000L: 101 },
+          { name: '킬레이트철 (EDTA-Fe)', grams1000L: 25 }
+        ],
+        tankB: [
+          { name: '질산칼륨 (B분배분)', grams1000L: 303 },
+          { name: '제1인산암모늄', grams1000L: 77 },
+          { name: '황산마그네슘 (7수염)', grams1000L: 246 },
+          { name: '미량원소 복합제 (붕소·망간·아연·구리·몰리브덴)', grams1000L: 18 }
+        ]
+      },
+      '과채류': {
+        recipeName: '농진청 과채류 표준처방 (1,000L 기준)',
+        isCustom: false,
+        targetEcPh: 'EC 1.8 ~ 2.4 dS/m · pH 5.5 ~ 6.0',
+        sourceNote: '출처: 농촌진흥청 과채류 양액재배 표준 처방 (생육 중기 기준)',
+        elements: [
+          { name: 'NO₃-N', val: '12.0 meq/L' }, { name: 'NH₄-N', val: '1.0 meq/L' },
+          { name: 'P', val: '3.0 meq/L' }, { name: 'K', val: '7.0 meq/L' },
+          { name: 'Ca', val: '6.0 meq/L' }, { name: 'Mg', val: '3.0 meq/L' },
+          { name: 'S', val: '3.0 meq/L' }, { name: 'Fe/미량', val: '2.5 ppm' }
+        ],
+        tankA: [
+          { name: '질산칼슘 (4수염)', grams1000L: 708 },
+          { name: '질산칼륨 (A분배분)', grams1000L: 202 },
+          { name: '킬레이트철 (EDTA-Fe)', grams1000L: 30 }
+        ],
+        tankB: [
+          { name: '질산칼륨 (B분배분)', grams1000L: 505 },
+          { name: '제1인산암모늄', grams1000L: 115 },
+          { name: '황산마그네슘 (7수염)', grams1000L: 369 },
+          { name: '미량원소 복합제', grams1000L: 22 }
+        ]
+      },
+      '허브류': {
+        recipeName: '허브·향신작물 표준처방 (1,000L 기준)',
+        isCustom: false,
+        targetEcPh: 'EC 1.4 ~ 1.8 dS/m · pH 5.8 ~ 6.3',
+        sourceNote: '출처: 시설 허브 수경재배 정유 함량 최적화 표준 처방',
+        elements: [
+          { name: 'NO₃-N', val: '9.5 meq/L' }, { name: 'NH₄-N', val: '0.8 meq/L' },
+          { name: 'P', val: '2.5 meq/L' }, { name: 'K', val: '5.5 meq/L' },
+          { name: 'Ca', val: '4.5 meq/L' }, { name: 'Mg', val: '2.5 meq/L' },
+          { name: 'S', val: '2.5 meq/L' }, { name: 'Fe/미량', val: '2.2 ppm' }
+        ],
+        tankA: [
+          { name: '질산칼슘 (4수염)', grams1000L: 531 },
+          { name: '질산칼륨 (A분배분)', grams1000L: 151 },
+          { name: '킬레이트철 (EDTA-Fe)', grams1000L: 26 }
+        ],
+        tankB: [
+          { name: '질산칼륨 (B분배분)', grams1000L: 404 },
+          { name: '제1인산암모늄', grams1000L: 92 },
+          { name: '황산마그네슘 (7수염)', grams1000L: 308 },
+          { name: '미량원소 복합제', grams1000L: 20 }
+        ]
+      }
+    };
+
+    // 기본 내장 품종 데이터 (딸기 설향, 바질, 로메인 상추, 방울토마토)
+    const DEFAULT_CROPS = [
+      {
+        id: 'strawberry-seolhyang',
+        name: '딸기 (설향)',
+        categories: ['과채류'],
+        categoryEtc: '',
+        purposes: ['식용'],
+        purposeEtc: '',
+        traits: {
+          light: '호광성 (강광 선호)',
+          temp: '호냉성 (15~20°C 선호)',
+          root: '천근성 (표층 분포)'
+        },
+        germination: {
+          rate: '75% 이상 (일반 재배는 런너 자묘 육묘)',
+          method: '런너(포복경) 자묘 삽목 / 실생 시 점파',
+          media: '딸기 전용 육묘상토 + 펄라이트 혼합',
+          depth: '2 ~ 3mm (실생 기준 얕은 복토)',
+          lightCondition: '광발아 (복토 얇게/무복토)',
+          lux: '10,000 ~ 15,000 lux',
+          tempAndDays: '20 ~ 22°C / 발아 10~14일',
+          ecPh: 'EC 0.6 ~ 0.8 dS/m · pH 5.8 ~ 6.2',
+          moisture: '화아분화 전까지 충분한 관수 유지, 8월 화아분화 유도기에는 질소 및 수분 제한'
+        },
+        durations: {
+          germination: '14일',
+          seedling: '150~180일 (3~8월)',
+          transplant: '15~20일 (9월)',
+          growth: '45일 (1화방 출뢰~개화)',
+          harvest: '120~150일 (1~4화방 연속)',
+          total: '약 330~365일 (연간 작기)'
+        },
+        region: '충남 논산, 경남 진주·산청, 전남 담양 등 전국 시설온실',
+        source: '농촌진흥청·농사로 딸기 촉성재배 표준일정 (기준일: 2026-01)',
+        plan: {
+          region: '충남 논산시 스마트온실',
+          facility: '스마트 연동형 온실 (유리/비닐)',
+          croppingType: '촉성재배 (고설 수경)',
+          startDate: '2026-03-01',
+          systems: ['고형 배지경', '수경 재배'],
+          hydroSubtypes: ['점적식'],
+          media: ['코코피트', '펄라이트'],
+          soil: { type: '사양토', wiltingPoint: '10%', fieldCapacity: '24%' },
+          aquaponics: { waterTemp: '22°C', do: '6.5 mg/L', ammonia: '0.2 ppm', nitrite: '0.1 ppm' },
+          env: {
+            temp: '주간 22~25°C / 야간 6~8°C',
+            co2: '700 ~ 900 ppm',
+            ppfd: '250 ~ 400 µmol/m²/s',
+            photoperiod: '10 ~ 12시간 (동절기 보광)',
+            spectrum: 'R:B = 7:3',
+            ecPh: 'EC 0.8 ~ 1.3 dS/m · pH 5.6 ~ 6.0'
+          },
+          schedule: [
+            { id: 's1', name: '어미묘 정식 및 자묘 육묘 (3~8월)', startMonth: 3, durationMonths: 6, color: 'amber', actualDate: '3/2 입식 완료' },
+            { id: 's2', name: '본포 정식 및 초기 활착 (9월)', startMonth: 9, durationMonths: 1.5, color: 'emerald', actualDate: '9/12 정식' },
+            { id: 's3', name: '1화방 출뢰·개화 및 수확 (1.5개월)', startMonth: 10, durationMonths: 2, color: 'rose', actualDate: '11/18 첫 수확' },
+            { id: 's4', name: '2화방 개화 및 겨울 수확', startMonth: 12, durationMonths: 2, color: 'rose', actualDate: '' },
+            { id: 's5', name: '3~4화방 연속 수확 및 마무리', startMonth: 2, durationMonths: 2, color: 'rose', actualDate: '' }
+          ],
+          tankVolume: 1000,
+          measuredEc: '1.15',
+          measuredPh: '5.8'
+        },
+        customRecipe: {
+          recipeName: '딸기 전용 야마자키 처방 (1,000L 기준)',
+          isCustom: true,
+          targetEcPh: 'EC 0.8 ~ 1.3 dS/m · pH 5.6 ~ 6.0',
+          sourceNote: '출처: 딸기 수경재배 전용 양액조성표 (생육·개화기 표준)',
+          elements: [
+            { name: 'NO₃-N', val: '5.0 meq/L' }, { name: 'NH₄-N', val: '0.5 meq/L' },
+            { name: 'P', val: '1.5 meq/L' }, { name: 'K', val: '3.0 meq/L' },
+            { name: 'Ca', val: '2.0 meq/L' }, { name: 'Mg', val: '1.0 meq/L' },
+            { name: 'S', val: '1.0 meq/L' }, { name: 'Fe/미량', val: '1.5 ppm' }
+          ],
+          tankA: [
+            { name: '질산칼슘 (4수염)', grams1000L: 236 },
+            { name: '질산칼륨 (A분배분)', grams1000L: 101 },
+            { name: '킬레이트철 (EDTA-Fe)', grams1000L: 20 }
+          ],
+          tankB: [
+            { name: '질산칼륨 (B분배분)', grams1000L: 202 },
+            { name: '제1인산암모늄', grams1000L: 58 },
+            { name: '황산마그네슘 (7수염)', grams1000L: 123 },
+            { name: '미량원소 복합제 (B·Mn·Zn·Cu·Mo)', grams1000L: 15 }
+          ]
+        },
+        portfolios: [
+          {
+            id: 'pf-sample-1',
+            date: '2026-09-15',
+            stage: '본포 정식 및 활착기',
+            task: '고설 베드 정식 및 초기 저농도 양액 관주',
+            metrics: { temp: '24.2', humidity: '68', ec: '0.85', ph: '5.8', co2: '750' },
+            memo: '코코피트 배지 포수 후 설향 자묘 1,200주 정식 완료. 신엽 전개 양호하며 관부(크라운) 매몰 없이 적정 깊이 유지됨.',
+            issue: '정식 직후 주간 일사량이 강해 35% 차광망을 3일간 가동하여 위조 현상 예방.',
+            photo: '',
+            aiSummary: {
+              workSummary: '[딸기 (설향) · 본포 정식 및 활착기] 고설 베드 정식 및 초기 저농도 양액 관주 작업을 수행함. 현장 관찰 결과: 코코피트 배지 포수 후 설향 자묘 1,200주 정식 완료. 신엽 전개 양호하며 관부(크라운) 매몰 없이 적정 깊이 유지됨.',
+              growthAnalysis: '기록된 실측 환경은 온도 24.2°C, 습도 68%, EC 0.85 dS/m, pH 5.8, CO₂ 750 ppm입니다. 표준 목표치(주간 22~25°C / 야간 6~8°C, EC 0.8 ~ 1.3 dS/m · pH 5.6 ~ 6.0) 범위 내에서 안정적인 초기 활착 환경을 유지하고 있습니다.',
+              actionAndNext: '현장 특이사항 및 조치 내역: "정식 직후 주간 일사량이 강해 35% 차광망을 3일간 가동하여 위조 현상 예방." 차기 점검 시 새 뿌리(백근) 활착 상태 및 1화방 출뢰 시기를 연속 기록할 것을 권장합니다.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'basil-sweet',
+        name: '바질 (스위트 바질)',
+        categories: ['엽채류', '허브류'],
+        categoryEtc: '',
+        purposes: ['식용', '향신·약용'],
+        purposeEtc: '',
+        traits: {
+          light: '호광성 (강광 선호)',
+          temp: '호온성 (22~30°C 선호)',
+          root: '천근성 (표층 분포)'
+        },
+        germination: {
+          rate: '85% 이상',
+          method: '점파 (우레탄 스펀지 또는 플러그 트레이)',
+          media: '원예용 상토, 수경용 스펀지, 펄라이트',
+          depth: '1 ~ 2mm (광발아 성질로 무복토 권장)',
+          lightCondition: '광발아 (복토 얇게/무복토)',
+          lux: '8,000 ~ 12,000 lux',
+          tempAndDays: '22 ~ 25°C / 5 ~ 7일',
+          ecPh: 'EC 0.8 ~ 1.0 dS/m · pH 5.8 ~ 6.2',
+          moisture: '종자 표면에 점액질(젤)이 생기므로 발아 완료까지 마르지 않게 저면관수'
+        },
+        durations: {
+          germination: '5~7일',
+          seedling: '14~18일',
+          transplant: '5일',
+          growth: '20~25일',
+          harvest: '30~60일 (적심 후 다회 수확)',
+          total: '약 45~50일 (1차 수확 기준)'
+        },
+        region: '전국 식물공장(수직농장) 및 가온 스마트온실',
+        source: '스마트팜 식물공장 허브 표준 재배 매뉴얼 (기준일: 2026-01)',
+        plan: {
+          region: '경기 화성시 수직농장',
+          facility: '완전제어형 식물공장 (수직농장)',
+          croppingType: '연중 다기작 순환재배',
+          startDate: '2026-04-01',
+          systems: ['수경 재배'],
+          hydroSubtypes: ['박막수경(NFT)', '담액식(DWC)'],
+          media: ['매체 없음(수경)', '펄라이트'],
+          soil: { type: '양토', wiltingPoint: '12%', fieldCapacity: '27%' },
+          aquaponics: { waterTemp: '24°C', do: '6.5 mg/L', ammonia: '0.2 ppm', nitrite: '0.1 ppm' },
+          env: {
+            temp: '주간 25~27°C / 야간 19~21°C',
+            co2: '900 ~ 1,100 ppm',
+            ppfd: '220 ~ 300 µmol/m²/s',
+            photoperiod: '16시간 명기 / 8시간 암기',
+            spectrum: 'R:B = 8:2',
+            ecPh: 'EC 1.4 ~ 1.8 dS/m · pH 5.8 ~ 6.2'
+          },
+          schedule: [
+            { id: 'b1', name: '파종 및 발아·육묘 (20일)', startMonth: 4, durationMonths: 1, color: 'amber', actualDate: '' },
+            { id: 'b2', name: 'NFT 정식 및 영양생장', startMonth: 5, durationMonths: 1, color: 'emerald', actualDate: '' },
+            { id: 'b3', name: '1~3차 적심 및 잎 수확', startMonth: 6, durationMonths: 2, color: 'rose', actualDate: '' }
+          ],
+          tankVolume: 1000,
+          measuredEc: '1.55',
+          measuredPh: '6.0'
+        },
+        customRecipe: null,
+        portfolios: []
+      },
+      {
+        id: 'lettuce-romaine',
+        name: '상추 (로메인)',
+        categories: ['엽채류'],
+        categoryEtc: '',
+        purposes: ['식용'],
+        purposeEtc: '',
+        traits: {
+          light: '반음지성 (중광 적응)',
+          temp: '호냉성 (15~20°C 선호)',
+          root: '천근성 (표층 분포)'
+        },
+        germination: {
+          rate: '90% 이상',
+          method: '점파 (200구 트레이 또는 우레탄 스펀지)',
+          media: '원예용 상토, 펄라이트, 우레탄 스펀지',
+          depth: '2 ~ 3mm (얕은 복토)',
+          lightCondition: '광발아 (복토 얇게/무복토)',
+          lux: '5,000 ~ 8,000 lux',
+          tempAndDays: '18 ~ 20°C / 3 ~ 5일 (25°C 이상 고온 휴면 주의)',
+          ecPh: 'EC 0.8 ~ 1.0 dS/m · pH 5.8 ~ 6.2',
+          moisture: '고온 건조 시 휴면하므로 시원한 온도에서 80% 이상 습도 유지'
+        },
+        durations: {
+          germination: '3~5일',
+          seedling: '14일',
+          transplant: '3일',
+          growth: '21~25일',
+          harvest: '3~5일 (일시 수확)',
+          total: '약 38~42일'
+        },
+        region: '전국 수경재배 농장 및 식물공장·아쿠아포닉스',
+        source: '농촌진흥청 엽채류 스마트팜 표준 재배지침 (기준일: 2026-01)',
+        plan: {
+          region: '강원 평창군 아쿠아포닉스 온실',
+          facility: '스마트 연동형 온실 (유리/비닐)',
+          croppingType: '연중 8기작 순환재배',
+          startDate: '2026-03-15',
+          systems: ['수경 재배', '아쿠아포닉스'],
+          hydroSubtypes: ['담액식(DWC)', '박막수경(NFT)'],
+          media: ['매체 없음(수경)', '경량점토볼'],
+          soil: { type: '양토', wiltingPoint: '12%', fieldCapacity: '27%' },
+          aquaponics: { waterTemp: '22°C', do: '7.0 mg/L', ammonia: '0.1 ppm', nitrite: '0.1 ppm' },
+          env: {
+            temp: '주간 20~22°C / 야간 16~18°C',
+            co2: '800 ~ 1,000 ppm',
+            ppfd: '180 ~ 230 µmol/m²/s',
+            photoperiod: '14시간 명기 / 10시간 암기',
+            spectrum: 'R:B = 7:3',
+            ecPh: 'EC 1.2 ~ 1.5 dS/m · pH 5.8 ~ 6.2'
+          },
+          schedule: [
+            { id: 'l1', name: '1기작 파종·육묘 및 수확', startMonth: 3, durationMonths: 1.5, color: 'emerald', actualDate: '' },
+            { id: 'l2', name: '2기작 순환 재배', startMonth: 5, durationMonths: 1.5, color: 'emerald', actualDate: '' },
+            { id: 'l3', name: '3기작 순환 재배', startMonth: 9, durationMonths: 1.5, color: 'emerald', actualDate: '' }
+          ],
+          tankVolume: 1000,
+          measuredEc: '1.30',
+          measuredPh: '6.0'
+        },
+        customRecipe: null,
+        portfolios: []
+      },
+      {
+        id: 'tomato-cherry',
+        name: '방울토마토 (대추형)',
+        categories: ['과채류'],
+        categoryEtc: '',
+        purposes: ['식용'],
+        purposeEtc: '',
+        traits: {
+          light: '호광성 (강광 선호)',
+          temp: '호온성 (22~30°C 선호)',
+          root: '심근성 (깊은 뿌리)'
+        },
+        germination: {
+          rate: '88% 이상',
+          method: '점파 (플러그 트레이 또는 암면 큐브)',
+          media: '암면(락울), 원예용 상토, 버미큘라이트',
+          depth: '5 ~ 8mm (종자 두께의 2~3배 복토)',
+          lightCondition: '광 영향 적음 (중간성)',
+          lux: '6,000 ~ 10,000 lux',
+          tempAndDays: '25 ~ 28°C / 5 ~ 7일',
+          ecPh: 'EC 1.0 ~ 1.2 dS/m · pH 5.5 ~ 6.0',
+          moisture: '파종 직후 충분한 관수 후 지온 26°C 유지, 발아 직후 도장 방지를 위해 수분 약간 제어'
+        },
+        durations: {
+          germination: '5~7일',
+          seedling: '30~35일',
+          transplant: '10일',
+          growth: '45~50일',
+          harvest: '150~180일 (다화방 장기 수확)',
+          total: '약 240~280일'
+        },
+        region: '전남 보성·담양, 충남 부여, 강원 철원 등 유리온실',
+        source: '농촌진흥청 토마토 스마트팜 수경재배 지침서 (기준일: 2026-01)',
+        plan: {
+          region: '전남 담양군 첨단유리온실',
+          facility: '스마트 연동형 온실 (유리/비닐)',
+          croppingType: '반촉성 장기 다단재배',
+          startDate: '2026-02-01',
+          systems: ['고형 배지경', '수경 재배'],
+          hydroSubtypes: ['점적식'],
+          media: ['암면(락울)', '코코피트'],
+          soil: { type: '양토', wiltingPoint: '13%', fieldCapacity: '28%' },
+          aquaponics: { waterTemp: '24°C', do: '6.5 mg/L', ammonia: '0.2 ppm', nitrite: '0.1 ppm' },
+          env: {
+            temp: '주간 24~27°C / 야간 14~16°C',
+            co2: '800 ~ 1,000 ppm',
+            ppfd: '400 ~ 600 µmol/m²/s',
+            photoperiod: '자연일장 + 동절기 보광',
+            spectrum: 'R:B = 7.5:2.5',
+            ecPh: 'EC 2.0 ~ 2.6 dS/m · pH 5.5 ~ 5.8'
+          },
+          schedule: [
+            { id: 't1', name: '파종 및 암면 블록 육묘', startMonth: 2, durationMonths: 1.5, color: 'amber', actualDate: '' },
+            { id: 't2', name: '본포 정식 및 1~2화방 착과', startMonth: 3.5, durationMonths: 2, color: 'emerald', actualDate: '' },
+            { id: 't3', name: '1~8화방 연속 수확 및 유인', startMonth: 5.5, durationMonths: 5.5, color: 'rose', actualDate: '' }
+          ],
+          tankVolume: 1000,
+          measuredEc: '2.10',
+          measuredPh: '5.7'
+        },
+        customRecipe: null,
+        portfolios: []
+      }
+    ];
+
+    // =========================================================================
+    // [신규] 검색 자동 등록용 스마트팜 표준 작물/품종 데이터베이스 카탈로그 (13종)
+    // =========================================================================
+    const STANDARD_CROP_CATALOG = [
+      {
+        catalogId: 'cat-strawberry-seolhyang',
+        name: '딸기 (설향)',
+        keywords: '딸기 설향 촉성 고설 수경 과채',
+        categories: ['과채류'],
+        purposes: ['식용'],
+        traits: { light: '호광성 (강광 선호)', temp: '호냉성 (15~20°C 선호)', root: '천근성 (표층 분포)' },
+        germination: {
+          rate: '75% 이상 (일반 재배는 런너 자묘 육묘)',
+          method: '런너(포복경) 자묘 삽목 / 실생 시 점파',
+          media: '딸기 전용 육묘상토 + 펄라이트 혼합',
+          depth: '2 ~ 3mm (실생 기준 얕은 복토)',
+          lightCondition: '광발아 (복토 얇게/무복토)',
+          lux: '10,000 ~ 15,000 lux',
+          tempAndDays: '20 ~ 22°C / 발아 10~14일',
+          ecPh: 'EC 0.6 ~ 0.8 dS/m · pH 5.8 ~ 6.2',
+          moisture: '화아분화 전까지 충분한 관수 유지, 8월 화아분화 유도기에는 질소 및 수분 제한'
+        },
+        durations: { germination: '14일', seedling: '150~180일 (3~8월)', transplant: '15~20일 (9월)', growth: '45일', harvest: '120~150일', total: '약 330~365일' },
+        region: '충남 논산, 경남 진주·산청, 전남 담양 등 전국 시설온실',
+        source: '농촌진흥청·농사로 딸기 촉성재배 표준일정 DB',
+        defaultPlan: {
+          croppingType: '촉성재배 (고설 수경)',
+          systems: ['고형 배지경', '수경 재배'],
+          hydroSubtypes: ['점적식'],
+          media: ['코코피트', '펄라이트'],
+          env: { temp: '주간 22~25°C / 야간 6~8°C', co2: '700 ~ 900 ppm', ppfd: '250 ~ 400 µmol/m²/s', photoperiod: '10 ~ 12시간', spectrum: 'R:B = 7:3', ecPh: 'EC 0.8 ~ 1.3 dS/m · pH 5.6 ~ 6.0' },
+          schedule: [
+            { id: 's1', name: '어미묘 정식 및 자묘 육묘 (3~8월)', startMonth: 3, durationMonths: 6, color: 'amber', actualDate: '' },
+            { id: 's2', name: '본포 정식 및 초기 활착 (9월)', startMonth: 9, durationMonths: 1.5, color: 'emerald', actualDate: '' },
+            { id: 's3', name: '1화방 출뢰·개화 및 수확 (1.5개월)', startMonth: 10, durationMonths: 2, color: 'rose', actualDate: '' },
+            { id: 's4', name: '2~4화방 연속 수확', startMonth: 12, durationMonths: 4, color: 'rose', actualDate: '' }
+          ]
+        },
+        customRecipe: DEFAULT_CROPS[0].customRecipe
+      },
+      {
+        catalogId: 'cat-strawberry-geumsil',
+        name: '딸기 (금실)',
+        keywords: '딸기 금실 수출용 경도 고당도 촉성 과채',
+        categories: ['과채류'],
+        purposes: ['식용'],
+        traits: { light: '호광성 (강광 선호)', temp: '호냉성 (15~20°C 선호)', root: '천근성 (표층 분포)' },
+        germination: {
+          rate: '75% 이상 (런너 자묘 번식 표준)',
+          method: '런너 자묘 육묘 포트 삽목',
+          media: '코코피트 + 펄라이트 혼합 육묘배지',
+          depth: '관부(크라운) 노출 유지',
+          lightCondition: '광발아 (복토 얇게/무복토)',
+          lux: '12,000 ~ 18,000 lux',
+          tempAndDays: '18 ~ 22°C / 자묘 활착 14일',
+          ecPh: 'EC 0.6 ~ 0.9 dS/m · pH 5.7 ~ 6.1',
+          moisture: '설향 대비 초세가 강하므로 육묘 후기 질소 과다 및 과습 주의'
+        },
+        durations: { germination: '14일', seedling: '150~180일 (3~8월)', transplant: '15일 (9월 중순)', growth: '40일', harvest: '130~150일', total: '약 340~365일' },
+        region: '경남 진주·하동, 충남 논산 등 수출 스마트온실',
+        source: '경상남도농업기술원 금실 딸기 재배 매뉴얼 DB',
+        defaultPlan: {
+          croppingType: '촉성재배 (고설 수경)',
+          systems: ['고형 배지경', '수경 재배'],
+          hydroSubtypes: ['점적식'],
+          media: ['코코피트', '펄라이트'],
+          env: { temp: '주간 23~25°C / 야간 7~9°C', co2: '800 ~ 1,000 ppm', ppfd: '300 ~ 450 µmol/m²/s', photoperiod: '10 ~ 12시간', spectrum: 'R:B = 7:3', ecPh: 'EC 1.0 ~ 1.5 dS/m · pH 5.6 ~ 6.0' },
+          schedule: [
+            { id: 'gs1', name: '자묘 육묘 및 화아분화 유도 (3~8월)', startMonth: 3, durationMonths: 6, color: 'amber', actualDate: '' },
+            { id: 'gs2', name: '본포 정식 및 활착 (9월)', startMonth: 9, durationMonths: 1.5, color: 'emerald', actualDate: '' },
+            { id: 'gs3', name: '1~4화방 연속 개화·수확', startMonth: 11, durationMonths: 4.5, color: 'rose', actualDate: '' }
+          ]
+        },
+        customRecipe: DEFAULT_CROPS[0].customRecipe
+      },
+      {
+        catalogId: 'cat-basil-sweet',
+        name: '바질 (스위트 바질)',
+        keywords: '바질 스위트바질 허브 엽채 식물공장 수경',
+        categories: ['엽채류', '허브류'],
+        purposes: ['식용', '향신·약용'],
+        traits: { light: '호광성 (강광 선호)', temp: '호온성 (22~30°C 선호)', root: '천근성 (표층 분포)' },
+        germination: {
+          rate: '85% 이상',
+          method: '점파 (우레탄 스펀지 또는 플러그 트레이)',
+          media: '원예용 상토, 수경용 스펀지, 펄라이트',
+          depth: '1 ~ 2mm (광발아 성질로 무복토 권장)',
+          lightCondition: '광발아 (복토 얇게/무복토)',
+          lux: '8,000 ~ 12,000 lux',
+          tempAndDays: '22 ~ 25°C / 5 ~ 7일',
+          ecPh: 'EC 0.8 ~ 1.0 dS/m · pH 5.8 ~ 6.2',
+          moisture: '종자 표면에 점액질(젤)이 생기므로 발아 완료까지 마르지 않게 저면관수'
+        },
+        durations: { germination: '5~7일', seedling: '14~18일', transplant: '5일', growth: '20~25일', harvest: '30~60일 (적심 반복)', total: '약 45~50일 (1차 수확)' },
+        region: '전국 식물공장(수직농장) 및 가온 스마트온실',
+        source: '스마트팜 식물공장 허브 표준 재배 DB',
+        defaultPlan: {
+          croppingType: '연중 다기작 순환재배',
+          systems: ['수경 재배'],
+          hydroSubtypes: ['박막수경(NFT)', '담액식(DWC)'],
+          media: ['매체 없음(수경)', '펄라이트'],
+          env: { temp: '주간 25~27°C / 야간 19~21°C', co2: '900 ~ 1,100 ppm', ppfd: '220 ~ 300 µmol/m²/s', photoperiod: '16시간 명기 / 8시간 암기', spectrum: 'R:B = 8:2', ecPh: 'EC 1.4 ~ 1.8 dS/m · pH 5.8 ~ 6.2' },
+          schedule: [
+            { id: 'bs1', name: '파종 및 발아·육묘', startMonth: 4, durationMonths: 1, color: 'amber', actualDate: '' },
+            { id: 'bs2', name: 'NFT 정식 및 영양생장', startMonth: 5, durationMonths: 1, color: 'emerald', actualDate: '' },
+            { id: 'bs3', name: '적심 및 다회 연속 수확', startMonth: 6, durationMonths: 3, color: 'rose', actualDate: '' }
+          ]
+        },
+        customRecipe: null
+      },
+      {
+        catalogId: 'cat-lettuce-romaine',
+        name: '상추 (로메인)',
+        keywords: '상추 로메인 샐러드 엽채 수경 아쿠아포닉스',
+        categories: ['엽채류'],
+        purposes: ['식용'],
+        traits: { light: '반음지성 (중광 적응)', temp: '호냉성 (15~20°C 선호)', root: '천근성 (표층 분포)' },
+        germination: {
+          rate: '90% 이상',
+          method: '점파 (200구 트레이 또는 우레탄 스펀지)',
+          media: '원예용 상토, 펄라이트, 우레탄 스펀지',
+          depth: '2 ~ 3mm (얕은 복토)',
+          lightCondition: '광발아 (복토 얇게/무복토)',
+          lux: '5,000 ~ 8,000 lux',
+          tempAndDays: '18 ~ 20°C / 3 ~ 5일 (25°C 이상 고온 휴면 주의)',
+          ecPh: 'EC 0.8 ~ 1.0 dS/m · pH 5.8 ~ 6.2',
+          moisture: '고온 건조 시 휴면하므로 시원한 온도에서 80% 이상 습도 유지'
+        },
+        durations: { germination: '3~5일', seedling: '14일', transplant: '3일', growth: '21~25일', harvest: '3~5일', total: '약 38~42일' },
+        region: '전국 수경재배 농장 및 식물공장·아쿠아포닉스',
+        source: '농촌진흥청 엽채류 스마트팜 표준 재배 DB',
+        defaultPlan: {
+          croppingType: '연중 8기작 순환재배',
+          systems: ['수경 재배'],
+          hydroSubtypes: ['담액식(DWC)', '박막수경(NFT)'],
+          media: ['매체 없음(수경)'],
+          env: { temp: '주간 20~22°C / 야간 16~18°C', co2: '800 ~ 1,000 ppm', ppfd: '180 ~ 230 µmol/m²/s', photoperiod: '14시간 명기 / 10시간 암기', spectrum: 'R:B = 7:3', ecPh: 'EC 1.2 ~ 1.5 dS/m · pH 5.8 ~ 6.2' },
+          schedule: [
+            { id: 'lr1', name: '1기작 파종·육묘 및 수확', startMonth: 3, durationMonths: 1.5, color: 'emerald', actualDate: '' },
+            { id: 'lr2', name: '2기작 순환 재배', startMonth: 5, durationMonths: 1.5, color: 'emerald', actualDate: '' },
+            { id: 'lr3', name: '3기작 순환 재배', startMonth: 9, durationMonths: 1.5, color: 'emerald', actualDate: '' }
+          ]
+        },
+        customRecipe: null
+      },
+      {
+        catalogId: 'cat-lettuce-butterhead',
+        name: '상추 (버터헤드)',
+        keywords: '상추 버터헤드 유럽상추 샐러드 엽채 식물공장',
+        categories: ['엽채류'],
+        purposes: ['식용'],
+        traits: { light: '반음지성 (중광 적응)', temp: '호냉성 (15~20°C 선호)', root: '천근성 (표층 분포)' },
+        germination: {
+          rate: '90% 이상',
+          method: '점파 (수경 스펀지 또는 플러그 트레이)',
+          media: '우레탄 스펀지, 원예용 상토',
+          depth: '2mm (광발아성)',
+          lightCondition: '광발아 (복토 얇게/무복토)',
+          lux: '6,000 ~ 8,000 lux',
+          tempAndDays: '18 ~ 20°C / 3 ~ 5일',
+          ecPh: 'EC 0.7 ~ 0.9 dS/m · pH 5.8 ~ 6.2',
+          moisture: '발아 후 결구 시작 전까지 팁번(끝타기) 방지를 위한 칼슘 흡수 및 기류 순환 필수'
+        },
+        durations: { germination: '3~5일', seedling: '14일', transplant: '3일', growth: '25~28일', harvest: '3일', total: '약 42~48일' },
+        region: '전국 수직농장(식물공장) 및 반밀폐형 온실',
+        source: '유럽형 엽채류 수경재배 표준 데이터 DB',
+        defaultPlan: {
+          croppingType: '연중 다기작 수경재배',
+          systems: ['수경 재배'],
+          hydroSubtypes: ['박막수경(NFT)', '담액식(DWC)'],
+          media: ['매체 없음(수경)'],
+          env: { temp: '주간 20~22°C / 야간 15~17°C', co2: '800 ~ 1,000 ppm', ppfd: '170 ~ 210 µmol/m²/s', photoperiod: '14시간 명기 / 10시간 암기', spectrum: 'R:B = 7:3', ecPh: 'EC 1.1 ~ 1.4 dS/m · pH 5.8 ~ 6.1' },
+          schedule: [
+            { id: 'lb1', name: '파종·육묘 및 NFT 정식·수확 (춘기작)', startMonth: 3, durationMonths: 1.5, color: 'emerald', actualDate: '' },
+            { id: 'lb2', name: '추기작 순환 재배 및 수확', startMonth: 9, durationMonths: 1.5, color: 'emerald', actualDate: '' }
+          ]
+        },
+        customRecipe: null
+      },
+      {
+        catalogId: 'cat-tomato-cherry',
+        name: '방울토마토 (대추형)',
+        keywords: '토마토 방울토마토 대추형 과채 유리온실 암면 코코피트',
+        categories: ['과채류'],
+        purposes: ['식용'],
+        traits: { light: '호광성 (강광 선호)', temp: '호온성 (22~30°C 선호)', root: '심근성 (깊은 뿌리)' },
+        germination: {
+          rate: '88% 이상',
+          method: '점파 (플러그 트레이 또는 암면 큐브)',
+          media: '암면(락울), 원예용 상토, 버미큘라이트',
+          depth: '5 ~ 8mm (종자 두께의 2~3배 복토)',
+          lightCondition: '광 영향 적음 (중간성)',
+          lux: '6,000 ~ 10,000 lux',
+          tempAndDays: '25 ~ 28°C / 5 ~ 7일',
+          ecPh: 'EC 1.0 ~ 1.2 dS/m · pH 5.5 ~ 6.0',
+          moisture: '파종 직후 충분한 관수 후 지온 26°C 유지, 발아 직후 도장 방지를 위해 수분 약간 제어'
+        },
+        durations: { germination: '5~7일', seedling: '30~35일', transplant: '10일', growth: '45~50일', harvest: '150~180일', total: '약 240~280일' },
+        region: '전남 보성·담양, 충남 부여, 강원 철원 등 유리온실',
+        source: '농촌진흥청 토마토 스마트팜 수경재배 지침서 DB',
+        defaultPlan: {
+          croppingType: '반촉성 장기 다단재배',
+          systems: ['고형 배지경', '수경 재배'],
+          hydroSubtypes: ['점적식'],
+          media: ['암면(락울)', '코코피트'],
+          env: { temp: '주간 24~27°C / 야간 14~16°C', co2: '800 ~ 1,000 ppm', ppfd: '400 ~ 600 µmol/m²/s', photoperiod: '자연일장 + 동절기 보광', spectrum: 'R:B = 7.5:2.5', ecPh: 'EC 2.0 ~ 2.6 dS/m · pH 5.5 ~ 5.8' },
+          schedule: [
+            { id: 'tc1', name: '파종 및 암면 블록 육묘', startMonth: 2, durationMonths: 1.5, color: 'amber', actualDate: '' },
+            { id: 'tc2', name: '본포 정식 및 1~2화방 착과', startMonth: 3.5, durationMonths: 2, color: 'emerald', actualDate: '' },
+            { id: 'tc3', name: '1~8화방 연속 수확 및 유인', startMonth: 5.5, durationMonths: 5.5, color: 'rose', actualDate: '' }
+          ]
+        },
+        customRecipe: null
+      },
+      {
+        catalogId: 'cat-cucumber-baekdadagi',
+        name: '오이 (백다다기)',
+        keywords: '오이 백다다기 과채 시설온실 수경 점적',
+        categories: ['과채류'],
+        purposes: ['식용'],
+        traits: { light: '호광성 (강광 선호)', temp: '호온성 (22~30°C 선호)', root: '천근성 (표층 분포)' },
+        germination: {
+          rate: '90% 이상',
+          method: '점파 (50구 트레이 또는 암면 포트, 접목 육묘)',
+          media: '원예용 상토, 펄라이트, 암면',
+          depth: '8 ~ 10mm (암발아 성향으로 충분한 복토)',
+          lightCondition: '암발아 (충분한 복토/차광)',
+          lux: '8,000 ~ 12,000 lux (떡잎 전개 후)',
+          tempAndDays: '26 ~ 28°C / 3 ~ 4일',
+          ecPh: 'EC 1.0 ~ 1.2 dS/m · pH 5.8 ~ 6.2',
+          moisture: '뿌리가 천근성이며 산소 요구도가 매우 높으므로 과습에 의한 뿌리 썩음 주의'
+        },
+        durations: { germination: '3~4일', seedling: '25~30일', transplant: '7일', growth: '30~35일', harvest: '90~120일', total: '약 150~180일' },
+        region: '충남 천안·공주, 경북 상주, 전남 구례 등 시설온실',
+        source: '농촌진흥청 시설오이 스마트팜 표준 재배기술 DB',
+        defaultPlan: {
+          croppingType: '반촉성 수경재배',
+          systems: ['고형 배지경', '수경 재배'],
+          hydroSubtypes: ['점적식'],
+          media: ['코코피트', '암면(락울)'],
+          env: { temp: '주간 25~28°C / 야간 15~17°C', co2: '800 ~ 1,000 ppm', ppfd: '350 ~ 500 µmol/m²/s', photoperiod: '12 ~ 14시간', spectrum: 'R:B = 7:3', ecPh: 'EC 1.6 ~ 2.2 dS/m · pH 5.8 ~ 6.2' },
+          schedule: [
+            { id: 'cb1', name: '파종 및 접목 육묘', startMonth: 2, durationMonths: 1, color: 'amber', actualDate: '' },
+            { id: 'cb2', name: '본포 정식 및 줄기 유인', startMonth: 3, durationMonths: 1.5, color: 'emerald', actualDate: '' },
+            { id: 'cb3', name: '본격 과실 비대 및 연속 수확', startMonth: 4.5, durationMonths: 3.5, color: 'rose', actualDate: '' }
+          ]
+        },
+        customRecipe: null
+      },
+      {
+        catalogId: 'cat-paprika-red',
+        name: '파프리카 (블록형 레드)',
+        keywords: '파프리카 피망 레드 수출 유리온실 암면 코코피트 과채',
+        categories: ['과채류'],
+        purposes: ['식용'],
+        traits: { light: '호광성 (강광 선호)', temp: '호온성 (22~30°C 선호)', root: '중근성 (중간 깊이)' },
+        germination: {
+          rate: '85% 이상',
+          method: '점파 (암면 플러그 및 블록)',
+          media: '암면(락울), 버미큘라이트 복토',
+          depth: '5 ~ 7mm',
+          lightCondition: '암발아 (충분한 복토/차광)',
+          lux: '10,000 ~ 15,000 lux (발아 후)',
+          tempAndDays: '26 ~ 28°C / 7 ~ 10일',
+          ecPh: 'EC 1.2 ~ 1.5 dS/m · pH 5.5 ~ 5.8',
+          moisture: '발아 소요일이 긴 편이므로 지온 27°C 일정 유지 및 건조 방지'
+        },
+        durations: { germination: '7~10일', seedling: '35~40일', transplant: '14일', growth: '60일 (1그룹 착과)', harvest: '210~240일 (장기 재배)', total: '약 320~360일' },
+        region: '강원 철원·평창(여름작형), 경남 함안·창원(겨울작형)',
+        source: '농촌진흥청 파프리카 수출농가 표준 양액·환경 DB',
+        defaultPlan: {
+          croppingType: '동계 장기 수경재배',
+          systems: ['고형 배지경', '수경 재배'],
+          hydroSubtypes: ['점적식'],
+          media: ['암면(락울)', '코코피트'],
+          env: { temp: '주간 24~27°C / 야간 17~19°C', co2: '800 ~ 1,000 ppm', ppfd: '450 ~ 650 µmol/m²/s', photoperiod: '12 ~ 14시간', spectrum: 'R:B = 7:3', ecPh: 'EC 2.2 ~ 2.8 dS/m · pH 5.5 ~ 5.8' },
+          schedule: [
+            { id: 'pr1', name: '파종 및 암면 블록 육묘', startMonth: 8, durationMonths: 1.5, color: 'amber', actualDate: '' },
+            { id: 'pr2', name: '본포 정식 및 1그룹 착과 유도', startMonth: 9.5, durationMonths: 2, color: 'emerald', actualDate: '' },
+            { id: 'pr3', name: '착색과 수확 및 V자 유인 관리', startMonth: 11.5, durationMonths: 6.5, color: 'rose', actualDate: '' }
+          ]
+        },
+        customRecipe: null
+      },
+      {
+        catalogId: 'cat-pakchoi',
+        name: '청경채',
+        keywords: '청경채 쌈채소 엽채 수경 아쿠아포닉스 단기작물',
+        categories: ['엽채류'],
+        purposes: ['식용'],
+        traits: { light: '호광성 (강광 선호)', temp: '호냉성 (15~20°C 선호)', root: '천근성 (표층 분포)' },
+        germination: {
+          rate: '92% 이상',
+          method: '점파 (200구 트레이 또는 우레탄 스펀지)',
+          media: '원예용 상토, 우레탄 스펀지, 펄라이트',
+          depth: '3 ~ 5mm',
+          lightCondition: '광 영향 적음 (중간성)',
+          lux: '6,000 ~ 10,000 lux',
+          tempAndDays: '20 ~ 25°C / 2 ~ 4일 (발아 매우 빠름)',
+          ecPh: 'EC 0.8 ~ 1.1 dS/m · pH 5.8 ~ 6.3',
+          moisture: '발아가 매우 빠르므로 떡잎 전개 즉시 광량을 충분히 주어 웃자람(도장) 방지'
+        },
+        durations: { germination: '2~4일', seedling: '12~14일', transplant: '3일', growth: '18~22일', harvest: '3일', total: '약 35~40일' },
+        region: '전국 시설하우스, 식물공장, 아쿠아포닉스 농장',
+        source: '농촌진흥청 단기 엽채류 수경재배 표준 DB',
+        defaultPlan: {
+          croppingType: '연중 9기작 단기 순환재배',
+          systems: ['수경 재배', '아쿠아포닉스'],
+          hydroSubtypes: ['담액식(DWC)', '박막수경(NFT)'],
+          media: ['매체 없음(수경)'],
+          env: { temp: '주간 20~23°C / 야간 15~17°C', co2: '800 ~ 1,000 ppm', ppfd: '200 ~ 260 µmol/m²/s', photoperiod: '14 ~ 16시간', spectrum: 'R:B = 7:3', ecPh: 'EC 1.4 ~ 1.8 dS/m · pH 5.8 ~ 6.2' },
+          schedule: [
+            { id: 'pk1', name: '1기작 파종·육묘 및 수확', startMonth: 3, durationMonths: 1.5, color: 'emerald', actualDate: '' },
+            { id: 'pk2', name: '2기작 순환 재배', startMonth: 5, durationMonths: 1.5, color: 'emerald', actualDate: '' },
+            { id: 'pk3', name: '3기작 순환 재배', startMonth: 9, durationMonths: 1.5, color: 'emerald', actualDate: '' }
+          ]
+        },
+        customRecipe: null
+      },
+      {
+        catalogId: 'cat-arugula',
+        name: '루꼴라 (로켓 샐러드)',
+        keywords: '루꼴라 로켓 샐러드 엽채 허브 식물공장 수경',
+        categories: ['엽채류', '허브류'],
+        purposes: ['식용', '향신·약용'],
+        traits: { light: '호광성 (강광 선호)', temp: '호냉성 (15~20°C 선호)', root: '천근성 (표층 분포)' },
+        germination: {
+          rate: '90% 이상',
+          method: '점파 (다립 파종, 1홀당 3~4립)',
+          media: '우레탄 스펀지, 원예용 상토, 코코피트',
+          depth: '2 ~ 3mm',
+          lightCondition: '광 영향 적음 (중간성)',
+          lux: '6,000 ~ 9,000 lux',
+          tempAndDays: '18 ~ 22°C / 3 ~ 5일',
+          ecPh: 'EC 0.8 ~ 1.0 dS/m · pH 5.8 ~ 6.2',
+          moisture: '고온·건조 조건에서는 매운맛(글루코시놀레이트)이 과도해지고 추대가 빨라지므로 저온·습윤 관리'
+        },
+        durations: { germination: '3~5일', seedling: '12일', transplant: '3일', growth: '18~20일', harvest: '15일 (잎 따기 수확)', total: '약 35~45일' },
+        region: '전국 수직농장(식물공장) 및 도시형 스마트팜',
+        source: '식물공장 샐러드 채소 표준 재배 매뉴얼 DB',
+        defaultPlan: {
+          croppingType: '연중 다기작 수경재배',
+          systems: ['수경 재배'],
+          hydroSubtypes: ['박막수경(NFT)', '담액식(DWC)'],
+          media: ['매체 없음(수경)'],
+          env: { temp: '주간 19~22°C / 야간 14~16°C', co2: '800 ~ 1,000 ppm', ppfd: '200 ~ 250 µmol/m²/s', photoperiod: '14시간 명기 / 10시간 암기', spectrum: 'R:B = 7:3', ecPh: 'EC 1.3 ~ 1.6 dS/m · pH 5.8 ~ 6.2' },
+          schedule: [
+            { id: 'ar1', name: '파종·육묘 및 본포 정식', startMonth: 4, durationMonths: 1, color: 'amber', actualDate: '' },
+            { id: 'ar2', name: '1~2차 잎 수확 및 재생장', startMonth: 5, durationMonths: 1.5, color: 'rose', actualDate: '' }
+          ]
+        },
+        customRecipe: null
+      },
+      {
+        catalogId: 'cat-pepper-cheongyang',
+        name: '고추 (청양계 풋고추)',
+        keywords: '고추 청양고추 풋고추 과채 시설온실 배지경',
+        categories: ['과채류'],
+        purposes: ['식용', '향신·약용'],
+        traits: { light: '호광성 (강광 선호)', temp: '호온성 (22~30°C 선호)', root: '천근성 (표층 분포)' },
+        germination: {
+          rate: '85% 이상',
+          method: '점파 (72구 또는 105구 플러그 트레이)',
+          media: '원예용 상토 + 펄라이트',
+          depth: '5 ~ 7mm',
+          lightCondition: '암발아 (충분한 복토/차광)',
+          lux: '10,000 ~ 15,000 lux (떡잎 전개 후)',
+          tempAndDays: '28 ~ 30°C / 7 ~ 10일 (고온 발아 작물)',
+          ecPh: 'EC 1.0 ~ 1.2 dS/m · pH 5.8 ~ 6.2',
+          moisture: '발아 적온이 28~30°C로 높으므로 전열온상 활용 및 변온 관리(주간 30°C/야간 22°C)'
+        },
+        durations: { germination: '7~10일', seedling: '45~55일', transplant: '10일', growth: '35~40일', harvest: '150~180일', total: '약 250~290일' },
+        region: '경남 밀양·진주, 전북 정읍, 충남 청양 등 시설온실',
+        source: '농촌진흥청 시설 풋고추 스마트팜 표준 DB',
+        defaultPlan: {
+          croppingType: '반촉성 배지경 재배',
+          systems: ['고형 배지경'],
+          hydroSubtypes: ['점적식'],
+          media: ['코코피트', '펄라이트'],
+          env: { temp: '주간 25~28°C / 야간 16~18°C', co2: '700 ~ 900 ppm', ppfd: '350 ~ 500 µmol/m²/s', photoperiod: '12 ~ 14시간', spectrum: 'R:B = 7:3', ecPh: 'EC 1.6 ~ 2.2 dS/m · pH 5.8 ~ 6.2' },
+          schedule: [
+            { id: 'pc1', name: '파종 및 플러그 육묘 (50일)', startMonth: 2, durationMonths: 2, color: 'amber', actualDate: '' },
+            { id: 'pc2', name: '본포 정식 및 방아다리 착과', startMonth: 4, durationMonths: 1.5, color: 'emerald', actualDate: '' },
+            { id: 'pc3', name: '연속 착과 및 청과 수확', startMonth: 5.5, durationMonths: 5, color: 'rose', actualDate: '' }
+          ]
+        },
+        customRecipe: null
+      },
+      {
+        catalogId: 'cat-mint-peppermint',
+        name: '민트 (페퍼민트)',
+        keywords: '민트 페퍼민트 애플민트 허브 수경 아쿠아포닉스 다년생',
+        categories: ['허브류', '엽채류'],
+        purposes: ['식용', '향신·약용', '관상용'],
+        traits: { light: '반음지성 (중광 적응)', temp: '중간성 (18~25°C 적응)', root: '천근성 (표층 분포)' },
+        germination: {
+          rate: '75% 이상 (꺾꽂이/포복경 영양번식 병행)',
+          method: '산파 또는 줄기 삽목(꺾꽂이)',
+          media: '펄라이트, 코코피트, 원예용 상토',
+          depth: '1mm 이하 (미세 종자 광발아, 복토 금지)',
+          lightCondition: '광발아 (복토 얇게/무복토)',
+          lux: '6,000 ~ 10,000 lux',
+          tempAndDays: '20 ~ 24°C / 10 ~ 14일 (삽목 발근 7일)',
+          ecPh: 'EC 0.8 ~ 1.0 dS/m · pH 5.8 ~ 6.4',
+          moisture: '종자가 매우 미세하므로 파종 후 위에서 물을 붓지 말고 저면관수 또는 안개분무'
+        },
+        durations: { germination: '10~14일', seedling: '20일', transplant: '5일', growth: '25일', harvest: '180일 이상 (다회 예취)', total: '약 60일 (1차 수확 기준)' },
+        region: '전국 식물공장, 아쿠아포닉스 및 스마트온실',
+        source: '허브 수경·아쿠아포닉스 표준 재배 가이드 DB',
+        defaultPlan: {
+          croppingType: '연중 다회 예취 재배',
+          systems: ['수경 재배', '아쿠아포닉스'],
+          hydroSubtypes: ['담액식(DWC)', '박막수경(NFT)'],
+          media: ['경량점토볼', '펄라이트'],
+          env: { temp: '주간 22~25°C / 야간 16~18°C', co2: '800 ~ 1,000 ppm', ppfd: '200 ~ 280 µmol/m²/s', photoperiod: '14 ~ 16시간', spectrum: 'R:B = 7:3', ecPh: 'EC 1.4 ~ 1.8 dS/m · pH 5.8 ~ 6.3' },
+          schedule: [
+            { id: 'mp1', name: '실생 육묘 또는 삽목 발근', startMonth: 3, durationMonths: 1, color: 'amber', actualDate: '' },
+            { id: 'mp2', name: '수경 베드 정식 및 줄기 신장', startMonth: 4, durationMonths: 1, color: 'emerald', actualDate: '' },
+            { id: 'mp3', name: '연중 반복 예취 수확', startMonth: 5, durationMonths: 6, color: 'rose', actualDate: '' }
+          ]
+        },
+        customRecipe: null
+      },
+      {
+        catalogId: 'cat-radish-mini',
+        name: '무 (미니 다발무 / 래디시)',
+        keywords: '무 다발무 래디시 근채류 배지경 토양재배',
+        categories: ['근채류'],
+        purposes: ['식용'],
+        traits: { light: '호광성 (강광 선호)', temp: '호냉성 (15~20°C 선호)', root: '심근성 (깊은 뿌리)' },
+        germination: {
+          rate: '90% 이상',
+          method: '직파 점파 (이식 시 직근 굴곡 발생 주의)',
+          media: '사양토, 코코피트+펄라이트 심형 베드',
+          depth: '10 ~ 15mm',
+          lightCondition: '광 영향 적음 (중간성)',
+          lux: '8,000 ~ 12,000 lux',
+          tempAndDays: '18 ~ 22°C / 3 ~ 5일',
+          ecPh: 'EC 1.0 ~ 1.2 dS/m · pH 6.0 ~ 6.5',
+          moisture: '근채류는 직근 발달이 중요하므로 본포 직파를 원칙으로 하며 토양 수분 급변 시 열근(갈라짐) 주의'
+        },
+        durations: { germination: '3~5일', seedling: '직파 재배 (육묘 생략)', transplant: '직파', growth: '25~30일', harvest: '5일', total: '약 30~40일' },
+        region: '전국 시설하우스 및 심형 배지 스마트팜',
+        source: '농촌진흥청 근채류 시설재배 표준 데이터 DB',
+        defaultPlan: {
+          croppingType: '단기 직파 다기작',
+          systems: ['토양 재배', '고형 배지경'],
+          hydroSubtypes: ['점적식'],
+          media: ['코코피트', '펄라이트'],
+          env: { temp: '주간 18~22°C / 야간 12~15°C', co2: '700 ~ 900 ppm', ppfd: '250 ~ 350 µmol/m²/s', photoperiod: '12 ~ 14시간', spectrum: 'R:B = 7:3', ecPh: 'EC 1.2 ~ 1.6 dS/m · pH 6.0 ~ 6.5' },
+          schedule: [
+            { id: 'rm1', name: '1기작 직파 및 근부 비대·수확', startMonth: 3, durationMonths: 1.5, color: 'emerald', actualDate: '' },
+            { id: 'rm2', name: '추기작 직파 및 수확', startMonth: 9, durationMonths: 1.5, color: 'rose', actualDate: '' }
+          ]
+        },
+        customRecipe: null
+      }
+    ];
+
+    // 전역 애플리케이션 상태
+    let appState = {
+      selectedCropId: 'strawberry-seolhyang',
+      activeTab: 'tab-variety',
+      crops: []
+    };
+
+    let currentUploadedPhotoBase64 = '';
+    let currentUploadedPhotoFile = null; // 로컬 폴더 원본 파일 저장용 File 객체
+    let selectedCatalogId = STANDARD_CROP_CATALOG[0].catalogId;
+    let localDirHandle = null; // File System Access API 디렉터리 핸들
+    let localPhotoUrlCache = {}; // 로컬 photos/ 폴더에서 불러온 이미지 ObjectURL 캐시
+
+    // =========================================================================
+    // 2. 로컬 파일 시스템 API 연동 및 하이브리드 저장 엔진
+    // =========================================================================
+    async function connectLocalDirectory() {
+      if (!window.showDirectoryPicker) { showToast("이 브라우저/보기 방식에서는 로컬 폴더 연결을 지원하지 않습니다. 새 탭에서 열거나 ‘라이브러리 저장’을 사용하세요.", "error"); return; }
+      if (!('showDirectoryPicker' in window)) {
+        showToast('현재 브라우저에서는 폴더 직접 접근을 지원하지 않습니다. Chrome 또는 Edge 브라우저를 사용하거나 [라이브러리 저장/파일 열기]를 이용하세요.', 'error');
+        return;
+      }
+
+      // iframe(미리보기 샌드박스) 환경 감지: 크로스 오리진 서브프레임에서는 showDirectoryPicker가 브라우저 보안상 차단됨
+      if (window.self !== window.top) {
+        showToast('미리보기 화면(iframe)에서는 브라우저 보안 정책상 로컬 폴더 직접 연결이 제한됩니다. 우측 상단 [라이브러리 저장/파일 열기]를 이용하시거나 HTML 파일을 내 PC에 저장해 실행해 주세요.', 'info');
+        return;
+      }
+
+      try {
+        const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        localDirHandle = dirHandle;
+
+        document.getElementById('local-folder-status').textContent = `연결됨 (${dirHandle.name})`;
+        document.getElementById('local-dir-name').textContent = dirHandle.name;
+        document.getElementById('local-sync-bar').classList.remove('hidden');
+
+        let loadedExisting = false;
+        try {
+          await dirHandle.getFileHandle('varieties_library.json');
+          loadedExisting = true;
+        } catch (e) {
+          loadedExisting = false;
+        }
+
+        if (loadedExisting) {
+          await syncFromLocalDirectory();
+          showToast(`로컬 폴더 '${dirHandle.name}'의 품종 라이브러리와 포트폴리오 일지를 불러왔습니다.`, 'success');
+        } else {
+          await writeAllToLocalDirectory();
+          showToast(`로컬 폴더 '${dirHandle.name}'에 품종 라이브러리(varieties_library.json)와 일지 파일을 생성했습니다.`, 'success');
+        }
+      } catch (err) {
+        if (err.name === 'SecurityError') {
+          showToast('보안 샌드박스 환경에서는 폴더 선택기가 제한됩니다. [라이브러리 저장] / [파일 열기] 기능을 사용해 주세요.', 'info');
+        } else if (err.name !== 'AbortError') {
+          console.error('로컬 폴더 연결 오류:', err);
+          showToast('로컬 폴더 연결 중 권한 오류가 발생했습니다.', 'error');
+        }
+      }
+    }
+
+    function disconnectLocalDirectory() {
+      localDirHandle = null;
+      document.getElementById('local-folder-status').textContent = '로컬 폴더 연결';
+      document.getElementById('local-sync-bar').classList.add('hidden');
+      showToast('로컬 폴더 연결이 해제되었습니다.', 'info');
+    }
+
+    async function writeAllToLocalDirectory() {
+      if (!localDirHandle) return;
+      try {
+        // 1. 품종 기준 라이브러리 객체 저장 (varieties_library.json)
+        const varietyLibraryPayload = {
+          schemaVersion: '1.0',
+          updatedAt: new Date().toISOString(),
+          varieties: appState.crops.map(({ portfolios, ...varietyAndPlan }) => varietyAndPlan)
+        };
+        const libHandle = await localDirHandle.getFileHandle('varieties_library.json', { create: true });
+        const libWriter = await libHandle.createWritable();
+        await libWriter.write(JSON.stringify(varietyLibraryPayload, null, 2));
+        await libWriter.close();
+
+        // 2. 재배 포트폴리오 일지 로그 저장 (portfolios_log.json)
+        const portfolioLogsPayload = {
+          schemaVersion: '1.0',
+          updatedAt: new Date().toISOString(),
+          logsByCropId: appState.crops.reduce((acc, c) => {
+            acc[c.id] = c.portfolios || [];
+            return acc;
+          }, {})
+        };
+        const logHandle = await localDirHandle.getFileHandle('portfolios_log.json', { create: true });
+        const logWriter = await logHandle.createWritable();
+        await logWriter.write(JSON.stringify(portfolioLogsPayload, null, 2));
+        await logWriter.close();
+      } catch (err) {
+        console.error('로컬 폴더 파일 쓰기 오류:', err);
+      }
+    }
+
+    async function syncFromLocalDirectory() {
+      if (!localDirHandle) return;
+      try {
+        const libHandle = await localDirHandle.getFileHandle('varieties_library.json');
+        const libFile = await libHandle.getFile();
+        const libData = JSON.parse(await libFile.text());
+
+        let logsByCropId = {};
+        try {
+          const logHandle = await localDirHandle.getFileHandle('portfolios_log.json');
+          const logFile = await logHandle.getFile();
+          const logData = JSON.parse(await logFile.text());
+          logsByCropId = logData.logsByCropId || {};
+        } catch (e) {
+          logsByCropId = {};
+        }
+
+        if (Array.isArray(libData.varieties) && libData.varieties.length > 0) {
+          appState.crops = libData.varieties.map(v => ({
+            ...v,
+            portfolios: logsByCropId[v.id] || v.portfolios || []
+          }));
+          if (!appState.crops.some(c => c.id === appState.selectedCropId)) {
+            appState.selectedCropId = appState.crops[0].id;
+          }
+        }
+
+        // photos/ 하위 폴더가 존재하면 원본 이미지 ObjectURL 캐싱
+        try {
+          const photosDir = await localDirHandle.getDirectoryHandle('photos');
+          for await (const [name, handle] of photosDir.entries()) {
+            if (handle.kind === 'file') {
+              const file = await handle.getFile();
+              localPhotoUrlCache[name] = URL.createObjectURL(file);
+            }
+          }
+        } catch (e) {
+          // photos 폴더가 아직 없는 경우 무시
+        }
+
+        saveState(false);
+        renderCropSelector();
+        renderVarietyView();
+        renderPlanView();
+        renderPortfolioView();
+      } catch (err) {
+        console.error('로컬 폴더 동기화 오류:', err);
+        showToast('로컬 폴더에서 데이터를 읽는 중 오류가 발생했습니다.', 'error');
+      }
+    }
+
+    function exportVarietyLibraryJSON() {
+      const payload = {
+        type: 'SMARTFARM_VARIETY_LIBRARY',
+        exportedAt: new Date().toISOString(),
+        selectedCropId: appState.selectedCropId,
+        crops: appState.crops
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().split('T')[0];
+      a.href = url;
+      a.download = `varieties_library_${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('품종 객체 라이브러리 및 포트폴리오 JSON 파일이 저장되었습니다.', 'success');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedCrops = parsed.crops || parsed.varieties;
+          if (Array.isArray(importedCrops) && importedCrops.length > 0) {
+            appState.crops = importedCrops.map(c => ({
+              ...c,
+              portfolios: c.portfolios || []
+            }));
+            appState.selectedCropId = parsed.selectedCropId && appState.crops.some(c => c.id === parsed.selectedCropId)
+              ? parsed.selectedCropId
+              : appState.crops[0].id;
+            saveState(true);
+            renderCropSelector();
+            renderVarietyView();
+            renderPlanView();
+            renderPortfolioView();
+            showToast(`'${file.name}'에서 ${appState.crops.length}개 품종 라이브러리를 불러왔습니다.`, 'success');
+          } else {
+            showToast('올바른 스마트팜 품종 라이브러리 JSON 형식이 아닙니다.', 'error');
+          }
+        } catch (err) {
+          console.error('JSON 파싱 오류:', err);
+          showToast('JSON 파일을 읽는 중 오류가 발생했습니다.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      openConfirmModal(
+        '초기 데이터로 리셋',
+        '현재 브라우저에 저장된 모든 품종 수정 내역과 재배 일지를 초기화하고 기본 4종 내장 데이터로 복원하시겠습니까?',
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          appState.crops = JSON.parse(JSON.stringify(DEFAULT_CROPS));
+          appState.selectedCropId = appState.crops[0].id;
+          saveState(true);
+          renderCropSelector();
+          renderVarietyView();
+          renderPlanView();
+          renderPortfolioView();
+          showToast('기본 내장 데이터로 초기화되었습니다.', 'info');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 3. 상태 관리, 탭 전환, 품종 선택 및 새 품종 추가 모달 로직
+    // =========================================================================
+    function initApp() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.crops) && parsed.crops.length > 0) {
+            appState = parsed;
+          } else {
+            appState.crops = JSON.parse(JSON.stringify(DEFAULT_CROPS));
+          }
+        } else {
+          appState.crops = JSON.parse(JSON.stringify(DEFAULT_CROPS));
+        }
+      } catch (e) {
+        console.error('LocalStorage 로드 실패:', e);
+        appState.crops = JSON.parse(JSON.stringify(DEFAULT_CROPS));
+      }
+
+      if (!appState.crops.some(c => c.id === appState.selectedCropId)) {
+        appState.selectedCropId = appState.crops[0].id;
+      }
+
+      const logDateEl = document.getElementById('log-date');
+      if (logDateEl && !logDateEl.value) {
+        logDateEl.value = new Date().toISOString().split('T')[0];
+      }
+
+      renderCropSelector();
+      switchTab(appState.activeTab || 'tab-variety');
+      renderVarietyView();
+      renderPlanView();
+      renderPortfolioView();
+    }
+
+    function saveState(notify = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (localDirHandle) {
+          writeAllToLocalDirectory();
+        }
+        if (notify) {
+          showToast('변경사항이 자동 저장되었습니다.', 'success');
+        }
+      } catch (e) {
+        console.error('저장 오류:', e);
+        showToast('브라우저 저장 용량이 부족합니다. JSON 백업을 권장합니다.', 'error');
+      }
+    }
+
+    function getCurrentCrop() {
+      return appState.crops.find(c => c.id === appState.selectedCropId) || appState.crops[0];
+    }
+
+    function renderCropSelector() {
+      const selector = document.getElementById('crop-selector');
+      if (!selector) return;
+      selector.innerHTML = appState.crops.map(crop => {
+        const catLabel = (crop.categories || []).join('·');
+        return `<option value="${crop.id}" ${crop.id === appState.selectedCropId ? 'selected' : ''}>${crop.name} [${catLabel}]</option>`;
+      }).join('');
+    }
+
+    function selectCrop(cropId) {
+      appState.selectedCropId = cropId;
+      saveState(false);
+      renderVarietyView();
+      renderPlanView();
+      renderPortfolioView();
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== tabId);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.id === 'btn-' + tabId;
+        if (isActive) {
+          btn.classList.add('active', 'border-emerald-600', 'text-emerald-700', 'font-bold');
+          btn.classList.remove('border-transparent', 'text-slate-500', 'font-semibold');
+        } else {
+          btn.classList.remove('active', 'border-emerald-600', 'text-emerald-700', 'font-bold');
+          btn.classList.add('border-transparent', 'text-slate-500', 'font-semibold');
+        }
+      });
+      saveState(false);
+    }
+
+    function openAddCropModal() {
+      const modal = document.getElementById('add-crop-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // 커스텀 수동 등록용 체크박스 초기화
+      document.getElementById('custom-categories-checkboxes').innerHTML = ALL_CATEGORIES.map(cat => `
+        <label class="flex items-center gap-1.5 p-2 rounded-lg border border-slate-200 text-xs cursor-pointer hover:bg-emerald-50">
+          <input type="checkbox" name="custom-cat" value="${cat}" class="rounded text-emerald-600">
+          <span>${cat}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('custom-purposes-checkboxes').innerHTML = ALL_PURPOSES.map(purp => `
+        <label class="flex items-center gap-1.5 p-2 rounded-lg border border-slate-200 text-xs cursor-pointer hover:bg-emerald-50">
+          <input type="checkbox" name="custom-purp" value="${purp}" ${purp === '식용' ? 'checked' : ''} class="rounded text-emerald-600">
+          <span>${purp}</span>
+        </label>
+      `).join('');
+
+      switchAddCropMode('search');
+      filterCropCatalog();
+    }
+
+    function closeAddCropModal() {
+      const modal = document.getElementById('add-crop-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAddCropMode(mode) {
+      const isSearch = mode === 'search';
+      document.getElementById('add-mode-search').classList.toggle('hidden', !isSearch);
+      document.getElementById('add-mode-custom').classList.toggle('hidden', isSearch);
+
+      const searchTab = document.getElementById('modal-tab-search');
+      const customTab = document.getElementById('modal-tab-custom');
+
+      if (isSearch) {
+        searchTab.className = 'px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-emerald-600 text-emerald-700 flex items-center gap-1.5 transition';
+        customTab.className = 'px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition';
+      } else {
+        customTab.className = 'px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-emerald-600 text-emerald-700 flex items-center gap-1.5 transition';
+        searchTab.className = 'px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition';
+      }
+    }
+
+    function filterCropCatalog() {
+      const query = (document.getElementById('catalog-search-input').value || '').trim().toLowerCase();
+      const catFilter = document.getElementById('catalog-category-filter').value;
+
+      const filtered = STANDARD_CROP_CATALOG.filter(item => {
+        const matchCat = catFilter === 'ALL' || item.categories.includes(catFilter);
+        const matchQuery = !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.keywords.toLowerCase().includes(query) ||
+          item.categories.some(c => c.includes(query));
+        return matchCat && matchQuery;
+      });
+
+      const listEl = document.getElementById('catalog-list-container');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-6 text-center space-y-2">
+            <p class="text-xs font-semibold text-slate-600">검색 조건에 맞는 표준 품종이 없습니다.</p>
+            <button type="button" onclick="switchAddCropMode('custom')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold hover:bg-amber-200 transition">
+              ✍️ 커스텀 수동 등록으로 직접 입력하기
+            </button>
+          </div>
+        `;
+        document.getElementById('catalog-preview-panel').innerHTML = `
+          <div class="text-center text-xs text-slate-400 my-auto py-10">좌측에서 품종을 선택하거나 커스텀 수동 등록 탭을 이용하세요.</div>
+        `;
+        return;
+      }
+
+      if (!filtered.some(item => item.catalogId === selectedCatalogId)) {
+        selectedCatalogId = filtered[0].catalogId;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const isSelected = item.catalogId === selectedCatalogId;
+        const alreadyExists = appState.crops.some(c => c.name === item.name);
+        return `
+          <button type="button" onclick="selectCatalogItem('${item.catalogId}')" class="w-full text-left p-3 rounded-xl border transition ${isSelected ? 'bg-white border-emerald-500 shadow-sm ring-2 ring-emerald-100' : 'bg-white/70 border-slate-200 hover:border-emerald-300'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold text-slate-900">${item.name}</span>
+              ${alreadyExists ? '<span class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 text-slate-500 font-medium">등록됨</span>' : ''}
+            </div>
+            <div class="flex flex-wrap gap-1 mt-1.5">
+              ${item.categories.map(c => `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700">${c}</span>`).join('')}
+              <span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 text-slate-600">${item.traits.temp.split(' ')[0]}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      renderCatalogPreview();
+    }
+
+    function selectCatalogItem(catalogId) {
+      selectedCatalogId = catalogId;
+      filterCropCatalog();
+    }
+
+    function renderCatalogPreview() {
+      const item = STANDARD_CROP_CATALOG.find(c => c.catalogId === selectedCatalogId);
+      const panel = document.getElementById('catalog-preview-panel');
+      if (!item || !panel) return;
+
+      panel.innerHTML = `
+        <div class="space-y-3">
+          <div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">표준 DB 미리보기</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">${item.name}</h4>
+            <p class="text-[11px] text-slate-500">${item.source}</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-emerald-100 space-y-1.5 text-xs">
+            <p><strong class="text-slate-700">분류·목적:</strong> ${item.categories.join(', ')} / ${item.purposes.join(', ')}</p>
+            <p><strong class="text-slate-700">생리 특성:</strong> ${item.traits.light.split(' ')[0]} · ${item.traits.temp.split(' ')[0]} · ${item.traits.root.split(' ')[0]}</p>
+            <p><strong class="text-slate-700">발아 조건:</strong> ${item.germination.lightCondition.split(' ')[0]}, ${item.germination.tempAndDays}</p>
+            <p><strong class="text-slate-700">표준 재배기간:</strong> ${item.durations.total}</p>
+            <p><strong class="text-slate-700">권장 EC·pH:</strong> ${item.defaultPlan.env.ecPh}</p>
+          </div>
+        </div>
+        <button type="button" onclick="registerFromCatalog('${item.catalogId}')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+          <span class=" not-italic leading-none" aria-hidden="true">＋</span><span>이 품종 데이터로 자동 등록</span>
+        </button>
+      `;
+    }
+
+    function registerFromCatalog(catalogId) {
+      const item = STANDARD_CROP_CATALOG.find(c => c.catalogId === catalogId);
+      if (!item) return;
+
+      const newId = `${catalogId}-${Date.now()}`;
+      const newCrop = {
+        id: newId,
+        name: item.name,
+        categories: [...item.categories],
+        categoryEtc: '',
+        purposes: [...item.purposes],
+        purposeEtc: '',
+        traits: { ...item.traits },
+        germination: { ...item.germination },
+        durations: { ...item.durations },
+        region: item.region,
+        source: item.source,
+        plan: {
+          region: '스마트팜 실습 농장',
+          facility: '스마트 연동형 온실 (유리/비닐)',
+          croppingType: item.defaultPlan.croppingType,
+          startDate: new Date().toISOString().split('T')[0],
+          systems: [...item.defaultPlan.systems],
+          hydroSubtypes: [...item.defaultPlan.hydroSubtypes],
+          media: [...item.defaultPlan.media],
+          soil: { type: '양토', wiltingPoint: '12%', fieldCapacity: '27%' },
+          aquaponics: { waterTemp: '23°C', do: '6.5 mg/L', ammonia: '0.2 ppm', nitrite: '0.1 ppm' },
+          env: { ...item.defaultPlan.env },
+          schedule: JSON.parse(JSON.stringify(item.defaultPlan.schedule)),
+          tankVolume: 1000,
+          measuredEc: '',
+          measuredPh: ''
+        },
+        customRecipe: item.customRecipe ? JSON.parse(JSON.stringify(item.customRecipe)) : null,
+        portfolios: []
+      };
+
+      appState.crops.push(newCrop);
+      appState.selectedCropId = newId;
+      saveState(true);
+      closeAddCropModal();
+      renderCropSelector();
+      renderVarietyView();
+      renderPlanView();
+      renderPortfolioView();
+      showToast(`'${item.name}' 품종 정보가 자동 등록되었습니다.`, 'success');
+    }
+
+    function createCustomCrop() {
+      const baseName = document.getElementById('custom-crop-base').value.trim();
+      const varietyName = document.getElementById('custom-crop-variety').value.trim();
+      if (!baseName) {
+        showToast('작물명을 입력해 주세요.', 'error');
+        return;
+      }
+
+      const checkedCats = Array.from(document.querySelectorAll('input[name="custom-cat"]:checked')).map(el => el.value);
+      if (checkedCats.length === 0) {
+        showToast('작물 대분류를 최소 1개 이상 선택해 주세요.', 'error');
+        return;
+      }
+
+      const checkedPurps = Array.from(document.querySelectorAll('input[name="custom-purp"]:checked')).map(el => el.value);
+      const fullName = varietyName ? `${baseName} (${varietyName})` : baseName;
+      const germDays = parseInt(document.getElementById('custom-days-germ').value, 10) || 7;
+      const seedDays = parseInt(document.getElementById('custom-days-seedling').value, 10) || 20;
+      const harvDays = parseInt(document.getElementById('custom-days-harvest').value, 10) || 40;
+      const totalDays = germDays + seedDays + harvDays;
+
+      const newId = `custom-${Date.now()}`;
+      const newCrop = {
+        id: newId,
+        name: fullName,
+        categories: checkedCats,
+        categoryEtc: '',
+        purposes: checkedPurps.length > 0 ? checkedPurps : ['식용'],
+        purposeEtc: '',
+        traits: {
+          light: '호광성 (강광 선호)',
+          temp: document.getElementById('custom-temp-trait').value,
+          root: document.getElementById('custom-root-trait').value
+        },
+        germination: {
+          rate: '85% 이상',
+          method: '점파 (플러그 트레이)',
+          media: '원예용 상토, 펄라이트',
+          depth: '3 ~ 5mm',
+          lightCondition: document.getElementById('custom-germ-light').value,
+          lux: '8,000 ~ 12,000 lux',
+          tempAndDays: `${document.getElementById('custom-germ-temp').value} / ${germDays}일`,
+          ecPh: 'EC 0.8 ~ 1.0 dS/m · pH 5.8 ~ 6.2',
+          moisture: '발아 완료 시까지 배지 표면이 마르지 않도록 적정 수분 유지'
+        },
+        durations: {
+          germination: `${germDays}일`,
+          seedling: `${seedDays}일`,
+          transplant: '5일',
+          growth: `${Math.round(harvDays * 0.6)}일`,
+          harvest: `${Math.round(harvDays * 0.4)}일`,
+          total: `약 ${totalDays}일`
+        },
+        region: '전국 스마트팜 시설온실 및 식물공장',
+        source: `사용자 커스텀 등록 (등록일: ${new Date().toISOString().split('T')[0]})`,
+        plan: {
+          region: '스마트팜 실습 농장',
+          facility: '스마트 연동형 온실 (유리/비닐)',
+          croppingType: '표준 시설재배',
+          startDate: new Date().toISOString().split('T')[0],
+          systems: ['수경 재배'],
+          hydroSubtypes: ['점적식'],
+          media: ['코코피트', '펄라이트'],
+          soil: { type: '양토', wiltingPoint: '12%', fieldCapacity: '27%' },
+          aquaponics: { waterTemp: '23°C', do: '6.5 mg/L', ammonia: '0.2 ppm', nitrite: '0.1 ppm' },
+          env: {
+            temp: '주간 22~25°C / 야간 15~18°C',
+            co2: '800 ~ 1,000 ppm',
+            ppfd: '250 ~ 350 µmol/m²/s',
+            photoperiod: '14시간 명기 / 10시간 암기',
+            spectrum: 'R:B = 7:3',
+            ecPh: 'EC 1.4 ~ 1.8 dS/m · pH 5.8 ~ 6.2'
+          },
+          schedule: [
+            { id: 'cs1', name: '파종 및 육묘 단계', startMonth: 3, durationMonths: 1, color: 'amber', actualDate: '' },
+            { id: 'cs2', name: '본포 정식 및 생육·수확', startMonth: 4, durationMonths: 2, color: 'emerald', actualDate: '' }
+          ],
+          tankVolume: 1000,
+          measuredEc: '',
+          measuredPh: ''
+        },
+        customRecipe: null,
+        portfolios: []
+      };
+
+      appState.crops.push(newCrop);
+      appState.selectedCropId = newId;
+      saveState(true);
+      closeAddCropModal();
+      renderCropSelector();
+      renderVarietyView();
+      renderPlanView();
+      renderPortfolioView();
+      showToast(`커스텀 품종 '${fullName}'이(가) 등록되었습니다.`, 'success');
+    }
+
+    // =========================================================================
+    // 4. [탭 1] 품종 정보서 렌더링 및 수정 핸들러
+    // =========================================================================
+    function renderVarietyView() {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+
+      document.getElementById('v-crop-name').value = crop.name || '';
+      document.getElementById('v-source-badge').textContent = crop.source || '';
+      document.getElementById('v-summary-days').textContent = crop.durations?.total || '-';
+      document.getElementById('v-summary-germ-temp').textContent = (crop.germination?.tempAndDays || '-').split('/')[0].trim();
+      document.getElementById('v-summary-region').textContent = (crop.region || '-').split(',')[0].trim();
+
+      // 1-1. 작물 대분류 복수 체크
+      const cats = crop.categories || [];
+      document.getElementById('v-categories-grid').innerHTML = ALL_CATEGORIES.map(cat => {
+        const checked = cats.includes(cat);
+        return `
+          <label class="flex items-center gap-2 p-2.5 rounded-xl border text-xs sm:text-sm font-medium cursor-pointer transition ${checked ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMultiSelect('categories', '${cat}', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+            <span>${cat}</span>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('v-cat-etc-check').checked = Boolean(crop.categoryEtc);
+      document.getElementById('v-cat-etc-text').value = crop.categoryEtc || '';
+
+      // 1-2. 재배 목적 복수 체크
+      const purps = crop.purposes || [];
+      document.getElementById('v-purposes-grid').innerHTML = ALL_PURPOSES.map(purp => {
+        const checked = purps.includes(purp);
+        return `
+          <label class="flex items-center gap-2 p-2.5 rounded-xl border text-xs sm:text-sm font-medium cursor-pointer transition ${checked ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMultiSelect('purposes', '${purp}', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+            <span>${purp}</span>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('v-purp-etc-check').checked = Boolean(crop.purposeEtc);
+      document.getElementById('v-purp-etc-text').value = crop.purposeEtc || '';
+
+      // 2. 생리 특성 (광 / 온도 / 뿌리)
+      const traits = crop.traits || {};
+      document.getElementById('v-trait-light').innerHTML = LIGHT_TRAITS.map(t => `
+        <label class="flex items-center gap-2 text-xs text-slate-800 cursor-pointer">
+          <input type="radio" name="trait-light-radio" ${traits.light === t ? 'checked' : ''} onchange="updateTraitField('light', '${t}')" class="text-amber-600 focus:ring-amber-500">
+          <span>${t}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('v-trait-temp').innerHTML = TEMP_TRAITS.map(t => `
+        <label class="flex items-center gap-2 text-xs text-slate-800 cursor-pointer">
+          <input type="radio" name="trait-temp-radio" ${traits.temp === t ? 'checked' : ''} onchange="updateTraitField('temp', '${t}')" class="text-rose-600 focus:ring-rose-500">
+          <span>${t}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('v-trait-root').innerHTML = ROOT_TRAITS.map(t => `
+        <label class="flex items-center gap-2 text-xs text-slate-800 cursor-pointer">
+          <input type="radio" name="trait-root-radio" ${traits.root === t ? 'checked' : ''} onchange="updateTraitField('root', '${t}')" class="text-emerald-600 focus:ring-emerald-500">
+          <span>${t}</span>
+        </label>
+      `).join('');
+
+      // 3. 발아 정보
+      const germ = crop.germination || {};
+      document.getElementById('g-rate').value = germ.rate || '';
+      document.getElementById('g-method').value = germ.method || '';
+      document.getElementById('g-media').value = germ.media || '';
+      document.getElementById('g-depth').value = germ.depth || '';
+      document.getElementById('g-light-cond').value = germ.lightCondition || '광 영향 적음 (중간성)';
+      document.getElementById('g-lux').value = germ.lux || '';
+      document.getElementById('g-temp-days').value = germ.tempAndDays || '';
+      document.getElementById('g-ec-ph').value = germ.ecPh || '';
+      document.getElementById('g-moisture').value = germ.moisture || '';
+
+      // 4. 단계별 생육 기간 및 지역/출처
+      const dur = crop.durations || {};
+      document.getElementById('d-germ').value = dur.germination || '';
+      document.getElementById('d-seedling').value = dur.seedling || '';
+      document.getElementById('d-transplant').value = dur.transplant || '';
+      document.getElementById('d-growth').value = dur.growth || '';
+      document.getElementById('d-harvest').value = dur.harvest || '';
+      document.getElementById('d-total').value = dur.total || '';
+      document.getElementById('v-region').value = crop.region || '';
+      document.getElementById('v-source').value = crop.source || '';
+    }
+
+    function updateVarietyField(field, value) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop[field] = value;
+      saveState(true);
+      if (field === 'name') {
+        renderCropSelector();
+      }
+      renderVarietyView();
+    }
+
+    function toggleMultiSelect(field, itemValue, checked) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop[field] = crop[field] || [];
+      if (checked) {
+        if (!crop[field].includes(itemValue)) crop[field].push(itemValue);
+      } else {
+        crop[field] = crop[field].filter(v => v !== itemValue);
+      }
+      saveState(true);
+      renderCropSelector();
+      renderVarietyView();
+      if (field === 'categories') {
+        renderNutrientCalculator(crop);
+      }
+    }
+
+    function toggleEtcField(field, checked) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      if (!checked) {
+        if (field === 'categories') {
+          crop.categoryEtc = '';
+          document.getElementById('v-cat-etc-text').value = '';
+        } else {
+          crop.purposeEtc = '';
+          document.getElementById('v-purp-etc-text').value = '';
+        }
+        saveState(true);
+      }
+    }
+
+    function updateEtcText(propName, value) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop[propName] = value;
+      saveState(true);
+    }
+
+    function updateTraitField(traitKey, value) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop.traits = crop.traits || {};
+      crop.traits[traitKey] = value;
+      saveState(true);
+    }
+
+    function updateGermField(germKey, value) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop.germination = crop.germination || {};
+      crop.germination[germKey] = value;
+      saveState(true);
+      renderVarietyView();
+    }
+
+    function updateDurationField(durKey, value) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop.durations = crop.durations || {};
+      crop.durations[durKey] = value;
+      saveState(true);
+      renderVarietyView();
+    }
+
+    // =========================================================================
+    // 5. [탭 2] 재배계획서, 12개월 Gantt 차트, 조건부 패널 & 배양액 계산기
+    // =========================================================================
+    function renderPlanView() {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      const plan = crop.plan || {};
+
+      document.getElementById('p-region').value = plan.region || '';
+      document.getElementById('p-facility').value = plan.facility || '스마트 연동형 온실 (유리/비닐)';
+      document.getElementById('p-cropping-type').value = plan.croppingType || '';
+      document.getElementById('p-start-date').value = plan.startDate || '';
+
+      renderGanttSchedule(crop);
+
+      // 재배 방식 복수 선택
+      const systems = plan.systems || [];
+      document.getElementById('p-systems-grid').innerHTML = CULTIVATION_SYSTEMS.map(sys => {
+        const checked = systems.includes(sys);
+        return `
+          <label class="flex items-center gap-2 p-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition ${checked ? 'bg-blue-50 border-blue-400 text-blue-900' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePlanArray('systems', '${sys}', this.checked)" class="rounded text-blue-600 focus:ring-blue-500">
+            <span>${sys}</span>
+          </label>
+        `;
+      }).join('');
+
+      // 수경재배 세부 방식
+      const hydroSubs = plan.hydroSubtypes || [];
+      document.getElementById('p-hydro-sub-grid').innerHTML = HYDRO_SUBTYPES.map(sub => {
+        const checked = hydroSubs.includes(sub);
+        return `
+          <label class="flex items-center gap-1.5 p-2 rounded-lg border text-xs cursor-pointer transition ${checked ? 'bg-white border-blue-400 text-blue-900 font-semibold shadow-2xs' : 'bg-white/60 border-blue-100 text-slate-600 hover:bg-white'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePlanArray('hydroSubtypes', '${sub}', this.checked)" class="rounded text-blue-600">
+            <span>${sub}</span>
+          </label>
+        `;
+      }).join('');
+
+      // 조건부 패널 토글: 토양 재배 vs 아쿠아포닉스
+      const hasSoil = systems.includes('토양 재배');
+      const hasAqua = systems.includes('아쿠아포닉스');
+      document.getElementById('soil-dynamic-panel').classList.toggle('hidden', !hasSoil);
+      document.getElementById('aquaponics-dynamic-panel').classList.toggle('hidden', !hasAqua);
+
+      if (hasSoil) {
+        const soil = plan.soil || {};
+        document.getElementById('p-soil-types').innerHTML = SOIL_TYPES.map(st => {
+          const active = soil.type === st;
+          return `
+            <button type="button" onclick="updatePlanSoilField('type', '${st}')" class="px-3 py-1 rounded-lg text-xs font-semibold border transition ${active ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-amber-900 border-amber-300 hover:bg-amber-100'}">
+              ${st}
+            </button>
+          `;
+        }).join('');
+        document.getElementById('p-wilting-point').value = soil.wiltingPoint || '';
+        document.getElementById('p-field-capacity').value = soil.fieldCapacity || '';
+      }
+
+      if (hasAqua) {
+        const aqua = plan.aquaponics || {};
+        document.getElementById('p-aqua-temp').value = aqua.waterTemp || '';
+        document.getElementById('p-aqua-do').value = aqua.do || '';
+        document.getElementById('p-aqua-nh3').value = aqua.ammonia || '';
+        document.getElementById('p-aqua-no2').value = aqua.nitrite || '';
+      }
+
+      // 재배 매체 복수 선택
+      const mediaList = plan.media || [];
+      document.getElementById('p-media-grid').innerHTML = GROWING_MEDIA.map(m => {
+        const checked = mediaList.includes(m);
+        return `
+          <label class="flex items-center gap-1.5 p-2 rounded-lg border text-xs cursor-pointer transition ${checked ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePlanArray('media', '${m}', this.checked)" class="rounded text-emerald-600">
+            <span>${m}</span>
+          </label>
+        `;
+      }).join('');
+
+      // 생육 환경 목표치
+      const env = plan.env || {};
+      document.getElementById('env-temp').value = env.temp || '';
+      document.getElementById('env-co2').value = env.co2 || '';
+      document.getElementById('env-ppfd').value = env.ppfd || '';
+      document.getElementById('env-photoperiod').value = env.photoperiod || '';
+      document.getElementById('env-spectrum').value = env.spectrum || '';
+      document.getElementById('env-ec-ph').value = env.ecPh || '';
+
+      // 배양액 계산기 렌더링
+      renderNutrientCalculator(crop);
+    }
+
+    function renderGanttSchedule(crop) {
+      const tbody = document.getElementById('gantt-tbody');
+      const schedule = (crop.plan && crop.plan.schedule) || [];
+
+      const colorMap = {
+        amber: 'bg-amber-400 text-amber-950',
+        emerald: 'bg-emerald-500 text-white',
+        rose: 'bg-rose-500 text-white'
+      };
+
+      tbody.innerHTML = schedule.map((stage, idx) => {
+        const startM = parseFloat(stage.startMonth) || 1;
+        const durM = parseFloat(stage.durationMonths) || 1;
+        const barStyle = colorMap[stage.color] || colorMap.emerald;
+
+        let monthCells = '';
+        for (let m = 1; m <= 12; m++) {
+          // 12개월 순환 구간 판정 (예: 11월 시작 3개월 -> 11, 12, 1월)
+          const endM = startM + durM;
+          const isCovered = (m >= startM && m < endM) ||
+            (endM > 13 && m <= (endM - 12)) ||
+            (Math.floor(startM) === m && durM > 0);
+          monthCells += `
+            <td class="p-1 border-r border-slate-100 text-center align-middle">
+              ${isCovered ? `<div class="h-5 rounded ${barStyle} gantt-bar shadow-2xs flex items-center justify-center text-[10px] font-bold">■</div>` : '<div class="h-5"></div>'}
+            </td>
+          `;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-2 px-3 border-r border-slate-200">
+              <input type="text" value="${stage.name}" onchange="updateScheduleItem('${stage.id}', 'name', this.value)" class="w-full font-semibold text-slate-800 bg-transparent border-b border-transparent focus:border-emerald-500 focus:outline-none text-xs">
+              <div class="flex items-center gap-1.5 mt-1 text-[10px] text-slate-500 no-print">
+                <span>시작</span>
+                <select onchange="updateScheduleItem('${stage.id}', 'startMonth', parseFloat(this.value))" class="border border-slate-200 rounded px-1 py-0.5 bg-white text-slate-700">
+                  ${[1,2,3,4,5,6,7,8,9,10,11,12].map(mo => `<option value="${mo}" ${Math.floor(startM) === mo ? 'selected' : ''}>${mo}월</option>`).join('')}
+                </select>
+                <span>기간</span>
+                <select onchange="updateScheduleItem('${stage.id}', 'durationMonths', parseFloat(this.value))" class="border border-slate-200 rounded px-1 py-0.5 bg-white text-slate-700">
+                  ${[0.5,1,1.5,2,3,4,5,6].map(du => `<option value="${du}" ${durM === du ? 'selected' : ''}>${du}개월</option>`).join('')}
+                </select>
+                <select onchange="updateScheduleItem('${stage.id}', 'color', this.value)" class="border border-slate-200 rounded px-1 py-0.5 bg-white text-slate-700">
+                  <option value="amber" ${stage.color === 'amber' ? 'selected' : ''}>육묘</option>
+                  <option value="emerald" ${stage.color === 'emerald' ? 'selected' : ''}>생장</option>
+                  <option value="rose" ${stage.color === 'rose' ? 'selected' : ''}>수확</option>
+                </select>
+              </div>
+            </td>
+            ${monthCells}
+            <td class="py-2 px-2 border-r border-slate-200 text-center">
+              <input type="text" value="${stage.actualDate || ''}" onchange="updateScheduleItem('${stage.id}', 'actualDate', this.value)" placeholder="실측일 입력" class="w-full px-2 py-1 text-center text-xs border border-slate-200 rounded-lg bg-white focus:border-emerald-500 focus:outline-none">
+            </td>
+            <td class="py-2 px-1 text-center no-print">
+              <button type="button" onclick="removeScheduleStage('${stage.id}')" class="text-slate-400 hover:text-rose-600 p-1" title="단계 삭제">
+                <span class=" not-italic leading-none" aria-hidden="true">🗑</span>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function addScheduleStage() {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop.plan = crop.plan || {};
+      crop.plan.schedule = crop.plan.schedule || [];
+      crop.plan.schedule.push({
+        id: `st-${Date.now()}`,
+        name: '신규 생육·화방 단계',
+        startMonth: 4,
+        durationMonths: 1.5,
+        color: 'emerald',
+        actualDate: ''
+      });
+      saveState(true);
+      renderGanttSchedule(crop);
+    }
+
+    function updateScheduleItem(stageId, prop, val) {
+      const crop = getCurrentCrop();
+      if (!crop || !crop.plan?.schedule) return;
+      const target = crop.plan.schedule.find(s => s.id === stageId);
+      if (target) {
+        target[prop] = val;
+        saveState(true);
+        renderGanttSchedule(crop);
+      }
+    }
+
+    function removeScheduleStage(stageId) {
+      const crop = getCurrentCrop();
+      if (!crop || !crop.plan?.schedule) return;
+      crop.plan.schedule = crop.plan.schedule.filter(s => s.id !== stageId);
+      saveState(true);
+      renderGanttSchedule(crop);
+    }
+
+    function updatePlanField(field, value) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop.plan = crop.plan || {};
+      crop.plan[field] = value;
+      saveState(true);
+    }
+
+    function togglePlanArray(arrayKey, value, checked) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop.plan = crop.plan || {};
+      crop.plan[arrayKey] = crop.plan[arrayKey] || [];
+      if (checked) {
+        if (!crop.plan[arrayKey].includes(value)) crop.plan[arrayKey].push(value);
+      } else {
+        crop.plan[arrayKey] = crop.plan[arrayKey].filter(v => v !== value);
+      }
+      saveState(true);
+      renderPlanView();
+    }
+
+    function updatePlanSoilField(key, value) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop.plan = crop.plan || {};
+      crop.plan.soil = crop.plan.soil || {};
+      crop.plan.soil[key] = value;
+      saveState(true);
+      if (key === 'type') renderPlanView();
+    }
+
+    function updatePlanAquaField(key, value) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop.plan = crop.plan || {};
+      crop.plan.aquaponics = crop.plan.aquaponics || {};
+      crop.plan.aquaponics[key] = value;
+      saveState(true);
+    }
+
+    function updateEnvField(key, value) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop.plan = crop.plan || {};
+      crop.plan.env = crop.plan.env || {};
+      crop.plan.env[key] = value;
+      saveState(true);
+    }
+
+    function getActiveRecipeForCrop(crop) {
+      if (crop.customRecipe && crop.customRecipe.isCustom) {
+        return crop.customRecipe;
+      }
+      const cats = crop.categories || [];
+      for (const cat of cats) {
+        if (CATEGORY_DEFAULT_RECIPES[cat]) {
+          return CATEGORY_DEFAULT_RECIPES[cat];
+        }
+      }
+      return CATEGORY_DEFAULT_RECIPES['엽채류'];
+    }
+
+    const NUTRIENT_DB = {"네덜란드": [["딸기(피)", 1.7, 11.5, 1.0, 1.0, 5.5, 3.25, 1.25, 1.5, 20.0, 0.75, 25.0, 10.0, 7.0, 0.5], ["딸기(순)", 1.5, 10.0, 0.5, 1.25, 5.25, 2.75, 1.125, 1.125, 20.0, 0.75, 20.0, 10.0, 4.0, 0.5], ["꽃상추(순)", 2.6, 19.0, 1.25, 2.0, 9.0, 5.0, 1.5, 1.125, 40.0, 0.75, 30.0, 5.0, 4.0, 0.5], ["가지(암)", 2.1, 15.5, 1.5, 1.25, 6.75, 3.25, 2.5, 1.5, 15.0, 0.75, 30.0, 10.0, 5.0, 0.5], ["가지(암-순)", 1.7, 11.75, 1.0, 1.0, 6.5, 2.25, 1.5, 1.125, 15.0, 0.75, 20.0, 10.0, 5.0, 0.5], ["콩(암)", 1.7, 12.0, 1.0, 1.25, 5.5, 3.25, 1.25, 1.125, 10.0, 0.5, 20.0, 10.0, 4.0, 0.5], ["주키니호박(암)", 2.2, 16.0, 1.25, 1.25, 7.25, 3.625, 2.0, 1.25, 10.0, 0.75, 30.0, 10.0, 5.0, 0.5], ["오이(암)", 2.2, 16.0, 1.25, 1.25, 8.0, 4.0, 1.375, 1.375, 15.0, 0.75, 25.0, 10.0, 5.0, 0.5], ["오이(암-순)", 1.7, 11.75, 1.0, 1.25, 6.5, 2.75, 1.0, 1.0, 15.0, 0.75, 25.0, 10.0, 5.0, 0.5], ["순무양배추(순)", 1.5, 10.5, 0.75, 1.0, 5.5, 2.5, 1.0, 0.875, 35.0, 0.5, 20.0, 10.0, 4.0, 0.5], ["멜론(암)", 2.2, 16.25, 1.0, 1.25, 7.5, 4.75, 1.25, 1.5, 10.0, 0.5, 20.0, 10.0, 4.0, 0.5], ["채소육묘(암)", 2.4, 16.75, 1.25, 1.25, 6.75, 4.5, 3.0, 2.5, 25.0, 1.0, 35.0, 10.0, 5.0, 0.5], ["파프리카(암)", 2.2, 15.5, 1.25, 1.25, 6.5, 4.75, 1.5, 1.75, 15.0, 0.75, 30.0, 10.0, 5.0, 0.5], ["파프리카(암-순)", 1.7, 12.75, 1.25, 1.0, 5.75, 3.25, 1.125, 1.0, 15.0, 0.75, 25.0, 10.0, 4.0, 0.5], ["상추(순)", 2.6, 19.0, 1.25, 2.0, 11.0, 4.5, 1.0, 1.125, 40.0, 0.75, 30.0, 0.0, 4.0, 0.5], ["토마토(암)", 2.6, 16.0, 1.2, 1.5, 9.5, 5.4, 2.4, 4.4, 15.0, 0.75, 30.0, 10.0, 5.0, 0.5], ["토마토(암-순)", 1.0, 10.75, 1.0, 1.25, 6.5, 2.75, 1.0, 1.5, 15.0, 0.75, 20.0, 10.0, 4.0, 0.5], ["알스트로메리아(암)", 1.7, 11.25, 1.25, 1.25, 6.0, 2.875, 1.0, 1.25, 25.0, 0.75, 25.0, 10.0, 4.0, 0.5], ["알스트로메리아(암-순)", 1.1, 7.5, 0.75, 1.0, 4.75, 2.0, 0.75, 1.25, 25.0, 0.75, 20.0, 5.0, 4.0, 0.5], ["아네모네(암)", 1.9, 13.0, 1.0, 1.5, 6.5, 3.75, 1.0, 1.25, 35.0, 0.75, 30.0, 5.0, 4.0, 0.5], ["카네이션(암)", 1.8, 13.0, 1.0, 1.25, 6.25, 3.75, 1.0, 1.25, 25.0, 0.75, 30.0, 10.0, 4.0, 0.5], ["카네이션(피)", 1.8, 13.0, 1.0, 1.25, 6.25, 3.75, 1.0, 1.25, 25.0, 0.75, 30.0, 10.0, 4.0, 0.5], ["카네이션(암-순)", 1.1, 7.0, 0.75, 0.8, 4.0, 1.625, 0.6, 0.7, 20.0, 0.5, 20.0, 5.0, 3.0, 0.5], ["안스리움(암)", 0.8, 4.5, 0.8, 0.7, 3.0, 1.0, 0.7, 1.5, 15.0, 0.5, 20.0, 0.0, 3.0, 0.5], ["안스리움(피)", 0.8, 4.5, 0.8, 0.7, 3.0, 1.0, 0.7, 1.5, 15.0, 0.5, 20.0, 0.0, 3.0, 0.5], ["아스타(암)", 1.8, 13.0, 1.0, 1.25, 6.25, 3.75, 1.0, 1.25, 25.0, 0.75, 30.0, 10.0, 4.0, 0.5], ["아스타(피)", 1.8, 13.0, 1.0, 1.25, 6.25, 3.75, 1.0, 1.25, 25.0, 0.75, 30.0, 10.0, 4.0, 0.5], ["브발디아(암)", 1.9, 13.0, 1.25, 1.75, 6.0, 4.25, 1.0, 1.5, 25.0, 0.75, 20.0, 5.0, 3.5, 0.5], ["브발디아(암-순)", 1.2, 8.0, 1.0, 1.5, 4.0, 2.5, 0.5, 0.75, 25.0, 0.75, 20.0, 5.0, 3.5, 0.5], ["국화(순)", 1.8, 12.5, 1.25, 1.0, 7.5, 2.5, 1.0, 1.0, 60.0, 0.5, 20.0, 20.0, 3.0, 0.5], ["심비디움(페)", 0.8, 4.5, 0.5, 0.8, 3.0, 1.2, 0.75, 1.05, 8.0, 0.4, 20.0, 10.0, 4.0, 0.4], ["심비디움(암)", 0.8, 4.0, 1.0, 0.8, 2.8, 1.0, 0.75, 1.25, 8.0, 0.4, 20.0, 10.0, 4.0, 0.4], ["심비디움(우)", 0.8, 4.0, 1.0, 0.8, 2.8, 1.0, 0.75, 1.25, 8.0, 0.4, 20.0, 10.0, 4.0, 0.4], ["포인세티아(암)", 1.7, 11.5, 1.0, 1.5, 6.0, 3.5, 1.0, 1.5, 35.0, 0.5, 20.0, 10.0, 3.0, 0.5], ["프리지아(암)", 2.1, 14.5, 1.25, 1.25, 7.75, 3.375, 1.5, 1.5, 25.0, 0.75, 25.0, 10.0, 4.0, 0.5], ["프리지아(사)", 2.1, 14.5, 1.25, 1.25, 7.75, 3.375, 1.5, 1.5, 25.0, 0.75, 25.0, 10.0, 4.0, 0.5], ["거베라(암)", 1.7, 11.25, 1.5, 1.25, 5.5, 3.0, 1.0, 1.25, 35.0, 0.75, 30.0, 5.0, 4.0, 0.5], ["거베라(암-순)", 1.1, 7.25, 0.75, 0.6, 4.5, 1.6, 0.4, 0.7, 25.0, 0.5, 20.0, 5.0, 3.0, 0.5], ["안개초(암)", 2.2, 17.0, 1.25, 1.25, 4.0, 6.0, 1.7, 1.2, 25.0, 0.8, 30.0, 10.0, 4.0, 0.5], ["아마릴리스(경)", 1.9, 13.0, 1.0, 1.25, 7.5, 3.125, 1.0, 1.25, 10.0, 0.5, 30.0, 10.0, 5.0, 0.5], ["분식물(경)", 1.6, 10.6, 1.1, 1.5, 5.5, 3.0, 0.75, 1.0, 20.0, 0.5, 20.0, 10.0, 3.0, 0.5], ["장미(암)", 1.6, 11.0, 1.5, 1.25, 4.5, 3.25, 1.125, 1.25, 25.0, 0.75, 20.0, 5.0, 3.5, 0.5], ["장미(암-순)", 0.7, 4.3, 0.85, 0.5, 2.15, 0.9, 0.5, 0.5, 15.0, 0.5, 15.0, 5.0, 3.0, 0.5], ["스타티스(암)", 1.7, 12.0, 1.0, 1.0, 6.0, 3.0, 1.0, 1.0, 15.0, 0.75, 2.5, 10.0, 5.0, 0.5]], "야마자키": [["상추", 0.85, 6.0, 0.5, 0.5, 4.0, 1.0, 0.5, 0.5, 53.7, 0.3, 46.3, 9.1, 0.8, 0.1], ["파드득나물", 1.6, 9.0, 1.7, 1.67, 7.0, 1.0, 1.0, 1.0, 53.7, 0.3, 46.3, 9.1, 0.8, 0.1], ["토마토", 1.1, 7.0, 0.67, 0.67, 4.0, 1.5, 1.0, 1.0, 53.7, 0.3, 46.3, 9.1, 0.8, 0.1], ["오이", 2.0, 13.0, 1.0, 1.0, 6.0, 3.5, 2.0, 2.0, 53.7, 0.3, 46.3, 9.1, 0.8, 0.1], ["멜론", 2.0, 13.0, 1.33, 1.33, 6.0, 3.5, 1.5, 1.5, 53.7, 0.3, 46.3, 9.1, 0.8, 0.1]]};
+    const NUTRI_COLS = ['EC','NO3','NH4','P','K','Ca','Mg','S','Fe','Cu','B','Mn','Zn','Mo'];
+    const NUTRI_MACRO = [['NO3','NO₃-N'],['NH4','NH₄-N'],['P','P'],['K','K'],['Ca','Ca'],['Mg','Mg'],['S','SO₄-S']];
+    const NUTRI_MICRO = [['Fe','Fe'],['Cu','Cu'],['B','B'],['Mn','Mn'],['Zn','Zn'],['Mo','Mo']];
+    const NUTRI_FALLBACK = {'엽채류':['야마자키','상추'],'허브류':['야마자키','상추'],'과채류':['야마자키','토마토']};
+    const nutriFmt = (x, dgt) => (Number.isFinite(x) ? x : 0).toLocaleString('ko-KR', {minimumFractionDigits: dgt, maximumFractionDigits: dgt});
+
+    function nutriRow(src, name) { return (NUTRIENT_DB[src] || []).find(r => r[0] === name); }
+    function nutriSelection(crop) {
+      const p = crop.plan || {};
+      if (p.nSrc && p.nName && nutriRow(p.nSrc, p.nName)) return {src: p.nSrc, name: p.nName, matched: p.nMatched !== false};
+      const nm = crop.name || '';
+      for (const src of ['야마자키', '네덜란드']) {
+        const hits = NUTRIENT_DB[src].filter(r => { const stem = r[0].replace(/\(.*\)/, ''); return stem && nm.includes(stem); });
+        if (hits.length) return {src, name: (hits.find(r => r[0].includes('(순)')) || hits[0])[0], matched: true};
+      }
+      for (const cat of (crop.categories || [])) if (NUTRI_FALLBACK[cat]) return {src: NUTRI_FALLBACK[cat][0], name: NUTRI_FALLBACK[cat][1], matched: false};
+      return {src: '야마자키', name: '상추', matched: false};
+    }
+    function nutriTargets(crop, sel) {
+      const row = nutriRow(sel.src, sel.name), T = {};
+      NUTRI_COLS.forEach((k, i) => T[k] = row[i + 1]);
+      const p = crop.plan || {};
+      if (p.nTarget && p.nTargetFor === sel.src + '|' + sel.name) Object.assign(T, p.nTarget);
+      return T;
+    }
+    // 목표농도(mM, μM) → 비료 시비량. 몰질량은 기존 프로그램 화면 값 기준
+    function computeNutri(T, D, V) {
+      const n = k => parseFloat(T[k]) || 0;
+      const kg = (mM, mw) => mM * D * V * mw / 1e6;
+      const gram = (uM, mw) => uM * D * V / 1e6 * mw;
+      const Ca = n('Ca'), NH4 = n('NH4'), P = n('P'), K = n('K'), Mg = n('Mg'), S = n('S'), NO3 = n('NO3');
+      const CaN = Ca, NH4P = Math.min(NH4, P), NH4N = Math.max(NH4 - P, 0), KP = Math.max(P - NH4, 0);
+      const MgS = Math.min(Mg, S), K2SO4 = Math.max(S - Mg, 0), MgN = Math.max(Mg - S, 0);
+      const kRest = K - KP - 2 * K2SO4, KNO3 = Math.max(kRest, 0);
+      const no3Calc = 2 * CaN + NH4N + 2 * MgN + KNO3, dNO3 = no3Calc - NO3;
+      const HNO3 = dNO3 < -0.02 ? -dNO3 : 0;
+      const A = [], B = [], C = [];
+      if (CaN > 0) A.push(['질산칼슘', 'Ca(NO₃)₂·4H₂O', kg(CaN, 236.0), 'kg']);
+      if (NH4N > 0) A.push(['질산암모늄', 'NH₄NO₃', kg(NH4N, 80.0), 'kg']);
+      if (MgN > 0) A.push(['질산마그네슘', 'Mg(NO₃)₂·6H₂O', kg(MgN, 256.4), 'kg']);
+      if (KNO3 > 0) { A.push(['질산칼륨 (1/2)', 'KNO₃', kg(KNO3, 101.0) / 2, 'kg']); B.push(['질산칼륨 (1/2)', 'KNO₃', kg(KNO3, 101.0) / 2, 'kg']); }
+      if (n('Fe') > 0) A.push(['킬레이트철', 'Fe-EDTA (13%)', gram(n('Fe'), 55.845) / 0.13 / 1000, 'kg']);
+      if (NH4P > 0) B.push(['제1인산암모늄', 'NH₄H₂PO₄', kg(NH4P, 115.0), 'kg']);
+      if (KP > 0) B.push(['제1인산칼륨', 'KH₂PO₄', kg(KP, 136.0), 'kg']);
+      if (K2SO4 > 0) B.push(['황산칼륨', 'K₂SO₄', kg(K2SO4, 174.3), 'kg']);
+      if (MgS > 0) B.push(['황산마그네슘', 'MgSO₄·7H₂O', kg(MgS, 247.1), 'kg']);
+      [['Cu','황산구리','CuSO₄·5H₂O',249.68],['B','붕산','H₃BO₃',61.8],['Mn','황산망간','MnSO₄·5H₂O',232.0],['Zn','황산아연','ZnSO₄·7H₂O',287.5],['Mo','몰리브덴산나트륨','Na₂MoO₄·2H₂O',241.95]]
+        .forEach(([k, nm, f, mw]) => { if (n(k) > 0) B.push([nm, f, gram(n(k), mw), 'g']); });
+      // 질산 60% (비중 1.37) 환산: L = mmol/L x 배율 x 용량(L) / 1000 x 63.01 / 822
+      if (HNO3 > 0) C.push(['질산 (60%)', 'HNO₃', HNO3 * D * V / 1000 * 63.01 / 822, 'L']);
+      const done = {NO3: no3Calc + HNO3, NH4: NH4, P: P, K: K, Ca: Ca, Mg: Mg, S: S};
+      const warns = [];
+      if (kRest < -0.001) warns.push('칼륨 목표가 인산칼륨·황산칼륨만으로 이미 초과되어 K가 목표보다 ' + nutriFmt(-kRest, 2) + ' mM 많습니다.');
+      if (dNO3 > 0.02) warns.push('질산태질소가 목표보다 ' + nutriFmt(dNO3, 2) + ' mM 많게 계산됩니다. 레시피 값의 균형을 확인하세요.');
+      if (HNO3 > 0) warns.push('질산태질소 ' + nutriFmt(HNO3, 2) + ' mM이 부족해 질산(C탱크)으로 보충했습니다. 산 투입량은 근사 환산값이니 농도·취급 조건을 확인하세요.');
+      return {A, B, C, done, warns};
+    }
+
+    function renderNutrientCalculator(crop) {
+      const sel = nutriSelection(crop);
+      const srcSel = document.getElementById('nutri-src'), nameSel = document.getElementById('nutri-name');
+      srcSel.innerHTML = Object.keys(NUTRIENT_DB).map(k => `<option value="${k}" ${k === sel.src ? 'selected' : ''}>${k} (${NUTRIENT_DB[k].length}종)</option>`).join('');
+      nameSel.innerHTML = NUTRIENT_DB[sel.src].map(r => `<option value="${r[0]}" ${r[0] === sel.name ? 'selected' : ''}>${r[0]}</option>`).join('');
+      const volume = Math.max(1, parseFloat(crop.plan?.tankVolume) || 1000);
+      document.getElementById('tank-volume-input').value = volume;
+      document.getElementById('tank-volume-slider').value = Math.min(5000, Math.max(50, volume));
+      document.getElementById('nutri-dil').value = crop.plan?.nDil || 100;
+      document.getElementById('measured-ec').value = crop.plan?.measuredEc || '';
+      document.getElementById('measured-ph').value = crop.plan?.measuredPh || '';
+      nutriRenderOut(crop);
+    }
+
+    function nutriRenderOut(crop) {
+      const sel = nutriSelection(crop), T = nutriTargets(crop, sel);
+      const D = Math.max(1, parseFloat(crop.plan?.nDil) || 100), V = Math.max(1, parseFloat(crop.plan?.tankVolume) || 1000);
+      const R = computeNutri(T, D, V);
+      const badge = document.getElementById('nutrient-recipe-badge');
+      badge.textContent = sel.matched ? '작물 일치 레시피' : '대분류 대표 레시피 (직접 선택 가능)';
+      badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold ' + (sel.matched ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800');
+      document.getElementById('nutri-ec').textContent = `${sel.src} · ${sel.name} · 레시피 EC ${nutriFmt(parseFloat(T.EC), 2)} dS/m`;
+      document.getElementById('tank-ratio-display').textContent = `원액 ${nutriFmt(V, 0)}L씩(A·B 각각) 만들기 → 물 100L마다 A·B 각 ${Number((100 / D).toFixed(2)).toLocaleString('ko-KR')}L씩 넣기 · 최대 ${nutriFmt(V * D, 0)}L까지 사용`;
+      const th = 'px-2 py-1.5 text-center text-[11px] font-bold text-slate-500 border-b border-slate-200';
+      const inp = k => `<input type="number" step="any" value="${T[k]}" onchange="nutriSetTarget('${k}', this.value)" class="w-16 px-1 py-1 text-center text-sm rounded border border-slate-200 bg-sky-50">`;
+      const tb = (title, keys, unit, calc) => `<table class="w-full mb-3"><thead><tr><th class="${th} text-left">${title}</th>${keys.map(k => `<th class="${th}">${k[1]}</th>`).join('')}</tr></thead><tbody>
+        <tr><td class="px-2 py-1.5 text-xs font-semibold text-slate-600">설정농도 (${unit})</td>${keys.map(k => `<td class="px-1 text-center">${inp(k[0])}</td>`).join('')}</tr>
+        ${calc ? `<tr><td class="px-2 py-1.5 text-xs font-semibold text-slate-600">시비농도 (${unit})</td>${keys.map(k => `<td class="px-1 py-1 text-center text-sm font-bold bg-yellow-200 text-slate-900">${nutriFmt(R.done[k[0]], 2)}</td>`).join('')}</tr>` : ''}</tbody></table>`;
+      document.getElementById('nutri-targets').innerHTML = tb('다량원소', NUTRI_MACRO, 'mM', true) + tb('미량원소', NUTRI_MICRO, 'μM', false);
+      const rows = (list, color) => list.length ? list.map(([nm, f, amt, u]) => `<tr class="border-t border-slate-100"><td class="py-2 px-3"><span class="block font-medium text-slate-800">${nm}</span><span class="block text-[11px] text-slate-400">${f}</span></td><td class="py-2 px-3 text-right font-bold ${color} whitespace-nowrap">${nutriFmt(amt, u === 'g' ? 1 : 2)} ${u}</td></tr>`).join('') : '<tr><td class="py-3 px-3 text-xs text-slate-400">해당 없음</td></tr>';
+      document.getElementById('tank-a-tbody').innerHTML = rows(R.A, 'text-rose-700');
+      document.getElementById('tank-b-tbody').innerHTML = rows(R.B, 'text-blue-700');
+      document.getElementById('tank-c-tbody').innerHTML = rows(R.C, 'text-amber-700');
+      document.getElementById('nutri-warn').innerHTML = R.warns.map(w => `<p class="text-xs p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">⚠️ ${w}</p>`).join('');
+    }
+
+    function nutriPlan(crop) { crop.plan = crop.plan || {}; return crop.plan; }
+    function nutriPickSrc(src) {
+      const crop = getCurrentCrop(); if (!crop) return;
+      const p = nutriPlan(crop); p.nSrc = src; p.nName = NUTRIENT_DB[src][0][0]; p.nMatched = false; p.nTarget = null;
+      saveState(false); renderNutrientCalculator(crop);
+    }
+    function nutriPickName(name) {
+      const crop = getCurrentCrop(); if (!crop) return;
+      const sel = nutriSelection(crop), p = nutriPlan(crop);
+      p.nSrc = sel.src; p.nName = name; p.nMatched = true; p.nTarget = null;
+      saveState(false); renderNutrientCalculator(crop);
+    }
+    function nutriSetDil(v) {
+      const crop = getCurrentCrop(); const x = parseFloat(v); if (!crop || !(x >= 1)) return;
+      nutriPlan(crop).nDil = x; saveState(false); nutriRenderOut(crop);
+    }
+    function nutriSetTarget(k, v) {
+      const crop = getCurrentCrop(); if (!crop) return;
+      const sel = nutriSelection(crop), p = nutriPlan(crop);
+      p.nSrc = sel.src; p.nName = sel.name; p.nMatched = sel.matched;
+      p.nTarget = Object.assign(p.nTarget || {}, {[k]: parseFloat(v) || 0}); p.nTargetFor = sel.src + '|' + sel.name;
+      saveState(false); nutriRenderOut(crop);
+    }
+    function nutriResetTarget() {
+      const crop = getCurrentCrop(); if (!crop) return;
+      nutriPlan(crop).nTarget = null; saveState(false); nutriRenderOut(crop);
+    }
+    function updateTankVolume(val) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      const num = parseFloat(val);
+      if (isNaN(num) || num <= 0) return;
+      nutriPlan(crop).tankVolume = num;
+      document.getElementById('tank-volume-input').value = num;
+      document.getElementById('tank-volume-slider').value = Math.min(5000, Math.max(50, num));
+      saveState(false);
+      nutriRenderOut(crop);
+    }
+
+    function updatePlanNutrientMeasure(key, value) {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+      crop.plan = crop.plan || {};
+      crop.plan[key] = value;
+      saveState(true);
+    }
+
+    // =========================================================================
+    // 6. [탭 3] 재배 포트폴리오, 사진 로컬 저장 및 AI 리포트 자동 정리
+    // =========================================================================
+    function handlePhotoUpload(event) {
+      processPhotoFile(event.target.files[0]);
+    }
+
+    function processPhotoFile(file) {
+      if (!file) return;
+      if (!(file.type || '').startsWith('image/')) { showToast('이미지 파일만 올릴 수 있습니다.', 'error'); return; }
+      currentUploadedPhotoFile = file;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          // 캔버스로 최대 900px 너비 압축하여 로컬 저장 용량 최적화
+          const maxWidth = 900;
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          currentUploadedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.82);
+
+          const previewEl = document.getElementById('log-photo-preview');
+          previewEl.src = currentUploadedPhotoBase64;
+          previewEl.classList.remove('hidden');
+          document.getElementById('log-photo-placeholder').classList.add('hidden');
+          document.getElementById('clear-photo-btn').classList.remove('hidden');
+        };
+        img.onerror = () => showToast("이 사진 형식은 읽을 수 없습니다. JPG 또는 PNG로 올려 주세요.", "error");
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearUploadedPhoto() {
+      currentUploadedPhotoBase64 = '';
+      currentUploadedPhotoFile = null;
+      const input = document.getElementById('log-photo-input');
+      if (input) input.value = '';
+      const previewEl = document.getElementById('log-photo-preview');
+      previewEl.src = '';
+      previewEl.classList.add('hidden');
+      document.getElementById('log-photo-placeholder').classList.remove('hidden');
+      document.getElementById('clear-photo-btn').classList.add('hidden');
+    }
+
+    async function generateAIPortfolioEntry() {
+      const crop = getCurrentCrop();
+      if (!crop) return;
+
+      const date = document.getElementById('log-date').value || new Date().toISOString().split('T')[0];
+      const stage = document.getElementById('log-stage').value;
+      const task = document.getElementById('log-task').value.trim();
+      const memo = document.getElementById('log-memo').value.trim();
+      const issue = document.getElementById('log-issue').value.trim();
+
+      if (!task || !memo) {
+        showToast('주요 작업명과 생육 관찰 메모를 입력해 주세요.', 'error');
+        return;
+      }
+
+      const metrics = {
+        temp: document.getElementById('log-temp').value.trim(),
+        humidity: document.getElementById('log-humidity').value.trim(),
+        ec: document.getElementById('log-ec').value.trim(),
+        ph: document.getElementById('log-ph').value.trim(),
+        co2: document.getElementById('log-co2').value.trim()
+      };
+
+      let savedPhotoFileName = '';
+      if (localDirHandle && currentUploadedPhotoFile) {
+        try {
+          const photosDir = await localDirHandle.getDirectoryHandle('photos', { create: true });
+          const ext = (currentUploadedPhotoFile.name.split('.').pop() || 'jpg').toLowerCase();
+          savedPhotoFileName = `${crop.id}_${date}_${Date.now()}.${ext}`;
+          const fileHandle = await photosDir.getFileHandle(savedPhotoFileName, { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(currentUploadedPhotoFile);
+          await writable.close();
+          localPhotoUrlCache[savedPhotoFileName] = URL.createObjectURL(currentUploadedPhotoFile);
+        } catch (err) {
+          console.error('로컬 photos 폴더 저장 오류:', err);
+        }
+      }
+
+      const metricSummaryParts = [];
+      if (metrics.temp) metricSummaryParts.push(`온도 ${metrics.temp}°C`);
+      if (metrics.humidity) metricSummaryParts.push(`습도 ${metrics.humidity}%`);
+      if (metrics.ec) metricSummaryParts.push(`EC ${metrics.ec} dS/m`);
+      if (metrics.ph) metricSummaryParts.push(`pH ${metrics.ph}`);
+      if (metrics.co2) metricSummaryParts.push(`CO₂ ${metrics.co2} ppm`);
+
+      const targetEcPh = crop.plan?.env?.ecPh || '표준 범위';
+      const targetTemp = crop.plan?.env?.temp || '표준 온도';
+
+      const aiSummary = {
+        workSummary: `[${crop.name} · ${stage}] "${task}" 작업을 진행했습니다. 현장 관찰 기록: ${memo}`,
+        growthAnalysis: metricSummaryParts.length > 0
+          ? `실측 환경(${metricSummaryParts.join(', ')})을 계획 기준(온도 ${targetTemp}, 양액 ${targetEcPh})과 대조한 결과, 입력된 수치 기준으로 생육 환경을 점검할 수 있습니다.`
+          : `별도 환경 센서 수치가 입력되지 않았으며, 기준 목표(온도 ${targetTemp}, 양액 ${targetEcPh})를 참고하여 다음 측정 시 환경 데이터를 함께 기록해 주세요.`,
+        actionAndNext: issue
+          ? `특이사항 및 조치: ${issue} / 다음 단계에서는 조치 후 생육 반응과 환경 안정성을 재확인하시기 바랍니다.`
+          : `특이사항 없이 안정적으로 관리되었습니다. ${stage}의 핵심 관리 포인트를 유지하며 차기 관찰 일지를 이어가세요.`
+      };
+
+      const entry = {
+        id: `pf-${Date.now()}`,
+        date,
+        stage,
+        task,
+        metrics,
+        memo,
+        issue,
+        photo: currentUploadedPhotoBase64,
+        photoFileName: savedPhotoFileName,
+        aiSummary
+      };
+
+      crop.portfolios = crop.portfolios || [];
+      const editIdx = pfEditId ? crop.portfolios.findIndex(p => p.id === pfEditId) : -1;
+      if (editIdx >= 0) {
+        const old = crop.portfolios[editIdx];
+        entry.id = old.id;
+        if (!entry.photoFileName && entry.photo && entry.photo === old.photo) entry.photoFileName = old.photoFileName || '';
+        crop.portfolios[editIdx] = entry;
+      } else {
+        crop.portfolios.unshift(entry);
+      }
+
+      // 입력 폼 초기화
+      document.getElementById('log-task').value = '';
+      document.getElementById('log-memo').value = '';
+      document.getElementById('log-issue').value = '';
+      document.getElementById('log-temp').value = '';
+      document.getElementById('log-humidity').value = '';
+      document.getElementById('log-ec').value = '';
+      document.getElementById('log-ph').value = '';
+      document.getElementById('log-co2').value = '';
+      clearUploadedPhoto();
+
+      saveState(true);
+      const wasEdit = editIdx >= 0;
+      pfEditId = null; pfViewId = entry.id;
+      document.getElementById('pf-form-card').classList.add('hidden');
+      renderPortfolioView();
+      showToast(wasEdit ? '게시글이 수정되었습니다.' : '게시글이 저장되었습니다.', 'success');
+    }
+
+    let pfViewId = null, pfEditId = null, pfPage = 1;
+    const PF_PER = 10;
+    const pfEsc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+    function pfOpenForm(editId) {
+      const crop = getCurrentCrop(); if (!crop) return;
+      const set = (id, v) => { document.getElementById(id).value = v ?? ''; };
+      clearUploadedPhoto();
+      pfEditId = editId || null;
+      if (pfEditId) {
+        const e = (crop.portfolios || []).find(p => p.id === pfEditId);
+        if (!e) { pfEditId = null; return; }
+        const m = e.metrics || {};
+        set('log-date', e.date); set('log-stage', e.stage); set('log-task', e.task); set('log-memo', e.memo); set('log-issue', e.issue);
+        set('log-temp', m.temp); set('log-humidity', m.humidity); set('log-ec', m.ec); set('log-ph', m.ph); set('log-co2', m.co2);
+        if (e.photo) {
+          currentUploadedPhotoBase64 = e.photo;
+          const pv = document.getElementById('log-photo-preview'); pv.src = e.photo; pv.classList.remove('hidden');
+          document.getElementById('log-photo-placeholder').classList.add('hidden');
+          document.getElementById('clear-photo-btn').classList.remove('hidden');
+        }
+      } else if (!document.getElementById('log-date').value) {
+        set('log-date', new Date().toISOString().split('T')[0]);
+      }
+      document.getElementById('pf-form-title').textContent = pfEditId ? '게시글 수정' : '새 재배 활동 일지 작성';
+      document.getElementById('pf-submit-label').textContent = pfEditId ? '수정 내용 저장' : '포트폴리오 저장';
+      const card = document.getElementById('pf-form-card');
+      card.classList.remove('hidden');
+      card.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+
+    function pfCloseForm() {
+      pfEditId = null;
+      ['log-task', 'log-memo', 'log-issue', 'log-temp', 'log-humidity', 'log-ec', 'log-ph', 'log-co2'].forEach(id => { document.getElementById(id).value = ''; });
+      clearUploadedPhoto();
+      document.getElementById('pf-form-card').classList.add('hidden');
+    }
+
+    function pfView(id) { pfViewId = id; renderPortfolioView(); const el = document.getElementById('portfolio-list-container'); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+    function pfBack() { pfViewId = null; renderPortfolioView(); }
+    function pfGo(n) { pfPage = n; renderPortfolioView(); }
+
+    function pfDetail(entry) {
+      const photoSrc = (entry.photoFileName && localPhotoUrlCache[entry.photoFileName]) ? localPhotoUrlCache[entry.photoFileName] : entry.photo;
+      const m = entry.metrics || {};
+      const ai = entry.aiSummary || {};
+      const chip = (k, v, u) => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">${k}: ${pfEsc(v) || '-'}${u}</span>`;
+      const ta = (label, field) => `<div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">${label}</label><textarea rows="3" onchange="updateAISummaryField('${entry.id}', '${field}', this.value)" class="w-full text-xs text-slate-800 bg-white px-3 py-1.5 rounded-lg border border-indigo-200/70 focus:outline-none focus:border-indigo-500">${pfEsc(ai[field])}</textarea></div>`;
+      return `<article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+          <button type="button" onclick="pfBack()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">← 목록으로</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="pfOpenForm('${entry.id}')" class="px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-xs font-semibold text-purple-700 hover:bg-purple-100">✏️ 수정</button>
+            <button type="button" onclick="deletePortfolioEntry('${entry.id}')" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-500 hover:text-rose-600 hover:bg-rose-50">🗑 삭제</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white">${pfEsc(entry.date)}</span>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-100 text-purple-800">${pfEsc(entry.stage)}</span>
+          <h4 class="text-lg font-bold text-slate-900">${pfEsc(entry.task)}</h4>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          ${photoSrc ? `<div class="lg:col-span-4"><img src="${photoSrc}" alt="${pfEsc(entry.task)}" class="w-full max-h-72 object-cover rounded-xl border border-slate-200"></div>` : ''}
+          <div class="${photoSrc ? 'lg:col-span-8' : 'lg:col-span-12'} space-y-3">
+            <div class="flex flex-wrap gap-2 text-xs">${chip('온도', m.temp, '°C')}${chip('습도', m.humidity, '%')}${chip('EC', m.ec, ' dS/m')}${chip('pH', m.ph, '')}${chip('CO₂', m.co2, ' ppm')}</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="text-xs font-bold text-slate-700">관찰 기록 (사실)</p>
+              <p class="text-sm text-slate-800 whitespace-pre-wrap">${pfEsc(entry.memo)}</p>
+              ${entry.issue ? `<p class="text-xs font-bold text-slate-700 pt-1">문제 및 조치</p><p class="text-sm text-slate-800 whitespace-pre-wrap">${pfEsc(entry.issue)}</p>` : ''}
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100 space-y-2.5">
+              <span class="text-xs font-bold text-indigo-900">✨ 자동 정리 리포트 (직접 수정 가능)</span>
+              ${ta('1) 작업 및 현장 관찰 요약', 'workSummary')}${ta('2) 생육·환경 비교 분석', 'growthAnalysis')}${ta('3) 문제 조치 및 차기 계획', 'actionAndNext')}
+            </div>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function renderPortfolioView() {
+      const crop = getCurrentCrop();
+      const container = document.getElementById('portfolio-list-container');
+      const countBadge = document.getElementById('portfolio-count-badge');
+      if (!crop || !container) return;
+      const all = crop.portfolios || [];
+      countBadge.textContent = `${all.length}건`;
+      if (pfViewId) {
+        const e = all.find(p => p.id === pfViewId);
+        if (e) { container.innerHTML = pfDetail(e); return; }
+        pfViewId = null;
+      }
+      const stageFilter = document.getElementById('portfolio-stage-filter')?.value || 'ALL';
+      const q = (document.getElementById('portfolio-search-input')?.value || '').trim().toLowerCase();
+      const filtered = all.filter(e => (stageFilter === 'ALL' || e.stage === stageFilter) &&
+        (!q || [e.task, e.memo, e.issue, e.date].some(v => (v || '').toLowerCase().includes(q))))
+        .sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id)));
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-10 border border-slate-200 text-center text-slate-500"><span class="text-3xl" aria-hidden="true">🌱</span><p class="text-sm font-semibold text-slate-700 mt-2">${all.length ? '검색 결과가 없습니다.' : '등록된 게시글이 없습니다.'}</p><p class="text-xs text-slate-400 mt-1">오른쪽 위 [글쓰기]로 첫 재배 포트폴리오를 작성해 보세요.</p></div>`;
+        return;
+      }
+      const pages = Math.ceil(filtered.length / PF_PER);
+      pfPage = Math.min(Math.max(pfPage, 1), pages);
+      const start = (pfPage - 1) * PF_PER;
+      const rows = filtered.slice(start, start + PF_PER).map((e, i) => `
+        <tr onclick="pfView('${e.id}')" class="border-t border-slate-100 hover:bg-emerald-50/50 cursor-pointer">
+          <td class="py-3 px-3 text-center text-xs text-slate-400">${filtered.length - start - i}</td>
+          <td class="py-3 px-3 text-xs text-slate-600 whitespace-nowrap">${pfEsc(e.date)}</td>
+          <td class="py-3 px-3 hidden sm:table-cell"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-100 text-purple-800 whitespace-nowrap">${pfEsc(e.stage)}</span></td>
+          <td class="py-3 px-3"><span class="font-semibold text-slate-900">${pfEsc(e.task)}</span>${e.photo || e.photoFileName ? ' <span aria-hidden="true">📷</span>' : ''}<span class="block text-xs text-slate-400 truncate max-w-[26rem] md:hidden">${pfEsc((e.memo || '').slice(0, 40))}</span></td>
+          <td class="py-3 px-3 hidden md:table-cell text-xs text-slate-500 truncate max-w-[22rem]">${pfEsc((e.memo || '').slice(0, 60))}</td>
+        </tr>`).join('');
+      const pager = pages > 1 ? `<div class="flex justify-center gap-1.5 p-3 border-t border-slate-100 no-print">${Array.from({length: pages}, (_, k) => `<button type="button" onclick="pfGo(${k + 1})" class="w-8 h-8 rounded-lg text-xs font-semibold ${k + 1 === pfPage ? 'bg-emerald-600 text-white' : 'border border-slate-200 text-slate-600 hover:bg-slate-50'}">${k + 1}</button>`).join('')}</div>` : '';
+      container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 card-shadow overflow-hidden"><table class="w-full text-sm"><thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="py-2.5 px-3 w-14">번호</th><th class="py-2.5 px-3 text-left w-28">날짜</th><th class="py-2.5 px-3 text-left hidden sm:table-cell w-40">생육 단계</th><th class="py-2.5 px-3 text-left">제목</th><th class="py-2.5 px-3 text-left hidden md:table-cell">관찰 요약</th></tr></thead><tbody>${rows}</tbody></table>${pager}</div>`;
+    }
+
+    function updateAISummaryField(entryId, field, value) {
+      const crop = getCurrentCrop();
+      if (!crop || !crop.portfolios) return;
+      const entry = crop.portfolios.find(p => p.id === entryId);
+      if (entry) {
+        entry.aiSummary = entry.aiSummary || {};
+        entry.aiSummary[field] = value;
+        saveState(true);
+      }
+    }
+
+    function deletePortfolioEntry(entryId) {
+      openConfirmModal(
+        '일지 삭제',
+        '선택한 재배 포트폴리오 일지를 삭제하시겠습니까?',
+        () => {
+          const crop = getCurrentCrop();
+          if (!crop || !crop.portfolios) return;
+          crop.portfolios = crop.portfolios.filter(p => p.id !== entryId);
+          saveState(true);
+          renderPortfolioView();
+          showToast('일지가 삭제되었습니다.', 'info');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 7. 인쇄 준비, 커스텀 확인 모달 및 토스트 알림 유틸리티
+    // =========================================================================
+    function prepareAndPrint() {
+      const crop = getCurrentCrop();
+      if (crop) {
+        document.getElementById('print-crop-title').textContent = `대상 품종: ${crop.name}`;
+      }
+      document.getElementById('print-date').textContent = `출력일: ${new Date().toLocaleDateString('ko-KR')}`;
+      window.print();
+    }
+
+    let pendingConfirmCallback = null;
+
+    function openConfirmModal(title, message, onConfirm) {
+      pendingConfirmCallback = onConfirm;
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const okBtn = document.getElementById('confirm-ok');
+      const cancelBtn = document.getElementById('confirm-cancel');
+
+      okBtn.onclick = () => {
+        closeConfirmModal();
+        if (typeof pendingConfirmCallback === 'function') {
+          pendingConfirmCallback();
+        }
+      };
+      cancelBtn.onclick = closeConfirmModal;
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmCallback = null;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const styles = {
+        success: 'bg-emerald-800 text-white border-emerald-600',
+        error: 'bg-rose-800 text-white border-rose-600',
+        info: 'bg-slate-800 text-white border-slate-600'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-300',
+        error: 'fa-circle-xmark text-rose-300',
+        info: 'fa-circle-info text-sky-300'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span class="${icons[type] || icons.info} not-italic leading-none" aria-hidden="true">•</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => initApp());
+  
+    // 사진 드래그 앤 드롭
+    (function initPhotoDropzone() {
+      const zone = document.getElementById('photo-dropzone');
+      if (!zone) return;
+      const on = e => { e.preventDefault(); e.stopPropagation(); zone.classList.add('drag-over'); };
+      const off = e => { e.preventDefault(); zone.classList.remove('drag-over'); };
+      ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, on));
+      ['dragleave', 'dragend'].forEach(ev => zone.addEventListener(ev, off));
+      zone.addEventListener('drop', e => {
+        e.preventDefault(); e.stopPropagation(); zone.classList.remove('drag-over');
+        const files = [...((e.dataTransfer && e.dataTransfer.files) || [])].filter(f => (f.type || '').startsWith('image/'));
+        if (!files.length) { showToast('이미지 파일을 끌어다 놓아 주세요.', 'error'); return; }
+        handlePhotoFiles(files);
+      });
+      // 영역 밖에 놓아도 브라우저가 사진 파일로 이동하지 않게 차단
+      ['dragover', 'drop'].forEach(ev => window.addEventListener(ev, e => {
+        if (!(e.target.closest && e.target.closest('#photo-dropzone'))) e.preventDefault();
+      }));
+    })();
+  </script>
+
+  <!-- 폴더 연결 안내 (연결 전·라이브러리가 비었을 때) -->
+  <div id="folder-gate" class="fixed inset-0 z-40 bg-slate-100/95 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-7 shadow-xl border border-slate-200 text-center">
+      <div class="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white text-xl mb-3">🌿</div>
+      <h2 class="text-lg font-bold text-slate-900">스마트팜 재배 라이브러리</h2>
+      <p id="gate-msg" class="text-sm text-slate-600 mt-2 leading-relaxed">확인 중…</p>
+      <div class="flex flex-wrap justify-center gap-2 mt-5">
+        <button id="gate-reconnect" onclick="gateReconnect()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">다시 연결</button>
+        <button id="gate-pick" onclick="connectLocalDirectory()" class="hidden px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-sm font-semibold text-slate-700">📂 폴더 선택</button>
+        <button id="gate-add" onclick="openLibraryManager()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">📚 라이브러리 열기</button>
+      </div>
+      <p class="text-[11px] text-slate-400 mt-4">smartfarm 폴더(안에 CLAUDE.md, library가 있는 폴더)를 고르고 “파일 편집 허용”을 눌러 주세요.</p>
+    </div>
+  </div>
+
+  <!-- 사진 크게 보기 -->
+  <div id="photo-viewer" class="fixed inset-0 z-50 bg-slate-950/90 hidden items-center justify-center no-print" onclick="if(event.target===this)closePhotoViewer()">
+    <button onclick="closePhotoViewer()" class="absolute top-4 right-5 text-white text-2xl" aria-label="닫기">✕</button>
+    <button onclick="stepPhotoViewer(-1)" class="absolute left-3 sm:left-6 text-white text-4xl px-3" aria-label="이전 사진">‹</button>
+    <img id="photo-viewer-img" src="" alt="" class="max-w-[92vw] max-h-[86vh] object-contain rounded-lg shadow-2xl">
+    <button onclick="stepPhotoViewer(1)" class="absolute right-3 sm:right-6 text-white text-4xl px-3" aria-label="다음 사진">›</button>
+    <span id="photo-viewer-count" class="absolute bottom-5 text-white/80 text-sm"></span>
+  </div>
+
+  <script src="../shared/storage.js"></script>
+  <script src="library.js"></script>
+</body>
+</html>

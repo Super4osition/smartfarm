@@ -1,0 +1,398 @@
+{
+  "id": "오이_일반",
+  "status": "draft",
+  "name": "오이 (일반)",
+  "aliases": [
+    "오이",
+    "cucumber",
+    "Cucumis sativus"
+  ],
+  "categories": [
+    "과채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "덩굴성 호온성 과채류로 생육이 빨라 정식 약 1개월 무렵부터 매일 수확한다. 환경 변화에 민감해 생리장해가 많으며, 수경재배는 3~4개월을 1작기로 계절에 맞는 품종으로 바꿔 재배한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 10,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "90% 이상 (일반)",
+    "method": "플러그 트레이 파종, 호박 대목에 접목해 육묘 (일반)",
+    "media": "원예용 상토",
+    "depth": "10 ~ 15mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "2~4일 (발아 적온 25~30°C) (일반)",
+    "moisture": "발아까지 상토가 마르지 않게 하고, 접목 후 활착까지 습도를 높게 유지한 뒤 차츰 낮춘다 (일반)"
+  },
+  "durations": {
+    "germination": "4일",
+    "seedling": "30일",
+    "transplant": "7일",
+    "growth": "30일",
+    "harvest": "75일",
+    "total": "약 146일",
+    "note": "접목묘 약 30일 육묘. 정식 후 약 1개월부터 수확, 수경은 3~4개월을 1작기로 품종 교체"
+  },
+  "spacing": {
+    "plant": "20~25",
+    "row": "180~200"
+  },
+  "harvestInfo": {
+    "criteria": "개화 후 약 7~10일, 과실이 상품 크기에 이르면 매일 수확 (일반)"
+  },
+  "region": "전북·전남·경기 시설재배 (오이 수경재배 면적의 약 36%가 전북)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.5
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": {
+      "germ": [
+        1.2,
+        1.5
+      ],
+      "grow": [
+        2.0,
+        2.2
+      ],
+      "harvest": [
+        2.0,
+        2.4
+      ]
+    },
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        900,
+        1200
+      ],
+      "harvest": [
+        900,
+        1200
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.5,
+        1.8
+      ],
+      "grow": [
+        1.5,
+        1.8
+      ],
+      "harvest": [
+        1.5,
+        1.8
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        85
+      ],
+      "grow": [
+        70,
+        85
+      ],
+      "harvest": [
+        70,
+        85
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        25,
+        28
+      ],
+      "grow": [
+        23,
+        28
+      ],
+      "harvest": [
+        23,
+        28
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        18
+      ],
+      "grow": [
+        12,
+        15
+      ],
+      "harvest": [
+        12,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "ph",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "15~28°C(적온 20~24°C), 잎이 젖거나 습도 95% 이상",
+      "symptom": "잎에 잎맥으로 갈린 노란 각진 반점, 뒷면 곰팡이",
+      "prevention": "습도 95% 넘지 않게 환기, 과다 급액 피하기",
+      "control": "초기부터 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "10~30°C(발아 적온 25°C), 온습도에 둔감해 연중 발생",
+      "symptom": "잎에 흰 가루 모양 곰팡이, 잎이 일찍 마름",
+      "prevention": "통풍, 질소 과다 피하기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "오이녹반모자이크바이러스",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "종자·토양·작업 도구로 전염",
+      "symptom": "잎에 녹색 얼룩, 과실 기형",
+      "prevention": "건전 종자·종자 소독, 도구 소독",
+      "control": "병든 포기 제거, 재배 후 배지 교체"
+    },
+    {
+      "type": "해충",
+      "name": "목화진딧물",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄·가을 시설 안에서 급증",
+      "symptom": "새잎 즙을 빨아 오그라듦, 바이러스 전염",
+      "prevention": "방충망, 황색 끈끈이 트랩, 천적",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "오이총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온기 시설 안에서 번식",
+      "symptom": "잎에 흰 긁힌 자국, 과실 표면 흠집",
+      "prevention": "청색 끈끈이 트랩 예찰, 잡초 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "아메리카잎굴파리",
+      "stages": [
+        "grow"
+      ],
+      "condition": "시설 안 연중",
+      "symptom": "유충이 잎 속을 파먹어 구불구불한 흰 줄",
+      "prevention": "피해 잎 제거, 끈끈이 트랩",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "저온장해·생육 정지",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "지온 12~13°C 이하, 야간 저온",
+      "symptom": "생장 정지, 잎 짙은 녹색·노화",
+      "prevention": "지온 20~23°C 유지, 투명필름 멀칭, 점적관수",
+      "control": "보온·난방 보강"
+    },
+    {
+      "type": "생리장해",
+      "name": "과습 (급액 과다)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "배지에 물이 너무 많을 때 (특히 펄라이트 배지)",
+      "symptom": "뿌리 습해로 양분 흡수 불량, 노균병 증가",
+      "prevention": "1주당 1일 1~2L, 1회 10~15분·하루 8~10회 기준 급액",
+      "control": "급액량을 줄이고 배액 확인"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이071 수경재배 p.144 - 오이 수경재배 현황 (3~4개월 1작기, 전북 36%)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.145 - 정식 거리 (200×20cm·180×25cm 1줄), 유인",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.146 - 계절별 급액 EC (4~6월 2.0~2.2, 7~8월 1.8~2.0, 9~10월 2.0~2.4, 11~3월 2.4~3.0 dS/m), pH 관리",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.147 - 급액량 (1주당 1일 1~2L, 하루 8~10회)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.148 - 온도 (주간 오전 27~28·오후 23~25°C, 야간 12~15°C, 지온 20~23°C), CO₂ 900~1,200ppm",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이004 시설원예 p.117·119 - 오이 생육 적온 23~28°C, 야간 전류 온도 15~16°C",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.121~122 - 노균병 (15~28°C, 적온 20~24°C, 습도 95% 이상)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.125 - 박과 흰가루병 (10~30°C)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.7·15~18·23 - 오이 해충(목화진딧물·오이총채벌레·아메리카잎굴파리), 종자전염 바이러스",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전북 김제시 스마트온실",
+    "facility": "스마트 연동형 온실 (유리/비닐)",
+    "croppingType": "반촉성 배지경 재배 (1월 파종·2월 정식·3~5월 수확)",
+    "startDate": "2027-01-10",
+    "targetYield": "",
+    "systems": [
+      "고형 배지경"
+    ],
+    "hydroSubtypes": [
+      "점적식"
+    ],
+    "media": [
+      "펄라이트",
+      "코코피트",
+      "암면(락울)"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·접목 육묘 (34일)",
+        "startMonth": 1,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 및 생육 (37일)",
+        "startMonth": 2,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "연속 수확 (75일)",
+        "startMonth": 3,
+        "durationMonths": 3,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {},
+    "nutrient": {
+      "source": "야마자키 배양액 · 오이",
+      "ec": 2,
+      "targets": {
+        "NO3": 13,
+        "NH4": 1,
+        "P": 1,
+        "K": 6,
+        "Ca": 3.5,
+        "Mg": 2,
+        "S": 2,
+        "Fe": 53.7,
+        "Cu": 0.3,
+        "B": 46.3,
+        "Mn": 9.1,
+        "Zn": 0.8,
+        "Mo": 0.1
+      }
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

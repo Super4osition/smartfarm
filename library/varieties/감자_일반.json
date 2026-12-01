@@ -1,0 +1,414 @@
+{
+  "id": "감자_일반",
+  "status": "draft",
+  "name": "감자 (일반)",
+  "aliases": [
+    "감자",
+    "potato",
+    "Solanum tuberosum"
+  ],
+  "categories": [
+    "근채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "씨감자 조각을 심어 땅속 덩이줄기를 수확하는 작물로, 덩이줄기 비대 적온 15~18°C의 서늘한 기후를 좋아한다. 전체 면적의 약 60%가 봄재배이며 산성 토양(pH 5.0~6.0)이 알맞다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "영양번식",
+    "rate": "90% 이상 (일반)",
+    "method": "씨감자 절단·상처 치유 후 산광싹틔우기해 직파",
+    "media": "노지 밭 (PE필름 피복)",
+    "depth": "100 ~ 200mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "20~30일 (출현)",
+    "moisture": "절단면은 14~15°C·습도 85~90%에서 4~5일 치유. 봄 가뭄이 잦으므로 덩이줄기 비대기까지 수시로 관수"
+  },
+  "durations": {
+    "germination": "25일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "45일",
+    "harvest": "30일",
+    "total": "약 100일",
+    "note": "봄 직파: 산광싹틔우기 20~30일 후 3월 상순 심기, 20~30일 출현, 6월 수확"
+  },
+  "spacing": {
+    "plant": "20~30",
+    "row": "40~50"
+  },
+  "harvestInfo": {
+    "criteria": "지상부가 말라 죽기 7~10일 전, 잎이 누렇게 변하고 표피가 굳었을 때"
+  },
+  "region": "남부 지방 논 앞그루 (봄재배, 전체 면적의 약 60%)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.0,
+        6.0
+      ],
+      "grow": [
+        5.0,
+        6.0
+      ],
+      "harvest": [
+        5.0,
+        6.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        18,
+        25
+      ],
+      "grow": [
+        14,
+        23
+      ],
+      "harvest": [
+        23,
+        24
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        15
+      ],
+      "grow": [
+        10,
+        14
+      ],
+      "harvest": [
+        10,
+        14
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "역병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "18~20°C, 습도 85% 이상",
+      "symptom": "잎·줄기에 물에 젖은 듯한 갈색 병반, 덩이줄기 부패",
+      "prevention": "건전 씨감자, 북주기 충분히",
+      "control": "발생 전·초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "겹둥근무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "28°C 부근, 식물체 쇠약·양분 부족",
+      "symptom": "잎에 겹둥근 무늬의 갈색 병반",
+      "prevention": "균형 시비, 잔재물 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은무늬썩음병 (흑지병)",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "9~27°C (18°C 심함), 산성·과습 토양",
+      "symptom": "덩이줄기 표면 검은 균핵, 줄기 밑 궤양",
+      "prevention": "건전 씨감자, 돌려짓기",
+      "control": "씨감자 소독"
+    },
+    {
+      "type": "병해",
+      "name": "더뎅이병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "알칼리성 토양, 비대기 건조",
+      "symptom": "덩이줄기 표면 딱지 모양 병반",
+      "prevention": "pH 5.0~6.0 유지, 비대기 관수",
+      "control": "돌려짓기"
+    },
+    {
+      "type": "병해",
+      "name": "무름병·줄기검은병 (세균)",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "25°C 이상 과습 / 18~19°C 저온 습한 토양",
+      "symptom": "덩이줄기·줄기 밑이 물러 썩음",
+      "prevention": "배수, 상처 치유 후 심기",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "바이러스병 (PVY·PLRV)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "진딧물이 매개",
+      "symptom": "잎 모자이크·잎말림, 수량 감소",
+      "prevention": "무병 씨감자, 진딧물 방제",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "복숭아혹진딧물",
+      "stages": [
+        "grow"
+      ],
+      "condition": "봄 생육기",
+      "symptom": "흡즙, 바이러스 전염",
+      "prevention": "예찰, 잡초 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "큰28점박이무당벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "생육 중기 (일반)",
+      "symptom": "잎을 잎맥만 남기고 갉아먹음",
+      "prevention": "예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "청동방아벌레·감자뿔나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "토양 속 유충 / 저장고·가을감자",
+      "symptom": "덩이줄기에 구멍, 저장 중 피해",
+      "prevention": "윤작, 수확 후 위생",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "중심공동",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "덩이줄기 급비대, 고 pH·경엽고조제",
+      "symptom": "덩이줄기 중심부에 빈 구멍",
+      "prevention": "알맞은 시비·북주기, 일정한 토양 수분",
+      "control": "발생 적은 품종 선택"
+    },
+    {
+      "type": "생리장해",
+      "name": "흑색심부·내부 갈색반점",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "저장 0~2.5°C 또는 36°C 이상, 산소 부족",
+      "symptom": "덩이줄기 속이 검거나 갈색 반점",
+      "prevention": "저장고 환기, 3.5~4.5°C 보관",
+      "control": "선별"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이31 감자 p.41·55 - 뿌리 분포 (깊이 20~35cm, 최대 120cm)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이31 감자 p.56~58 - 꽃은 장일에서 촉진, 덩이줄기는 단일·저온에서 형성",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이31 감자 p.71 - 생육 온도 (싹 5°C~, 덩이줄기 비대 15~18°C, 낮 23~24·밤 10~14°C, 지상부 21°C)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이31 감자 p.74 - 토양 pH 5.0~6.0",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이31 감자 p.149~158 - 봄재배 (면적 60%, 남부 2월 중하순~3월 상순 직파, 2줄 40~50cm·포기 20~30cm, 시비 N10·P8.8·K13kg, 퇴비 2톤)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이31 감자 p.219·229 - 수확 시기 (지상부 고사 7~10일 전)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이31 감자 p.233~256 - 병해 (역병·겹둥근무늬병·흑지병·더뎅이병·무름병·줄기검은병)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이31 감자 p.258~280 - 바이러스병, 생리장해 (중심공동·흑색심부), 해충 (진딧물·무당벌레·방아벌레·뿔나방)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "남부 지방 노지 밭 (논 앞그루)",
+    "facility": "노지 재배",
+    "croppingType": "봄 직파 PE필름 피복재배 (3월 상순 심기·6월 수확)",
+    "startDate": "2027-03-01",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "씨감자 싹틔우기 (25일)",
+        "startMonth": 2,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "심기·출현 (25일)",
+        "startMonth": 3,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "잎줄기 생육·덩이줄기 형성 (45일)",
+        "startMonth": 4,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "비대·수확 (30일)",
+        "startMonth": 5,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 10.0,
+        "P": 8.8,
+        "K": 13.0
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 2000,
+      "note": "전량 밑거름 (요소 22·용과린 45·염화칼륨 22kg 또는 감자 전용 복합비료)"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

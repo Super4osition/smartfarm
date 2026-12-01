@@ -1,0 +1,424 @@
+{
+  "id": "파_일반",
+  "status": "draft",
+  "name": "파 (일반)",
+  "aliases": [
+    "파",
+    "대파",
+    "Welsh onion",
+    "Allium fistulosum"
+  ],
+  "categories": [
+    "인경채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "서늘한 기후를 좋아하는 저온성 채소로 생육 적온 15~20°C이다. 모종을 길러 깊게 심고 북을 주어 흰 잎줄기(연백부)를 길게 키우며, 남부에서는 겨울대파로 11~3월에 출하한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "70% 이상 (일반)",
+    "method": "묘상 15cm 간격 줄뿌림 또는 플러그 육묘 40~50일",
+    "media": "묘상 흙 (pH 6~7) 또는 원예용 상토",
+    "depth": "5 ~ 6mm",
+    "lightCondition": "암발아 (충분한 복토/차광)",
+    "days": "7~10일 (일반)",
+    "moisture": "복토 후 마르지 않게 관리. 15°C 이하 다습은 견디지만 25°C 이상 다습하면 잎끝이 마르고 뿌리가 갈변"
+  },
+  "durations": {
+    "germination": "10일",
+    "seedling": "50일",
+    "transplant": "10일",
+    "growth": "150일",
+    "harvest": "120일",
+    "total": "약 340일",
+    "note": "봄 파종: 3월 중순 파종, 5월 정식, 북주기로 연백 후 11월~이듬해 3월 수확"
+  },
+  "spacing": {
+    "plant": "7~12",
+    "row": "75~85"
+  },
+  "harvestInfo": {
+    "criteria": "흰 잎줄기(연백부) 길이 30cm 이상 (특품 기준)"
+  },
+  "region": "전남 진도·신안·영광 (겨울대파)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        7.0
+      ],
+      "grow": [
+        6.0,
+        7.0
+      ],
+      "harvest": [
+        6.0,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        25
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        5,
+        15
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        15
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        0,
+        10
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "10~15°C, 다습, 질소 과다",
+      "symptom": "잎에 길쭉한 황백색 병반, 곰팡이",
+      "prevention": "배수, 균형 시비",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "녹병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "22~23°C 이하 강우 많은 해 (24°C 이상 적음)",
+      "symptom": "잎에 주황색 가루 덩이",
+      "prevention": "비료 부족 막기, 병든 잎 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은무늬병·잎마름병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "균 적온 20~25°C, 다습",
+      "symptom": "잎에 타원형 겹무늬 병반, 잎 마름",
+      "prevention": "건전 종자, 잔재물 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흑색썩음균핵병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "15~20°C (25°C 이상 거의 없음), 토양 전염",
+      "symptom": "뿌리·잎집이 썩고 검은 균핵",
+      "prevention": "연작 피하기, 토양 소독",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "무름병·역병·시들음병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "고온다습 (무름병 32~35°C, 시들음병 25~28°C)",
+      "symptom": "줄기 밑이 물러 썩거나 시듦",
+      "prevention": "배수, 높은 이랑, 윤작",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "10~20°C 저온, 시설 과습",
+      "symptom": "잎에 흰 반점, 잎끝 마름",
+      "prevention": "환기, 과습 방지",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "파밤나방·거세미나방",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "여름~가을",
+      "symptom": "애벌레가 잎 속을 갉아먹음",
+      "prevention": "예찰, 성페로몬",
+      "control": "어린 애벌레 때 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "파굴파리·파총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온 건조기",
+      "symptom": "잎에 흰 굴·긁힌 자국",
+      "prevention": "잡초 제거, 끈끈이 트랩",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "고자리파리·뿌리응애",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "미숙 퇴비, 연작지",
+      "symptom": "뿌리·잎집 갉음, 포기 시듦",
+      "prevention": "완숙 퇴비, 기비와 토양 살충제",
+      "control": "토양 처리 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대 (꽃대)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "모종이 큰 상태에서 5~13°C 저온 감응",
+      "symptom": "꽃대가 올라와 상품성 저하",
+      "prevention": "만추대 품종, 적기 파종",
+      "control": "꽃대 제거·조기 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해·이상분얼",
+      "stages": [
+        "grow"
+      ],
+      "condition": "25°C 이상 고온다습 / 생육 불균형",
+      "symptom": "잎이 말라 들어가고 뿌리 흑갈변 / 갈라짐",
+      "prevention": "배수, 균형 시비",
+      "control": "배수 정비"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이 파 p.31 - 뿌리 분포 (천근성, 30cm 이내)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.33~38 - 생육 적온 15~20°C, 꽃눈 분화 5~13°C 저온, 발아 적온 15~25°C, pH 5.7~7.4",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.45 <표 2-5> - 주산지별 정식·출하 (전남 진도·신안·영광 4월 하순~5월 상순 정식, 11~3월 겨울대파)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.50~58 - 파종 (봄 3월 중순~4월 초), 복토 5~6mm, 혐광성, 플러그 육묘 40~50일",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.60 <표 2-9> - 아주심기 표준시비량 (퇴비 1,500, 석회 200, 요소 45, 용성인비 33, 염화가리 23kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.61 - 재식 (이랑 80~85cm, 2~3포기씩 7~12cm)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.68·79 - 연백 적온 15°C, 연백부 30cm 이상 특품",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.105~143 - 병해충 (노균병·녹병·검은무늬병·흑색썩음균핵병·파밤나방·파굴파리·고자리파리)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.141~144 (PDF 쪽) - 생리장해 (추대·이상분얼)",
+      "url": null
+    },
+    {
+      "title": "함평군 - 한파·폭설 작물 관리 (토양 0°C 이하 동결 시 뿌리 들림 피해, 배수로 20cm)",
+      "url": "https://www.asiae.co.kr/en/article/2023020116343042535"
+    }
+  ],
+  "plan": {
+    "region": "전남 진도군 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "봄 파종 겨울대파 (3월 중순 파종·5월 정식·11월~이듬해 3월 수확)",
+    "startDate": "2027-03-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (60일)",
+        "startMonth": 3,
+        "durationMonths": 2,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착·생육 (90일)",
+        "startMonth": 5,
+        "durationMonths": 3,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "북주기·연백 (70일)",
+        "startMonth": 8,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "겨울대파 수확 (120일)",
+        "startMonth": 11,
+        "durationMonths": 4,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 10.1,
+        "P": 6.6,
+        "K": 8.4
+      },
+      "top": {
+        "N": 10.6,
+        "P": 0,
+        "K": 5.4
+      },
+      "compost": 1500,
+      "note": "웃거름 3회(요소 5·8·10, 염화가리 2·3·4kg). 비료 무게→성분량 환산. 석회 200kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

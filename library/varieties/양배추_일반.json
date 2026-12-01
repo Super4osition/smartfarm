@@ -1,0 +1,361 @@
+{
+  "id": "양배추_일반",
+  "status": "draft",
+  "name": "양배추 (일반)",
+  "aliases": [
+    "양배추",
+    "캐비지",
+    "cabbage",
+    "Brassica oleracea var. capitata"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "유럽 원산의 결구 엽채류로 생육 적온 15~20°C이며 가을 품종은 -11~-12°C까지 견딘다. 바깥잎이 18~20매 자라야 결구하며, 줄기가 굵어진 뒤 0~14°C 저온을 만나면 꽃눈이 생긴다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "플러그 육묘 후 본잎 6~7매(여름·가을) 정식",
+    "media": "원예용 상토 (플러그)",
+    "depth": "3 ~ 5mm (일반)",
+    "lightCondition": "광발아 (복토 얇게/무복토)",
+    "days": "3~5일 (일반)",
+    "moisture": "물은 오전에 주어 지온을 유지하고, 정식 전 충분히 관수. 결구기 수분 부족은 결구 불량을 부른다"
+  },
+  "durations": {
+    "germination": "4일",
+    "seedling": "30일",
+    "transplant": "7일",
+    "growth": "40일",
+    "harvest": "30일",
+    "total": "약 111일",
+    "note": "가을재배: 7월 파종·육묘, 8월 하순 정식, 가을 적온기에 결구·10~11월 수확"
+  },
+  "spacing": {
+    "plant": "40~45 (일반)",
+    "row": "60~70 (일반)"
+  },
+  "harvestInfo": {
+    "criteria": "결구가 단단히 차고 표면에 광택이 날 때 (일반)"
+  },
+  "region": "중부 이남 중간지대·남부 난지 (가을재배)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        30
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        5,
+        12
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        40000
+      ],
+      "harvest": [
+        30000,
+        40000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "무름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "25°C 이상 고온다습, 상처",
+      "symptom": "결구가 물러 악취를 내며 썩음",
+      "prevention": "배수, 상처 줄이기",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "뿌리혹병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "산성 토양, 18~25°C (일반)",
+      "symptom": "뿌리 혹, 시들고 결구 불량",
+      "prevention": "석회로 산도 교정, 윤작",
+      "control": "토양 처리 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "노균병·검은무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "노균병 10~15°C 다습 (일반)",
+      "symptom": "잎에 황색 각진 병반·흑반",
+      "prevention": "통풍, 균형 시비",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잘록병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "육묘기 저지온·과습",
+      "symptom": "어린 묘가 쓰러짐",
+      "prevention": "야간 지온 유지, 종자 소독",
+      "control": "병든 묘 제거"
+    },
+    {
+      "type": "해충",
+      "name": "배추좀나방·배추흰나비",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "늦봄~가을 (7°C 이상 발육)",
+      "symptom": "애벌레가 잎·결구부를 갉음",
+      "prevention": "예찰, 망 피복",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물·파밤나방",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "고온기",
+      "symptom": "흡즙·잎 갉음",
+      "prevention": "예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대 (불시 꽃대)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "줄기 5~6mm·잎 8~10매 이상에서 0~14°C 저온",
+      "symptom": "결구 전 꽃대가 올라옴",
+      "prevention": "월동재배는 저온 둔감·만추대 조생종",
+      "control": "적기 파종"
+    },
+    {
+      "type": "생리장해",
+      "name": "결구 불량·열구",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "25°C 이상 고온, 결구기 수분 부족·과습",
+      "symptom": "속이 덜 차거나 결구가 갈라짐",
+      "prevention": "결구 전 덧거름, 아침·저녁 관수",
+      "control": "적기 수확"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이140 엽채류 p.129 - 양배추 원산지·품종",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.130 - 생리·생태 (발아 15~30°C 호광성, 생육 15~20°C, 한계 5°C, 30°C 이상 장해, 0~14°C 꽃눈 분화, 광포화점 4만lux)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.130~131 - 작형 (봄·여름·가을·월동재배)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.132 - 육묘·정식, 시비량 (질소 20~30·인산 18~20·칼리 23~25kg/10a, 조생 기비 2/3)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.41~56 - 십자화과 병해 (무름병·노균병)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전남 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "가을재배 (7월 파종·8월 하순 정식·10~11월 수확)",
+    "startDate": "2027-07-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (35일)",
+        "startMonth": 7,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·외엽 생육 (45일)",
+        "startMonth": 8,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "결구·수확 (30일)",
+        "startMonth": 10,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 13.3,
+        "P": 18.0,
+        "K": 15.3
+      },
+      "top": {
+        "N": 6.7,
+        "P": 0,
+        "K": 7.7
+      },
+      "compost": 2000,
+      "note": "시비량 하한(20-18-23) 기준, 조생종 기비 2/3. 덧거름은 결구 15일 전. 퇴비는 일반"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

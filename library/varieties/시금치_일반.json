@@ -1,0 +1,394 @@
+{
+  "id": "시금치_일반",
+  "status": "draft",
+  "name": "시금치 (일반)",
+  "aliases": [
+    "시금치",
+    "spinach",
+    "Spinacia oleracea"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "저온에 강한 대표 엽채류로 -10°C에서도 견디지만 25°C 이상에서는 생육이 나쁘다. 장일에서 추대하므로 출하량의 80~90%를 가을 파종 노지재배로 생산한다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": -10,
+    "max": 25
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "50~70%",
+    "method": "기계 조파(8~10조) 직파, 10a당 3~6L",
+    "media": "노지 밭 토양 (직파)",
+    "depth": "15 ~ 18mm",
+    "lightCondition": "암발아 (충분한 복토/차광)",
+    "days": "5~7일",
+    "moisture": "복토 후 가볍게 진압하고 마르지 않게 관수. 과습하면 잘록병이 생기므로 배수를 철저히"
+  },
+  "durations": {
+    "germination": "6일",
+    "seedling": "14일",
+    "transplant": "0일",
+    "growth": "30일",
+    "harvest": "10일",
+    "total": "약 60일",
+    "note": "가을 직파(정식 없음): 파종 후 50~60일, 초장 20cm에 수확"
+  },
+  "spacing": {
+    "plant": "5~6",
+    "row": "10~15"
+  },
+  "harvestInfo": {
+    "criteria": "초장 20cm 정도에 뿌리를 약간 붙여 수확 (봄·여름 파종은 적기가 짧음)"
+  },
+  "region": "경남·전남 남부 노지 (노지 면적의 경남 61%, 전남 25%)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.5,
+        7.0
+      ],
+      "grow": [
+        6.5,
+        7.0
+      ],
+      "harvest": [
+        6.5,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.0
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        10,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        12,
+        15
+      ],
+      "grow": [
+        12,
+        15
+      ],
+      "harvest": [
+        3,
+        12
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        20000,
+        40000
+      ],
+      "harvest": [
+        20000,
+        40000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습, 과습한 토양",
+      "symptom": "잎 앞면 황색 반점, 뒷면 회색·보라색 곰팡이",
+      "prevention": "배수 철저, 환기",
+      "control": "병든 포기 제거, 발병 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "서늘하고 건조한 환경",
+      "symptom": "엷은 녹색 둥근 병반, 흰 균사",
+      "prevention": "온습도 관리, 병든 잎 조기 제거",
+      "control": "등록 약제 없음, 심하면 약해 주의"
+    },
+    {
+      "type": "병해",
+      "name": "잘록병 (입고병)",
+      "stages": [
+        "germ"
+      ],
+      "condition": "고온기 파종, 과습",
+      "symptom": "어린 묘가 땅가에서 잘록해져 쓰러짐",
+      "prevention": "높은 이랑, 배수로 정비",
+      "control": "병든 묘 제거"
+    },
+    {
+      "type": "해충",
+      "name": "복숭아혹진딧물",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "5월 이후 날개 진딧물 유입",
+      "symptom": "어린잎 즙액 흡즙, 위축, 바이러스 전염",
+      "prevention": "한냉사 차단, 예찰",
+      "control": "등록 약제, 천적(진디벌·무당벌레)"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온건조, 시설 연중",
+      "symptom": "잎 흰 반점→황·갈변, 거미줄",
+      "prevention": "잡초·아랫잎 제거",
+      "control": "천적(칠레이리응애 등), 등록 약제 없음"
+    },
+    {
+      "type": "해충",
+      "name": "시금치꽃파리·오이잎굴파리",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "잎 속에 산란 (일반)",
+      "symptom": "잎 속을 파먹어 주머니·굴 모양 흔적",
+      "prevention": "피해 잎 제거, 방충망",
+      "control": "천적(굴파리좀벌), 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "나방류 (도둑나방·거세미·파밤나방)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "가을·봄 발생, 잡식성",
+      "symptom": "잎을 갉아먹고 어린 포기를 끊음",
+      "prevention": "잡초 제거, 예찰",
+      "control": "어린 애벌레 때 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "장일(12~14시간 이상)·온난 15~21°C",
+      "symptom": "꽃대가 올라와 상품성 상실",
+      "prevention": "봄·여름은 만추대 서양계 품종",
+      "control": "적기 일시 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해·발아 불량",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "25°C 이상 고온 파종, 과습",
+      "symptom": "발아율 저하, 생육 정지·황변",
+      "prevention": "높은 이랑, 고온기 최아 후 파종",
+      "control": "배수·중경"
+    },
+    {
+      "type": "생리장해",
+      "name": "산성 토양 장해·칼슘 결핍",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "pH 6.0 이하 (5.5 이하 생육 불가)",
+      "symptom": "뿌리 끝 갈변, 어린잎 가장자리 갈변",
+      "prevention": "석회로 pH 6.5~7.0 교정",
+      "control": "칼슘 엽면 살포"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이204 시금치 p.15·20~22 - 뿌리 특성, 생육 적온 15~20°C, 야간 12~15°C, 내한성 -10°C, pH 6.5~7.0",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이204 시금치 p.21~26 - 발아 적온 15~20°C, 장일성 추대 조건",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이204 시금치 p.28~31 - 파종량 10a당 3~6L, 조파 8~10조, 복토 1.5~1.8cm, 솎음·거름주기",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이204 시금치 p.31~37 - 수확(초장 20cm), 파종시기별 재배 (가을 파종 50~60일)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이204 시금치 p.63 <표 2> - 표준시비량 (노지: 질소 25, 인산 5.9, 칼리 11.9, 퇴구비 1,500kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이204 시금치 p.66~69 - 영양장해 (질소·칼리·칼슘·마그네슘 결핍)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이204 시금치 p.71~86 - 병해충 (노균병·흰가루병·점박이응애·복숭아혹진딧물·꽃파리·굴파리·나방류)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이204 시금치 p.8 - 재배 현황 (노지: 경남 61%, 전남 25%)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경남 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "가을 파종 노지재배 (9월 중하순 파종·11월 수확)",
+    "startDate": "2027-09-20",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·파종·발아 (20일)",
+        "startMonth": 9,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "생육·솎음·웃거름 (30일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "수확 (10일)",
+        "startMonth": 11,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 10.9,
+        "P": 5.9,
+        "K": 7.9
+      },
+      "top": {
+        "N": 15.0,
+        "P": 0,
+        "K": 4.0
+      },
+      "compost": 1500,
+      "note": "웃거름은 본잎 3~4매, 5~6매 때. 질소 1회 3kg 이하"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

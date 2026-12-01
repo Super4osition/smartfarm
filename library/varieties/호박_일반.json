@@ -1,0 +1,430 @@
+{
+  "id": "호박_일반",
+  "status": "draft",
+  "name": "호박 (일반)",
+  "aliases": [
+    "호박",
+    "애호박",
+    "pumpkin",
+    "Cucurbita spp."
+  ],
+  "categories": [
+    "과채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "박과채소 중 가장 저온에 강한 과채류로 청과용 애호박·쥬키니는 시설에서 연중 생산된다. 흡비력이 강하고 단위결과가 잘 안 되어 시설에서는 인공수분·착과제 처리가 필요하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 10,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "32공 트레이에 파종, 본잎 4~6장까지 육묘",
+    "media": "시판 경량상토 (pH 5.5~6.5)",
+    "depth": "10 ~ 15mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4~5일",
+    "moisture": "파종 후 20°C 미지근한 물로 관수. 과습하면 웃자라므로 상토 건조 상태를 보며 알맞게 준다"
+  },
+  "durations": {
+    "germination": "5일",
+    "seedling": "25일",
+    "transplant": "10일",
+    "growth": "30일",
+    "harvest": "75일",
+    "total": "약 145일",
+    "note": "반촉성: 12월 중하순 파종, 정식 후 약 40일부터 수확(개화 후 7~10일)"
+  },
+  "spacing": {
+    "plant": "45~60",
+    "row": "150~200"
+  },
+  "harvestInfo": {
+    "criteria": "청과용은 개화 후 7~10일 (저온기 15일 이상), 숙과용은 개화 후 35~50일 황색"
+  },
+  "region": "경남 진주·함안 등 남부 시설 (노지는 강원·전남)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.5
+      ],
+      "grow": [
+        5.6,
+        6.8
+      ],
+      "harvest": [
+        5.6,
+        6.8
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        600,
+        1000
+      ],
+      "harvest": [
+        600,
+        1000
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.0
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        85
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        22,
+        30
+      ],
+      "grow": [
+        23,
+        25
+      ],
+      "harvest": [
+        23,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        18
+      ],
+      "grow": [
+        12,
+        15
+      ],
+      "harvest": [
+        13,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "15~28°C 다발, 일조 부족·큰 일교차·다비",
+      "symptom": "잎에 흰 가루 모양 곰팡이",
+      "prevention": "야간 습도 낮추기, 측창 쪽 예찰",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습, 15~30°C에서 감염",
+      "symptom": "잎에 황색 각진 반점, 뒷면 회백색 곰팡이",
+      "prevention": "환기·채광, 균형 시비",
+      "control": "2주에 1~2회 예방 살포 (등록 약제)"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습 시설, 22~24°C 균 생육",
+      "symptom": "과실 배꼽부터 물러 썩고 회색 곰팡이",
+      "prevention": "꽃잎 제거, 환기로 습도 낮추기",
+      "control": "병든 과실 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "덩굴마름병·균핵병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습 (일반)",
+      "symptom": "줄기 병반·진물, 줄기·과실 무름",
+      "prevention": "배수·환기, 이병 잔재물 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "역병·덩굴쪼김병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "고온, 과습·배수 불량, 연작",
+      "symptom": "줄기 밑동이 물러 시들고 과실 썩음",
+      "prevention": "높은 두둑, 3~5년 돌려짓기",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "바이러스병 (ZYMV·CMV·WMV)",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "유시 진딧물이 전염, 종자·접촉 전염",
+      "symptom": "모자이크·잎 기형, 과실 울퉁불퉁",
+      "prevention": "육묘상 한랭사, 측창 방충망",
+      "control": "발병주 제거, 진딧물 방제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "봄·가을, 날개 달린 진딧물 유입",
+      "symptom": "즙액 흡즙, 바이러스 전염",
+      "prevention": "23메쉬 한랭사, 방충망",
+      "control": "계통 바꿔 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "총채벌레",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "시설 내 18°C 이상",
+      "symptom": "잎 황갈색 반점, 어린 과실 코르크화·곡과",
+      "prevention": "끈끈이 트랩 예찰, 망사 설치",
+      "control": "7~10일 간격 등록 약제 2~3회"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애·온실가루이",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온건조 (응애), 연중 시설",
+      "symptom": "잎 흰 반점·황화, 그을음병",
+      "prevention": "잡초·아랫잎 제거",
+      "control": "천적(온실가루이좀벌), 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "저온장해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "야간 5~6°C 이하 (무가온 하우스)",
+      "symptom": "잎 뒷면 수침상 반점, 생육 정지",
+      "prevention": "야간 13°C 이상 확보, 보온",
+      "control": "보온 강화"
+    },
+    {
+      "type": "생리장해",
+      "name": "곡과·생리적 낙과",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수분 불량, 질소 과다, 일조 부족",
+      "symptom": "과실 휨, 어린 과실 황화·낙과",
+      "prevention": "인공수분·착과제, 질소 줄이고 칼리 충분",
+      "control": "불량 과실 일찍 제거"
+    },
+    {
+      "type": "생리장해",
+      "name": "칼리·칼슘·마그네슘 결핍",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온기 지온 낮음, 연작, 길항 작용",
+      "symptom": "아랫잎 엽맥 사이 황화, 생장점 이상",
+      "prevention": "균형 시비, 투명 비닐 멀칭",
+      "control": "엽면 살포"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이 호박 p.32 - 온도(발아 25~28°C, 낮 23~25·밤 13~15°C, 착과 16°C 이상)·토양 pH 5.6~6.8",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 호박 p.43~44 - 작형 (반촉성: 12월 중하순 파종, 1월 하순~2월 상순 정식, 3월 중순~5월 하순 수확)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 호박 p.46~48 - 상토 pH 5.5~6.5, 파종 후 주간 30°C·야간 18°C, 4~5일 발아, 묘 순화",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 호박 p.51~52 - 정식(파종 후 25~35일, 본잎 4~6장), 재식거리, 활착 후 낮 23~25·밤 12~15°C",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 호박 p.55 <표 2-4> - 표준 시비량 (시설: 질소 20, 인산 8.4, 칼리 9.9, 퇴비 1,500kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 호박 p.56~57 - 착과 (수분 적온 16~23°C, 인공수분·착과제)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 호박 p.60~61 - 수확 (청과용 개화 후 7~10일), 양액재배 (EC 2.2, pH 5.5~6.5)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 호박 p.63~75 - 생리장해 (곡과·저온장해·칼리·칼슘 결핍·생리적 낙과·순멎이)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 호박 p.88~119 - 주요 병해충 (흰가루병·노균병·역병·바이러스병·총채벌레·응애·온실가루이)",
+      "url": null
+    },
+    {
+      "title": "원예학 교재 p.25 - 일장 반응 (호박: 중성식물)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경남 진주시 시설하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "반촉성 시설재배 (12월 중하순 파종·2월 상순 정식·3월 중순~5월 하순 수확)",
+    "startDate": "2026-12-20",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (30일)",
+        "startMonth": 12,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 및 덩굴 생육·착과 (40일)",
+        "startMonth": 2,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "청과 수확 (75일)",
+        "startMonth": 3,
+        "durationMonths": 3,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 10.0,
+        "P": 8.4,
+        "K": 4.4
+      },
+      "top": {
+        "N": 10.0,
+        "P": 0,
+        "K": 5.5
+      },
+      "compost": 1500,
+      "note": "웃거름은 정식 2주 후, 첫 착과 후, 그 15일 후 3회. 석회 200kg 별도"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

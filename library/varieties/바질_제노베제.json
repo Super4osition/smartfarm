@@ -1,0 +1,375 @@
+{
+  "id": "바질_제노베제",
+  "status": "draft",
+  "name": "바질 (제노베제)",
+  "aliases": [
+    "제노베제",
+    "제노배제",
+    "제노비즈",
+    "Genovese basil",
+    "Ocimum basilicum",
+    "스위트바질"
+  ],
+  "categories": [
+    "허브류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "향신·약용"
+  ],
+  "purposeEtc": "",
+  "description": "페스토 등 이탈리아 요리에 쓰는 대표 스위트바질 품종으로 잎이 크고 향이 진하다. 추위에 약한 허브로 저온에서 잎이 검게 상하며, 순을 따 주면(적심) 곁가지가 늘어 잎 수확량이 많아진다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 10,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "80% 이상 (일반)",
+    "method": "우레탄 스펀지·플러그에 2~3립씩 파종 (일반)",
+    "media": "우레탄 스펀지, 암면 큐브",
+    "depth": "0 ~ 2mm, 얇게 덮기 (일반)",
+    "lightCondition": "광발아 (복토 얇게/무복토)",
+    "days": "5~7일 (발아 적온 20~25°C) (일반)",
+    "moisture": "종자 겉에 점액이 생기므로 발아까지 마르지 않게 저면 급수, 이후에는 과습을 피한다 (허브는 건조한 환경 선호)"
+  },
+  "durations": {
+    "germination": "6일",
+    "seedling": "18일",
+    "transplant": "5일",
+    "growth": "21일",
+    "harvest": "30일",
+    "total": "약 80일",
+    "note": "정식 후 약 3주부터 순을 따며 연속 수확, 꽃대가 보이면 바로 따 준다 (일반)"
+  },
+  "spacing": {
+    "plant": "15~16",
+    "row": "15~16 (정식판 구멍 간격)"
+  },
+  "harvestInfo": {
+    "criteria": "본잎 6~8매 때 첫 순따기, 이후 곁가지 잎을 2~3주 간격으로 수확 (일반)"
+  },
+  "region": "전국 식물공장·시설재배 (일반)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.5
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": {
+      "germ": [
+        0.8,
+        1.2
+      ],
+      "grow": [
+        1.5,
+        2.0
+      ],
+      "harvest": [
+        1.5,
+        2.0
+      ]
+    },
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        1000,
+        1000
+      ],
+      "harvest": [
+        1000,
+        1000
+      ]
+    },
+    "pf": null,
+    "humidity": {
+      "germ": [
+        70,
+        80
+      ],
+      "grow": [
+        75,
+        85
+      ],
+      "harvest": [
+        75,
+        85
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        22,
+        25
+      ],
+      "grow": [
+        22,
+        26
+      ],
+      "harvest": [
+        22,
+        26
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        18,
+        20
+      ],
+      "grow": [
+        18,
+        20
+      ],
+      "harvest": [
+        18,
+        20
+      ]
+    },
+    "waterTemp": {
+      "germ": [
+        18,
+        22
+      ],
+      "grow": [
+        18,
+        22
+      ],
+      "harvest": [
+        18,
+        22
+      ]
+    },
+    "lux": {
+      "germ": [
+        7000,
+        11000
+      ],
+      "grow": [
+        16300,
+        22200
+      ],
+      "harvest": [
+        16300,
+        22200
+      ]
+    },
+    "general": [
+      "ph",
+      "ec",
+      "tempNight",
+      "waterTemp"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "습도가 높고 잎이 오래 젖어 있을 때 (일반)",
+      "symptom": "잎이 노랗게 변하고 뒷면에 회갈색 곰팡이",
+      "prevention": "환기·제습, 잎 젖지 않게 관리, 밀식 피하기",
+      "control": "병든 잎·포기 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "시들음병 (푸사리움)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "종자·배지로 전염, 고온기에 심함 (일반)",
+      "symptom": "줄기가 갈색으로 변하고 포기가 시듦",
+      "prevention": "건전 종자, 재배 후 양액·베드 소독",
+      "control": "병든 포기 즉시 제거"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "저온다습 (일반)",
+      "symptom": "잎·줄기가 물러지고 잿빛 곰팡이",
+      "prevention": "습도 낮추기, 수확 상처 줄이기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "21~26°C, 습도 60~80% (일반)",
+      "symptom": "새잎 오그라듦, 그을음",
+      "prevention": "외부 유입 차단, 끈끈이 트랩",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "가루이·총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온기 시설 안 (일반)",
+      "symptom": "잎 즙을 빨아 누렇게, 은백색 긁힌 자국",
+      "prevention": "방충망, 황색·청색 끈끈이 트랩",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "저온장해",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "10°C 이하 저온 (추위에 약한 허브)",
+      "symptom": "잎에 검은 반점, 잎이 처지고 생육 정지",
+      "prevention": "야간 18°C 이상 유지, 찬 바람 피하기",
+      "control": "보온, 피해 잎 제거"
+    },
+    {
+      "type": "생리장해",
+      "name": "꽃대 발생 (추대)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "긴 일장·수확이 늦을 때 (일반)",
+      "symptom": "꽃대가 올라와 잎이 작아지고 향이 떨어짐",
+      "prevention": "꽃대가 보이면 바로 따기, 제때 적심",
+      "control": "꽃대 제거"
+    }
+  ],
+  "references": [
+    {
+      "title": "원예학 교재 p.163 - 추위에 약한 허브(스위트바질), 허브 물주기(건조 선호)",
+      "url": null
+    },
+    {
+      "title": "수직농장 수경 바질의 광도·광주기와 생육 연구 (평균 21.6°C, EC 2.0, DLI 17, 정식간격 15.75cm, 생물환경조절학회지 2023)",
+      "url": "https://koreascience.kr/article/JAKO202328443342804.page"
+    },
+    {
+      "title": "농업기술길잡이235 수직농장 p.212 - 식물공장 재배작물(바질)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.155 - 엽채류 수경재배 작물 분류(기타 향신채: 바질)",
+      "url": null
+    },
+    {
+      "title": "농사로 - 해충 자료 (진딧물 21~26°C·습도 60~80%)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/136/88822_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "Wageningen UR (네덜란드) - Comparative study of basil cultivation in Fieldlab Vertical Farming, Report WPR-1288 Table 2 (16시간·220µmol, 습도 낮 75·밤 85%, CO₂ 1000ppm)",
+      "url": "https://edepot.wur.nl/648404"
+    }
+  ],
+  "plan": {
+    "region": "경기도 스마트팜 식물공장",
+    "facility": "완전제어형 식물공장 (수직농장)",
+    "croppingType": "연중 다기작 수경재배 (약 80일 1작, 적심 연속 수확)",
+    "startDate": "2027-01-04",
+    "targetYield": "",
+    "systems": [
+      "수경 재배"
+    ],
+    "hydroSubtypes": [
+      "박막수경(NFT)",
+      "담액식(DWC)"
+    ],
+    "media": [
+      "매체 없음(수경)",
+      "암면(락울)"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "250 ~ 300 µmol/m²/s (DLI 약 17)",
+      "photoperiod": "16시간 명기 / 8시간 암기",
+      "spectrum": "R:B = 7:3 (일반)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·발아 및 육묘 (24일)",
+        "startMonth": 1,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 및 생육 (26일)",
+        "startMonth": 2,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "적심 연속 수확 (30일)",
+        "startMonth": 3,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {},
+    "nutrient": {
+      "source": "야마자키 배양액 · 상추 (허브류 대표 처방) (일반)",
+      "ec": 0.85,
+      "targets": {
+        "NO3": 6,
+        "NH4": 0.5,
+        "P": 0.5,
+        "K": 4,
+        "Ca": 1,
+        "Mg": 0.5,
+        "S": 0.5,
+        "Fe": 53.7,
+        "Cu": 0.3,
+        "B": 46.3,
+        "Mn": 9.1,
+        "Zn": 0.8,
+        "Mo": 0.1
+      }
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

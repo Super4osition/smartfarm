@@ -1,0 +1,408 @@
+{
+  "id": "토마토_대추방울",
+  "status": "draft",
+  "name": "토마토 (대추방울)",
+  "aliases": [
+    "대추방울토마토",
+    "대추토마토",
+    "방울토마토",
+    "cherry tomato",
+    "grape tomato"
+  ],
+  "categories": [
+    "과채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "과실이 대추처럼 길쭉한(장타원형) 방울토마토로 당도가 높고 과육이 단단하다. 일반 토마토보다 열과가 잘 생겨 야간 온도를 1~2°C 높게 관리하고, 착색이 끝나는 대로 자주 수확한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "플러그 트레이 파종 후 포트에 옮겨 육묘 (일반)",
+    "media": "원예용 상토",
+    "depth": "5 ~ 10mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4~6일 (발아 적온 25~28°C)",
+    "moisture": "육묘 중기부터 관수량을 점차 줄여 웃자람을 막고 초세를 조절한다. 한 번에 많은 물은 피한다"
+  },
+  "durations": {
+    "germination": "5일",
+    "seedling": "60일",
+    "transplant": "10일",
+    "growth": "50일",
+    "harvest": "90일",
+    "total": "약 215일",
+    "note": "본엽 8~9매·1화방 개화 10% 때 정식. 착색이 끝나는 대로 자주 수확해 열과를 줄인다"
+  },
+  "spacing": {
+    "plant": "30~40",
+    "row": "90"
+  },
+  "harvestInfo": {
+    "criteria": "과실 착색이 끝나는 대로 자주 수확 (수확이 늦으면 열과 증가)"
+  },
+  "region": "전국 시설재배 (충남 부여·논산, 전북 등) (일반)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": {
+      "germ": [
+        1.0,
+        1.5
+      ],
+      "grow": [
+        2.0,
+        2.5
+      ],
+      "harvest": [
+        2.5,
+        3.0
+      ]
+    },
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        600,
+        1000
+      ],
+      "harvest": [
+        600,
+        1000
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.0
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        25,
+        28
+      ],
+      "grow": [
+        23,
+        28
+      ],
+      "harvest": [
+        23,
+        28
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        18
+      ],
+      "grow": [
+        12,
+        15
+      ],
+      "harvest": [
+        10,
+        13
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "ph",
+      "ec",
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습 (밤 습도가 높은 겨울·봄 하우스)",
+      "symptom": "꽃·과실·잎이 물러지고 잿빛 곰팡이",
+      "prevention": "환기·제습, 시든 꽃잎·병든 잎 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잎곰팡이병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "시설 안 습도가 높을 때",
+      "symptom": "잎 앞면 담황색 반점, 뒷면 갈색 곰팡이",
+      "prevention": "환기로 습도 낮추기, 밀식 피하기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "하우스가 건조하고 20~25°C일 때, 3~6월·9~10월",
+      "symptom": "잎에 흰 가루 모양 곰팡이",
+      "prevention": "적정 습도 유지, 질소 과다 피하기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "토마토황화잎말림바이러스 (TYLCV)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "담배가루이가 옮김 (여름~가을 육묘·정식기)",
+      "symptom": "새잎이 노랗게 오그라들고 생육 정지",
+      "prevention": "방충망, 가루이 방제, 저항성 품종",
+      "control": "병든 포기 즉시 제거·폐기"
+    },
+    {
+      "type": "해충",
+      "name": "담배가루이·온실가루이",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온기 시설 안에서 급증",
+      "symptom": "즙을 빨고 그을음, 바이러스 전염",
+      "prevention": "방충망, 황색 끈끈이 트랩, 천적",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "꽃노랑총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄~가을 꽃 속에서 번식",
+      "symptom": "과실 흠집, 토마토반점위조바이러스 전염",
+      "prevention": "청색 끈끈이 트랩 예찰, 잡초 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "배꼽썩음과",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "칼슘 흡수 부족 (고온·건조·질소·칼리 과다)",
+      "symptom": "과실 끝(배꼽)이 검게 함몰되어 썩음",
+      "prevention": "고른 관수, 칼슘 공급, 과다 시비 피하기",
+      "control": "칼슘제 엽면 살포"
+    },
+    {
+      "type": "생리장해",
+      "name": "열과",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수확이 늦거나 수분 변화가 클 때 (방울토마토에 많음)",
+      "symptom": "과실 표면이 갈라짐",
+      "prevention": "착색 끝나는 대로 자주 수확, 야간 온도 1~2°C 높게",
+      "control": "열과는 따서 버림"
+    }
+  ],
+  "references": [
+    {
+      "title": "토마토 교본(29) p.51 - 육묘 온도 (발아 적온 25~28°C, 유묘기 야간 15~18°C)",
+      "url": null
+    },
+    {
+      "title": "토마토 교본(29) p.61·77 - 고온기 육묘, 정식 후 주·야간 온도 관리",
+      "url": null
+    },
+    {
+      "title": "토마토 교본(29) p.89 - 방울토마토 추천 시비량 (N 22.6, P 10.6, K 11.9, 퇴구비 2,000kg/10a)",
+      "url": null
+    },
+    {
+      "title": "토마토 교본(29) p.90 - 방울토마토 정식 시기·재식 밀도 (3.3m²당 8~10주)",
+      "url": null
+    },
+    {
+      "title": "토마토 교본(29) p.91 - 방울토마토 온도 관리 (열과 시기 야간 1~2°C 높게, 30°C 넘지 않게, 5°C 이하 저온장해)",
+      "url": null
+    },
+    {
+      "title": "토마토 교본(29) p.98 - 수확 간격과 열과",
+      "url": null
+    },
+    {
+      "title": "토마토 교본(29) p.281~322 - 토마토 병해충·바이러스 (흰가루병 20~25°C 건조, TYLCV 담배가루이 전염)",
+      "url": null
+    },
+    {
+      "title": "원예학 교재 p.100·103 - 고온성 작물 분류, 과채류 배양액 EC 2.0 이상",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "충남 부여군 시설하우스",
+    "facility": "스마트 연동형 온실 (유리/비닐)",
+    "croppingType": "반촉성 시설재배 (12월 파종·2월 정식·4~7월 수확)",
+    "startDate": "2026-12-10",
+    "targetYield": "",
+    "systems": [
+      "토양 재배",
+      "고형 배지경"
+    ],
+    "hydroSubtypes": [
+      "점적식"
+    ],
+    "media": [
+      "코코피트",
+      "암면(락울)"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (65일)",
+        "startMonth": 12,
+        "durationMonths": 2,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 및 생육 (60일)",
+        "startMonth": 2,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "연속 수확 (90일)",
+        "startMonth": 4,
+        "durationMonths": 3,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 11.3,
+        "P": 10.6,
+        "K": 3.6
+      },
+      "top": {
+        "N": 11.3,
+        "P": 0,
+        "K": 8.3
+      },
+      "compost": 2000,
+      "note": "방울토마토 추천량. 웃거름은 1화방 비대기부터 질소·칼리 각 3회, 석회 200kg 밑거름"
+    },
+    "nutrient": {
+      "source": "야마자키 배양액 · 토마토",
+      "ec": 1.1,
+      "targets": {
+        "NO3": 7,
+        "NH4": 0.67,
+        "P": 0.67,
+        "K": 4,
+        "Ca": 1.5,
+        "Mg": 1,
+        "S": 1,
+        "Fe": 53.7,
+        "Cu": 0.3,
+        "B": 46.3,
+        "Mn": 9.1,
+        "Zn": 0.8,
+        "Mo": 0.1
+      }
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

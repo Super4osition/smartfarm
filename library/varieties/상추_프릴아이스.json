@@ -1,0 +1,378 @@
+{
+  "id": "상추_프릴아이스",
+  "status": "draft",
+  "name": "상추 (프릴아이스)",
+  "aliases": [
+    "프릴아이스",
+    "Frillice",
+    "프릴 아이스"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "결구상추(아이스버그)의 아삭한 식감에 가장자리가 오글거리는(프릴) 잎을 가진 샐러드용 상추다. 단맛과 아삭함이 좋고 팁번에 강한 계통이 있으며, 국내에서는 주로 수경재배로 생산한다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "스펀지·암면 큐브에 점파 후 육묘해 정식",
+    "media": "암면 큐브·스펀지 (수경)",
+    "depth": "0 ~ 3mm (일반)",
+    "lightCondition": "광발아 (복토 얇게/무복토)",
+    "days": "3~5일 (일반)",
+    "moisture": "발아까지 큐브가 마르지 않게 저면 급수. 발아 적온 15~20°C, 24°C 이상은 피한다"
+  },
+  "durations": {
+    "germination": "4일",
+    "seedling": "21일",
+    "transplant": "5일",
+    "growth": "30일",
+    "harvest": "7일",
+    "total": "약 67일",
+    "note": "수경: 파종 후 약 25일 정식, 정식 후 약 30~35일 포기째 수확 (일반)"
+  },
+  "spacing": {
+    "plant": "20 (일반)",
+    "row": "20 (일반)"
+  },
+  "harvestInfo": {
+    "criteria": "포기가 단단해지고 프릴 잎이 충분히 겹쳤을 때 포기째 수확 (일반)"
+  },
+  "region": "전국 수경 농가·식물공장 (샐러드용) (일반)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.8,
+        6.2
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": {
+      "germ": [
+        0.8,
+        1.2
+      ],
+      "grow": [
+        1.5,
+        2.0
+      ],
+      "harvest": [
+        1.5,
+        2.0
+      ]
+    },
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        600,
+        1000
+      ],
+      "harvest": [
+        600,
+        1000
+      ]
+    },
+    "pf": null,
+    "humidity": {
+      "germ": [
+        80,
+        95
+      ],
+      "grow": [
+        70,
+        80
+      ],
+      "harvest": [
+        70,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        21,
+        23
+      ],
+      "harvest": [
+        21,
+        23
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        14,
+        17
+      ],
+      "harvest": [
+        14,
+        17
+      ]
+    },
+    "waterTemp": {
+      "germ": [
+        18,
+        22
+      ],
+      "grow": [
+        20,
+        22
+      ],
+      "harvest": [
+        20,
+        22
+      ]
+    },
+    "lux": {
+      "germ": [
+        5000,
+        10000
+      ],
+      "grow": [
+        15000,
+        25000
+      ],
+      "harvest": [
+        15000,
+        25000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "waterTemp",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습, 잎이 오래 젖을 때",
+      "symptom": "잎 앞면 노란 각진 반점, 뒷면 흰 곰팡이",
+      "prevention": "환기·순환팬, 밀식 피하기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "15~22°C 저온 + 다습",
+      "symptom": "아랫잎·결구부가 물러지고 잿빛 곰팡이",
+      "prevention": "공기 순환, 시든 잎 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "뿌리썩음 (수경 근권 병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "양액 온도 25°C 이상, 용존산소 부족 (일반)",
+      "symptom": "뿌리 갈변, 포기 시듦",
+      "prevention": "양액 냉각·산기, 시스템 소독",
+      "control": "병든 포기 제거, 양액 교체"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "21~26°C, 습도 60~80% (일반)",
+      "symptom": "새잎에 모여 흡즙, 바이러스 전염",
+      "prevention": "방충망, 황색 끈끈이 트랩",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "시설 내 봄~가을 (일반)",
+      "symptom": "잎에 은백색 긁힌 자국",
+      "prevention": "청색 끈끈이 트랩, 방충망",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "팁번 (칼슘 결핍)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온·다습·공기 순환 부족 (내성 계통 있음)",
+      "symptom": "안쪽 어린잎 끝이 갈색으로 탐",
+      "prevention": "순환팬, 양액 칼슘 유지, 팁번 강한 품종",
+      "control": "칼슘제 엽면 살포"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "25°C 이상 고온·장일",
+      "symptom": "줄기가 자라 결구가 풀리고 쓴맛",
+      "prevention": "야간 14~17°C 유지, 적기 수확",
+      "control": "추대 전 수확"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이235 수직농장 p.112 <표 2-18> - 결구상추 온도 (발아 15~20°C, 재배 낮 21~23°C·밤 14~17°C), 상추 광포화점 약 25,000lx",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.162 - 국화과 엽채류 적정 양액 농도 EC 1.5~2.0dS/m",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이23 상추 p.62~64 - 상추 추대·생육 적온",
+      "url": null
+    },
+    {
+      "title": "처방표 - 야마자키 배양액 · 상추",
+      "url": null
+    },
+    {
+      "title": "RHS - Lactuca sativa 'Frillice' (결구상추와 엔다이브 성질, 진딧물·잿빛곰팡이·노균병)",
+      "url": "https://www.rhs.org.uk/plants/119360/lactuca-sativa-frillicepbr/details"
+    },
+    {
+      "title": "Enza Zaden - Crispinet (프릴아이스 계열, 단맛·아삭함, 팁번 강함, 온실 수경용)",
+      "url": "https://www.enzazaden.com:443/middle-east/products-and-services/our-products/lettuce/Crispinet"
+    },
+    {
+      "title": "Enza Zaden - Cristabel (짙은 녹색 프릴형, 고밀도·LED 재배 적합)",
+      "url": "https://www.enzazaden.com/za/products-and-services/our-local-varieties/Cristabel"
+    },
+    {
+      "title": "Wageningen UR (네덜란드) - Comparative study on lettuce cultivation within Fieldlab Vertical Farming, Report WPR-1300 (카이피라 재배: 습도 낮 70·밤 80%, CO₂ 1000ppm, 220µmol·16시간 DLI 12.7 / 문헌 최적 광 200~250µmol)",
+      "url": "https://edepot.wur.nl/650896"
+    }
+  ],
+  "plan": {
+    "region": "경기도 수경 온실",
+    "facility": "스마트 연동형 온실 (유리/비닐)",
+    "croppingType": "연중 수경재배 (박막수경, 정식 후 약 30~35일 수확)",
+    "startDate": "2027-03-01",
+    "targetYield": "",
+    "systems": [
+      "수경 재배"
+    ],
+    "hydroSubtypes": [
+      "박막수경(NFT)"
+    ],
+    "media": [
+      "암면(락울)"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광 (보광 시 150 ~ 250 µmol/m²/s)",
+      "photoperiod": "16시간 명기 / 8시간 암기",
+      "spectrum": "R:B = 7:3"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (25일)",
+        "startMonth": 3,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·생육 (35일)",
+        "startMonth": 4,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "포기 수확 (7일)",
+        "startMonth": 5,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {},
+    "nutrient": {
+      "source": "야마자키 배양액 · 상추",
+      "ec": 0.85,
+      "targets": {
+        "NO3": 6,
+        "NH4": 0.5,
+        "P": 0.5,
+        "K": 4,
+        "Ca": 1,
+        "Mg": 0.5,
+        "S": 0.5,
+        "Fe": 53.7,
+        "Cu": 0.3,
+        "B": 46.3,
+        "Mn": 9.1,
+        "Zn": 0.8,
+        "Mo": 0.1
+      }
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

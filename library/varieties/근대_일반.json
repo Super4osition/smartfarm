@@ -1,0 +1,350 @@
+{
+  "id": "근대_일반",
+  "status": "draft",
+  "name": "근대 (일반)",
+  "aliases": [
+    "근대",
+    "스위스차드",
+    "청근대",
+    "적근대",
+    "Swiss chard",
+    "Beta vulgaris var. cicla"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "남유럽 원산의 명아주과 2년생 잎채소로 국거리·쌈용으로 쓴다. 생육 적온은 15~18°C지만 더위와 가뭄에 강해 한여름에도 재배가 쉽고, 추위에는 약하다. 고온·장일에서 6월께 추대한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "80% 이상 (일반)",
+    "method": "이랑 75~90cm에 2줄 줄뿌림 직파, 2~3회 솎아 30cm 간격",
+    "media": "노지 밭 토양 (직파)",
+    "depth": "20 ~ 30mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7~14일 (일반)",
+    "moisture": "발아 적온 25°C(9~28°C). 열매 하나에서 2~3포기가 나므로 싹튼 뒤 10일쯤 솎고 빈 곳은 보식"
+  },
+  "durations": {
+    "germination": "10일",
+    "seedling": "0일",
+    "transplant": "10일",
+    "growth": "25일",
+    "harvest": "60일",
+    "total": "약 105일",
+    "note": "여름재배: 6~7월 직파, 7월부터 잎을 따며 약 2개월 수확"
+  },
+  "spacing": {
+    "plant": "30",
+    "row": "30"
+  },
+  "harvestInfo": {
+    "criteria": "쌈용은 잎이 손바닥만 할 때 따고, 국거리용은 잎자루가 길게 자라면 묶어 출하"
+  },
+  "region": "전국 텃밭·소규모 상업재배 (시금치가 어려운 한여름)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        7.0
+      ],
+      "grow": [
+        6.0,
+        7.0
+      ],
+      "harvest": [
+        6.0,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        25
+      ],
+      "grow": [
+        15,
+        18
+      ],
+      "harvest": [
+        15,
+        18
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        12,
+        16
+      ],
+      "harvest": [
+        12,
+        16
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "반점병 (갈색무늬)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄철 주로 발생, 종자 전염",
+      "symptom": "잎에 2mm 둥근 갈색 무늬, 가운데 회색",
+      "prevention": "종자 소독, 병든 포기 제거",
+      "control": "등록 살균제"
+    },
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습, 비 잦은 봄·가을 (일반)",
+      "symptom": "잎 앞면 황색 병반, 뒷면 곰팡이",
+      "prevention": "통풍, 밀식 피하기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "균핵병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습 (일반)",
+      "symptom": "포기 밑이 물러지고 흰 균사·검은 균핵",
+      "prevention": "배수, 병든 포기 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물·복숭아혹진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄·가을 (일반)",
+      "symptom": "잎 뒷면 흡즙, 바이러스 전염",
+      "prevention": "방충망, 예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "파밤나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "여름~가을 고온기 (일반)",
+      "symptom": "애벌레가 잎을 갉아 구멍",
+      "prevention": "예찰, 성페로몬",
+      "control": "어린 애벌레 때 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "영양생장 후 고온·장일 (6월)",
+      "symptom": "꽃대가 올라와 잎이 굳고 수확 끝남",
+      "prevention": "작형에 맞춘 파종 시기",
+      "control": "추대 전 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "잎 굳음 (수확 지연)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수확 시기 늦음, 가뭄",
+      "symptom": "잎이 너무 커지고 질겨져 상품성 없음",
+      "prevention": "주 1회 깊이 관수, 적기 수확",
+      "control": "손바닥 크기에 따기"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이140 엽채류 p.209 - 근대 특성 (발아 9~28°C·최적 25°C, 생육 15~18°C, 내서·내건성, 6월 추대, pH 6.0~7.0), 재배작형",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.210 - 품종 (광엽·환엽·첨엽·적엽·서양종)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.211 - 씨뿌리기 (이랑 75~90cm 2줄, 솎아 30cm), 정식 (사방 30cm), 시비량 (질소 15·인산 11·칼리 11kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.212 - 밑거름·웃거름 방법, 관수 (주 1회), 수확 (2~3월 파종 5월, 6월 파종 7월)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.213 - 수확 기준, 병해충 (반점병·균핵병·노균병·진딧물·파밤나방)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전국 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "여름재배 (6월 하순 직파·7월 하순부터 잎 수확)",
+    "startDate": "2027-06-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·솎음 (20일)",
+        "startMonth": 6,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "잎 생육 (25일)",
+        "startMonth": 7,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "잎 따기 수확 (60일)",
+        "startMonth": 8,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 7.5,
+        "P": 11.0,
+        "K": 5.5
+      },
+      "top": {
+        "N": 7.5,
+        "P": 0,
+        "K": 5.5
+      },
+      "compost": 1500,
+      "note": "표준 시비량 없음(교본 보통량). 질소·칼리 절반은 웃거름으로 나눠 줌. 퇴비량 일반값"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

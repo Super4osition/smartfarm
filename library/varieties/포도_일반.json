@@ -1,0 +1,428 @@
+{
+  "id": "포도_일반",
+  "status": "draft",
+  "name": "포도 (일반)",
+  "aliases": [
+    "포도",
+    "포도나무",
+    "캠벨얼리",
+    "grape",
+    "Vitis spp."
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "국내 재배 면적의 약 48%가 미국계 캠벨얼리이며 거봉·샤인머스캣이 늘고 있다. 미국종은 -20~-25°C까지 견뎌 전국에서 재배되고, 8~9월에 출하한다. 중성 토양에서 잘 자란다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -20,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "접목묘",
+    "rate": "접목묘 활착률 90% 이상 (일반)",
+    "method": "대목 접목묘(또는 삽목묘)를 봄에 심고 개량일자형으로 유인",
+    "media": "토양 (중성 pH, 물빠짐 양호)",
+    "depth": "접목부가 땅 위로 드러나게 (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4월 중하순 눈 트기 (일반)",
+    "moisture": "심은 뒤 충분히 관수. 6~8월 장마기 배수에 주의하고 성숙기 수분 급변을 피해 열과를 막는다"
+  },
+  "durations": {
+    "germination": "25일",
+    "seedling": "0일",
+    "transplant": "15일",
+    "growth": "90일",
+    "harvest": "25일",
+    "total": "약 155일",
+    "note": "캠벨얼리: 4월 눈 트기→6월 개화→착립·비대→8~9월 수확. 결실 2~3년(일반)"
+  },
+  "spacing": {
+    "plant": "300",
+    "row": "270"
+  },
+  "harvestInfo": {
+    "criteria": "송이 전체가 고르게 착색되고 단맛이 오른 뒤 수확 (캠벨얼리 성출하 8~9월)"
+  },
+  "region": "경북 김천·영천·상주, 충북 영동 등 (일반)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        7.0
+      ],
+      "grow": [
+        6.0,
+        7.0
+      ],
+      "harvest": [
+        6.0,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.6
+      ],
+      "grow": [
+        1.8,
+        2.6
+      ],
+      "harvest": [
+        1.8,
+        2.6
+      ]
+    },
+    "humidity": {
+      "germ": [
+        50,
+        70
+      ],
+      "grow": [
+        50,
+        70
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        25
+      ],
+      "grow": [
+        20,
+        25
+      ],
+      "harvest": [
+        22,
+        28
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        12
+      ],
+      "grow": [
+        12,
+        12
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "4월 11°C 이상부터 감염, 20°C에서 1시간, 장마철",
+      "symptom": "잎 뒷면 흰 곰팡이, 낙엽",
+      "prevention": "배수·통풍, 비가림",
+      "control": "장마 전 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병 (만부병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "균 최적 26~29°C, 고온다습·장마",
+      "symptom": "착색기 포도알이 썩고 분홍색 포자",
+      "prevention": "봉지 씌우기, 비가림",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "포자 15~20°C, 개화 전후 다습한 하우스",
+      "symptom": "꽃송이·포도알이 물러 회색 곰팡이",
+      "prevention": "환기·배수",
+      "control": "개화 전후 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병·갈색무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "24~32°C, 일조 많을 때 / 다습",
+      "symptom": "흰 가루 / 잎 갈색 반점·조기 낙엽",
+      "prevention": "통풍·수세 관리",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "새눈무늬병·바이러스병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "봄 비 / 감염 묘목",
+      "symptom": "어린 잎·신초 병반 / 잎말림",
+      "prevention": "무병 묘목, 병든 가지 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "꽃매미·미국선녀벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5~9월",
+      "symptom": "흡즙, 감로로 그을음",
+      "prevention": "알덩어리 제거, 예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "볼록총채벌레·응애류",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온 건조 (25°C에서 8일 한 세대)",
+      "symptom": "포도알 흠집, 잎 갈변",
+      "prevention": "예찰, 잡초 관리",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "포도유리나방·박쥐나방·뿌리혹벌레",
+      "stages": [
+        "grow"
+      ],
+      "condition": "연중 (줄기·뿌리 가해)",
+      "symptom": "가지·줄기 속을 파먹어 고사",
+      "prevention": "피해 가지 제거, 저항성 대목",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "꽃떨이 (착립 불량)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "개화기 주간 25°C·야간 12°C 이상 고온, 일조 부족",
+      "symptom": "송이에 알이 듬성듬성 달림",
+      "prevention": "개화 전 순지르기",
+      "control": "개화기 새 가지 생장 억제"
+    },
+    {
+      "type": "생리장해",
+      "name": "열과·꼭지마름",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "성숙기 수분 급변 / 수확기 캠벨얼리",
+      "symptom": "포도알 갈라짐 / 꼭지 마르고 알 떨어짐",
+      "prevention": "고른 관수, 피복",
+      "control": "피해 송이 정리"
+    },
+    {
+      "type": "생리장해",
+      "name": "마그네슘·칼륨·붕소 결핍, 잎 일소",
+      "stages": [
+        "grow"
+      ],
+      "condition": "산성·사질 토양, 강한 직사광",
+      "symptom": "잎맥 사이 황화·갈변",
+      "prevention": "균형 시비, 석회·고토 시용",
+      "control": "엽면 살포"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이 포도 p.37 - 기온 (미국종 -20~-25°C, 유럽종 -15°C 동해)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 포도 p.45 - 심는 거리 (캠벨얼리 개량일자형 열간 2.7m × 주간 3.0m, 10a당 123주)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 포도 p.56~57 - 품종 구성 (캠벨얼리 48%, 거봉·샤인머스캣·MBA)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 포도 p.116~117·128 - 성숙 생리, 착립 불량 (개화기 주간 25°C·야간 12°C 이상)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 포도 p.135 - 토양 (중성 pH에서 잘 자람)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 포도 p.151 <표 8-13~15> - 토양 검정 시비 (11년 이상: 질소 15.5, 인산 8.5, 칼륨 12.5kg/10a, 중간 토양)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 포도 p.152 - 시비 시기 (질소 밑 60~70·웃 20~30·가을 10%, 인산 전량, 칼륨 50·40·10%)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 포도 p.160~178 - 생리장해 (마그네슘·칼륨·붕소 결핍, 꽃떨이, 일소, 열과, 꼭지마름)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 포도 p.192~236 - 병해충 (노균병·탄저병·잿빛곰팡이병·흰가루병·꽃매미·총채벌레·응애)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경북 김천시 포도원",
+    "facility": "노지 재배",
+    "croppingType": "노지 성목 재배 (캠벨얼리, 4월 눈 트기·8~9월 수확)",
+    "startDate": "2027-02-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "휴면기 전정·밑거름 (2월, 30일)",
+        "startMonth": 2,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "눈 트기·새 가지 생장 (4~5월, 45일)",
+        "startMonth": 4,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "개화·착립·송이 다듬기 (6월, 30일)",
+        "startMonth": 6,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "비대·착색·수확 (7~9월, 75일)",
+        "startMonth": 7,
+        "durationMonths": 3,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확 후 관리·가을거름 (10월, 30일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 10.1,
+        "P": 8.5,
+        "K": 6.3
+      },
+      "top": {
+        "N": 5.4,
+        "P": 0,
+        "K": 6.2
+      },
+      "compost": 2000,
+      "note": "11년 이상 중간 토양 기준(15.5-8.5-12.5). 웃거름에 가을거름 10% 포함. 퇴비는 일반"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

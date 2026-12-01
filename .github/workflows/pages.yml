@@ -1,0 +1,40 @@
+# GitHub에 올릴 때마다 웹 공개판을 자동으로 만들어 GitHub Pages에 배포한다.
+#   올라가는 것: app/, shared/, library/ (+ 품종 목록 library/index.json 자동 생성), 첫 화면 index.html
+name: 웹 공개판 배포
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 공개할 파일 모으기
+        run: |
+          mkdir -p _site
+          cp -r app shared library index.html _site/
+          python3 - <<'PY'
+          import json, os
+          d = '_site/library/varieties'
+          ids = sorted(f[:-5] for f in os.listdir(d) if f.endswith('.json'))
+          json.dump({'ids': ids}, open('_site/library/index.json', 'w', encoding='utf-8'), ensure_ascii=False)
+          print(len(ids), 'varieties')
+          PY
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,429 @@
+{
+  "id": "마늘_일반",
+  "status": "draft",
+  "name": "마늘 (일반)",
+  "aliases": [
+    "마늘",
+    "garlic",
+    "Allium sativum"
+  ],
+  "categories": [
+    "인경채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "마늘쪽(인편)을 심어 가을에 뿌리 내리고 월동한 뒤 봄에 구를 키우는 인경채류다. 생육 적온 18~20°C로 25°C 이상이면 생육이 멈추며, 남부의 난지형과 중부의 한지형으로 나뉜다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 25
+  },
+  "germination": {
+    "propagation": "영양번식",
+    "rate": "90% 이상 (일반)",
+    "method": "파종 직전 마늘쪽을 분리·소독해 심고 비닐 멀칭",
+    "media": "노지 밭 (유공비닐 멀칭)",
+    "depth": "50 ~ 70mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "20~30일 (일반)",
+    "moisture": "복토 후 가볍게 다져 수분이 오르내리게 한다. 뿌리는 1°C에서도 자라므로 월동 중에도 토양 수분 관리"
+  },
+  "durations": {
+    "germination": "30일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "180일",
+    "harvest": "50일",
+    "total": "약 260일",
+    "note": "난지형: 9월 하순 파종, 월동 후 4~5월 구 비대, 5월 하순~6월 상순 수확"
+  },
+  "spacing": {
+    "plant": "10~15",
+    "row": "15~20"
+  },
+  "harvestInfo": {
+    "criteria": "잎이 1/2~2/3 정도 누렇게 말랐을 때"
+  },
+  "region": "전남 무안·해남·고흥, 경남 남해·창녕 (난지형)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.5
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        17
+      ],
+      "grow": [
+        18,
+        20
+      ],
+      "harvest": [
+        18,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        13
+      ],
+      "grow": [
+        0,
+        10
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잎마름병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "분생포자 발육 20~25°C, 다습",
+      "symptom": "잎에 타원형 병반, 잎끝부터 마름",
+      "prevention": "건전 종구, 병든 잎 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "무름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "32~35°C 고온, pH 6 이상, 배수 불량",
+      "symptom": "줄기 밑·인편이 물러 악취",
+      "prevention": "배수, 상처 방지",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "잎집썩음병 (춘부병)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "3~4월 10°C 전후 다습",
+      "symptom": "잎집이 물러 썩고 잎이 누렇게 됨",
+      "prevention": "배수, 질소 과다 피하기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흑색썩음균핵병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "15~20°C, 이른 봄~4월 (지온 25°C 이상 휴면)",
+      "symptom": "뿌리·인편이 썩고 검은 균핵",
+      "prevention": "연작 피하기, 건전 종구",
+      "control": "병든 포기 흙째 제거"
+    },
+    {
+      "type": "병해",
+      "name": "녹병·탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "포자 발아 9~18°C, 봄 다습",
+      "symptom": "잎에 주황색 포자 덩이·병반",
+      "prevention": "균형 시비, 병든 잎 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "오갈병 (바이러스)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "감염 종구, 진딧물·응애 매개",
+      "symptom": "잎이 오그라들고 생육 위축",
+      "prevention": "무병 종구 사용",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "고자리파리·씨고자리파리",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "봄·가을, 미숙 퇴비",
+      "symptom": "구더기가 인편·뿌리를 파먹어 시듦",
+      "prevention": "완숙 퇴비, 종구 소독",
+      "control": "토양 처리 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "뿌리응애",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "발육 20~25°C, 고온다습 (35°C 이상 사멸)",
+      "symptom": "뿌리·인편 갈변, 2차 부패",
+      "prevention": "종구 소독, 연작 피하기",
+      "control": "관주 처리 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "파밤나방·담배거세미나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "봄~초여름",
+      "symptom": "잎을 갉아먹음",
+      "prevention": "예찰",
+      "control": "어린 애벌레 때 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "벌마늘 (2차 생장)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "질소 과다, 기온 1°C 상승마다 증가, 단일",
+      "symptom": "잎 사이에 새 잎·꽃줄기가 나와 쪽이 갈라짐",
+      "prevention": "질소 웃거름 적정, 적기 파종",
+      "control": "발생 많은 종구 쓰지 않기"
+    },
+    {
+      "type": "생리장해",
+      "name": "잎끝마름·스펀지 마늘",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온·염류 집적, 남부 지역",
+      "symptom": "잎끝이 마르고 인편이 스펀지처럼 됨",
+      "prevention": "토양 검정 시비, 염류 관리",
+      "control": "관수로 염류 낮추기"
+    },
+    {
+      "type": "생리장해",
+      "name": "열구·저장 중 갈변",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "고온, 저장 온습도 불량",
+      "symptom": "구가 벌어짐, 인편 갈변·녹변",
+      "prevention": "적기 수확, 35~38°C 건조, -2°C 저장",
+      "control": "선별"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이117 마늘 p.30 - 지역별 출하 (전남 무안·해남·고흥, 경남 창녕 등)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이117 마늘 p.46~50 - 생육 적온 18~20°C, 25°C 이상 생육 정지, 쪽 분화 5~10°C·비대 20°C, 온난장일",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이117 마늘 p.49 <표 2-2> - 싹트기 개시 평균기온 15~17°C·지온 13°C",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이117 마늘 p.50·75 - 토양 pH 5.5~6.5 (6.5 이상 권장)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이117 마늘 p.53 - 퇴비 1,500~2,500kg/10a",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이117 마늘 p.62·80~82 - 작형 (난지형 9월 하순 파종·5월 하순~6월 상순 수확), 줄 15~20·포기 10~15cm, 심는 깊이 5~7cm",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이117 마늘 p.91 <표 4-11> - 표준시비량 (질소 9.0+16.0, 인산 7.7, 칼리 4.5+8.3, 석회 200kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이117 마늘 p.122 - 수확 시기 (잎 1/2~2/3 마를 때)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이117 마늘 p.135~172 - 병해충·생리장해 (잎마름병·무름병·춘부병·흑색썩음균핵병·고자리파리·뿌리응애·벌마늘)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전남 무안군 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "난지형 노지재배 (9월 하순 파종·월동·5월 하순~6월 상순 수확)",
+    "startDate": "2027-09-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·뿌리내림·출현 (30일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "월동 (120일)",
+        "startMonth": 11,
+        "durationMonths": 4,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "생육 재생·쪽 분화 (60일)",
+        "startMonth": 3,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "구 비대·수확 (50일)",
+        "startMonth": 5,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 9.0,
+        "P": 7.7,
+        "K": 4.5
+      },
+      "top": {
+        "N": 16.0,
+        "P": 0,
+        "K": 8.3
+      },
+      "compost": 1500,
+      "note": "웃거름 2월 상순(생육 재생기)·3월 중순 2회. 석회 200kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

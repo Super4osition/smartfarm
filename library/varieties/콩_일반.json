@@ -1,0 +1,431 @@
+{
+  "id": "콩_일반",
+  "status": "draft",
+  "name": "콩 (일반)",
+  "aliases": [
+    "콩",
+    "대두",
+    "메주콩",
+    "soybean",
+    "Glycine max"
+  ],
+  "categories": [
+    "두류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "장류·두부·나물에 쓰는 콩과 한해살이 두류로 뿌리혹박테리아가 질소를 고정해 비료가 적게 든다. 생육 적온 25~30°C, 짧은 낮에 꽃이 피며 6월에 뿌려 10월에 거둔다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "단일성 (짧은 낮에 개화)"
+  },
+  "tempLimit": {
+    "min": 10,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "70×15cm, 한 구멍에 2알 점뿌림 직파 (19,047본/10a)",
+    "media": "노지 밭 토양 (직파)",
+    "depth": "30 ~ 50mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "5~9일 (평균기온 16~20°C)",
+    "moisture": "토양 온도 15°C 이상, 늦서리 걱정이 없을 때 뿌린다. 2cm 이내로 얕으면 수분 부족으로 발아 불량"
+  },
+  "durations": {
+    "germination": "7일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "100일",
+    "harvest": "18일",
+    "total": "약 125일",
+    "note": "6월 상중순 직파, 7월 하순~8월 개화, 10월 상중순 성숙 후 7~14일에 수확"
+  },
+  "spacing": {
+    "plant": "15",
+    "row": "70"
+  },
+  "harvestInfo": {
+    "criteria": "잎이 지고 꼬투리 80~90%가 고유 색으로 변한 성숙기 뒤 7~14일, 수분 18~20%"
+  },
+  "region": "경북·전남·충북·제주 순 (2016년 재배면적)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.5,
+        7.0
+      ],
+      "grow": [
+        6.5,
+        7.0
+      ],
+      "harvest": [
+        6.5,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        30
+      ],
+      "grow": [
+        25,
+        30
+      ],
+      "harvest": [
+        19,
+        23
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        20,
+        25
+      ],
+      "harvest": [
+        13,
+        18
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        40000,
+        80000
+      ],
+      "harvest": [
+        40000,
+        80000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "바이러스병 (SMV·SYMMV 등)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "종자·진딧물 전염",
+      "symptom": "모자이크·잎 오그라듦, 종자 얼룩",
+      "prevention": "건전 종자, 진딧물 방제",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "불마름병·들불병 (세균)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "비바람으로 전염, 다습",
+      "symptom": "잎에 작은 갈색 반점이 커져 너덜너덜",
+      "prevention": "건전 종자, 잔재물 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "갈색무늬병·점무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습, 이어짓기",
+      "symptom": "잎에 적갈색 작은 반점, 조기 낙엽",
+      "prevention": "돌려짓기, 잔재물 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은뿌리썩음병·역병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "20~25°C 저온다습, 7~8월 비, 배수 불량·침수",
+      "symptom": "아래쪽 줄기·뿌리가 썩고 포기가 시듦",
+      "prevention": "높은 두둑, 배수로",
+      "control": "병든 포기 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병·자주무늬병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "개화 후 꼬투리, 수확기 비",
+      "symptom": "꼬투리 흑갈색 병반, 종자 자주색 얼룩",
+      "prevention": "건전 종자, 적기 수확",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "톱다리개미허리노린재 등 노린재류",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "연 3회, 성충 5·8·10월 중하순",
+      "symptom": "꼬투리 흡즙으로 빈 꼬투리·기형 종자",
+      "prevention": "집합페로몬 트랩 예찰·대량 포획",
+      "control": "꼬투리 신장기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "담배거세미나방·파밤나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "7월 중하순~8월 중순 고온 건조",
+      "symptom": "유충이 잎을 갉아먹어 잎맥만 남음",
+      "prevention": "예찰, 어린 유충기 방제",
+      "control": "계통 다른 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "콩잎말이명나방·콩줄기명나방·콩나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "연 3회, 7~8월 부화 최성기",
+      "symptom": "잎을 말거나 잎자루 침입, 종실 가해",
+      "prevention": "예찰 (주광성)",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "콩씨스트선충",
+      "stages": [
+        "grow"
+      ],
+      "condition": "이어짓기 밭",
+      "symptom": "생육 위축, 씨알 비대 불량",
+      "prevention": "돌려짓기 (논밭돌려짓기)",
+      "control": "경종적 방제"
+    },
+    {
+      "type": "생리장해",
+      "name": "냉해 (개화기 저온)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "꼬투리 맺을 때 15°C 이하, 개화기 평균 17~18°C 미만",
+      "symptom": "꼬투리가 잘 생기지 않고 낟알이 가벼움",
+      "prevention": "지역 적기 파종, 알맞은 품종",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "가뭄 피해",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "꽃필 때·꼬투리 비대기·종실 발육기 건조",
+      "symptom": "꽃·꼬투리 떨어짐, 감수 14~26%",
+      "prevention": "개화기 이후 관수",
+      "control": "고랑 관수"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해·쓰러짐",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "논재배 배수 불량 / 이른 파종·웃자람·태풍",
+      "symptom": "발아 불량·뿌리 썩음 / 포기가 쓰러짐",
+      "prevention": "높은 두둑·배수로, 적기 파종, 북주기",
+      "control": "배수, 순지르기"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이116 콩 p.31 - 지역별 재배면적 (2016년 경북>전남>충북>제주)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이116 콩 p.70~72 - 발아·출현 (토양 15°C 이하 지연, 10°C 이하 불량), 35°C 이상 발아 장해, 개화 17~18°C 필요, <표 3-2> 생육단계별 최적온도",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이116 콩 p.79 - 질소 고정 (토양 25~30°C, pH 6.5~7.0)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이116 콩 p.91~92 - 적정 온도 25~30°C, 결실기 밤 20~25°C, 고온건조 낙화",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이116 콩 p.131~133 - 파종 시기 (토양 15°C 이상, <표 4-9> 출아일수, <표 4-10> 단작 6월 상중순 파종·10월 상중순 수확)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이116 콩 p.138~139 - 재식거리 70×15cm 1주 2본, 파종량 5~6kg/10a, 깊이 3~5cm",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이116 콩 p.139 <표 4-14> - 적정 비료 성분량 (기경지 질소 3.0·인산 3.0·칼리 3.4·퇴구비 1,200·석회 200kg/10a, 전량 밑거름)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이116 콩 p.146~161 - 병해충 (바이러스·불마름병·갈색무늬병·검은뿌리썩음병·역병·탄저병·노린재류·나방류)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이116 콩 p.167~169 - 기상재해 (냉해·가뭄·태풍 쓰러짐)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이116 콩 p.179·185 - 수확 적기 (꼬투리 80~90% 변색 후 7~14일, 수분 18~20%)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경북 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "콩 홑짓기 (6월 상중순 직파·10월 상중순 수확)",
+    "startDate": "2027-06-10",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·파종·출아 (10일)",
+        "startMonth": 6,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "영양 생장·중경배토 (45일)",
+        "startMonth": 6,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "개화·꼬투리 신장·비대 (60일)",
+        "startMonth": 8,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "성숙·수확·건조 (20일)",
+        "startMonth": 10,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 3.0,
+        "P": 3.0,
+        "K": 3.4
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1200,
+      "note": "전량 밑거름 (기경지 기준), 석회 200kg. 다수확 시 꽃필 때 질소 4~6kg 웃거름 가능"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

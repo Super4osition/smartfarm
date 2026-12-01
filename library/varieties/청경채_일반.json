@@ -1,0 +1,425 @@
+{
+  "id": "청경채_일반",
+  "status": "draft",
+  "name": "청경채 (일반)",
+  "aliases": [
+    "청경채",
+    "Pak Choi",
+    "Bok Choy",
+    "팍초이"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "배추과 호냉성 엽채류. 특별한 맛과 향이 없어 여러 요리에 쓰기 좋고 고기와 잘 어울린다. 12~13°C 이하 저온을 겪은 뒤 기온이 오르면 꽃대가 올라오므로(추대) 봄 재배 때 온도 관리가 중요하며, 밑동을 잘라 포기째 수확한다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "162·200공 플러그 트레이 점파 (노지는 줄파·직파)",
+    "media": "원예용 상토 (수경은 암면 큐브·우레탄 스펀지)",
+    "depth": "5 ~ 10mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3~4일",
+    "moisture": "파종 후 발아까지 3~4일간 상토가 마르지 않게 관수한다. 발아에는 배양액이 필요 없다"
+  },
+  "durations": {
+    "germination": "4일",
+    "seedling": "20일",
+    "transplant": "5일",
+    "growth": "20일",
+    "harvest": "7일",
+    "total": "약 56일",
+    "note": "본잎 3매에 정식. 파종~수확 봄·가을 약 60일, 여름 40~45일, 겨울 90~120일"
+  },
+  "spacing": {
+    "plant": "15",
+    "row": "15"
+  },
+  "harvestInfo": {
+    "criteria": "밑동을 잘라 포기째 수확 (파종 후 봄·가을 약 60일, 여름 40~45일, 겨울 90~120일)"
+  },
+  "region": "전국 시설재배·식물공장 (일반)",
+  "writtenDate": "2026-11-28",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.8,
+        6.2
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": {
+      "germ": [
+        0.5,
+        1
+      ],
+      "grow": [
+        2,
+        2.5
+      ],
+      "harvest": [
+        2,
+        2.5
+      ]
+    },
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        800,
+        1000
+      ],
+      "harvest": [
+        800,
+        1000
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.5,
+        1.8
+      ],
+      "grow": [
+        1.8,
+        2.1
+      ],
+      "harvest": [
+        1.8,
+        2.1
+      ]
+    },
+    "humidity": {
+      "germ": [
+        80,
+        95
+      ],
+      "grow": [
+        60,
+        75
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        18,
+        22
+      ],
+      "harvest": [
+        18,
+        22
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        13,
+        15
+      ],
+      "harvest": [
+        13,
+        15
+      ]
+    },
+    "waterTemp": {
+      "germ": [
+        18,
+        22
+      ],
+      "grow": [
+        18,
+        22
+      ],
+      "harvest": [
+        18,
+        22
+      ]
+    },
+    "lux": {
+      "germ": [
+        7000,
+        11000
+      ],
+      "grow": [
+        14800,
+        18500
+      ],
+      "harvest": [
+        14800,
+        18500
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "waterTemp",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "기온이 낮고 습도가 높을 때 (봄·가을)",
+      "symptom": "잎 앞면에 노란 각진 반점, 뒷면에 흰 곰팡이",
+      "prevention": "통풍·환기, 밀식 피하기",
+      "control": "발생 초기 등록 약제를 잎 앞뒷면에 골고루"
+    },
+    {
+      "type": "병해",
+      "name": "무름병 (세균성 썩음병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온기, 배수 불량, 질소 비료 과다",
+      "symptom": "밑동·잎자루가 물러지며 악취가 나고 썩음",
+      "prevention": "배수 관리, 질소 과다 피하기, 저항성 품종 선택, 작업 상처 줄이기",
+      "control": "병든 포기 즉시 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "뿌리혹병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "산성 토양, 배추과 연작지 (토양 재배)",
+      "symptom": "뿌리에 혹이 생기고 낮에 잎이 시듦",
+      "prevention": "석회로 산도 교정(pH 6.5 이상), 배추과 연작 피하기, 수경 재배 활용",
+      "control": "병든 포기와 뿌리 제거, 등록 약제 토양 처리"
+    },
+    {
+      "type": "해충",
+      "name": "배추좀나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "배추과 채소에 많이 발생, 밀도가 높으면 피해 급증",
+      "symptom": "유충이 잎 뒷면을 갉아 먹어 창문처럼 얇은 막과 구멍이 남음",
+      "prevention": "방충망, 주변 배추과 잔재물 제거",
+      "control": "발생 초기 등록 약제 (계통을 바꿔 가며)"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "21~26°C, 습도 60~80% (일반)",
+      "symptom": "새잎에 모여 즙을 빨아 잎이 오그라들고 바이러스를 옮김",
+      "prevention": "방충망, 황색 끈끈이 트랩 예찰",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대 (꽃대 올라옴)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "12~13°C 이하 저온을 겪어 꽃눈이 생긴 뒤 고온·긴 낮이 될 때",
+      "symptom": "꽃대가 올라와 잎이 질겨지고 상품성이 떨어짐",
+      "prevention": "봄 재배는 야간 13°C 이상 유지, 계절에 맞는 품종 선택",
+      "control": "추대 전 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "팁번 (잎끝마름, 칼슘 결핍)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온, 배양액 농도가 높을 때, 공기 정체 (일반)",
+      "symptom": "안쪽 어린잎 끝이 갈색으로 타들어 감",
+      "prevention": "공기 순환 팬, EC를 너무 높이지 않기, 칼슘 공급",
+      "control": "칼슘제 엽면 살포"
+    }
+  ],
+  "references": [
+    {
+      "title": "원예학 교재 p.116 - 청경채 (Pak Choi) 품종 설명",
+      "url": null
+    },
+    {
+      "title": "원예학 교재 p.100·103 - 생육 환경 기준표, 배양액 조건·수경 재배 절차",
+      "url": null
+    },
+    {
+      "title": "농촌진흥청 웹진 - 텃밭에서 청경채 키우기 (호냉성, 저온 추대, 발아 3~4일, 본잎 3매 정식)",
+      "url": "https://rda.go.kr/webzine/2021/12/sub4-2.html"
+    },
+    {
+      "title": "식물공장내 양액의 EC가 적겨자와 청경채의 생육 및 품질에 미치는 영향 (EC 2.0~2.5 최적, 광도 200 µmol·12시간)",
+      "url": "https://koreascience.or.kr/article/JAKO201213459004389.page"
+    },
+    {
+      "title": "청경채 육묘 양액 EC 연구 (EC 1.0에서 생체중 최대)",
+      "url": "https://koreascience.kr/article/JAKO201113036232384.pdf"
+    },
+    {
+      "title": "채소 작목별 발아 소요기간 비교 연구",
+      "url": "https://koreascience.kr/article/CFKO200720549301703.pdf"
+    },
+    {
+      "title": "제주농업기술원 - 엽채류 핵심재배기술",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%97%BD%EC%B1%84%EB%A5%9801.pdf"
+    },
+    {
+      "title": "원예학 교재 p.116 - 청경채 (맛·향이 강하지 않아 여러 요리에 어울림)",
+      "url": null
+    },
+    {
+      "title": "농사로 영상 - 배추 병해충 방제 (무름병·노균병)",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=184"
+    },
+    {
+      "title": "농촌진흥청 농사로 DB - 배추 병해충 (배추좀나방·뿌리혹병)",
+      "url": "https://rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1990"
+    },
+    {
+      "title": "농사로 - 해충 자료 (진딧물 21~26°C·습도 60~80%)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/136/88822_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.130·132 - 청경채 특성·비료주기 (N 12~15, P 10~12, K 10~12 전량 밑거름)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경기도 시설재배 단지",
+    "facility": "스마트 연동형 온실 (유리/비닐)",
+    "croppingType": "봄 시설재배 (연중 가능, 겨울 저온·여름 고온 추대 주의)",
+    "startDate": "2027-03-03",
+    "targetYield": "",
+    "systems": [
+      "토양 재배",
+      "수경 재배"
+    ],
+    "hydroSubtypes": [
+      "박막수경(NFT)",
+      "담액식(DWC)"
+    ],
+    "media": [
+      "원예용 상토",
+      "암면(락울)"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광 (보광 시 200 µmol/m²/s 이상)",
+      "photoperiod": "12시간 명기 / 12시간 암기",
+      "spectrum": "R:B = 7:3 (일반)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·발아 및 육묘 (24일)",
+        "startMonth": 3,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 및 생육 (25일)",
+        "startMonth": 4,
+        "durationMonths": 0.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "포기째 수확 (7일)",
+        "startMonth": 4,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 13.5,
+        "P": 11.0,
+        "K": 11.0
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1500,
+      "note": "교본 범위(N12~15·P10~12·K10~12) 가운데값, 전량 밑거름. 생육 보며 액비. 퇴비 일반값"
+    },
+    "nutrient": {
+      "source": "야마자키 배양액 · 상추 (엽채류 대표 처방) (일반)",
+      "ec": 0.85,
+      "targets": {
+        "NO3": 6,
+        "NH4": 0.5,
+        "P": 0.5,
+        "K": 4,
+        "Ca": 1,
+        "Mg": 0.5,
+        "S": 0.5,
+        "Fe": 53.7,
+        "Cu": 0.3,
+        "B": 46.3,
+        "Mn": 9.1,
+        "Zn": 0.8,
+        "Mo": 0.1
+      }
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

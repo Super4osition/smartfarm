@@ -1,0 +1,331 @@
+{
+  "id": "갓_일반",
+  "status": "draft",
+  "name": "갓 (일반)",
+  "aliases": [
+    "갓",
+    "돌산갓",
+    "잎갓",
+    "leaf mustard",
+    "Brassica juncea"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "김치·김칫소용 배추과 엽채류로 톡 쏘는 매운맛과 독특한 향이 있다. 돌산갓은 연녹색으로 잎이 넓고 부드럽다. 저온보다 긴 낮(장일)에서 꽃대가 올라오며, 파종 후 40~60일에 수확한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "120cm 두둑에 30cm 간격 4줄 줄뿌림, 10a당 5~6dL",
+    "media": "노지·논 후작 토양 (직파)",
+    "depth": "5 ~ 10mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3~5일 (일반)",
+    "moisture": "얕게 복토하고 충분히 관수. 물 요구가 많아 웃거름 뒤엔 꼭 관수하고, 봄 가뭄 시 품질이 떨어진다"
+  },
+  "durations": {
+    "germination": "4일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "36일",
+    "harvest": "10일",
+    "total": "약 50일",
+    "note": "가을: 8월 하순~9월 상순 직파, 10월 중순~김장철 수확 (생육 40~60일)"
+  },
+  "spacing": {
+    "plant": "9~12",
+    "row": "30"
+  },
+  "harvestInfo": {
+    "criteria": "파종 후 40~60일, 키 50cm 내외 (수확 10일 전 망사 벗겨 굳히기)"
+  },
+  "region": "전남 여수 돌산 (돌산갓)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.8
+      ],
+      "grow": [
+        5.5,
+        6.8
+      ],
+      "harvest": [
+        5.5,
+        6.8
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        25
+      ],
+      "grow": [
+        18,
+        25
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        5,
+        12
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        50000
+      ],
+      "harvest": [
+        30000,
+        50000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "노균병·흰녹가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "서늘하고 다습 (일반)",
+      "symptom": "잎에 황색 병반·흰 가루 덩이",
+      "prevention": "통풍, 균형 시비",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "무름병·뿌리혹병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습 / 산성 토양 (일반)",
+      "symptom": "포기 밑 물러 썩음 / 뿌리 혹",
+      "prevention": "배수, 고토석회로 pH 교정",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "배추좀나방",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "파종 직후~생육기",
+      "symptom": "애벌레가 잎을 갉아 구멍",
+      "prevention": "파종 후 망사 피복",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물·벼룩잎벌레",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "봄·가을 (일반)",
+      "symptom": "흡즙·작은 구멍",
+      "prevention": "망사 피복",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대 (장다리)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온 없이도 장일에서 꽃대 발생, 봄 파종",
+      "symptom": "꽃대가 올라와 품질 저하",
+      "prevention": "가을 파종 위주, 적기 수확",
+      "control": "적기 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "가뭄 장해·동해",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄 가뭄 / 겨울 건조 시 저온",
+      "symptom": "잎이 자색·거칠고 매움 / 언 피해",
+      "prevention": "물주기 시설, 남부 외 월동 피하기",
+      "control": "관수"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이140 엽채류 p.124~126 - 갓 품종(돌산갓 등)·형태, 발아 최저 6·최적 25·최고 35°C, 장일 추대, pH 5.5~6.8",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.127 - 작형 (생육 40~60일, 가을 8월 하순~9월 상순 파종), 파종 (120cm 두둑 4줄)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.128 - 거름주기 (퇴비 2,000kg, 요소 38·용과린 40·염화가리 20kg), 물관리, 수확 (키 50cm)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전남 여수시 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "가을 직파 노지재배 (8월 하순 파종·10월 중순~김장철 수확)",
+    "startDate": "2027-08-28",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·파종·망사 피복 (10일)",
+        "startMonth": 8,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "생육·솎음 (40일)",
+        "startMonth": 9,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "굳히기·수확 (15일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 17.5,
+        "P": 6.8,
+        "K": 12.0
+      },
+      "top": {
+        "N": 5.8,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 2000,
+      "note": "웃거름 파종 후 20일 1회(질소 전량의 약 25%로 계산). 비료 무게→성분량 환산. 석회 150·붕사 1kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

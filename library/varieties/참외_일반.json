@@ -1,0 +1,372 @@
+{
+  "id": "참외_일반",
+  "status": "draft",
+  "name": "참외 (일반)",
+  "aliases": [
+    "참외",
+    "oriental melon",
+    "Cucumis melo var. makuwa"
+  ],
+  "categories": [
+    "과채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "우리나라 고유의 박과 과채류로 경북 성주 등 남부 시설재배가 중심이며, 호박 대목 접목묘를 촉성·반촉성으로 재배한다. 낮 30°C 전후에서 잘 자라고, 비대기 기상이 나쁘면 발효과가 생기기 쉽다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 8,
+    "max": 40
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "파종 후 호박 대목에 접목해 육묘",
+    "media": "원예용 상토",
+    "depth": "10 ~ 15mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3~5일 (일반)",
+    "moisture": "관수는 20°C 정도의 미지근한 물로 하고, 접목 후 활착까지 습도를 높게 유지한다"
+  },
+  "durations": {
+    "germination": "5일",
+    "seedling": "35일",
+    "transplant": "10일",
+    "growth": "80일",
+    "harvest": "120일",
+    "total": "약 250일",
+    "note": "촉성: 11월 중~12월 중 파종(육묘 40일), 12월 하~1월 하 정식, 정식 후 약 90일에 첫 수확"
+  },
+  "spacing": {
+    "plant": "40~50",
+    "row": "150 (두둑 폭)"
+  },
+  "harvestInfo": {
+    "criteria": "교배 후 저온기 37~40일, 고온기 27~30일에 완숙 과실 수확"
+  },
+  "region": "경북 성주·칠곡 등 남부 시설재배",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        600,
+        1000
+      ],
+      "harvest": [
+        600,
+        1000
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.0
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        25,
+        30
+      ],
+      "grow": [
+        28,
+        32
+      ],
+      "harvest": [
+        28,
+        32
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        16,
+        20
+      ],
+      "grow": [
+        12,
+        16
+      ],
+      "harvest": [
+        16,
+        18
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "10~30°C(적온 25°C), 건조한 시설에서도 발생",
+      "symptom": "잎에 흰 가루 모양 곰팡이",
+      "prevention": "통풍, 질소 과다 피하기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "3~7월(5월 최성기), 15~28°C·습도 95% 이상",
+      "symptom": "잎에 노란 각진 반점, 뒷면 곰팡이",
+      "prevention": "환기로 습도 낮추기",
+      "control": "초기부터 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "덩굴마름병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "다습한 시설, 상처 부위로 감염 (일반)",
+      "symptom": "줄기 땅가 부위가 갈색으로 썩고 진물",
+      "prevention": "배수·환기, 줄기 밑동 건조 유지",
+      "control": "병든 부위 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "덩굴쪼김병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "토양 전염, 연작지",
+      "symptom": "덩굴이 시들고 줄기가 쪼개짐",
+      "prevention": "호박 대목 접목, 토양 소독",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "목화진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄 시설 안 (일반)",
+      "symptom": "새잎 오그라듦, 바이러스 전염",
+      "prevention": "황색 끈끈이 트랩, 천적",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온 건조 (일반)",
+      "symptom": "잎에 흰 반점, 잎이 누렇게 마름",
+      "prevention": "예찰, 천적",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "꽃노랑총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄~여름 꽃 속 (일반)",
+      "symptom": "과실·잎 흠집",
+      "prevention": "청색 끈끈이 트랩",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "발효과 (과육 이상과)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "과실 비대기 저온·일조 부족, 사질 토양·초세 과다",
+      "symptom": "과육이 물러지고 물이 차며 이상 발효",
+      "prevention": "적정 초세·지온 15°C 이상 유지, 과다 시비 피하기",
+      "control": "발효과는 선별 제거"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이105 참외 p.27~28 - 온도 (낮 30°C 전후, 밤 18~20°C 적온·경제적 12~16°C, 교배기 16°C 이상, 지온 15°C 이상)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이105 참외 p.32 - 작형별 파종·정식·성숙일수 표 (촉성 성숙 90일)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이105 참외 p.84~85 - 시비 기준량 (N 25.0·P 7.7·K 16.0, 퇴비 3~5톤, 질소·칼리 1/2~2/3 밑거름)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이105 참외 p.88 - 재식거리 (포기 사이 40~50cm, 두둑 150cm)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이105 참외 p.123 - 수확 적기 (교배 후 저온기 37~40일, 고온기 27~30일)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이105 참외 p.125~126 - 발효과 원인과 대책",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이105 참외 p.152~166 - 참외 병해충 (흰가루병·노균병·덩굴마름병·덩굴쪼김병·응애·총채벌레)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.121~125 - 박과 노균병·흰가루병 발생 조건",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경북 성주군 참외 하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "촉성재배 (12월 파종·1월 정식·3월 하순~7월 수확)",
+    "startDate": "2026-12-01",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·접목 육묘 (40일)",
+        "startMonth": 12,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 및 덩굴 생육 (90일)",
+        "startMonth": 1,
+        "durationMonths": 3,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "연속 수확 (120일)",
+        "startMonth": 4,
+        "durationMonths": 4,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 15.0,
+        "P": 7.7,
+        "K": 9.6
+      },
+      "top": {
+        "N": 10.0,
+        "P": 0,
+        "K": 6.4
+      },
+      "compost": 4000,
+      "note": "인산·칼슘·마그네슘 전량, 질소·칼리 1/2~2/3 밑거름(여기선 60%). 퇴비 3~5톤, 강세 대목은 밑거름 반량 이하"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

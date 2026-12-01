@@ -1,0 +1,334 @@
+{
+  "id": "열무_일반",
+  "status": "draft",
+  "name": "열무 (일반)",
+  "aliases": [
+    "열무",
+    "어린무",
+    "young radish"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "어린 무를 잎째 수확해 김치·나물로 쓰는 엽채류로 비타민 A·C와 무기질이 많다. 재배 기간이 여름 약 25일, 봄 약 40일, 겨울 약 70일로 짧아 도시 근교 시설에서 연중 여러 번 재배한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "흩어뿌림 또는 줄뿌림, 소량 파종 후 간단히 솎음",
+    "media": "시설 토양 (직파)",
+    "depth": "5 ~ 15mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3~5일 (일반)",
+    "moisture": "파종 때 고랑이 젖도록 충분히 관수하면 1~2주는 추가 관수 불필요. 이후 30~50kPa에서 관수 시작"
+  },
+  "durations": {
+    "germination": "3일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "30일",
+    "harvest": "7일",
+    "total": "약 40일",
+    "note": "봄 시설: 4월 파종 후 약 40일 수확 (여름 25일·겨울 70일)"
+  },
+  "spacing": {
+    "plant": "20 (일반)",
+    "row": "20 (일반)"
+  },
+  "harvestInfo": {
+    "criteria": "잎이 충분히 자라 추대 전, 봄작기 파종 후 약 40일에 적기 수확"
+  },
+  "region": "도시 근교 시설 (전국)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.8
+      ],
+      "grow": [
+        5.5,
+        6.8
+      ],
+      "harvest": [
+        5.5,
+        6.8
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        400,
+        600
+      ],
+      "harvest": [
+        400,
+        600
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        1.8,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        25
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        13,
+        18
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "무름병 (연부병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "여름철 고온다습",
+      "symptom": "잎자루·뿌리가 물러 썩음",
+      "prevention": "비가림 재배, 적기 수확",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "바이러스병·노균병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "진딧물 매개 / 서늘하고 비 잦을 때",
+      "symptom": "모자이크 / 잎에 황색 병반",
+      "prevention": "망사 피복, 통풍",
+      "control": "병든 포기 제거, 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "배추좀나방",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "늦봄~가을",
+      "symptom": "애벌레가 잎을 갉아 구멍",
+      "prevention": "망사·한랭사로 하우스 전면 피복",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "벼룩잎벌레·진딧물",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "파종 직후~생육 초기",
+      "symptom": "떡잎에 작은 구멍 / 흡즙",
+      "prevention": "망사 피복",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "겨울 하우스·봄 파종, 12~13°C 이하 저온 후 장일",
+      "symptom": "꽃대가 올라와 상품성 상실",
+      "prevention": "만추대 품종, 적기 수확",
+      "control": "적기 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "웃자람·저온장해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "밀식 / 겨울 하우스 저온",
+      "symptom": "도장해 상품성 저하 / 잎 피해",
+      "prevention": "초기 솎음, 보온 철저",
+      "control": "질소 엽면시비"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이 무 p.77 - 열무 경영 특성 (재배 기간 겨울 60·봄 40·여름 25일)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 무 p.78 <표 14> - 시설재배 열무 표준 시비량 (질소 2.6+4.9, 인산 3.0, 칼리 1.5+1.5, 퇴구비 1,500kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 무 p.79~80 - 관비 질소 공급량, 관수량 (관수 개시 30~50kPa, 25,000주/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 무 p.27·29 - 무 생육·발아 온도, 꽃눈 분화 12~13°C 이하, pH 5.5~6.8",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.118~120 - 열무 (품종 선택, 전량 기비, 비가림 재배, 만추대 품종)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경기도 비가림 하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "봄 시설재배 (4월 파종·5월 중순 수확, 연중 다기작)",
+    "startDate": "2027-04-01",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·파종 (7일)",
+        "startMonth": 4,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "생육·솎음 (30일)",
+        "startMonth": 4,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "수확 (7일)",
+        "startMonth": 5,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 2.6,
+        "P": 3.0,
+        "K": 1.5
+      },
+      "top": {
+        "N": 4.9,
+        "P": 0,
+        "K": 1.5
+      },
+      "compost": 1500,
+      "note": "질소 밑:웃 35:65, 파종 2주 후부터 관비 공급. 석회 200kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

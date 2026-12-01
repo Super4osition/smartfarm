@@ -1,0 +1,412 @@
+{
+  "id": "부추_일반",
+  "status": "draft",
+  "name": "부추 (일반)",
+  "aliases": [
+    "부추",
+    "정구지",
+    "Chinese chive",
+    "Allium tuberosum"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "한 번 심으면 여러 해 베어 수확하는 다년생 채소로, 뿌리줄기는 영하 40°C에도 견딘다. 생육 적온 18~20°C의 서늘한 기후를 좋아하고 가을 단일에서 휴면한다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "70% 이상 (일반)",
+    "method": "터널 묘상에 줄뿌림, 약 90일 육묘 후 이식",
+    "media": "묘상 토양 (pH 6.0~7.0)",
+    "depth": "5 ~ 10mm (일반)",
+    "lightCondition": "암발아 (충분한 복토/차광)",
+    "days": "10~15일",
+    "moisture": "발아가 오래 걸리고 건조하면 더 늦어지므로 짚을 덮어 촉촉하게 유지. 습해에 약해 배수 철저"
+  },
+  "durations": {
+    "germination": "12일",
+    "seedling": "78일",
+    "transplant": "14일",
+    "growth": "80일",
+    "harvest": "30일",
+    "total": "약 214일",
+    "note": "다년생: 1년차 근주 양성(10월 1~2회 수확), 2년차부터 4~10월 4~5회 베기"
+  },
+  "spacing": {
+    "plant": "15~20",
+    "row": "20~30"
+  },
+  "harvestInfo": {
+    "criteria": "잎이 15~25cm 이상 자라면 베어 수확, 봄·가을베기 품질 우수 (여름은 저하)"
+  },
+  "region": "경북 포항 등 노지 (봄 파종 3월 중순)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        7.0
+      ],
+      "grow": [
+        6.3,
+        6.5
+      ],
+      "harvest": [
+        6.3,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.0
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        18,
+        20
+      ],
+      "harvest": [
+        16,
+        23
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        15
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        20000,
+        40000
+      ],
+      "harvest": [
+        20000,
+        40000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "3~10월, 균 적온 20°C, 다습",
+      "symptom": "잎에 흰 반점, 잎끝부터 말라 썩음",
+      "prevention": "환기로 습도 낮추기, 밀식 피하기",
+      "control": "병든 잎 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "엽부병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "7~9월 고온다습, 균 적온 27~30°C",
+      "symptom": "잎집 부위가 물러 썩고 잎이 쓰러짐",
+      "prevention": "배수·통풍, 과번무 방지",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "녹병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "4~6월·가을, 9~18°C",
+      "symptom": "잎에 주황색 가루 덩이(여름포자)",
+      "prevention": "질소 과다 피하기, 병든 잎 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "엽고병·흰잎마름병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "4~9월 다습",
+      "symptom": "잎에 병반, 잎끝부터 말라 죽음",
+      "prevention": "포기 번무 시 정기 방제",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "시듦병·잘록병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "지온 25~28°C, 연작 (15°C 이하 미발생)",
+      "symptom": "뿌리·잎집 썩음, 포기 시듦, 묘 쓰러짐",
+      "prevention": "윤작, 토양 소독",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "위축병 (바이러스)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "4~6월, 파혹진딧물이 매개",
+      "symptom": "잎이 오그라들고 생육 위축",
+      "prevention": "진딧물 방제, 건전 포기로 갱신",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "뿌리응애",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "늦은 봄 정식, 연작지",
+      "symptom": "잎끝이 파마한 듯 오글거림, 뿌리 불량",
+      "prevention": "정식 전 토양 소독, 뿌리 약제 침지",
+      "control": "토양 처리 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "파좀나방·파총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄~가을 고온 건조기",
+      "symptom": "잎을 갉거나 긁어 흰 줄무늬·흠집",
+      "prevention": "예찰, 잡초 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "고자리파리·파굴파리",
+      "stages": [
+        "grow"
+      ],
+      "condition": "봄·가을, 미숙 퇴비 시용지",
+      "symptom": "구더기가 뿌리·잎 속을 파먹음",
+      "prevention": "완숙 퇴비 사용",
+      "control": "토양 처리 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "고온장해·저온장해",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "30°C 이상 건조 / 10°C 이하 지속",
+      "symptom": "잎끝 다갈색으로 마름 / 잎 갈변",
+      "prevention": "환기·관수, 보온 커튼·수막",
+      "control": "엽초부 남겨 베기"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "6월 하순 화아분화, 7~9월 장일",
+      "symptom": "꽃대가 올라와 양분 손실·품질 저하",
+      "prevention": "여름 수확 피하기",
+      "control": "꽃대 수회 제거"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이127 부추 p.31~36 - 휴면(가을 단일), 일장과 추대 (장일성)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이127 부추 p.60~63 - 적정 토양 pH 6.0~6.5, 발아 20°C 전후, 생육 적온 18~20°C, 5°C 이하 정지",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이127 부추 p.66~69 - 재배 작형 (노지 봄·여름·가을베기 4~5회, 시설 11~4월 수확)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이127 부추 p.72~74 - 파종 적기 (봄 3월 중순~4월 하순, 포항), 발아 10~15일",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이127 부추 p.78 <표 4-6> - 표준기비 시비량 (노지: 질소 19.0, 인산 10.7, 칼리 10.4, 퇴구비 1,500kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이127 부추 p.80~82 - 정식(파종 후 90일, 6월 하순~7월 상순), 재식거리 30×20cm",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이127 부추 p.85 - 관수, 웃거름 (질소 19.0·칼리 10.4kg/10a를 2~3회)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이127 부추 p.110~136 - 병해충 (잿빛곰팡이병·엽부병·녹병·뿌리응애·파좀나방 등)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이127 부추 p.141 - 온도장해 (고온 30°C 이상, 저온 10°C 이하)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경북 포항시 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "노지 이식재배 (3월 중순 파종·6월 하순 정식·이듬해 봄부터 베기)",
+    "startDate": "2027-03-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "묘상 파종·육묘 (90일)",
+        "startMonth": 3,
+        "durationMonths": 3,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·근주 양성 (90일)",
+        "startMonth": 7,
+        "durationMonths": 3,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "1년차 가을 수확 (30일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 19.0,
+        "P": 10.7,
+        "K": 10.4
+      },
+      "top": {
+        "N": 19.0,
+        "P": 0,
+        "K": 10.4
+      },
+      "compost": 1500,
+      "note": "웃거름 4월 상순·6월 중순·9월 중순, 2~3회 나눔. 석회 200kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

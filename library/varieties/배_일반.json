@@ -1,0 +1,441 @@
+{
+  "id": "배_일반",
+  "status": "draft",
+  "name": "배 (일반)",
+  "aliases": [
+    "배",
+    "배나무",
+    "신고",
+    "pear",
+    "Pyrus pyrifolia"
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "우리나라 배는 대부분 동양배이며 주력 품종 신고는 9월 하순~10월에 익는 550g 이상의 큰 과실을 맺는다. 꽃가루가 없는 품종이 많아 수분수를 함께 심고, 난지의 비옥한 양토에서 단맛이 높다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -20,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "접목묘",
+    "rate": "접목묘 활착률 90% 이상 (일반)",
+    "method": "실생 대목에 접목한 묘목을 낙엽기에 심기",
+    "media": "토양 (pH 5.5~6.5, 물빠짐 양호)",
+    "depth": "접목부가 땅 위로 드러나게 (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3월 하순~4월 상순 눈 트기 (일반)",
+    "moisture": "심은 뒤 뿌리가 흙에 잘 밀착되게 충분히 관수. 습해에 약하므로 암거배수 등 물빠짐을 확보"
+  },
+  "durations": {
+    "germination": "20일",
+    "seedling": "0일",
+    "transplant": "15일",
+    "growth": "130일",
+    "harvest": "20일",
+    "total": "약 185일",
+    "note": "신고: 4월 중순 만개→적과·비대→만개 후 160일(10월 상중순) 수확. 결실 3~4년(일반)"
+  },
+  "spacing": {
+    "plant": "500~700",
+    "row": "600~800"
+  },
+  "harvestInfo": {
+    "criteria": "신고 장기저장용은 만개 후 160일·적산온도 약 3,480°C, 당도·과피색 확인"
+  },
+  "region": "전남 나주 등 배 주산지 (일반)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.5
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.6
+      ],
+      "grow": [
+        1.8,
+        2.6
+      ],
+      "harvest": [
+        1.8,
+        2.6
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        18,
+        25
+      ],
+      "grow": [
+        20,
+        28
+      ],
+      "harvest": [
+        18,
+        24
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        10
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        10,
+        16
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "검은별무늬병",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "잎 감염 적온 15~20°C, 비·이슬 48시간 내 침입",
+      "symptom": "잎·과실에 검은 그을음 병반",
+      "prevention": "병든 낙엽·가지 제거",
+      "control": "개화 전후 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "붉은별무늬병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "4~5월 비, 겨울포자 발아 13~20°C, 향나무 기주",
+      "symptom": "잎에 주황색 반점, 뒷면 털 모양",
+      "prevention": "주변 향나무 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "25~30°C (28°C 최심), 장마철",
+      "symptom": "잎·과실에 흑색 원형 병반, 낙과",
+      "prevention": "저항성 품종, 봉지 씌우기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "배나무잎검은점병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "주간 23~25°C·야간 17~19°C",
+      "symptom": "잎에 흑갈색 작은 점",
+      "prevention": "수세 관리",
+      "control": "병든 잎 제거"
+    },
+    {
+      "type": "병해",
+      "name": "줄기마름병·흰날개무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "25°C 전후 다습 / 토양 20~25°C",
+      "symptom": "가지 마름 / 뿌리 흰 균사·수세 쇠약",
+      "prevention": "상처 보호, 배수",
+      "control": "병든 부위 제거, 토양 처리"
+    },
+    {
+      "type": "해충",
+      "name": "꼬마배나무이",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "이른 봄 월동 성충 산란",
+      "symptom": "감로로 그을음, 과실 오염",
+      "prevention": "거친 껍질 벗기기",
+      "control": "발아 전 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온 건조기",
+      "symptom": "잎 흰 반점·조기 낙엽",
+      "prevention": "잡초 관리, 천적",
+      "control": "계통 바꿔 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물·가루깍지벌레",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "봄 신초기 / 여름 과실",
+      "symptom": "신초 흡즙, 과실 오염",
+      "prevention": "예찰, 봉지 씌우기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "복숭아순나방·잎말이나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "여름~수확기",
+      "symptom": "과실·신초 속을 파먹음",
+      "prevention": "봉지 씌우기, 성페로몬",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "열과·유부과",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "만개 후 50~80일 토양 수분 급변",
+      "symptom": "과실 갈라짐, 표면 이상",
+      "prevention": "고른 관수, 멀칭",
+      "control": "피해 과실 솎기"
+    },
+    {
+      "type": "생리장해",
+      "name": "과심갈변",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "긴 장마·일조 부족 후 고온",
+      "symptom": "과심부 갈변, 저장성 저하",
+      "prevention": "배수·수세 관리, 적기 수확",
+      "control": "선별"
+    },
+    {
+      "type": "생리장해",
+      "name": "개화기 서리·겨울 언 피해",
+      "stages": [
+        "germ"
+      ],
+      "condition": "개화기 늦서리, 겨울 -20°C 전후",
+      "symptom": "꽃·유과 고사, 꽃눈 고사",
+      "prevention": "냉기 정체 지역 피하기, 방상팬",
+      "control": "인공수분 보완"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이 배 p.23·27~28 - 신고 (재식 비율 최다, 개화 빠름, 꽃가루 없음, 9월 하순~10월 숙기, 550g, 11°Bx)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 배 p.117~118 - 재배 환경 (생육기 평균 18~20°C, 성숙기 16~20°C, 겨울 -20°C 언 피해)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 배 p.122 - 토양 pH 5.5~6.5",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 배 p.133 - 재식 거리 (열 6~8m × 그루 6~7m)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 배 p.139~141 - 화분 발아 18°C 이상, 화분관 신장 20~25°C, 개화기 서리 피해",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 배 p.227 <표 5-42> - 배나무 시비 성분량 (10~14년생: 질소 10~15, 인산 5~8, 칼리 8~12, 퇴비 2,000kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 배 p.229 <표 5-47> - 분시 비율 (질소 70:10:30, 인산 100, 칼리 60:40)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 배 p.239~305 - 생리장해·병해충 (검은별무늬병·붉은별무늬병·검은무늬병·꼬마배나무이·응애·순나방)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 배 p.331 - 수확 적기 (신고 만개 후 160일, 적산온도 3,480°C)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전남 나주시 배 과원",
+    "facility": "노지 재배",
+    "croppingType": "노지 성목 재배 (신고, 4월 중순 만개·10월 상중순 수확)",
+    "startDate": "2027-02-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "휴면기 전정·밑거름 (2월, 30일)",
+        "startMonth": 2,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "눈 트기·개화·수정 (4월, 35일)",
+        "startMonth": 4,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "적과·봉지 씌우기·과실 비대 (5~8월, 120일)",
+        "startMonth": 5,
+        "durationMonths": 4,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "수확 (9월 하순~10월 중순, 30일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확 후 관리·가을거름 (10~11월, 30일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 7.0,
+        "P": 5.0,
+        "K": 4.8
+      },
+      "top": {
+        "N": 4.0,
+        "P": 0,
+        "K": 3.2
+      },
+      "compost": 2000,
+      "note": "10~14년생 비옥지 기준(10-5-8). 질소 밑 70·웃 10·가을 30%, 칼리 60:40"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

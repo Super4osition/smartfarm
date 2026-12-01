@@ -1,0 +1,444 @@
+{
+  "id": "양파_일반",
+  "status": "draft",
+  "name": "양파 (일반)",
+  "aliases": [
+    "양파",
+    "옥파",
+    "onion",
+    "Allium cepa"
+  ],
+  "categories": [
+    "인경채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "백합과 파속의 인경채소로 비늘잎이 비대한 구를 먹는다. 생육 적온 15~25°C로 추위에 강하고 더위에 약하며, 해 길이와 온도에 따라 구가 커진다. 가을에 심어 이듬해 5~6월에 수확한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 25
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "80% 이상 (일반)",
+    "method": "묘상 줄뿌림 또는 플러그 트레이 파종, 45~55일 육묘",
+    "media": "원예용 상토 (플러그) 또는 묘상 흙",
+    "depth": "약 5mm (복토 0.5cm)",
+    "lightCondition": "암발아 (충분한 복토/차광)",
+    "days": "6~10일 (일반)",
+    "moisture": "파종 후 짚·차광망으로 덮어 수분을 지키고, 가을뿌림은 관수로 고온을 낮춘다"
+  },
+  "durations": {
+    "germination": "8일",
+    "seedling": "47일",
+    "transplant": "30일",
+    "growth": "175일",
+    "harvest": "20일",
+    "total": "약 280일",
+    "note": "9월 상순 파종, 10월 하순 정식, 월동 후 4~5월 구 비대, 6월 상순 수확"
+  },
+  "spacing": {
+    "plant": "10~15",
+    "row": "20"
+  },
+  "harvestInfo": {
+    "criteria": "장기저장용은 지상부 50~70% 도복, 바로 출하는 거의 완전 도복 때 맑은 날 수확"
+  },
+  "region": "전남 무안·함평 등 (재배면적 39.4%), 경남 창녕·합천 19.5%",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.3,
+        7.3
+      ],
+      "grow": [
+        6.3,
+        7.3
+      ],
+      "harvest": [
+        6.3,
+        7.3
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        25
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        15,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        0,
+        10
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잘록병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "파종 후 본잎 2매까지, 고온다습",
+      "symptom": "어린 묘 밑동이 잘록하게 썩어 쓰러짐",
+      "prevention": "과습·과건 피하기, 낮에 관수",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "습도 95% 이상·물방울 2시간, 평균 15°C (2~4월)",
+      "symptom": "잎에 흰·회색 곰팡이 얼룩, 잎 마름",
+      "prevention": "묘상부터 방제, 1차 피해주 제거",
+      "control": "3월 분생포자 발생 전 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흑색썩음균핵병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "2~3월 저온기, 균핵 발아 14~18°C, 산성 토양",
+      "symptom": "잎이 누렇게 시들고 구 밑에 검은 균핵",
+      "prevention": "연작 피하기, 석회로 산도 교정",
+      "control": "토양 혼화 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잎마름병·검은무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "4~5월 비가 잦고 다습, 비료 부족",
+      "symptom": "잎에 겹둥근 병반, 잎몸 마름",
+      "prevention": "배수, 종자 소독, 2~3년 돌려짓기",
+      "control": "4월 하순 예방 살포"
+    },
+    {
+      "type": "병해",
+      "name": "무름병·춘부병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습·상처, 해동기 2~4월, 질소 과다",
+      "symptom": "잎 밑동·비늘잎이 물러 썩음",
+      "prevention": "배수, 질소 과다 피하기",
+      "control": "병든 포기 제거, 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "고자리파리",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "3월 하순~4월 성충 출현, 연 2~4회",
+      "symptom": "유충이 땅속 줄기를 먹어 포기가 시듦",
+      "prevention": "완숙 퇴비 사용, 토양 처리",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "파밤나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "4~10월, 9월 최성기, 연 4~5회",
+      "symptom": "어린 유충이 잎 속을 갉아 흰 줄무늬",
+      "prevention": "예찰, 성페로몬",
+      "control": "어린 유충기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "파총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5~6월 다발생, 25°C에서 10일에 1세대",
+      "symptom": "잎에 황백색·은백색 반점, 심하면 황화",
+      "prevention": "끈끈이 트랩 예찰",
+      "control": "계통 다른 등록 약제 교호"
+    },
+    {
+      "type": "생리장해",
+      "name": "분구",
+      "stages": [
+        "grow"
+      ],
+      "condition": "정식 후 30일 평균 14~15°C 지속, 큰 묘·빠른 파종",
+      "symptom": "구가 2개 이상으로 갈라짐",
+      "prevention": "적기 파종·정식, 알맞은 묘 크기",
+      "control": "선별"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "큰 묘가 0~10°C 저온 감응, 질소 부족",
+      "symptom": "꽃대가 올라와 상품성 없음",
+      "prevention": "줄기 굵기 6~7.5mm 묘, 적기 파종",
+      "control": "꽃대 제거 후 조기 출하"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해·서릿발",
+      "stages": [
+        "grow"
+      ],
+      "condition": "배수 불량 / 늦은 정식으로 활착 전 결빙",
+      "symptom": "뿌리 썩음, 묘가 들려 말라 죽음",
+      "prevention": "배수로, 적기 정식, 멀칭",
+      "control": "들뜬 포기 눌러주기"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이96 양파 p.14·18 - 주산지 (전남 39.4%, 경남 19.5%), 주 출하 시군 무안·함평",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이96 양파 p.30~31 - 형태, 생육 적온 15~25°C, 25°C 이상 고온 피해, 구 비대 일장·온도",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이96 양파 p.32~34 - 발아 적온 15~25°C (4~33°C), 경엽 생육 17°C, 지온 18~24°C, 호암성 종자, 토양 pH 6.3~7.3",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이96 양파 p.44~45 - 가을뿌림 작형 (8월 중순~9월 중순 파종, 10~11월 정식, 4~6월 수확)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이96 양파 p.58 - 복토 0.5cm",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이96 양파 p.97 - 육묘일수 45~55일, 정식 묘 줄기 6~7.5mm·키 25~30cm·4매",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이96 양파 p.99~100 - 재식 (120cm 이랑 6줄, 포기 10~15cm, 33,000주/10a), 심는 깊이 3cm",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이96 양파 p.104~105 - 비료 역할, 퇴비 3,000kg 이상은 비경제",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이96 양파 p.107 <표 5-18> - 표준시비량 평난지 (밑거름 질소 8.0·인산 7.7·칼리 5.8, 웃거름 질소 16.0·칼리 9.6, 석회 200kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이96 양파 p.159 - 수확 시기 (도복 50~70% 장기저장)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이96 양파 p.178~205 - 병해충 (잘록병·노균병·흑색썩음균핵병·고자리파리·파밤나방·파총채벌레)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이96 양파 p.206~224 - 생리장해 (분구 14~15°C, 추대 0~10°C, 습해, 서릿발)",
+      "url": null
+    },
+    {
+      "title": "농촌진흥청 - 마늘·양파 동해 대책 (뿌리 흡수 최저 약 4°C, 토양 동결 서릿발 피해, 배수 우선)",
+      "url": "https://v.daum.net/v/20260219110224371"
+    }
+  ],
+  "plan": {
+    "region": "전남 무안 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "가을뿌림 중만생종 (9월 상순 파종·10월 하순 정식·6월 상순 수확)",
+    "startDate": "2027-09-05",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (55일)",
+        "startMonth": 9,
+        "durationMonths": 1.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 (30일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "월동·생육 재생·웃거름 (120일)",
+        "startMonth": 12,
+        "durationMonths": 4,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "구 비대 (60일)",
+        "startMonth": 4,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "도복·수확 (20일)",
+        "startMonth": 6,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 8.0,
+        "P": 7.7,
+        "K": 5.8
+      },
+      "top": {
+        "N": 16.0,
+        "P": 0,
+        "K": 9.6
+      },
+      "compost": 2000,
+      "note": "웃거름 2월 상순·3월 중순 2회. 석회 200kg. 퇴비는 3,000kg 이하 (2,000은 일반값)"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

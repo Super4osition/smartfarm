@@ -1,0 +1,407 @@
+{
+  "id": "케일_일반",
+  "status": "draft",
+  "name": "케일 (일반)",
+  "aliases": [
+    "케일",
+    "kale",
+    "Brassica oleracea var. acephala"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "결구하지 않는 양배추류로 비타민 A·칼슘·철분이 풍부해 녹즙·쌈용으로 쓴다. 양배추류 중 내한성이 가장 강해 -15~-10°C에도 견디며, 수분이 충분해야 잎이 맵지 않고 부드럽다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": -10,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "70% 이상 (일반)",
+    "method": "트레이에 파종해 약 2개월 육묘, 본잎 4~5매 정식",
+    "media": "암면 큐브·스펀지 (수경)",
+    "depth": "5 ~ 10mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7~12일",
+    "moisture": "발아까지 마르지 않게 저면관수. 수분 요구도가 높아 생육 중 충분히 공급해야 잎이 부드럽다"
+  },
+  "durations": {
+    "germination": "10일",
+    "seedling": "50일",
+    "transplant": "7일",
+    "growth": "28일",
+    "harvest": "60일",
+    "total": "약 155일",
+    "note": "봄: 3~4월 파종, 2개월 육묘 후 5~6월 정식, 7월부터 성숙 잎 계속 수확"
+  },
+  "spacing": {
+    "plant": "40",
+    "row": "40"
+  },
+  "harvestInfo": {
+    "criteria": "아래쪽 성숙한 잎부터 계속 따서 수확"
+  },
+  "region": "전국 시설 (녹즙·쌈용) (일반)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.5
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": {
+      "germ": [
+        1.0,
+        1.5
+      ],
+      "grow": [
+        2.0,
+        2.5
+      ],
+      "harvest": [
+        2.0,
+        2.5
+      ]
+    },
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        600,
+        1000
+      ],
+      "harvest": [
+        600,
+        1000
+      ]
+    },
+    "pf": null,
+    "humidity": {
+      "germ": [
+        70,
+        85
+      ],
+      "grow": [
+        50,
+        80
+      ],
+      "harvest": [
+        50,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        15
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": {
+      "germ": [
+        18,
+        22
+      ],
+      "grow": [
+        20,
+        25
+      ],
+      "harvest": [
+        20,
+        25
+      ]
+    },
+    "lux": {
+      "germ": [
+        10000,
+        20000
+      ],
+      "grow": [
+        20000,
+        40000
+      ],
+      "harvest": [
+        20000,
+        40000
+      ]
+    },
+    "general": [
+      "ph",
+      "ec",
+      "co2",
+      "humidity",
+      "waterTemp",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온균, 발병 최적 10~15°C, 이슬·다습",
+      "symptom": "잎에 황색 각진 반점, 뒷면 흰 곰팡이",
+      "prevention": "환기, 밀식 피하기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "무름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온균 32~33°C, 다습, 상처",
+      "symptom": "줄기·잎이 물러 썩고 악취",
+      "prevention": "작업 상처 줄이기, 환기",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "바이러스병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온 건조기 진딧물 비래",
+      "symptom": "모자이크·잎 오그라듦",
+      "prevention": "진딧물 차단 (방충망)",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "뿌리썩음 (수경 근권 병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "양액 온도 25°C 이상, 용존산소 부족 (일반)",
+      "symptom": "뿌리 갈변, 포기 시듦",
+      "prevention": "양액 냉각·산기, 시스템 소독",
+      "control": "병든 포기 제거, 양액 교체"
+    },
+    {
+      "type": "해충",
+      "name": "배추좀나방",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "7°C 이상 발육, 늦봄~초여름 다발",
+      "symptom": "애벌레가 잎 뒷면을 갉아 구멍",
+      "prevention": "방충망, 성페로몬 트랩 예찰",
+      "control": "계통 바꿔 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄·가을, 고온 건조 (일반)",
+      "symptom": "새잎 흡즙, 바이러스 전염",
+      "prevention": "방충망, 황색 끈끈이 트랩",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "배추흰나비·벼룩잎벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄~가을 (일반)",
+      "symptom": "잎을 갉아먹어 구멍",
+      "prevention": "방충망",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "일정 크기 이상에서 저온 경과 후 장일",
+      "symptom": "꽃대가 올라와 잎 품질 저하",
+      "prevention": "저온기 크기 조절, 꽃대 제거",
+      "control": "성숙 잎 계속 수확·추비"
+    },
+    {
+      "type": "생리장해",
+      "name": "팁번 (칼슘 결핍)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온·다습·공기 순환 부족 (일반)",
+      "symptom": "새잎 가장자리가 갈색으로 탐",
+      "prevention": "공기 순환, 양액 칼슘 유지",
+      "control": "칼슘제 엽면 살포"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이140 엽채류 p.125~126 - 케일 특성 (발아 4~35°C, 출아 7~12일, 내한성 -15~-10°C)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.127 - 환경 (수분 요구 높음, 8°C에서도 생장), 토양 pH 6.0~7.0, 시비량 N30·P25·K27kg/10a",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.128 - 작형·재배법 (3~4월 파종, 2개월 육묘, 5~6월 40×40cm 정식, 7월부터 수확)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.162 - 배추과 적정 양액 농도 (케일 EC 2.5dS/m)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이071 수경재배 p.169 <표 2-8-20> - 케일(원예연) 양액 조성 g/물 1톤",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이235 수직농장 p.112 <표 2-18> - 케일 온도 (발아 4~35°C, 낮 15~20°C, 밤 10~15°C), 습도 50~80%",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.41~56 - 십자화과 병해 (무름병 32~33°C, 노균병 10~15°C)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.295 - 배추좀나방 생태 (7°C 이상 발육)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경기도 시설 온실",
+    "facility": "스마트 연동형 온실 (유리/비닐)",
+    "croppingType": "봄 시설 수경재배 (3월 하순 파종·5월 하순 정식·7월부터 수확)",
+    "startDate": "2027-03-25",
+    "targetYield": "",
+    "systems": [
+      "수경 재배"
+    ],
+    "hydroSubtypes": [
+      "박막수경(NFT)"
+    ],
+    "media": [
+      "암면(락울)"
+    ],
+    "soil": {
+      "type": "식양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (60일)",
+        "startMonth": 3,
+        "durationMonths": 2,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착·생육 (35일)",
+        "startMonth": 5,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "성숙 잎 연속 수확 (60일)",
+        "startMonth": 7,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {},
+    "nutrient": {
+      "source": "수경재배 교본 <표 2-8-20> 케일(원예연) g/톤 → mM·μM 환산 (인산염은 NH4H2PO4, Fe-EDTA는 Fe 13% 제품으로 계산)",
+      "ec": 2.5,
+      "targets": {
+        "NO3": 12.99,
+        "NH4": 2.18,
+        "P": 1.18,
+        "K": 4.0,
+        "Ca": 4.0,
+        "Mg": 1.0,
+        "S": 1.0,
+        "Fe": 58.2,
+        "Cu": 0.16,
+        "B": 19.4,
+        "Mn": 3.64,
+        "Zn": 0.31,
+        "Mo": 0.057
+      }
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

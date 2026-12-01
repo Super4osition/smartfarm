@@ -1,0 +1,23 @@
+# GitHub(공개 저장소)에는 웹 공개판이 작동하는 데 꼭 필요한 파일만 올린다.
+# 아래 파일·폴더는 내 PC에만 둔다.
+
+# AI 품종 생성 방법(핵심 노하우)과 작업 설정
+.claude/
+CLAUDE.md
+
+# 설계 문서·교재 정리·교육자료
+docs/
+
+# 개인 작업 목록 (웹 공개판은 읽지 않음)
+library/my_list.json
+library/만들목록.md
+
+# 교재 PDF(저작권·용량), 개인 일지·사진, 백업
+reference/
+journal/
+backup/
+
+# 빈 폴더 표시용 파일
+app/.gitkeep
+shared/.gitkeep
+library/varieties/.gitkeep

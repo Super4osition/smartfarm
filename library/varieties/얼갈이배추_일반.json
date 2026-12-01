@@ -1,0 +1,340 @@
+{
+  "id": "얼갈이배추_일반",
+  "status": "draft",
+  "name": "얼갈이배추 (일반)",
+  "aliases": [
+    "얼갈이배추",
+    "얼갈이"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "반결구 품종을 이용해 이른 봄·여름 단경기에 날김치용으로 생산하는 배추로, 파종 후 30~40일이면 수확한다. 생육 적온 18~20°C이며 비교적 약한 빛에서도 잘 자란다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": -3,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "줄뿌림 직파 후 솎음 (봄은 온상 육묘)",
+    "media": "노지 사질양토 (직파)",
+    "depth": "6 ~ 8mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3~5일 (일반)",
+    "moisture": "파종 후 30일 내외가 물을 가장 많이 요구하므로 8~9월 건조기에 관수 준비. 물빠짐이 나쁘면 뿌리썩음"
+  },
+  "durations": {
+    "germination": "4일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "26일",
+    "harvest": "7일",
+    "total": "약 37일",
+    "note": "가을: 8월 25일경 직파, 파종 후 30~40일 수확 (봄은 육묘 15°C 이상)"
+  },
+  "spacing": {
+    "plant": "15~20 (일반)",
+    "row": "25~30 (일반)"
+  },
+  "harvestInfo": {
+    "criteria": "파종 후 30~40일, 잎이 충분히 자라 반결구될 때"
+  },
+  "region": "도시 근교 노지·시설 (연중 재배)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.8
+      ],
+      "grow": [
+        5.5,
+        6.8
+      ],
+      "harvest": [
+        5.5,
+        6.8
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        18,
+        20
+      ],
+      "harvest": [
+        15,
+        18
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        15
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        5,
+        10
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        15000,
+        30000
+      ],
+      "grow": [
+        20000,
+        50000
+      ],
+      "harvest": [
+        20000,
+        50000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "뿌리썩음병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "물빠짐 불량",
+      "symptom": "뿌리가 썩고 포기가 시듦",
+      "prevention": "사질양토, 높은 이랑",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "무사마귀병 (뿌리혹병)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "산성 토양, 18~25°C",
+      "symptom": "뿌리에 혹, 생육 정지",
+      "prevention": "석회로 산도 교정, 윤작",
+      "control": "토양 처리 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "무름병·노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습 / 서늘하고 습함",
+      "symptom": "포기 밑 물러 썩음 / 잎 황색 병반",
+      "prevention": "배수·통풍",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "배추좀나방·벼룩잎벌레",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "늦봄~가을, 파종 직후",
+      "symptom": "잎에 구멍, 어린 포기 피해",
+      "prevention": "한랭사 피복",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "봄·가을 (일반)",
+      "symptom": "흡즙, 바이러스 전염",
+      "prevention": "망 피복",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "꽃대 발생 (추대)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "5°C 1주 또는 13°C 이하 10여 일",
+      "symptom": "새잎이 나오지 않고 꽃대가 섬",
+      "prevention": "봄 육묘 15°C·터널 10°C 이상, 만추대 품종",
+      "control": "적기 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "석회결핍",
+      "stages": [
+        "grow"
+      ],
+      "condition": "산성 토양, 건조",
+      "symptom": "속잎 끝 갈변",
+      "prevention": "석회 100kg 밑거름",
+      "control": "칼슘 엽면 살포"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이140 엽채류 p.121~122 - 얼갈이배추 재배 환경 (생육 18~20°C, 최저 4~5°C, 광보상 1.5~2.0만·광포화 4~5만lux, pH 5.5~6.8)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.122 - 작형·파종 (가을 8월 25일경), 봄재배 꽃눈분화 조건",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.123 <표 8-1> - 노지배추 시비 표준량 (성분량 N 32, P 7.8, K 19.8kg/10a, 퇴비 2,000kg)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이128 배추 p.33 - 배추 파종 깊이 6~8mm",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "도시 근교 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "가을 직파 노지재배 (8월 하순 파종·9월 하순~10월 수확)",
+    "startDate": "2027-08-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·파종 (7일)",
+        "startMonth": 8,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "생육·솎음 (25일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "수확 (7일)",
+        "startMonth": 9,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 11.5,
+        "P": 7.8,
+        "K": 10.8
+      },
+      "top": {
+        "N": 20.7,
+        "P": 0,
+        "K": 9.0
+      },
+      "compost": 2000,
+      "note": "웃거름 15일 간격 3회. 비료 무게→성분량 환산(인산은 표의 성분량 7.8). 석회 100·붕사 1kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

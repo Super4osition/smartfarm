@@ -1,0 +1,457 @@
+{
+  "id": "상추_일반",
+  "status": "draft",
+  "name": "상추 (일반)",
+  "aliases": [
+    "잎상추",
+    "상추",
+    "lettuce",
+    "Lactuca sativa"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "국화과 한두해살이 호냉성 엽채류. 생육 적온은 18~20°C로 23°C 이상에서 생육이 떨어지고, 고온·긴 낮에는 꽃대가 올라와(추대) 잎이 쓰고 질겨진다. 바깥잎부터 따서 수확하는 잎상추가 시설재배의 대부분이다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상",
+    "method": "플러그 트레이 점파 (노지는 줄파·직파)",
+    "media": "원예용 상토 (수경은 암면 큐브·스펀지)",
+    "depth": "0 ~ 3mm, 아주 얕게 복토 (일반)",
+    "lightCondition": "광발아 (복토 얇게/무복토)",
+    "days": "4~7일",
+    "moisture": "발아까지 상토 표면이 마르지 않게 저면관수, 발아 후에는 과습을 피함. 30°C 이상에서는 발아가 크게 나빠짐"
+  },
+  "durations": {
+    "germination": "5일",
+    "seedling": "25일",
+    "transplant": "7일",
+    "growth": "14일",
+    "harvest": "40일",
+    "total": "약 91일",
+    "note": "육묘 봄·가을 30일·여름 25일·겨울 35일. 수확은 바깥잎을 따는 연속 수확"
+  },
+  "spacing": {
+    "plant": "20",
+    "row": "20~30 (일반)"
+  },
+  "harvestInfo": {
+    "criteria": "정식 약 4주 후부터 잎 길이 14cm 이상인 바깥잎을 차례로 따기"
+  },
+  "region": "전국 시설재배 (경기 근교 주산지, 여름 충남 논산·경기 이천·경남 밀양)",
+  "writtenDate": "2026-11-28",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.8,
+        6.2
+      ],
+      "grow": [
+        5.5,
+        6
+      ],
+      "harvest": [
+        5.5,
+        6
+      ]
+    },
+    "ec": {
+      "germ": [
+        0.4,
+        0.6
+      ],
+      "grow": [
+        1.2,
+        1.6
+      ],
+      "harvest": [
+        1.2,
+        1.6
+      ]
+    },
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        600,
+        900
+      ],
+      "harvest": [
+        600,
+        900
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.5,
+        1.8
+      ],
+      "grow": [
+        1.8,
+        2.1
+      ],
+      "harvest": [
+        1.8,
+        2.1
+      ]
+    },
+    "humidity": {
+      "germ": [
+        80,
+        95
+      ],
+      "grow": [
+        70,
+        80
+      ],
+      "harvest": [
+        70,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        15,
+        22
+      ],
+      "harvest": [
+        15,
+        22
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        8,
+        15
+      ],
+      "harvest": [
+        8,
+        15
+      ]
+    },
+    "waterTemp": {
+      "germ": [
+        18,
+        22
+      ],
+      "grow": [
+        18,
+        22
+      ],
+      "harvest": [
+        18,
+        22
+      ]
+    },
+    "lux": {
+      "germ": [
+        5000,
+        10000
+      ],
+      "grow": [
+        11000,
+        18500
+      ],
+      "harvest": [
+        11000,
+        18500
+      ]
+    },
+    "general": [
+      "pf",
+      "waterTemp",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "균핵병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습한 하우스 (늦가을~봄), 연작지",
+      "symptom": "땅에 닿은 줄기·아랫잎이 물러 썩고 흰 솜 같은 곰팡이와 검은 쥐똥 모양 균핵이 생김",
+      "prevention": "연작 피하기, 토양 소독, 멀칭, 환기로 습도 낮추기",
+      "control": "병든 포기와 균핵을 흙째 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "생육 중 기온이 낮고 습도가 높거나 비가 잦을 때",
+      "symptom": "잎 앞면에 잎맥으로 둘러싸인 노란 각진 반점, 뒷면에 흰 곰팡이",
+      "prevention": "통풍·환기, 밀식 피하기, 저녁 관수 피하기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "15~22°C의 낮은 온도 + 높은 습도",
+      "symptom": "아랫잎·잎자루가 물러지고 잿빛 곰팡이가 핌",
+      "prevention": "공기 순환 팬·환기로 습도 낮추기, 시든 잎 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "무름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "하우스 안이 다습하고 통풍이 나쁠 때, 상처로 세균 침입",
+      "symptom": "포기 밑부분부터 물러지며 악취가 나고 썩음",
+      "prevention": "공기 순환 팬으로 온습도 조절, 수확·작업 상처 줄이기",
+      "control": "병든 포기 즉시 제거, 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "21~26°C, 습도 60~80% (일반)",
+      "symptom": "새잎에 모여 즙을 빨아 잎이 오그라들고, 바이러스를 옮김",
+      "prevention": "방충망, 황색 끈끈이 트랩 예찰, 천적 이용",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "시설 안에서 연중 발생, 기온이 오르는 봄~가을에 증가 (일반)",
+      "symptom": "잎에 은백색 긁힌 자국과 검은 배설물, 바이러스(괴저반점) 옮김",
+      "prevention": "청색 끈끈이 트랩 예찰, 주변 잡초 제거, 방충망",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "팁번 (칼슘 결핍)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온·높은 습도·공기 순환 부족·뿌리 발달 불량, 질소·칼륨 과다",
+      "symptom": "안쪽 어린잎 끝이 갈색으로 타들어 감",
+      "prevention": "공기 순환 팬으로 증산 돕기, 수경은 칼슘 100~150ppm 유지, 질소·칼륨 과다 피하기",
+      "control": "칼슘제 엽면 살포"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대 (꽃대 올라옴)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온(23°C 이상)·긴 낮, 지온 상승",
+      "symptom": "줄기가 길게 자라 꽃대가 올라오고 잎이 쓰고 질겨짐",
+      "prevention": "추대가 늦은 품종 선택, 여름 차광·볏짚 멀칭으로 지온 억제",
+      "control": "추대 시작 전 수확 마무리"
+    }
+  ],
+  "references": [
+    {
+      "title": "제주농업기술원 - 엽채류 핵심재배기술 (상추 발아·육묘)",
+      "url": "https://www.agri.jeju.go.kr/files/board/%EC%97%BD%EC%B1%84%EB%A5%9801.pdf"
+    },
+    {
+      "title": "농사로 영상 - 배양액 조제 및 관리요령 (엽채류 EC·pH)",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=563"
+    },
+    {
+      "title": "잎상추 수경재배에서 근권 pH와 EC가 생육에 미치는 영향 (생물환경조절학회지)",
+      "url": "https://koreascience.or.kr/article/JAKO199911922406644.page?lang=ko"
+    },
+    {
+      "title": "경기도농업기술원 - 상추 식물공장 재배 시험연구",
+      "url": "https://nongup.gg.go.kr/wp-content/uploads/sites/2/2013/08/20120603403619081.pdf"
+    },
+    {
+      "title": "강원도농업기술원 - 고랭지 양상추 재배기술 (생육 적온)",
+      "url": "https://www.ares.gangwon.kr/egf/bp/common/front/22534/download"
+    },
+    {
+      "title": "상추 LED 광질·광도 연구 (생물환경조절학회지)",
+      "url": "https://koreascience.kr/article/JAKO201633056056566.pdf"
+    },
+    {
+      "title": "농림축산식품부 - 상추 생산 동향 보도자료",
+      "url": "https://mafra.go.kr/bbs/home/793/578478/artclView.do"
+    },
+    {
+      "title": "농림축산식품부 - 여름철 주요 채소류 수급 동향 (상추 적온 18~20°C, 23°C 이상 생육 저하, 30°C 이상 수량 감소)",
+      "url": "https://www.mafra.go.kr/bbs/home/792/578738/artclView.do"
+    },
+    {
+      "title": "농사로 - 상추 재배 매뉴얼 (노균병 발생 조건)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/937/100185_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농사로 - 병해충 자료 (잿빛곰팡이병 15~22°C 다습)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/136/88823_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농사로 - 해충 자료 (진딧물 21~26°C·습도 60~80%, 끈끈이 트랩 예찰)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/136/88822_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "상추 가을재배 공기 교반으로 잿빛곰팡이병·무름병 감소 연구",
+      "url": "https://koreascience.kr/article/JAKO200922951807747.page?lang=ko"
+    },
+    {
+      "title": "국립원예특작과학원 - 상추 품종 생산성 연구 (포기 간격 20cm, 엽장 14cm 이상 수확)",
+      "url": null
+    },
+    {
+      "title": "Greenhouse Grower - 상추 칼슘 결핍(팁번)과 수경 칼슘 100~150ppm",
+      "url": "https://www.greenhousegrower.com/?p=150496"
+    },
+    {
+      "title": "FAO AGRIS - 안쪽 잎 송풍으로 상추 팁번 예방 (Goto·Takakura)",
+      "url": "https://agris.fao.org/search/en/records/65de2acb63b8185d9ca74c59"
+    },
+    {
+      "title": "상추 교본(23) p.108 - 상추 추천 표준시비량 (농업과학기술원 2006, 노지·시설)",
+      "url": null
+    },
+    {
+      "title": "Wageningen UR (네덜란드) - Comparative study on lettuce cultivation within Fieldlab Vertical Farming, Report WPR-1300 (카이피라 재배: 습도 낮 70·밤 80%, CO₂ 1000ppm, 220µmol·16시간 DLI 12.7 / 문헌 최적 광 200~250µmol)",
+      "url": "https://edepot.wur.nl/650896"
+    }
+  ],
+  "plan": {
+    "region": "경기 이천시 시설하우스",
+    "facility": "스마트 연동형 온실 (유리/비닐)",
+    "croppingType": "봄 시설재배 (연중 다기작 가능)",
+    "startDate": "2027-03-01",
+    "targetYield": "",
+    "systems": [
+      "토양 재배",
+      "고형 배지경",
+      "수경 재배"
+    ],
+    "hydroSubtypes": [
+      "박막수경(NFT)",
+      "담액식(DWC)"
+    ],
+    "media": [
+      "원예용 상토",
+      "암면(락울)",
+      "코코피트"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광 (보광 시 150 ~ 250 µmol/m²/s)",
+      "photoperiod": "16시간 명기 / 8시간 암기",
+      "spectrum": "R:B = 7:3"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·발아 및 육묘 (30일)",
+        "startMonth": 3,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 및 생육 (21일)",
+        "startMonth": 4,
+        "durationMonths": 0.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "잎 따기 연속 수확 (40일)",
+        "startMonth": 5,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 3.5,
+        "P": 3.0,
+        "K": 1.8
+      },
+      "top": {
+        "N": 3.5,
+        "P": 0,
+        "K": 1.8
+      },
+      "compost": 1500,
+      "note": "시설 재배 표준시비량(농업과학기술원 2006), 석회 200kg 밑거름. 노지는 N20-P5.9-K12.8"
+    },
+    "nutrient": {
+      "source": "야마자키 배양액 · 상추",
+      "ec": 0.85,
+      "targets": {
+        "NO3": 6,
+        "NH4": 0.5,
+        "P": 0.5,
+        "K": 4,
+        "Ca": 1,
+        "Mg": 0.5,
+        "S": 0.5,
+        "Fe": 53.7,
+        "Cu": 0.3,
+        "B": 46.3,
+        "Mn": 9.1,
+        "Zn": 0.8,
+        "Mo": 0.1
+      }
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

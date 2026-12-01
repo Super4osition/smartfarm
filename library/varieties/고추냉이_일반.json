@@ -1,0 +1,388 @@
+{
+  "id": "고추냉이_일반",
+  "status": "draft",
+  "name": "고추냉이 (일반)",
+  "aliases": [
+    "고추냉이",
+    "와사비",
+    "wasabi",
+    "Eutrema japonicum"
+  ],
+  "categories": [
+    "인경채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "뿌리줄기를 갈아 매운 양념으로 쓰고 잎자루·꽃대도 먹는 서늘하고 그늘진 곳을 좋아하는 작물이다. 밭재배는 차광 비닐하우스에서 14개월 이내 단기 재배하며 24~25°C 이상에서 고온 피해를 받는다.",
+  "traits": {
+    "light": "음지성 (약광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 25
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "70% 이상 (일반)",
+    "method": "가을 파종상 줄뿌림, 30~40일 후 육묘상 10×10cm 이식",
+    "media": "사질양토 파종상 (pH 6.5~7.0)",
+    "depth": "10 ~ 15mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7~10일",
+    "moisture": "덮은 상토 표면이 마르지 않을 정도로 약간만 관수하고 과습을 피한다. 차광·환기로 적온 유지"
+  },
+  "durations": {
+    "germination": "10일",
+    "seedling": "180일",
+    "transplant": "14일",
+    "growth": "210일",
+    "harvest": "30일",
+    "total": "약 444일",
+    "note": "가을 파종·육묘상 월동 후 봄 정식(일반). 잎자루 5·10월, 뿌리줄기 14개월 이내"
+  },
+  "spacing": {
+    "plant": "40 (일반)",
+    "row": "40 (일반)"
+  },
+  "harvestInfo": {
+    "criteria": "잎자루는 5·10월, 꽃대는 개화 시작 때, 뿌리줄기 20g(7cm) 이상"
+  },
+  "region": "강원 태백·평창·철원 (고랭지 시설)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.5,
+        7.0
+      ],
+      "grow": [
+        6.5,
+        7.0
+      ],
+      "harvest": [
+        6.5,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        400,
+        600
+      ],
+      "harvest": [
+        400,
+        600
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.5,
+        1.8
+      ],
+      "grow": [
+        1.5,
+        2.0
+      ],
+      "harvest": [
+        1.5,
+        2.0
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        90
+      ],
+      "grow": [
+        70,
+        85
+      ],
+      "harvest": [
+        70,
+        85
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        12,
+        20
+      ],
+      "grow": [
+        12,
+        15
+      ],
+      "harvest": [
+        12,
+        15
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        8,
+        12
+      ],
+      "grow": [
+        8,
+        12
+      ],
+      "harvest": [
+        8,
+        12
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        5000,
+        20000
+      ],
+      "grow": [
+        5000,
+        20000
+      ],
+      "harvest": [
+        5000,
+        20000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "먹들이병 (묵입병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5~11월, 균 최적 26°C, 밭재배·고온기",
+      "symptom": "뿌리줄기 유관속이 검게 변함, 잎 흑갈색 병반",
+      "prevention": "건전 묘, 토양 소독",
+      "control": "병든 포기 조기 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "무름병 (연부병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "6~8월 고온·강일사, 균 최적 34°C",
+      "symptom": "오래된 잎 황변, 뿌리줄기 부패",
+      "prevention": "차광, 상처 방지",
+      "control": "병든 포기 조기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "역병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "6~7월 고습·침수",
+      "symptom": "땅가 줄기·뿌리가 썩고 시듦",
+      "prevention": "배수 좋은 토양",
+      "control": "병든 잎 조기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "관부썩음병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "4~6월",
+      "symptom": "줄기 밑·뿌리가 암갈색으로 썩음",
+      "prevention": "토양 소독 후 재배",
+      "control": "초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은무늬병·흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "일교차가 큰 봄·가을",
+      "symptom": "잎에 겹둥근무늬 / 흰 가루",
+      "prevention": "균형 시비, 통풍·투광",
+      "control": "병든 잎 제거, 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "배추좀나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "늦봄~초여름 다발 (1세대 20~25일)",
+      "symptom": "애벌레가 잎을 갉아 구멍",
+      "prevention": "방충망, 예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "복숭아혹진딧물·좁은가슴잎벌레",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "봄~가을 (일반)",
+      "symptom": "흡즙·잎 갉음",
+      "prevention": "예찰, 잡초 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "고온 피해",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "기온 24~25°C 이상 (밭재배)",
+      "symptom": "잎이 시들고 뿌리줄기 부패 증가",
+      "prevention": "봄·가을 50%·여름 70% 차광, 지온 19°C 내외",
+      "control": "차광·환기 강화"
+    },
+    {
+      "type": "생리장해",
+      "name": "동해·꽃대 발생",
+      "stages": [
+        "grow"
+      ],
+      "condition": "겨울 영하 / 3월 꽃대 출현",
+      "symptom": "얼어 죽음 / 뿌리줄기 수량 감소",
+      "prevention": "보온, 꽃대 조기 제거",
+      "control": "꽃대 제거 시 수량 15~50% 증가"
+    }
+  ],
+  "references": [
+    {
+      "title": "국립원예특작과학원 - 고추냉이 이렇게 키우면 되네! (2023) p.10~11 - 수온과 용존산소, 광포화점 (15~20°C에서 100~400μmol)",
+      "url": null
+    },
+    {
+      "title": "국립원예특작과학원 - 고추냉이 이렇게 키우면 되네! (2023) p.12 - 물재배 (생육 최적 12~15°C, 수온 12~13°C), 밭재배 (14개월 이내, 24~25°C 이상 고온 피해)",
+      "url": null
+    },
+    {
+      "title": "국립원예특작과학원 - 고추냉이 이렇게 키우면 되네! (2023) p.16~17 - 채종, 파종상 (pH 6.5~7.0, 가을 9월 하순~10월 상순 파종, 복토 1.3cm, 7~10일 발아)",
+      "url": null
+    },
+    {
+      "title": "국립원예특작과학원 - 고추냉이 이렇게 키우면 되네! (2023) p.19 - 육묘상 이식 (파종 후 30~40일, 10×10cm), 아주심기 준비",
+      "url": null
+    },
+    {
+      "title": "국립원예특작과학원 - 고추냉이 이렇게 키우면 되네! (2023) p.20 - 밭재배 시비량 (기비 8.5-17-11.9, 추비 6·9월, 퇴비 1,000kg/10a), 지온 19°C·차광",
+      "url": null
+    },
+    {
+      "title": "국립원예특작과학원 - 고추냉이 이렇게 키우면 되네! (2023) p.21~27 - 주요 병해충 (먹들이병·무름병·역병·관부썩음병·배추좀나방)",
+      "url": null
+    },
+    {
+      "title": "국립원예특작과학원 - 고추냉이 이렇게 키우면 되네! (2023) p.28~30 - 수확 (잎자루 5·10월, 뿌리줄기 20g 이상)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "강원 태백시 시설하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "차광 비가림 하우스 밭재배 (가을 파종·봄 정식·14개월 이내 수확)",
+    "startDate": "2027-09-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "차광 봄·가을 50%·여름 70%",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (차광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘상 월동 (190일)",
+        "startMonth": 9,
+        "durationMonths": 6,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 (14일)",
+        "startMonth": 4,
+        "durationMonths": 0.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "생육 (210일)",
+        "startMonth": 5,
+        "durationMonths": 6,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "잎자루·뿌리줄기 수확",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 8.5,
+        "P": 17.0,
+        "K": 11.9
+      },
+      "top": {
+        "N": 8.5,
+        "P": 0,
+        "K": 5.1
+      },
+      "compost": 1000,
+      "note": "추비 6월·9월 2회. 고토석회 100·부숙계분 150·유박 40kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

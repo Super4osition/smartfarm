@@ -1,0 +1,341 @@
+{
+  "id": "파슬리_일반",
+  "status": "draft",
+  "name": "파슬리 (일반)",
+  "aliases": [
+    "파슬리",
+    "컬리 파슬리",
+    "parsley",
+    "Petroselinum crispum"
+  ],
+  "categories": [
+    "허브류",
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "잎이 오글거리는 미나리과 향신 채소로 생육 적온 15~20°C이며 고온·건조에 약하다. 본잎 15매 이상부터 아랫잎을 계속 따서 수확하며, 저온을 1개월 이상 겪은 뒤 고온 장일에서 추대한다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "70% 이상 (일반)",
+    "method": "파종상 6cm 줄뿌림, 본잎 3~4매에 이식, 5~6매 정식",
+    "media": "파종상 흙 또는 육묘 상자",
+    "depth": "0 ~ 5mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "14~20일",
+    "moisture": "흙을 얇게 덮고 20°C 전후에서 충분히 관수. 수분 요구가 많아 생육 중에도 충분히 관수"
+  },
+  "durations": {
+    "germination": "17일",
+    "seedling": "43일",
+    "transplant": "7일",
+    "growth": "30일",
+    "harvest": "120일",
+    "total": "약 217일",
+    "note": "봄재배(경기): 2월 중순 파종, 4월 중순 정식, 6월 상순~10월 잎 수확"
+  },
+  "spacing": {
+    "plant": "15",
+    "row": "30"
+  },
+  "harvestInfo": {
+    "criteria": "본잎 15매 이상 포기에서 잎자루 12cm 이상 아랫잎을 주 2~3매씩 따기"
+  },
+  "region": "경기 고양·서울 근교 (봄재배)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        30
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        5,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        15000,
+        30000
+      ],
+      "grow": [
+        20000,
+        40000
+      ],
+      "harvest": [
+        20000,
+        40000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "무름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "여름철, 잎 딴 상처로 침입",
+      "symptom": "잎자루·포기 밑이 물러 썩음",
+      "prevention": "병든 잎·마른 잎 제거, 짚 멀칭",
+      "control": "잎 딴 직후 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잎마름병·흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습·밀식 (일반)",
+      "symptom": "잎 갈색 병반 / 흰 가루",
+      "prevention": "측지 제거, 통풍",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄·가을 (일반)",
+      "symptom": "새잎 흡즙·위축",
+      "prevention": "예찰, 방충망",
+      "control": "수확 1주 전 살포 금지, 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "응애·나방류",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온 건조기 (일반)",
+      "symptom": "잎 흰 반점 / 잎 갉음",
+      "prevention": "잡초 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "본잎 3~4매 이상 묘가 0°C 전후 1개월 이상 후 고온 장일",
+      "symptom": "꽃대가 올라와 잎 품질 저하",
+      "prevention": "저온기 보온(5°C 이상), 적기 파종",
+      "control": "꽃대 제거"
+    },
+    {
+      "type": "생리장해",
+      "name": "고온·건조 장해·동해",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온·건조 / 0°C 이하",
+      "symptom": "생육 정지, 잎 경화 / 잎 동사",
+      "prevention": "짚 멀칭, 충분한 관수, 보온",
+      "control": "관수·보온"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이140 엽채류 p.189 - 파슬리 기상조건 (생육 15~20°C, 최저 5°C 연속 수확, 발아 20~30°C 변온, 꽃눈 분화)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.190 - 토양·시비 (노지 잎용 질소 30·인산 20·칼리 30kg/10a, 퇴비 1~2톤), 품종",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.191~192 <표 10-4> - 국내 재배작형 (봄 2월 중 파종·4월 중 정식·6~10월 수확, 고양·경기)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.192~193 - 육묘 (14~20일 발아), 정식 (줄 30cm·포기 15cm), 시비 방법",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.194 - 병충해 (무름병·진딧물), 수확 (본잎 15매 이상, 잎자루 12cm)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경기도 고양시 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "봄재배 (2월 중순 파종·4월 중순 정식·6~10월 잎 수확)",
+    "startDate": "2027-02-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (60일)",
+        "startMonth": 2,
+        "durationMonths": 2,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·생육 (37일)",
+        "startMonth": 4,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "잎 연속 수확 (120일)",
+        "startMonth": 6,
+        "durationMonths": 4,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 15.0,
+        "P": 20.0,
+        "K": 15.0
+      },
+      "top": {
+        "N": 15.0,
+        "P": 0,
+        "K": 15.0
+      },
+      "compost": 1000,
+      "note": "덧거름은 정식 후 7~10일부터 3회. 시설은 노지의 1.5배. 고토석회·용성인비 80~100kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

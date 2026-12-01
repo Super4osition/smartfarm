@@ -1,0 +1,454 @@
+{
+  "id": "팥_일반",
+  "status": "draft",
+  "name": "팥 (일반)",
+  "aliases": [
+    "팥",
+    "적두",
+    "소두",
+    "adzuki bean",
+    "Vigna angularis"
+  ],
+  "categories": [
+    "두류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "콩과 한해살이 두류로 붉은 팥알을 떡·빵·죽·앙금에 쓴다. 따뜻한 기후를 좋아하는 단일성 작물로 6월 중하순에 뿌려 9월 하순~10월에 거두며, 습해와 늦서리·이른 서리에 약하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "단일성 (짧은 낮에 개화)"
+  },
+  "tempLimit": {
+    "min": 6,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "80% 이상",
+    "method": "평이랑 60cm에 포기 10~15cm, 2~3알씩 점뿌림 직파",
+    "media": "노지 밭 토양 (직파)",
+    "depth": "30 ~ 50mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7~10일",
+    "moisture": "흙 수분이 알맞을 때 뿌리고 롤러로 눌러 수분을 지킨다. 어릴 때 습해에 약하므로 배수를 철저히"
+  },
+  "durations": {
+    "germination": "10일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "90일",
+    "harvest": "10일",
+    "total": "약 110일",
+    "note": "6월 중하순 직파, 8월 상중순 개화, 9월 하순~10월 상순 성숙·수확"
+  },
+  "spacing": {
+    "plant": "10~15",
+    "row": "60"
+  },
+  "harvestInfo": {
+    "criteria": "꼬투리 대부분이 갈색으로 여문 성숙기(9월 하순~10월 중순), 첫서리 전에 거두기"
+  },
+  "region": "전남 (재배면적 19.3%), 경북 16.8%, 충북 12.7% 순",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        25,
+        30
+      ],
+      "grow": [
+        20,
+        24
+      ],
+      "harvest": [
+        20,
+        24
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        14,
+        20
+      ],
+      "grow": [
+        16,
+        20
+      ],
+      "harvest": [
+        12,
+        18
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온, 흙 다습. 병든 씨앗·잔재물에서 월동",
+      "symptom": "아랫잎에 암갈색 부정형 병무늬, 심하면 낙엽",
+      "prevention": "건전 씨앗, 배게심기 피하기, 잔재물 소각",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "바이러스병 (모자이크)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "씨앗·즙액·진딧물 전염 (BCMV·CMV 등)",
+      "symptom": "잎맥이 투명해지고 모자이크·잎 말림",
+      "prevention": "건전 씨앗, 감염 개체 먼저 솎기, 진딧물 방제",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "서늘한 기후",
+      "symptom": "잎 표면이 흰가루로 덮여 낙엽",
+      "prevention": "배게심기 피하기, 통풍, 잔재물 소각",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잘록병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "유묘기 과습",
+      "symptom": "어린 포기 밑동이 잘록하게 썩어 쓰러짐",
+      "prevention": "높은이랑·배수로로 습해 막기",
+      "control": "병든 포기 제거, 덧뿌림"
+    },
+    {
+      "type": "해충",
+      "name": "콩씨스트선충",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "이어짓기 재배지",
+      "symptom": "생육 불량·황화, 뿌리에 흰 씨스트",
+      "prevention": "돌려짓기 (팥 등록 약제 없음)",
+      "control": "경종적 방제 (윤작)"
+    },
+    {
+      "type": "해충",
+      "name": "거세미나방류",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "연 2~3회, 6월 중순·8월 중순 최성기",
+      "symptom": "유충이 어린 줄기를 잘라 결주",
+      "prevention": "예찰, 결주 시 메꿈심기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "담배거세미나방·콩줄기명나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "무덥고 건조한 여름 / 연 3회, 6월 중하순",
+      "symptom": "잎 갉음 / 잎자루에 침입해 부러짐",
+      "prevention": "예찰, 어린 유충기 방제",
+      "control": "계통 다른 등록 약제 교호"
+    },
+    {
+      "type": "해충",
+      "name": "톱다리개미허리노린재",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "꽃필 때부터 거두기까지",
+      "symptom": "꼬투리·씨알 흡즙으로 수량·품질 저하",
+      "prevention": "집합페로몬트랩 대량 포획",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "아카시진딧물",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "연 10회 이상, 건조할 때 많음",
+      "symptom": "흡즙으로 생육 저해, 바이러스 매개",
+      "prevention": "건조 피하기, 예찰",
+      "control": "발생 초기 10일 간격 2~3회 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "팥바구미 (저장)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "상온 저장, 연 4회, 25°C에서 활발",
+      "symptom": "유충이 낟알 속을 먹어 냄새·발아 불능",
+      "prevention": "12°C 이하 저온 저장, 진공·탈산소 포장",
+      "control": "냉장·냉동 보관"
+    },
+    {
+      "type": "생리장해",
+      "name": "쓰러짐",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "너무 이른 파종·비옥지 밀식, 개화기 비바람",
+      "symptom": "꽃·꼬투리 떨어짐, 수량·품질 저하",
+      "prevention": "적기 파종, 비옥지는 재식거리 넓게",
+      "control": "배수, 적기 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "물 빠짐 나쁜 밭, 유묘기에 특히 심함",
+      "symptom": "생육 불량, 근류균 활동 저하",
+      "prevention": "높은이랑(20~30cm) 재배, 배수로",
+      "control": "배수 개선"
+    },
+    {
+      "type": "생리장해",
+      "name": "낙화·빈 꼬투리",
+      "stages": [
+        "grow"
+      ],
+      "condition": "꽃필 때·꼬투리 달릴 때 가뭄, 16°C 이하 저온",
+      "symptom": "꽃·꼬투리가 떨어지고 씨알이 작아짐",
+      "prevention": "개화·결협기 관수",
+      "control": "관수"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이202 팥 p.11~12 - 형태 (직립·덩굴성, 씨뿌리 40~50cm, 근류균 질소 고정 8.6kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이202 팥 p.15 - 지역별 재배면적 (전남 19.3%, 경북 16.8%, 충북 12.7%)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이202 팥 p.29 <표 3-1> - 주요 품종 개화기(8월 상중순)·성숙기(9월 하순~10월 중순)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이202 팥 p.39 - 흙 pH 6.0~6.5, 습해에 약함, 표준 재식거리 60×10cm",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이202 팥 p.40 - 싹트기 6~10°C 가능·적온 25~30°C, 지온 14°C 이상 파종, 생육 주야평균 20~24°C, 꽃눈 분화 24°C(16°C 이하 불량), 단일성",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이202 팥 p.41 - 수분 (요수량 600~650g, 꽃필 때·꼬투리 달릴 때 최고)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이202 팥 p.44~46 - 싹트기력 80% 이상, 파종 적기 6월 중하순, 7~10일 싹트기, 깊이 3~5cm",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이202 팥 p.48 - 재식거리 (60cm×10~15cm, 2~3알), 높은이랑 재배",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이202 팥 p.50 - 거름주기 (질소 2~4·인산 4~6·칼리 4~6kg/10a 전량 밑거름, 요소 엽면시비)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이202 팥 p.53~54 - 작부체계, 팥바구미 저장 관리",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이202 팥 p.57~79 - 병해충 (탄저병·바이러스병·흰가루병·콩씨스트선충·거세미나방·노린재·팥바구미·진딧물)",
+      "url": null
+    },
+    {
+      "title": "농촌진흥청 웹진 - 농사의 계절 6월 (팥 파종·수확 시기)",
+      "url": "https://rda.go.kr/webzine/2023/06/sub3-5.html"
+    }
+  ],
+  "plan": {
+    "region": "전남 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "노지 단작 (6월 중순 직파·8월 개화·10월 상순 수확)",
+    "startDate": "2027-06-20",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·파종·싹트기 (10일)",
+        "startMonth": 6,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "영양 생장·솎기 (45일)",
+        "startMonth": 7,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "개화·꼬투리 여뭄 (50일)",
+        "startMonth": 8,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "거두기·건조 (10일)",
+        "startMonth": 10,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 3.0,
+        "P": 5.0,
+        "K": 5.0
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1000,
+      "note": "전량 밑거름(범위 가운데값). 생육 부진 시 꽃필 때 요소 0.1~0.5% 엽면시비"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "id": "미나리_일반",
+  "status": "draft",
+  "name": "미나리 (일반)",
+  "aliases": [
+    "미나리",
+    "밭미나리",
+    "돌미나리",
+    "water dropwort",
+    "Oenanthe javanica"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "습한 환경을 좋아하는 호냉성 채소로 생육 적온 22~24°C이며 25°C 이상에서는 생장이 둔해지고 10°C 이하에서는 멈춘다. 단일에서 잎이 무성하고 장일에서는 줄기가 뻗어 품질이 떨어진다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 25
+  },
+  "germination": {
+    "propagation": "영양번식",
+    "rate": "90% 이상 (일반)",
+    "method": "영양번식 묘(또는 128구 실생묘 30~40일)를 구멍당 3본 정식",
+    "media": "밭 토양 (물을 가둘 수 있는 낮은 두둑)",
+    "depth": "30 ~ 50mm (깊게 심기, 일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7일 (실생 발아)",
+    "moisture": "건조에 매우 약하다. 두둑을 고랑보다 낮게 만들어 물을 가두고, 정식 때 수심 5cm 이내로 물을 댄다"
+  },
+  "durations": {
+    "germination": "7일",
+    "seedling": "30일",
+    "transplant": "5일",
+    "growth": "30일",
+    "harvest": "10일",
+    "total": "약 82일",
+    "note": "밭미나리 가을: 정식 후 35~45일 수확, 연 3~4기작 (그루터기 조숙재배 포함)"
+  },
+  "spacing": {
+    "plant": "10",
+    "row": "10"
+  },
+  "harvestInfo": {
+    "criteria": "초장 30cm 정도가 최상품, 50cm 이내에서 수확 (35cm 이상은 쓰러짐 주의)"
+  },
+  "region": "전국 논·밭 (도시 근교)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        7.0
+      ],
+      "grow": [
+        6.0,
+        7.0
+      ],
+      "harvest": [
+        6.0,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.0,
+        1.5
+      ],
+      "grow": [
+        1.0,
+        1.5
+      ],
+      "harvest": [
+        1.0,
+        1.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        90
+      ],
+      "grow": [
+        70,
+        90
+      ],
+      "harvest": [
+        70,
+        90
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        24
+      ],
+      "grow": [
+        22,
+        24
+      ],
+      "harvest": [
+        18,
+        24
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        12,
+        18
+      ],
+      "grow": [
+        12,
+        18
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "녹병·잎마름병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄·가을 다습 (일반)",
+      "symptom": "잎에 주황·갈색 병반",
+      "prevention": "건전 묘, 밀식 피하기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰빛잎마름병·무름병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온기 과습·수온 상승 (일반)",
+      "symptom": "잎·줄기가 물러 썩음",
+      "prevention": "수위·통풍 관리",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄·가을 (일반)",
+      "symptom": "새잎 흡즙·위축",
+      "prevention": "예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "응애·총채벌레",
+      "stages": [
+        "grow"
+      ],
+      "condition": "고온 건조기 (일반)",
+      "symptom": "잎 흰 반점·긁힌 자국",
+      "prevention": "물 관리로 건조 방지",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "서리 피해 (자색화)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "0°C 서리",
+      "symptom": "안토시아닌 발현으로 잎이 자색·검게 변함",
+      "prevention": "보온, 겨울 수위 높이기",
+      "control": "피해 잎 정리"
+    },
+    {
+      "type": "생리장해",
+      "name": "도복·줄기 경화",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "초장 35cm 이상, 장일·수확 지연",
+      "symptom": "쓰러져 줄기가 구부러지고 질겨짐",
+      "prevention": "적기 수확 (초장 30cm)",
+      "control": "즉시 수확"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이140 엽채류 p.178 - 미나리 기상조건 (생육 22~24°C, 25°C 이상 둔화, 10°C 이하 정지, 담수 수심 5~20cm)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.179 - 광포화점 60klux·광보상점 2.3klux, 일장 반응, 토양 pH 6~7",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.180 <표 10-1> - 재배 형태 (봄·여름·가을·조숙재배), 실생 육묘 30~40일",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.181 <표 10-2> - 밭미나리 시비량 (요소 54, 용과린 60, 염화가리 25, 석회 100, 퇴비 500kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.181~182 - 정식 (10×10cm, 구멍당 3본), 수확 (정식 후 35~45일, 초장 30cm)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "도시 근교 밭",
+    "facility": "노지 재배",
+    "croppingType": "밭미나리 가을재배 (영양묘 정식·정식 후 35~45일 수확)",
+    "startDate": "2027-08-20",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "식양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "묘 준비 (30일)",
+        "startMonth": 8,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·생육 (35일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "수확 (10일)",
+        "startMonth": 10,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 24.8,
+        "P": 10.2,
+        "K": 15.0
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 500,
+      "note": "전량 밑거름(정식 1~2주 전). 생육 저조 시 요소·염화가리 관주. 비료 무게→성분량 환산. 석회 100kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

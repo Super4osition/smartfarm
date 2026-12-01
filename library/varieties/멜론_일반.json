@@ -1,0 +1,412 @@
+{
+  "id": "멜론_일반",
+  "status": "draft",
+  "name": "멜론 (일반)",
+  "aliases": [
+    "멜론",
+    "네트멜론",
+    "melon",
+    "Cucumis melo"
+  ],
+  "categories": [
+    "과채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "고온·강광을 좋아하는 박과 과채류로 네트멜론과 무네트멜론이 있다. 한 포기에 1~2과를 달아 교배 후 55~60일에 수확하며, 물관리와 밤 온도가 당도·네트 품질을 좌우한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 12,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "50공 트레이 파종, 연작지는 공대 접목",
+    "media": "원예용 상토",
+    "depth": "10 ~ 15mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4일 전후",
+    "moisture": "과습하면 웃자라고 잘록병이 생기므로 다음 관수 때 상토가 마를 정도로 준다. 정식 전 충분히 관수"
+  },
+  "durations": {
+    "germination": "4일",
+    "seedling": "26일",
+    "transplant": "10일",
+    "growth": "32일",
+    "harvest": "55일",
+    "total": "약 127일",
+    "note": "봄재배: 1월 하순 파종, 정식 후 약 97일 수확 (교배 후 55~60일)"
+  },
+  "spacing": {
+    "plant": "35~50",
+    "row": "180"
+  },
+  "harvestInfo": {
+    "criteria": "교배 후 55~60일. 1~2과를 미리 따서 당도 확인 후 수확"
+  },
+  "region": "전남 곡성·나주, 충남 부여·논산 등 시설",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.8
+      ],
+      "harvest": [
+        6.0,
+        6.8
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        600,
+        1000
+      ],
+      "harvest": [
+        600,
+        1000
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.0
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        2.0,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        85
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        28,
+        30
+      ],
+      "grow": [
+        25,
+        30
+      ],
+      "harvest": [
+        23,
+        28
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        18,
+        20
+      ],
+      "grow": [
+        14,
+        18
+      ],
+      "harvest": [
+        14,
+        17
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        40000,
+        60000
+      ],
+      "harvest": [
+        40000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "덩굴마름병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습, 밀식, 곁순 제거 상처",
+      "symptom": "땅가 줄기 갈색 병반·진물, 줄기 마름",
+      "prevention": "재식거리 넓게, 상처 건조, 환기",
+      "control": "병든 부위 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "덩굴쪼김병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "토양·종자 전염, 연작지",
+      "symptom": "덩굴이 시들고 땅가 줄기 썩음",
+      "prevention": "저항성 품종·공대 접목, 종자 소독",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "건조 후 다습 반복, 일조 부족",
+      "symptom": "잎에 흰 가루 모양 곰팡이",
+      "prevention": "저항성 품종, 통풍",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습, 잎 젖음 지속",
+      "symptom": "잎에 황색 각진 반점, 뒷면 곰팡이",
+      "prevention": "야간 습도 낮추기, 환기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은점뿌리썩음병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "박과 연작지, 자낭포자 토양 전염",
+      "symptom": "착과 후 갑자기 시들음, 뿌리에 검은 점",
+      "prevention": "윤작·토양 소독 (담수·태양열)",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "바이러스병 (CGMMV·MNSV)",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "종자·토양·접촉 전염",
+      "symptom": "모자이크·괴저 반점, 과실 품질 저하",
+      "prevention": "종자 건열 소독, 도구 소독",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "봄 시설, 주변 잡초",
+      "symptom": "새잎 오그라듦, 바이러스 전염",
+      "prevention": "주변 정리, 방충망",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "응애 (차응애·점박이응애)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온건조",
+      "symptom": "잎 흰 반점·갈변, 초세 저하",
+      "prevention": "잡초·아랫잎 제거, 천적",
+      "control": "계통 바꿔 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "총채벌레·온실가루이",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "시설 내 18°C 이상 (일반)",
+      "symptom": "잎 흠집, 그을음, 바이러스 매개",
+      "prevention": "끈끈이 트랩 예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "착과 불량",
+      "stages": [
+        "grow"
+      ],
+      "condition": "교배기 밤 15°C 이하, 질소 과다",
+      "symptom": "꽃이 덜 피고 화분이 안 나와 착과 안 됨",
+      "prevention": "교배 전후 밤 15~18°C, 밑거름 질소 줄이기",
+      "control": "인공수분 보완"
+    },
+    {
+      "type": "생리장해",
+      "name": "열과·네트 불량",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "비대 정체 후 급회복, 수분 급변",
+      "symptom": "과실 갈라짐, 네트 거칠거나 미발현",
+      "prevention": "교배 후 7일 간격 관수량 조절",
+      "control": "피해 과실 선별"
+    }
+  ],
+  "references": [
+    {
+      "title": "원예학 교재 p.296~299 - 멜론 육묘(30일)·정식·수확(정식 후 97일)",
+      "url": null
+    },
+    {
+      "title": "원예학 교재 p.305·308 - 밭 만들기, 재식거리 30~40cm, 밑거름 질소 7·인산 7·칼리 10",
+      "url": null
+    },
+    {
+      "title": "원예학 교재 p.309~310 - 변온관리(낮 28·밤 16°C 이상), 적정 지온 18~23°C",
+      "url": null
+    },
+    {
+      "title": "원예학 교재 p.312~313 - 수확시기(당도 확인), 시기별 적정온도표",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 시설원예 p.121 <표 4-2> - 멜론 지온 적온 18~20°C, 한계 13~25°C",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 시설원예 p.212 <표 7-11> - 멜론 재배 가능 pH 6.0~6.8",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.112~136 - 덩굴쪼김병·덩굴마름병·노균병·흰가루병·검은점뿌리썩음병",
+      "url": null
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 멜론 재배기술 - 온도 적응성, 광포화점 50~60klx, 표준시비량(주당 N8·P12·K10g), 재식거리",
+      "url": "https://agri.jeju.go.kr/files/board/%EA%B3%BC%EC%B1%84%EB%A5%98(%EB%A9%9C%EB%A1%A0).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 멜론 재배기술 - 작형(봄재배 5~6월 수확), 교배기 온도, 열과·착과 불량",
+      "url": "https://agri.jeju.go.kr/files/board/%EA%B3%BC%EC%B1%84%EB%A5%98(%EB%A9%9C%EB%A1%A0).pdf"
+    }
+  ],
+  "plan": {
+    "region": "전남 곡성군 시설하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "봄 시설재배 (1월 하순 파종·2월 하순 정식·5월 하순~6월 수확)",
+    "startDate": "2027-01-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (30일)",
+        "startMonth": 1,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·덩굴 생육·교배 (42일)",
+        "startMonth": 2,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "과실 비대·성숙·수확 (55일)",
+        "startMonth": 4,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 7.0,
+        "P": 7.0,
+        "K": 10.0
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1500,
+      "note": "웃거름 표준값 없음: 초세 보며 관비. 퇴비는 토양 검정 후 (일반)"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

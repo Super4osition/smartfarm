@@ -1,0 +1,377 @@
+{
+  "id": "상추_적치마",
+  "status": "draft",
+  "name": "상추 (적치마)",
+  "aliases": [
+    "적치마",
+    "적치마상추",
+    "치마상추"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "우리나라 잎상추 4대 유형 중 하나로, 잎이 길고 가장자리가 밋밋한 치마형에 잎 윗부분이 붉다. 저온·강광에서 안토시아닌이 늘어 붉은색이 짙어진다. 바깥잎을 따서 쌈용으로 출하한다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "200공 플러그 트레이 점파",
+    "media": "원예용 상토 (pH 5.8~6.6)",
+    "depth": "0 ~ 3mm (일반)",
+    "lightCondition": "광발아 (복토 얇게/무복토)",
+    "days": "4~7일",
+    "moisture": "발아까지 상토가 마르지 않게 관리. 파종상 20°C 전후, 25°C 이상·8°C 이하는 발아율 저하"
+  },
+  "durations": {
+    "germination": "5일",
+    "seedling": "25일",
+    "transplant": "7일",
+    "growth": "21일",
+    "harvest": "40일",
+    "total": "약 98일",
+    "note": "봄: 2월 하순 파종, 육묘 25~30일, 정식 약 4주 후부터 바깥잎 연속 수확"
+  },
+  "spacing": {
+    "plant": "18~20",
+    "row": "18~25"
+  },
+  "harvestInfo": {
+    "criteria": "잎 길이 12~15cm이고 붉은색이 충분히 든 바깥잎부터 차례로 따기"
+  },
+  "region": "경기 등 수도권 근교 시설하우스",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.8,
+        6.6
+      ],
+      "grow": [
+        6.5,
+        7.0
+      ],
+      "harvest": [
+        6.5,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        600,
+        900
+      ],
+      "harvest": [
+        600,
+        900
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.5,
+        1.8
+      ],
+      "grow": [
+        1.8,
+        2.1
+      ],
+      "harvest": [
+        1.8,
+        2.1
+      ]
+    },
+    "humidity": {
+      "germ": [
+        80,
+        95
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        18,
+        23
+      ],
+      "harvest": [
+        18,
+        23
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        10,
+        10
+      ],
+      "harvest": [
+        10,
+        10
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        5000,
+        10000
+      ],
+      "grow": [
+        11000,
+        18500
+      ],
+      "harvest": [
+        11000,
+        18500
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "균핵병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습 하우스 (늦가을~봄), 연작지",
+      "symptom": "줄기·아랫잎이 물러 썩고 흰 곰팡이·검은 균핵",
+      "prevention": "연작 피하기, 토양 소독, 멀칭, 환기",
+      "control": "병든 포기 흙째 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습, 비가 잦을 때",
+      "symptom": "잎 앞면 노란 각진 반점, 뒷면 흰 곰팡이",
+      "prevention": "환기, 밀식 피하기, 저녁 관수 피하기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "15~22°C 저온 + 다습",
+      "symptom": "아랫잎·잎자루가 물러지고 잿빛 곰팡이",
+      "prevention": "환기·공기 순환, 시든 잎 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "무름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "다습·통풍 불량, 작업 상처",
+      "symptom": "포기 밑부터 물러지며 악취",
+      "prevention": "공기 순환, 상처 줄이기",
+      "control": "병든 포기 즉시 제거, 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "21~26°C, 습도 60~80% (일반)",
+      "symptom": "새잎 흡즙·오그라듦, 바이러스 전염",
+      "prevention": "방충망, 황색 끈끈이 트랩",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄~가을 시설 (일반)",
+      "symptom": "잎에 은백색 긁힌 자국, 괴저반점 바이러스",
+      "prevention": "청색 끈끈이 트랩, 잡초 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "팁번 (칼슘 결핍)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습·공기 순환 부족, 질소·칼륨 과다",
+      "symptom": "안쪽 어린잎 끝이 갈색으로 탐",
+      "prevention": "공기 순환 팬, 균형 시비",
+      "control": "칼슘제 엽면 살포"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "25°C 이상 10일·20°C 20일 (장일)",
+      "symptom": "꽃대가 올라오고 잎이 쓰고 질겨짐",
+      "prevention": "만추대 품종, 차광 35% 이하",
+      "control": "추대 전 수확 마무리"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이23 상추 p.35 - 알맞은 토양 산도 pH 6.5~7.0",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이23 상추 p.41·44~47 - 잎상추 4유형, 저온에서 안토시아닌 증가(짙은 적색), 적치마 계열 신고 품종 다수",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이23 상추 p.62~64 - 추대 조건 (25°C 이상 10일, 20°C 20일), 생육 적온 18~23°C",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이23 상추 p.72~74 - 봄 시설재배 (2월 말 이내 파종, 육묘 25~30일, 18×18cm, 웃거름 20~25일 간격)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이23 상추 p.78·83 - 잎상추 재식거리 (줄 20~25cm, 포기 18~20cm)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이23 상추 p.82·84 - 상토 pH 5.8~6.6, 파종상 20°C, 8°C 이하 발아율 저하",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이23 상추 p.88~89 - 야간 10°C 관리, 잎 12~15cm에 수확",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이23 상추 p.108 <표 4-18> - 추천 표준시비량 (시설: 질소 7.0, 인산 3.0, 칼륨 3.6, 퇴비 1,500kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농사로 - 상추 병해충 자료 (노균병·잿빛곰팡이병·진딧물)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경기도 시설하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "봄 시설 토양재배 (2월 하순 파종·3월 하순 정식·4~6월 수확)",
+    "startDate": "2027-02-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (30일)",
+        "startMonth": 2,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착·생육 (28일)",
+        "startMonth": 3,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "바깥잎 연속 수확 (40일)",
+        "startMonth": 4,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 3.5,
+        "P": 3.0,
+        "K": 1.8
+      },
+      "top": {
+        "N": 3.5,
+        "P": 0,
+        "K": 1.8
+      },
+      "compost": 1500,
+      "note": "웃거름은 정식 1개월 후부터 20~25일 간격 2~3회 물비료. 석회 200kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

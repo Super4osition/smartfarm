@@ -1,0 +1,391 @@
+{
+  "id": "무_일반",
+  "status": "draft",
+  "name": "무 (일반)",
+  "aliases": [
+    "무",
+    "가을무",
+    "radish",
+    "Raphanus sativus"
+  ],
+  "categories": [
+    "근채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "서늘한 기후를 좋아하는 근채류로 생육 적온 15~20°C, 뿌리 비대 기온 17~23°C이다. 12~13°C 이하 저온을 겪으면 꽃눈이 생겨 추대하며, 가을 재배가 품질이 좋고 생산량이 가장 많다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "한 구멍에 4~5알 직파 후 솎아 1포기 남김",
+    "media": "노지 밭 토양 (직파, 30cm 이상 깊이갈이)",
+    "depth": "15 ~ 50mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3일 (여름 노지)~10일 (터널)",
+    "moisture": "복토 후 가볍게 두드려 수분을 유지. 건조할 때는 얕게(2cm) 복토하고, 초기 고온 건조는 공동증을 부른다"
+  },
+  "durations": {
+    "germination": "3일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "57일",
+    "harvest": "20일",
+    "total": "약 80일",
+    "note": "가을무: 7월~9월 초 직파, 파종 후 8~14주(10~11월) 수확"
+  },
+  "spacing": {
+    "plant": "27",
+    "row": "60"
+  },
+  "harvestInfo": {
+    "criteria": "파종 후 8~14주, 뿌리 비대 정도 확인 (가을무는 수확기 폭이 넓음)"
+  },
+  "region": "전국 (가을무, 중북부는 일찍·남부는 늦게 파종)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.8
+      ],
+      "grow": [
+        5.5,
+        6.8
+      ],
+      "harvest": [
+        5.5,
+        6.8
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        25
+      ],
+      "grow": [
+        17,
+        23
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        13,
+        18
+      ],
+      "harvest": [
+        5,
+        13
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "무름병 (연부병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습, 질소 과다",
+      "symptom": "뿌리·잎자루가 물러 악취를 내며 썩음",
+      "prevention": "배수, 질소 과다 피하기",
+      "control": "병든 포기 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "뿌리혹병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "18~25°C, 산성 토양, 연작",
+      "symptom": "뿌리에 혹, 생육 불량",
+      "prevention": "석회로 산도 교정, 발생 적온기 파종 피하기",
+      "control": "토양 처리 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "시들음병 (위황병)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "24°C 이상 (16°C 이하·33°C 이상 미발생), 토양 전염",
+      "symptom": "잎이 누렇게 시들고 뿌리 속 갈변",
+      "prevention": "저항성 품종, 다조멧 토양 훈증",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "노균병·검은무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "생육 적온 10°C 내외, 봄·가을 비 잦을 때",
+      "symptom": "잎에 각진 황색 병반, 흑반",
+      "prevention": "통풍, 균형 시비",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "바이러스병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "고온기 진딧물 매개",
+      "symptom": "모자이크·잎 오그라듦",
+      "prevention": "한랭사, 진딧물 방제",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "배추좀나방·파밤나방",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "늦봄~가을",
+      "symptom": "애벌레가 잎을 갉아 구멍",
+      "prevention": "예찰, 성페로몬",
+      "control": "어린 애벌레 때 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "벼룩잎벌레·복숭아혹진딧물",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "파종 직후~생육 초기",
+      "symptom": "떡잎·어린잎에 작은 구멍 / 흡즙",
+      "prevention": "토양 살충제, 한랭사",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "공동증 (바람들이)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "파종 후 20~40일 고온 건조, 질소 과다",
+      "symptom": "뿌리 아래쪽 1/3에 구멍",
+      "prevention": "적기 파종, 고른 관수",
+      "control": "적기 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "흑심·적심증",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "생육 후반 평균 지온 25~27°C 이상",
+      "symptom": "뿌리 속이 검거나 붉게 변함",
+      "prevention": "고온기 파종 피하기, 붕소 시비",
+      "control": "선별"
+    },
+    {
+      "type": "생리장해",
+      "name": "불시 추대·열근",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "12~13°C 이하 저온(3~5°C 최감응) / 수분 급변",
+      "symptom": "꽃대 / 뿌리 갈라짐",
+      "prevention": "만추대 품종, 적기 수확",
+      "control": "적기 수확"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이 무 p.27·29 - 생육 15~20°C, 발아 20~25°C, 뿌리 비대 17~23°C·지온 21~23°C, pH 5.5~6.8, 꽃눈 분화 12~13°C 이하",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 무 p.41 <표 6> - 작형별 재식거리 (가을무 적기 파종 60×27cm)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 무 p.42~46 - 밭 준비, 파종 (4~5알, 복토 2~5cm), 발아 일수",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 무 p.44 <표 7> - 표준 시비량 (요소 35, 용성인비 60, 염화칼륨 25, 퇴비 1,000kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 무 p.60 - 가을 재배 (7월~9월 초 파종, 10~11월 수확)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 무 p.89 - 수확 시기 (일반무 파종 후 8~14주)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 무 p.102~120 - 생리장해·병해 (추대·흑심·공동·뿌리혹병·시들음병)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전국 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "가을무 노지재배 (8월 하순 직파·10~11월 수확)",
+    "startDate": "2027-08-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·파종·솎음 (20일)",
+        "startMonth": 8,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "잎·뿌리 생육 (40일)",
+        "startMonth": 9,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "뿌리 비대·수확 (20일)",
+        "startMonth": 10,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 6.0,
+        "P": 12.0,
+        "K": 5.4
+      },
+      "top": {
+        "N": 10.1,
+        "P": 0,
+        "K": 9.6
+      },
+      "compost": 1000,
+      "note": "웃거름 파종 후 20일·그 15일 후 2회. 비료 무게→성분량 환산. 소석회 75·붕사 2kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

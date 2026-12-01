@@ -1,0 +1,403 @@
+{
+  "id": "고구마_일반",
+  "status": "draft",
+  "name": "고구마 (일반)",
+  "aliases": [
+    "고구마",
+    "sweet potato",
+    "Ipomoea batatas"
+  ],
+  "categories": [
+    "근채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "씨고구마에서 키운 싹(순)을 잘라 심어 덩이뿌리를 수확하는 고온성 작물로, 생육 적온 30~35°C이다. 비료를 빨아들이는 힘이 강해 척박지에서도 잘 자라고 산성 토양에도 강하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "단일성 (짧은 낮에 개화)"
+  },
+  "tempLimit": {
+    "min": 15,
+    "max": 38
+  },
+  "germination": {
+    "propagation": "영양번식",
+    "rate": "90% 이상 (일반)",
+    "method": "씨고구마를 묘상에 묻어 싹을 키운 뒤 25~30cm 순을 잘라 삽식",
+    "media": "전열·비닐 온상 상토",
+    "depth": "20 ~ 30mm (수평 얕게심기)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "20~30일 (싹 출현)",
+    "moisture": "싹 틀 때 상토 30~33°C, 싹 튼 뒤 23~25°C. 38°C 이상이면 씨고구마가 썩음. 정식 전 3~5일 바깥바람에 굳힘"
+  },
+  "durations": {
+    "germination": "25일",
+    "seedling": "30일",
+    "transplant": "10일",
+    "growth": "90일",
+    "harvest": "30일",
+    "total": "약 185일",
+    "note": "보통기: 3월 하순 씨고구마 묻기, 5월 상순 삽식, 9월 중순~10월 하순 수확"
+  },
+  "spacing": {
+    "plant": "20~25",
+    "row": "70~75"
+  },
+  "harvestInfo": {
+    "criteria": "서리 전·기온 10°C 이하가 되기 전에 수확 (조기 재배는 8월 상순부터)"
+  },
+  "region": "전국 노지 (남부 5월 상순·중북부 5월 중순 삽식)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.0,
+        6.0
+      ],
+      "grow": [
+        5.0,
+        6.0
+      ],
+      "harvest": [
+        5.0,
+        6.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        85
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        23,
+        33
+      ],
+      "grow": [
+        30,
+        35
+      ],
+      "harvest": [
+        29,
+        30
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        18,
+        25
+      ],
+      "grow": [
+        20,
+        25
+      ],
+      "harvest": [
+        20,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        40000,
+        60000
+      ],
+      "harvest": [
+        40000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "검은무늬병",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "15~30°C (적온 24°C), 상처로 감염",
+      "symptom": "덩이뿌리에 검은 원형 병반, 쓴맛",
+      "prevention": "씨고구마·묘 소독, 상처 줄이기",
+      "control": "병든 고구마 제거"
+    },
+    {
+      "type": "병해",
+      "name": "무름병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "저장 중 23~25°C·습도 75~84%, 상처",
+      "symptom": "덩이뿌리가 물러 썩고 곰팡이",
+      "prevention": "아물이 처리, 저장고 적정 온습도",
+      "control": "병든 고구마 제거"
+    },
+    {
+      "type": "병해",
+      "name": "덩굴쪼김병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "30°C 내외 여름, 토양 전염",
+      "symptom": "줄기가 쪼개지고 시듦",
+      "prevention": "저항성 품종, 건전 묘, 윤작",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "자주날개무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "연작지, 토양 전염 (일반)",
+      "symptom": "덩이뿌리 표면에 자주색 균사",
+      "prevention": "윤작, 건전 묘",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "바이러스병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "진딧물·감염 씨고구마로 전염",
+      "symptom": "잎 얼룩·위축, 수량·품질 저하",
+      "prevention": "무병 묘 사용",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "뒷날개흰밤나방·담배거세미나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "여름 고온기 (25°C에서 빠른 발육)",
+      "symptom": "애벌레가 잎을 갉아먹음",
+      "prevention": "예찰, 잡초 제거",
+      "control": "어린 애벌레 때 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "방아벌레(철사벌레)·선충",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "토양 속 유충·선충, 연작지",
+      "symptom": "덩이뿌리에 구멍·혹",
+      "prevention": "윤작, 토양 소독",
+      "control": "토양 처리 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "냉해·동해",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "서리, 저장 중 9°C 이하",
+      "symptom": "껍질 윤기 없음, 물러 썩음",
+      "prevention": "서리 전 수확, 12~13°C 저장",
+      "control": "피해 고구마 선별"
+    },
+    {
+      "type": "생리장해",
+      "name": "속썩음병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "건조한 토양·건조한 저장고",
+      "symptom": "속에 갈색 점, 삶으면 냄새",
+      "prevention": "가뭄 대비, 일찍 수확",
+      "control": "씨고구마로 쓰지 않기"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해·질식",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "침수로 토양 산소 부족",
+      "symptom": "덩이뿌리가 썩거나 품질 저하",
+      "prevention": "배수, 이랑 높이 30cm",
+      "control": "물빼기"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이28 고구마 p.37~43 - 육묘 온도 (싹 틀 때 30~33°C, 이후 25°C), 덩이뿌리 형성 조건 (심을 때 22~24°C, 낮 29·밤 20°C 변온), 단일 조건",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이28 고구마 p.90~91 - 생육 온도 15~38°C (적온 30~35°C), 발근 지온 15°C 이상",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이28 고구마 p.94 - 토양 pH (적응 4.2~7.0, 관리 5.0~6.0)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이28 고구마 p.97~114 - 육묘 (씨고구마 묻기 3월 하순, 묘상 온도, 표준 묘 25~30cm)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이28 고구마 p.117~125 - 아주심기 (남부 5월 상순, 이랑 70~75cm × 포기 20~25cm)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이28 고구마 p.121 <표 4-11> - 본답 시비량 (기경지: 질소 5.5, 인산 6.3, 칼륨 15.6, 퇴비 1,000kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이28 고구마 p.158 - 수확 시기 (조기 8월 상순, 저장용 9월 중순~10월 하순, 10°C 이하 전)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이28 고구마 p.179~215 - 병해충 (검은무늬병·무름병·덩굴쪼김병·바이러스병·나방류·방아벌레)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이28 고구마 p.216~217 - 생리장해 (냉해·속썩음병·습해)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "남부 지방 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "보통기 노지재배 (3월 하순 육묘·5월 상순 삽식·9월 중순~10월 수확)",
+    "startDate": "2027-03-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "씨고구마 묻기·육묘 (55일)",
+        "startMonth": 3,
+        "durationMonths": 2,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "삽식·활착·덩굴 생육 (70일)",
+        "startMonth": 5,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "덩이뿌리 비대 (60일)",
+        "startMonth": 7,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "수확 (30일)",
+        "startMonth": 9,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 5.5,
+        "P": 6.3,
+        "K": 15.6
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1000,
+      "note": "전량 밑거름으로 전면 살포 (웃거름 효과 적음). 개간지는 9-9-24"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

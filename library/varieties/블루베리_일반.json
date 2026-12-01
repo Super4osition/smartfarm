@@ -1,0 +1,414 @@
+{
+  "id": "블루베리_일반",
+  "status": "draft",
+  "name": "블루베리 (일반)",
+  "aliases": [
+    "블루베리",
+    "하이부시 블루베리",
+    "blueberry",
+    "Vaccinium spp."
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "강한 산성 토양(하이부시 pH 4.0~5.0)에서 잘 자라는 과수로 뿌리의 95%가 지표 30cm 안에 있다. 하이부시·남부 하이부시·래빗아이 3대 재배종이 있으며, 휴면 타파에 7.4°C 이하 저온이 필요하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -25,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "영양번식",
+    "rate": "90% 이상 (일반)",
+    "method": "삽목 후 약 24개월 키운 묘를 이랑에 심고 1년 차 꽃 제거",
+    "media": "피트모스 혼합 산성 토양 (pH 4.0~5.0)",
+    "depth": "200mm 구덩이에 얕게 심기",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3월 하순 눈 트기 (일반)",
+    "moisture": "뿌리가 얕아 건조에 약하므로 톱밥·왕겨로 피복하고 자주 관수. 물빠짐이 늦으면 높은 이랑(폭 1.2m·높이 30cm)"
+  },
+  "durations": {
+    "germination": "20일",
+    "seedling": "0일",
+    "transplant": "20일",
+    "growth": "50일",
+    "harvest": "30일",
+    "total": "약 120일",
+    "note": "하이부시: 3월 하순 눈 트기→4월 개화→6월 중순~7월 수확. 삽목묘 2년 후 정식"
+  },
+  "spacing": {
+    "plant": "100~150",
+    "row": "250~300"
+  },
+  "harvestInfo": {
+    "criteria": "과피 전체가 푸른색이 된 뒤 4~7일, 손끝 감촉으로 단단함 확인"
+  },
+  "region": "전국 (하이부시 안정 재배지는 사과·복숭아 재배 지대와 비슷)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        4.0,
+        5.0
+      ],
+      "grow": [
+        4.0,
+        5.0
+      ],
+      "harvest": [
+        4.0,
+        5.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.5,
+        2.0
+      ],
+      "grow": [
+        1.5,
+        2.0
+      ],
+      "harvest": [
+        1.5,
+        2.0
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        20,
+        25
+      ],
+      "harvest": [
+        20,
+        28
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        10
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "가지마름병·줄기마름병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "균 최적 28°C (10~35°C), 비 오는 시기 상처 감염",
+      "symptom": "가지·줄기가 갈변하며 마름",
+      "prevention": "병든 가지 제거, 전정 부위 보호",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "역병·뿌리썩음병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "20~32°C, 과습·배수 불량",
+      "symptom": "뿌리가 썩고 잎 황변·포기 고사",
+      "prevention": "높은 이랑, 배수 개선",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "20~27°C, 따뜻하고 습한 기후",
+      "symptom": "익은 과실이 물러 주황색 포자",
+      "prevention": "비가림, 병든 과실 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "15~20°C 서늘하고 습도 95% 이상",
+      "symptom": "꽃·과실에 회색 곰팡이",
+      "prevention": "환기·통풍",
+      "control": "개화기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "총채벌레류",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄~여름 신초기",
+      "symptom": "새잎 기형·과실 흠집",
+      "prevention": "예찰, 끈끈이 트랩",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애·진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "25~27°C 고온 건조 (한 세대 약 10일)",
+      "symptom": "잎 흰 반점·황화, 그을음",
+      "prevention": "잡초 관리, 천적",
+      "control": "계통 바꿔 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "나방류·풍뎅이류",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄~가을, 굼벵이는 토양 속",
+      "symptom": "잎·과실 갉음, 뿌리 피해",
+      "prevention": "예찰, 유인 트랩",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "깍지벌레·갈색날개매미충·노린재",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "여름~가을",
+      "symptom": "가지·과실 흡즙, 그을음",
+      "prevention": "전정 시 피해 가지 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "철 결핍 (잎 황화)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "토양 pH 6.0 이상",
+      "symptom": "새잎 잎맥 사이 황화",
+      "prevention": "유황으로 pH 4.5~5.0 교정",
+      "control": "철킬레이트 시용"
+    },
+    {
+      "type": "생리장해",
+      "name": "늦서리·동해",
+      "stages": [
+        "germ"
+      ],
+      "condition": "4월 최저 -3~-5°C (꽃눈 10~20%), -5°C 이하 50% 이상",
+      "symptom": "꽃눈·신초 갈변 고사",
+      "prevention": "저온 지대 피하기, 내한성 품종",
+      "control": "피해 가지 정리"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이164 블루베리 p.64~65 - 뿌리 분포 (지표 30cm 이내 95%), 하이부시 재배 지대",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이164 블루베리 p.66 - 성목 수량 800~1,000kg/10a",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이164 블루베리 p.69~70 - 휴면 타파 7.4°C 이하 저온, 내한성, 4월 늦서리 피해 (-3~-5°C)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이164 블루베리 p.79·85 - 토양 pH (하이부시 4.0~5.0, 래빗아이 4.2~5.2), 유황 교정",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이164 블루베리 p.93~94 - 심는 거리 (하이부시 열간 2.5~3m × 주간 1~1.5m), 이랑·구덩이 규격",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이164 블루베리 p.161~163 - 시비량 (8년생 질소 15kg/10a 2~3회 분시, 인산·칼륨은 토양 검정 기준)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이164 블루베리 p.176 - 수확 적기 (과피 전체 착색 후 4~7일)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이164 블루베리 p.212~242 - 병해충 (가지마름병·역병·탄저병·잿빛곰팡이병·총채벌레·응애·나방·깍지벌레)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "노지 블루베리원",
+    "facility": "노지 재배",
+    "croppingType": "노지 하이부시 성목 재배 (4월 개화·6월 중순~7월 수확)",
+    "startDate": "2027-02-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "피트모스"
+    ],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "휴면기 전정·피복 갱신 (2월, 30일)",
+        "startMonth": 2,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "눈 트기·개화·수정 (3월 하순~4월, 40일)",
+        "startMonth": 3,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "과실 비대·분시 (5~6월, 50일)",
+        "startMonth": 5,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "수확 (6월 중순~7월, 30일)",
+        "startMonth": 6,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확 후 관리 (8~10월)",
+        "startMonth": 8,
+        "durationMonths": 3,
+        "color": "amber",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 0,
+        "P": 2.2,
+        "K": 0
+      },
+      "top": {
+        "N": 15.0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 2500,
+      "note": "질소 15kg 4월·5월·6월 분시(유안). 인산·칼륨은 토양 적정 가정, 부족 시 칼륨 16.6"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

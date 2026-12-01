@@ -1,0 +1,399 @@
+{
+  "id": "상추_버터헤드",
+  "status": "draft",
+  "name": "상추 (버터헤드)",
+  "aliases": [
+    "버터헤드",
+    "버터헤드 상추",
+    "버터헤드레터스",
+    "butterhead lettuce",
+    "반결구상추",
+    "Butterhead Lettuce"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "반결구성 상추로 잎이 부드럽고 단맛이 있으며 수분이 94~95%로 많다. 포기째 수확하며 식물공장·수경재배에 많이 쓰인다. 여름 고온기 식물공장에서 팁번이 자주 생겨 Rex·Flandria처럼 팁번이 적은 품종을 고른다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상",
+    "method": "우레탄 스펀지·암면 큐브에 1립씩 점파 (펠렛 종자)",
+    "media": "우레탄 스펀지, 암면 큐브",
+    "depth": "0 ~ 3mm, 무복토 또는 아주 얕게 (일반)",
+    "lightCondition": "광발아 (복토 얇게/무복토)",
+    "days": "2~4일",
+    "moisture": "발아까지 스펀지가 마르지 않게 저면 급수. 25°C 이상 고온에서는 발아가 나빠짐"
+  },
+  "durations": {
+    "germination": "3일",
+    "seedling": "14일",
+    "transplant": "3일",
+    "growth": "21일",
+    "harvest": "3일",
+    "total": "약 44일",
+    "note": "본잎 3~4매에 정식, DLI 17 기준 정식 후 약 24일에 포기째 수확 (광이 적으면 길어짐)"
+  },
+  "spacing": {
+    "plant": "15~20 (일반)",
+    "row": "15~20 (수경 패널 구멍 간격) (일반)"
+  },
+  "harvestInfo": {
+    "criteria": "정식 약 24일 후 포기가 반결구되어 속이 차면 포기째 수확"
+  },
+  "region": "전국 식물공장·시설재배 (일반)",
+  "writtenDate": "2026-11-28",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.8,
+        6
+      ],
+      "grow": [
+        5.5,
+        6
+      ],
+      "harvest": [
+        5.5,
+        6
+      ]
+    },
+    "ec": {
+      "germ": [
+        0.8,
+        1
+      ],
+      "grow": [
+        1.2,
+        1.8
+      ],
+      "harvest": [
+        1.2,
+        1.8
+      ]
+    },
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        600,
+        900
+      ],
+      "harvest": [
+        600,
+        900
+      ]
+    },
+    "pf": null,
+    "humidity": {
+      "germ": [
+        80,
+        95
+      ],
+      "grow": [
+        70,
+        80
+      ],
+      "harvest": [
+        70,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        20,
+        24
+      ],
+      "harvest": [
+        20,
+        24
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        16,
+        18
+      ],
+      "harvest": [
+        16,
+        18
+      ]
+    },
+    "waterTemp": {
+      "germ": [
+        18,
+        22
+      ],
+      "grow": [
+        18,
+        22
+      ],
+      "harvest": [
+        18,
+        22
+      ]
+    },
+    "lux": {
+      "germ": [
+        7000,
+        11000
+      ],
+      "grow": [
+        14800,
+        18500
+      ],
+      "harvest": [
+        14800,
+        18500
+      ]
+    },
+    "general": [
+      "waterTemp"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "뿌리썩음병 (피시움)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "양액 수온이 높고(25°C 이상) 용존산소가 부족할 때 (일반)",
+      "symptom": "뿌리가 갈색으로 물러지고 잎이 시들며 생육이 멈춤",
+      "prevention": "수온 18~22°C 유지, 양액 산소 공급(폭기), 재배 후 배관·베드 소독",
+      "control": "병든 포기 제거, 양액 교체·소독"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "15~22°C의 낮은 온도 + 높은 습도",
+      "symptom": "아랫잎·결구 속이 물러지고 잿빛 곰팡이가 핌",
+      "prevention": "공기 순환 팬·환기로 습도 낮추기, 시든 잎 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "기온이 낮고 습도가 높을 때",
+      "symptom": "잎 앞면에 노란 각진 반점, 뒷면에 흰 곰팡이",
+      "prevention": "통풍, 밀식 피하기, 잎이 젖지 않게 관리",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "21~26°C, 습도 60~80% (일반)",
+      "symptom": "새잎에 모여 즙을 빨아 잎이 오그라들고 바이러스를 옮김",
+      "prevention": "출입구 방충망·에어커튼, 황색 끈끈이 트랩 예찰",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "시설 안에서 연중 발생 (일반)",
+      "symptom": "잎에 은백색 긁힌 자국과 검은 배설물, 바이러스 옮김",
+      "prevention": "청색 끈끈이 트랩 예찰, 외부 유입 차단",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "팁번 (잎끝마름, 칼슘 결핍)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "여름 고온기, 배양액 EC가 높을 때(1.6 dS/m 초과), 결구 속 공기 정체",
+      "symptom": "결구 안쪽 어린잎 끝이 갈색으로 타들어 감 (반결구 상추에서 특히 많음)",
+      "prevention": "EC 1.2~1.6 dS/m 유지, 공기 순환 팬, 팁번이 적은 품종(Rex·Flandria) 선택, 베드를 낮게 설치",
+      "control": "수확 시 피해 잎 제거, 칼슘제 엽면 살포"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대 (꽃대 올라옴)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "고온(23°C 이상)·긴 일장, 수확이 늦어질 때",
+      "symptom": "결구가 풀리고 줄기가 길어지며 잎이 쓰고 질겨짐",
+      "prevention": "적온 유지, 제때 수확",
+      "control": "추대 전 수확"
+    }
+  ],
+  "references": [
+    {
+      "title": "원예학 교재 p.111 - 버터헤드 레터스 (반결구성 상추, 잎이 부드럽고 단맛, 수분 94~95%)",
+      "url": null
+    },
+    {
+      "title": "원예학 교재 p.100·103 - 생육 환경 기준표, 배양액 조건·수경 재배 절차",
+      "url": null
+    },
+    {
+      "title": "Cornell CEA - 잎채소 생산 가이드 (DLI·수확 일수)",
+      "url": "https://cea.cals.cornell.edu/files/2019/06/GPNOctober2016_LeafyGreens.pdf"
+    },
+    {
+      "title": "Univ. of Kentucky - 수경 상추 재배",
+      "url": "https://ccd.uky.edu/sites/default/files/2026-02/ccd-cp-63_hydrolettuce-updated_accessible.pdf"
+    },
+    {
+      "title": "Purdue - 수경 상추 연구 (온도·EC)",
+      "url": "https://www.purdue.edu/hla/sites/cea/?p=2437"
+    },
+    {
+      "title": "Cornell - 버터헤드 상추 생육 연구",
+      "url": "https://blogs.cornell.edu/aquaculture/files/2019/09/Growth-and-Tissue-Elemental-Composition-Response-of-Butterhead-Lettuce.pdf"
+    },
+    {
+      "title": "상추 담액수경 양액 농도 연구 (원예과학기술지)",
+      "url": "https://koreascience.kr/article/JAKO201726439087995.pdf"
+    },
+    {
+      "title": "경기도농업기술원 - 상추 시험연구 보고서",
+      "url": "https://nongup.gg.go.kr/wp-content/uploads/sites/2/2026/06/report_25_hort_05.pdf"
+    },
+    {
+      "title": "반결구상추 식물공장 재배 연구 (여름 고온기 잎끝마름증, Rex·Flandria 품종, 베드 높이)",
+      "url": null
+    },
+    {
+      "title": "잎상추 수경재배 근권 pH·EC 연구 (EC 1.2~1.6, 높은 EC에서 칼슘 결핍 팁번)",
+      "url": "https://koreascience.or.kr/article/JAKO199911922406644.page?lang=ko"
+    },
+    {
+      "title": "농사로 - 병해충 자료 (잿빛곰팡이병 15~22°C 다습)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/136/88823_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농사로 - 해충 자료 (진딧물 21~26°C·습도 60~80%, 끈끈이 트랩 예찰)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/136/88822_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "Wageningen UR (네덜란드) - Comparative study on lettuce cultivation within Fieldlab Vertical Farming, Report WPR-1300 (카이피라 재배: 습도 낮 70·밤 80%, CO₂ 1000ppm, 220µmol·16시간 DLI 12.7 / 문헌 최적 광 200~250µmol)",
+      "url": "https://edepot.wur.nl/650896"
+    }
+  ],
+  "plan": {
+    "region": "경기도 스마트팜 식물공장",
+    "facility": "완전제어형 식물공장 (수직농장)",
+    "croppingType": "연중 다기작 순환재배 (약 6주 1작)",
+    "startDate": "2027-01-04",
+    "targetYield": "",
+    "systems": [
+      "수경 재배"
+    ],
+    "hydroSubtypes": [
+      "박막수경(NFT)",
+      "담액식(DWC)"
+    ],
+    "media": [
+      "매체 없음(수경)",
+      "암면(락울)"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "200 ~ 290 µmol/m²/s (DLI 12~17)",
+      "photoperiod": "16시간 명기 / 8시간 암기",
+      "spectrum": "R:B = 7:3"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·발아 및 육묘 (17일, 1월 상·중순)",
+        "startMonth": 1,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 및 생육 (24일, 1월 하순~2월 중순)",
+        "startMonth": 2,
+        "durationMonths": 0.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "포기째 일괄 수확 (3일, 2월 중순)",
+        "startMonth": 2,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {},
+    "nutrient": {
+      "source": "야마자키 배양액 · 상추",
+      "ec": 0.85,
+      "targets": {
+        "NO3": 6,
+        "NH4": 0.5,
+        "P": 0.5,
+        "K": 4,
+        "Ca": 1,
+        "Mg": 0.5,
+        "S": 0.5,
+        "Fe": 53.7,
+        "Cu": 0.3,
+        "B": 46.3,
+        "Mn": 9.1,
+        "Zn": 0.8,
+        "Mo": 0.1
+      }
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

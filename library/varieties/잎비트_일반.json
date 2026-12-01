@@ -1,0 +1,346 @@
+{
+  "id": "잎비트_일반",
+  "status": "draft",
+  "name": "잎비트 (일반)",
+  "aliases": [
+    "잎비트",
+    "비트잎",
+    "리프비트",
+    "leaf beet",
+    "Beta vulgaris"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "잎과 붉은 잎자루를 쌈·샐러드용으로 쓰는 비트다. 생육 적온 13~18°C로 서늘한 기후를 좋아하고 22°C 이상에서는 품질이 떨어진다. 저온을 겪은 뒤 14시간 이상 장일에서 추대한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "80% 이상 (일반)",
+    "method": "줄간격 30cm, 2.5cm 간격 줄뿌림 직파 후 솎음 (이식은 30일 안)",
+    "media": "노지 밭 토양 (직파)",
+    "depth": "20 ~ 30mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7~14일",
+    "moisture": "파종 전 하룻밤 물에 불리며 2~3번 물을 갈아 준다. 잎용은 물을 적게 줘 잎을 작고 단단하게"
+  },
+  "durations": {
+    "germination": "10일",
+    "seedling": "0일",
+    "transplant": "10일",
+    "growth": "25일",
+    "harvest": "60일",
+    "total": "약 105일",
+    "note": "가을재배: 8~9월 직파, 잎 10~15cm부터 2~3개월 계속 수확"
+  },
+  "spacing": {
+    "plant": "15",
+    "row": "30"
+  },
+  "harvestInfo": {
+    "criteria": "잎 길이 10~15cm일 때 바깥잎부터 따서 수확 (2~3개월 연속)"
+  },
+  "region": "전국 노지 (가을재배, 여름재배는 고랭지)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.2,
+        6.8
+      ],
+      "grow": [
+        6.2,
+        6.8
+      ],
+      "harvest": [
+        6.2,
+        6.8
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        11,
+        20
+      ],
+      "grow": [
+        13,
+        18
+      ],
+      "harvest": [
+        13,
+        18
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        15
+      ],
+      "grow": [
+        8,
+        13
+      ],
+      "harvest": [
+        5,
+        12
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "갈색무늬병 (세르코스포라)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "여름 고온다습·장마기, 다 자란 잎",
+      "symptom": "잎에 둥근 갈색 반점이 번짐",
+      "prevention": "장마 전 예방 살포, 병든 잎 제거",
+      "control": "등록 살균제 (잔류 주의)"
+    },
+    {
+      "type": "해충",
+      "name": "벼룩잎벌레",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "파종 직후~생육 초기 (일반)",
+      "symptom": "어린잎에 작은 구멍",
+      "prevention": "한랭사 피복",
+      "control": "계통 다른 등록 약제 교호"
+    },
+    {
+      "type": "해충",
+      "name": "잎굴파리",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄~가을 (일반)",
+      "symptom": "잎 속을 굴처럼 파먹은 흰 자국",
+      "prevention": "끈끈이 트랩 예찰, 피해 잎 제거",
+      "control": "등록 약제 (잔류 주의)"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄·가을 (일반)",
+      "symptom": "잎 뒷면 흡즙, 바이러스 전염",
+      "prevention": "방충망, 예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "발아 후 4~10°C 15일 이상 + 14시간 이상 장일",
+      "symptom": "꽃대가 올라와 잎 품질 저하",
+      "prevention": "봄재배는 지온 9°C 이상에 파종",
+      "control": "추대 전 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "붕소 결핍",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "붕소 부족 (매우 민감)",
+      "symptom": "생장점·잎자루 갈변, 뿌리 속 흑변",
+      "prevention": "붕소 1kg/10a 시용",
+      "control": "붕소 엽면 살포"
+    },
+    {
+      "type": "생리장해",
+      "name": "연작 장해 (기지)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "시금치·비트 뒤 바로 재배",
+      "symptom": "생육 불량",
+      "prevention": "시금치 뒤 연작 피하기, 윤작",
+      "control": "다른 밭으로 옮김"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이140 엽채류 p.214 - 잎비트 특성 (발아 8~30°C·11°C 최적, 생육 13~18°C, 22°C 이상 품질 저하, 4~10°C 15일 꽃눈 분화, 14시간 이상 추대)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.215 - pH 6.2~6.8, 재배작형 (봄 3~5월·여름 6월·가을 8~9월 파종), 품종 표",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.216 - 씨뿌리기 (줄간격 30cm, 깊이 2~3cm), 정식 (사방 30cm, 잎용은 절반), 시비량 (질소 15·인산 11~15·칼리 24kg, 붕소 1kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.217 - 관리 (기지, 잎용 물 적게), 수확 (잎 10~15cm, 2~3개월), 병해충 (벼룩잎벌레·잎굴파리·진딧물·갈색무늬병)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전국 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "가을재배 (8월 하순 직파·10~11월 잎 수확)",
+    "startDate": "2027-08-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·솎음 (20일)",
+        "startMonth": 8,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "잎 생육 (25일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "잎 따기 수확 (60일)",
+        "startMonth": 10,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 7.5,
+        "P": 13.0,
+        "K": 12.0
+      },
+      "top": {
+        "N": 7.5,
+        "P": 0,
+        "K": 12.0
+      },
+      "compost": 1500,
+      "note": "질소·칼리 절반은 생육 중 웃거름. 인산 11~15의 가운데값. 붕소 1kg. 퇴비량 일반값"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

@@ -1,0 +1,421 @@
+{
+  "id": "당근_일반",
+  "status": "draft",
+  "name": "당근 (일반)",
+  "aliases": [
+    "당근",
+    "carrot",
+    "Daucus carota"
+  ],
+  "categories": [
+    "근채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "카로틴이 풍부한 대표 근채류로 생육 적온 18~20°C, 뿌리 비대 적온 20°C 전후이다. 직파 후 솎아 기르며, 제주 가을·월동 재배가 품질과 수량이 가장 안정된 기본 작형이다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 3,
+    "max": 28
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "70% 이상 (일반)",
+    "method": "높은 이랑(90cm) 4줄 줄뿌림 직파, 10a당 2.1L",
+    "media": "노지 밭 토양 (직파, 30cm 이상 깊이갈이)",
+    "depth": "5 ~ 15mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "5~7일",
+    "moisture": "가뭄에 파종하면 발아 불량. 파종 후 진압하고 짚 등을 덮어 수분을 유지하며 폭우 유실을 막는다"
+  },
+  "durations": {
+    "germination": "7일",
+    "seedling": "43일",
+    "transplant": "0일",
+    "growth": "60일",
+    "harvest": "60일",
+    "total": "약 170일",
+    "note": "가을·월동: 7월 하순~8월 중순 직파, 파종 후 110~120일부터 이듬해 3월까지 수확"
+  },
+  "spacing": {
+    "plant": "10~15",
+    "row": "20"
+  },
+  "harvestInfo": {
+    "criteria": "파종 후 110~120일, 뿌리 길이 18~20cm·무게 200~250g 전후"
+  },
+  "region": "제주 (가을·월동 작형 주산지)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.6
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.0
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        25
+      ],
+      "grow": [
+        18,
+        20
+      ],
+      "harvest": [
+        16,
+        21
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        5,
+        12
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        50000
+      ],
+      "harvest": [
+        30000,
+        50000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "검은잎마름병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "균 적온 26~30°C, 종자·병든 잔재 전염",
+      "symptom": "잎에 흑갈색 병반, 잎이 말라 죽음",
+      "prevention": "건전 종자, 윤작, 잔재물 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "균 적온 26~30°C, 다습",
+      "symptom": "잎·뿌리 윗부분에 검은 병반",
+      "prevention": "종자 소독, 배수",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "균핵병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "15~25°C 서늘·다습, 저장 중",
+      "symptom": "뿌리가 물러 썩고 흰 균사·검은 균핵",
+      "prevention": "윤작, 상처 방지, 저장고 위생",
+      "control": "병든 뿌리 제거"
+    },
+    {
+      "type": "병해",
+      "name": "무름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습, 상처·배수 불량",
+      "symptom": "뿌리가 물러 악취를 내며 썩음",
+      "prevention": "배수, 작업 상처 줄이기",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "마른썩음병·흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "7°C 이상 감염, 25°C 이상 진전 빠름",
+      "symptom": "뿌리 마른 썩음 / 잎 흰 가루",
+      "prevention": "건전 종자, 윤작",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "모자이크병 (CMV)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "진딧물이 매개",
+      "symptom": "잎 모자이크·기형, 생육 위축",
+      "prevention": "진딧물 방제, 잡초 제거",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "당근뿌리혹선충",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "연작지",
+      "symptom": "뿌리에 혹, 갈림뿌리·생육 불량",
+      "prevention": "윤작, 토양 소독",
+      "control": "토양 처리 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물류·밤나방류·땅강아지",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "파종 초기~생육기 (일반)",
+      "symptom": "흡즙·바이러스 전염, 어린 포기 갉음",
+      "prevention": "예찰, 잡초 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "터진뿌리 (열근)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "건조 후 토양수분 급증, 장마·월동 후",
+      "symptom": "뿌리가 세로로 갈라짐",
+      "prevention": "고른 관수, 배수",
+      "control": "적기 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "갈림뿌리",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "돌·장애물, 미숙 퇴비, 선충",
+      "symptom": "뿌리가 두세 갈래로 갈라짐",
+      "prevention": "30cm 이상 깊이갈이, 완숙 퇴비",
+      "control": "불량 뿌리 선별"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대·착색 불량",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5~10°C 저온 후 고온장일 / 12°C 이하",
+      "symptom": "꽃대 발생 / 뿌리 색이 옅음",
+      "prevention": "만추대 품종, 적기 파종",
+      "control": "적기 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "붕소·마그네슘 결핍",
+      "stages": [
+        "grow"
+      ],
+      "condition": "산성·건조 토양",
+      "symptom": "뿌리 속 갈변 / 아랫잎 황화",
+      "prevention": "석회·붕소 시용, pH 5.5~6.5",
+      "control": "엽면 살포"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이153 당근 p.26 - 지역별 작형 (제주 평지 월동재배)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이153 당근 p.32~33 - 온도 (발아 15~25°C, 지상부 18~20°C, 뿌리 비대 20°C, 착색 16~21°C), 추대 조건",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이153 당근 p.35·83 - 토양 pH 5.3~7.0 (최적 6.0~6.6, 가을작형 5.5~6.5)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이153 당근 p.62 - 밭 준비 (퇴비 1,500kg, 소석회 100kg), 표준시비 추천량 질소 24·인산 20·칼리 24kg/10a",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이153 당근 p.68~70 - 발아 일수, 솎음 (최종 포기 사이 7~15cm)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이153 당근 p.80~85 - 가을·월동 작형 (7월 하순~8월 중순 파종, 90cm 이랑 4줄·주간 15cm, 웃거름 20·50·70일)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이153 당근 p.55·57~58 - 품종별 수확 (파종 후 110~120일, 뿌리 18~22cm·200~300g)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이153 당근 p.111~119 - 생리장해 (붕소·마그네슘 결핍, 갈림뿌리, 터진뿌리, 착색 불량, 추대)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이153 당근 p.122~140 - 병해충 (검은잎마름병·검은무늬병·균핵병·무름병·뿌리혹선충·진딧물)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "제주 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "가을·월동 노지재배 (8월 상순 직파·11월 하순~이듬해 3월 수확)",
+    "startDate": "2027-08-05",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·발아·솎음 (50일)",
+        "startMonth": 8,
+        "durationMonths": 1.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "뿌리 비대 (60일)",
+        "startMonth": 10,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "수확 (60일~)",
+        "startMonth": 12,
+        "durationMonths": 3,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 12.0,
+        "P": 20.0,
+        "K": 12.0
+      },
+      "top": {
+        "N": 12.0,
+        "P": 0,
+        "K": 12.0
+      },
+      "compost": 1500,
+      "note": "웃거름 파종 후 20·50·70일 3회 (요소·염화가리). 소석회 100kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

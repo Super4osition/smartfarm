@@ -1,0 +1,408 @@
+{
+  "id": "아스파라거스_일반",
+  "status": "draft",
+  "name": "아스파라거스 (일반)",
+  "aliases": [
+    "아스파라거스",
+    "아스파라가스",
+    "그린아스파라거스",
+    "asparagus",
+    "Asparagus officinalis"
+  ],
+  "categories": [
+    "줄기채소류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "땅속 저장근의 양분으로 올라오는 어린 순을 먹는 다년생 줄기채소다. 16~20°C의 서늘한 기후를 좋아하고, 한 번 심으면 10~15년 수확한다. 국내는 비가림 하우스에서 봄순과 여름·가을순을 거둔다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -0.6,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "플러그 트레이 파종 30~40일 육묘 후 묘상에 옮겨 1년 육성",
+    "media": "원예용 상토 (플러그)",
+    "depth": "10 ~ 20mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7~15일 (25~30°C)",
+    "moisture": "종피가 두꺼워 2~3일 물에 불린 뒤 파종하고, 싹이 틀 때까지 마르지 않게 관리"
+  },
+  "durations": {
+    "germination": "15일",
+    "seedling": "35일",
+    "transplant": "30일",
+    "growth": "90일",
+    "harvest": "90일",
+    "total": "약 260일",
+    "note": "4월 하순 파종, 묘상 1년 육성 뒤 3월 정식, 정식 120일 뒤부터 수확"
+  },
+  "spacing": {
+    "plant": "30~35",
+    "row": "140~150"
+  },
+  "harvestInfo": {
+    "criteria": "봄순은 길이 약 25cm일 때 가위로 자르고, 여름순은 출현 약 3일 뒤 수확"
+  },
+  "region": "강원 홍천, 경기, 전북 남원, 제주 (비가림 하우스)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        85
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        25,
+        30
+      ],
+      "grow": [
+        16,
+        20
+      ],
+      "harvest": [
+        15,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        18,
+        22
+      ],
+      "grow": [
+        10,
+        16
+      ],
+      "harvest": [
+        5,
+        10
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        15000,
+        30000
+      ],
+      "grow": [
+        20000,
+        40000
+      ],
+      "harvest": [
+        20000,
+        40000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "경고병 (줄기마름병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온기, 5월 하순 시작·7월 이후 강우로 급증",
+      "symptom": "줄기에 갈색 타원 병반, 검은 점, 줄기가 마름",
+      "prevention": "비가림·비닐 피복, 병든 경엽 소각",
+      "control": "수확 후~여름 건조기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "반점병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "늦여름~가을 비가 잦고 통풍 불량, 과번무",
+      "symptom": "자갈색 작은 반점, 잔가지 조기 낙엽",
+      "prevention": "입경 수 제한, 통풍",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "입고병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "포기·지하경 감염 (발생은 적음)",
+      "symptom": "유관속 갈변, 포기 고사, 순이 굽고 갈라짐",
+      "prevention": "건전 묘, 배수",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "배추밤나방 유충",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5월 상순~11월 하순",
+      "symptom": "유충이 경엽을 갉아먹음",
+      "prevention": "페로몬 트랩 (반경 60cm에 1개)",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "총채벌레 (파총채벌레)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "재배 전 기간, 양파 수확기·모내기 전 많음",
+      "symptom": "황화, 심하면 포기 고사",
+      "prevention": "청색 끈끈이 트랩, 1mm 방충망",
+      "control": "예방 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "아스파라거스잎벌레·달팽이",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "봄 수확기",
+      "symptom": "어린 순을 갉아 상품성 저하",
+      "prevention": "포장 청결, 예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "순 끝 벌어짐·굽은 순",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "하우스 고온·저습, 관수 부족 또는 과습 뿌리썩음",
+      "symptom": "순 끝이 일찍 벌어지거나 구부러짐",
+      "prevention": "환기·관수 조절, 포기 양성",
+      "control": "선별"
+    },
+    {
+      "type": "생리장해",
+      "name": "도복",
+      "stages": [
+        "grow"
+      ],
+      "condition": "지제부 연약, 바람·경엽 무게",
+      "symptom": "경엽이 쓰러져 광합성·양분 축적 저하",
+      "prevention": "지주·플라워네트 2단, 순지르기 110~150cm",
+      "control": "쓰러진 경엽 세우기"
+    },
+    {
+      "type": "생리장해",
+      "name": "동해",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "어린 순 -0.6°C, 하우스 밖 -5°C 이하",
+      "symptom": "순이 얼어 물러짐",
+      "prevention": "평균기온 -2~0°C에 보온 시작",
+      "control": "피해 순 제거"
+    }
+  ],
+  "references": [
+    {
+      "title": "제주특별자치도농업기술원 - 인경채류(아스파라거스) 재배기술 p.1~3 - 형태, 발아 적온 25~30°C·7~15일, 토양 pH 6.0~6.5, 생육 16~20°C, 순 출현 5°C·생장 10°C 이상, -0.6°C 동해",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%9D%B8%EA%B2%BD%EC%B1%84%EB%A5%98(%EC%95%84%EC%8A%A4%ED%8C%8C%EB%9D%BC%EA%B1%B0%EC%8A%A4).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 인경채류(아스파라거스) 재배기술 p.3~4 - 품종, 재배현황 (강원 홍천·경기·전북 남원·제주)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%9D%B8%EA%B2%BD%EC%B1%84%EB%A5%98(%EC%95%84%EC%8A%A4%ED%8C%8C%EB%9D%BC%EA%B1%B0%EC%8A%A4).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 인경채류(아스파라거스) 재배기술 p.4~5 - 작형 (노지 4월 중하순 수확, 반촉성 보온 -2~0°C 시작·15~20°C 환기, 촉성 최저 5·최고 25°C)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%9D%B8%EA%B2%BD%EC%B1%84%EB%A5%98(%EC%95%84%EC%8A%A4%ED%8C%8C%EB%9D%BC%EA%B1%B0%EC%8A%A4).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 인경채류(아스파라거스) 재배기술 p.6 - 파종 4월 하순~5월 중순, 플러그 30~40일, 석회 150~200kg·질소 20kg/10a, 두둑 140~150cm, 포기 30~35cm",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%9D%B8%EA%B2%BD%EC%B1%84%EB%A5%98(%EC%95%84%EC%8A%A4%ED%8C%8C%EB%9D%BC%EA%B1%B0%EC%8A%A4).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 인경채류(아스파라거스) 재배기술 p.7~8 - 1년째 관리 (지주·네트, 정식 120일 뒤 수확 개시), 순지르기, 추비 질소 0.3kg/a 월 1회 (7월 하순~), 12월 예취",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%9D%B8%EA%B2%BD%EC%B1%84%EB%A5%98(%EC%95%84%EC%8A%A4%ED%8C%8C%EB%9D%BC%EA%B1%B0%EC%8A%A4).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 인경채류(아스파라거스) 재배기술 p.9~10 - 수확 (봄순 25cm, 입경 40~55일, 여름순 3일), 수확 중 추비 질소 3kg/10a",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%9D%B8%EA%B2%BD%EC%B1%84%EB%A5%98(%EC%95%84%EC%8A%A4%ED%8C%8C%EB%9D%BC%EA%B1%B0%EC%8A%A4).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 인경채류(아스파라거스) 재배기술 p.10~13 - 병해충 (경고병·반점병·입고병·배추밤나방·총채벌레)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%9D%B8%EA%B2%BD%EC%B1%84%EB%A5%98(%EC%95%84%EC%8A%A4%ED%8C%8C%EB%9D%BC%EA%B1%B0%EC%8A%A4).pdf"
+    },
+    {
+      "title": "원예연구 - 아스파라가스 줄기마름병(경고병)의 방제에 관한 연구 (5월 하순 발생, 7월 이후 강우로 급증)",
+      "url": "https://koreascience.kr/article/JAKO198125720612635.page"
+    },
+    {
+      "title": "국립원예특작과학원 - 제주 아스파라거스 해충 발생 조사 (파총채벌레, 아스파라거스잎벌레·달팽이)",
+      "url": "https://koreascience.kr/article/JAKO201428637715368.pdf"
+    },
+    {
+      "title": "홋카이도 농업연구본부 - 아스파라거스 시비 기준 (인산·칼리 15kg/10a 정도)",
+      "url": "https://www.hro.or.jp/upload/19442/0411.pdf"
+    },
+    {
+      "title": "농사로 - 강원도농업기술원 아스파라거스 재배 영상 (생육 15~20°C, 3년째 봄부터 본격 수확)",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=1373"
+    },
+    {
+      "title": "채소 토양관리 p.11~12 - 반일 그늘 견딤, 염류에 강함, 산성 토양에 매우 약함",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "강원 홍천 비가림 하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "봄 정식 비가림 재배 (3월 1년생 묘 정식·7~10월 여름·가을순 수확)",
+    "startDate": "2027-03-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "석회·밑거름·정식 (30일)",
+        "startMonth": 3,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "활착·포기 양성 (120일)",
+        "startMonth": 4,
+        "durationMonths": 3,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "여름·가을순 수확 (90일)",
+        "startMonth": 7,
+        "durationMonths": 3,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "경엽 황화·12월 예취",
+        "startMonth": 11,
+        "durationMonths": 1.5,
+        "color": "amber",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 20.0,
+        "P": 15.0,
+        "K": 15.0
+      },
+      "top": {
+        "N": 9.0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 2000,
+      "note": "추비 7월 하순~9월 말 월 1회 질소 3kg. 석회 150~200kg. 인산·칼리는 홋카이도 기준, 퇴비량 일반값"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

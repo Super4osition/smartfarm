@@ -1,0 +1,396 @@
+{
+  "id": "수박_일반",
+  "status": "draft",
+  "name": "수박 (일반)",
+  "aliases": [
+    "수박",
+    "watermelon",
+    "Citrullus lanatus"
+  ],
+  "categories": [
+    "과채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "대표적인 박과 과채류로 시설 반촉성재배가 대부분이며 박·호박 대목에 접목해 재배한다. 낮 25~30°C의 고온에서 잘 자라고, 10°C 전후 저온에서는 생장점이 멈추는 순멎이가 생긴다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 10,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "파종 후 박·호박 대목에 접목해 육묘",
+    "media": "원예용 상토",
+    "depth": "10 ~ 15mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4~6일 (일반)",
+    "moisture": "접목 후 3~4일은 습도를 높게 유지하고 차광하며, 아주심기 전에는 온도와 관수를 줄여 모종을 순화한다"
+  },
+  "durations": {
+    "germination": "5일",
+    "seedling": "40일",
+    "transplant": "10일",
+    "growth": "30일",
+    "harvest": "50일",
+    "total": "약 135일",
+    "note": "남부 12월 중하순 파종. 정식 후 30~40일에 18~20마디 착과, 착과 후 40~60일 수확"
+  },
+  "spacing": {
+    "plant": "45~50",
+    "row": "300"
+  },
+  "harvestInfo": {
+    "criteria": "착과 후 40~60일, 품종별 성숙 일수와 덩굴손 마름·두드림 소리로 판단 (일반)"
+  },
+  "region": "경남 진주·함안·창녕, 충남 부여·논산, 전북 고창 등",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        600,
+        1000
+      ],
+      "harvest": [
+        600,
+        1000
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.0
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        85
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        26,
+        28
+      ],
+      "grow": [
+        25,
+        30
+      ],
+      "harvest": [
+        25,
+        30
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        21,
+        23
+      ],
+      "grow": [
+        16,
+        20
+      ],
+      "harvest": [
+        16,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "덩굴마름병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "장마철·다습한 시설, 상처로 감염",
+      "symptom": "줄기 땅가 부위가 갈색으로 썩고 진물",
+      "prevention": "배수·환기, 줄기 밑동 건조 유지",
+      "control": "병든 부위 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "장마철 고온다습, 빗물로 전염 (노지 많음)",
+      "symptom": "잎·과실에 검은 둥근 병반, 과실 썩음",
+      "prevention": "비가림·배수, 병든 잎 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "덩굴쪼김병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "토양 전염, 연작지(연 2~3회 이어짓기)",
+      "symptom": "덩굴이 시들고 줄기가 쪼개짐",
+      "prevention": "박·호박 대목 접목, 윤작·토양 소독",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "역병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "장마철 과습 (일반)",
+      "symptom": "줄기·과실이 물러 썩음",
+      "prevention": "높은 두둑, 배수",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "건조한 시설, 10~30°C (일반)",
+      "symptom": "잎에 흰 가루 모양 곰팡이",
+      "prevention": "통풍, 질소 과다 피하기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "바이러스병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "진딧물·종자·작업 도구로 전염",
+      "symptom": "잎 얼룩·기형, 과실 육질 이상",
+      "prevention": "건전 종자, 진딧물 방제, 도구 소독",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "목화진딧물",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "봄 시설 안, 아주심기 후 (일반)",
+      "symptom": "새잎 오그라듦, 바이러스 전염",
+      "prevention": "육묘기 방제, 끈끈이 트랩",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애·총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온 건조기 (일반)",
+      "symptom": "잎 흰 반점·흠집, 생육 저하",
+      "prevention": "예찰, 천적, 끈끈이 트랩",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "순멎이",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "10°C 전후 저온",
+      "symptom": "생장점이 멈추고 새 덩굴이 자라지 않음",
+      "prevention": "야간 16~20°C, 지온 20°C 유지",
+      "control": "보온 강화"
+    },
+    {
+      "type": "생리장해",
+      "name": "열과·일소과·육질악변과",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수분 급변(열과), 강한 직사광(일소·육질악변)",
+      "symptom": "과실 갈라짐, 햇볕 데임, 과육 변질",
+      "prevention": "고른 관수, 잎으로 과실 가리기, 강광기 품종 선택",
+      "control": "피해 과실 선별"
+    }
+  ],
+  "references": [
+    {
+      "title": "수박 교본(수박_단면) p.31 - 온도 (광합성 25~30°C, 야간 16~20°C, 지온 20°C, 10°C 전후 순멎이)",
+      "url": null
+    },
+    {
+      "title": "수박 교본(수박_단면) p.39·42 - 암꽃 분화(32°C 이상 억제), 인공수분 적온 20°C·최소 12°C",
+      "url": null
+    },
+    {
+      "title": "수박 교본(수박_단면) p.60·65 - 재배 방식 (반촉성: 남부 12월 중하순 파종, 4월 하순~6월 수확), 주요 병해",
+      "url": null
+    },
+    {
+      "title": "수박 교본(수박_단면) p.91 - 접목 후 육묘 온도 (주간 26~28°C, 야간 21~23°C)",
+      "url": null
+    },
+    {
+      "title": "수박 교본(수박_단면) p.97~98 - 착과(정식 후 30~40일)·수확(착과 후 40~60일), 재식거리 300×45~50cm",
+      "url": null
+    },
+    {
+      "title": "수박 교본(수박_단면) p.144 - 시설재배 표준 비료량 (조정 기준 N 13.8·P 4.9·K 8.7)",
+      "url": null
+    },
+    {
+      "title": "수박 교본(수박_단면) p.126 - 아주심기 전 퇴비 2,000kg/10a",
+      "url": null
+    },
+    {
+      "title": "수박 교본(수박_단면) p.150~193 - 수박 생리장해·병해충 (열과·일소과·덩굴마름병·탄저병·덩굴쪼김병·바이러스병)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경남 함안군 시설하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "반촉성 시설재배 (12월 하순 파종·2월 정식·4월 하순~6월 수확)",
+    "startDate": "2026-12-20",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·접목 육묘 (45일)",
+        "startMonth": 12,
+        "durationMonths": 1.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착 및 덩굴 생육·착과 (40일)",
+        "startMonth": 2,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "과실 비대·수확 (50일)",
+        "startMonth": 4,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 5.0,
+        "P": 4.9,
+        "K": 4.4
+      },
+      "top": {
+        "N": 8.0,
+        "P": 0,
+        "K": 4.3
+      },
+      "compost": 2000,
+      "note": "시설 조정 기준(관행 20-15-20보다 감량). 인산 전량 밑거름, 웃거름은 과실 발육 전반기에 중점"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

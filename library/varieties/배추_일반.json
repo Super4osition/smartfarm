@@ -1,0 +1,411 @@
+{
+  "id": "배추_일반",
+  "status": "draft",
+  "name": "배추 (일반)",
+  "aliases": [
+    "배추",
+    "결구배추",
+    "가을배추",
+    "Chinese cabbage",
+    "Brassica rapa ssp. pekinensis"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "서늘한 기후를 좋아하는 대표 결구 엽채류로 생육 적온 18~20°C, 결구 적온 15~18°C이다. 씨가 물을 먹은 뒤 13°C 이하 저온을 겪으면 꽃눈이 생겨 추대하므로 작형별 파종 시기가 중요하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": -3,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "128~288공 플러그 육묘 20~25일, 본잎 3~4매(가을) 정식",
+    "media": "원예용 상토 (플러그 상자)",
+    "depth": "6 ~ 8mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3~5일 (일반)",
+    "moisture": "배수구 있는 상자로 과습을 막고, 정식 2~3일 전 포트를 옮겨 잔뿌리를 내게 한 뒤 정식 후 충분히 관수"
+  },
+  "durations": {
+    "germination": "3일",
+    "seedling": "22일",
+    "transplant": "7일",
+    "growth": "35일",
+    "harvest": "20일",
+    "total": "약 87일",
+    "note": "가을배추: 8월 중순 파종, 9월 상순 정식, 10월 말~12월 수확"
+  },
+  "spacing": {
+    "plant": "35~45",
+    "row": "60~65"
+  },
+  "harvestInfo": {
+    "criteria": "결구도 80~90%로 속이 차고 비교적 단단할 때 (파종 후 일수로 판단)"
+  },
+  "region": "전남 해남·영암·나주, 충북 충주·제천 등 (가을배추)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        18,
+        20
+      ],
+      "harvest": [
+        15,
+        18
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        13,
+        18
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        5,
+        10
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "무름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "균 적온 32~33°C, 고온다습·상처",
+      "symptom": "포기 밑부터 물러 악취를 내며 썩음",
+      "prevention": "배수, 작업 상처 줄이기, 윤작",
+      "control": "병든 포기 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "뿌리혹병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "지온·기온 18~25°C, 산성 토양, 연작",
+      "symptom": "뿌리에 혹, 낮에 시들고 생육 정지",
+      "prevention": "석회로 pH 7.2 이상 교정, 윤작",
+      "control": "토양 처리 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "포자 발아 8~16°C, 습도 96% 이상",
+      "symptom": "잎에 황색 각진 병반, 뒷면 곰팡이",
+      "prevention": "통풍, 질소 과다 피하기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은무늬병·흰무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "15~25°C 서늘하고 다습",
+      "symptom": "잎에 겹둥근 병반",
+      "prevention": "건전 종자, 잔재물 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "시들음병·바이러스병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "지온 26~29°C / 진딧물 매개",
+      "symptom": "아랫잎부터 황화·시듦 / 모자이크",
+      "prevention": "저항성 품종, 진딧물 방제",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "배추좀나방",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "7°C 이상 발육, 늦봄~가을",
+      "symptom": "애벌레가 잎 뒷면을 갉아 구멍",
+      "prevention": "한랭사 육묘, 예찰",
+      "control": "계통 바꿔 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "파밤나방·거세미나방",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "고온성, 25°C에서 빠른 발육",
+      "symptom": "어린 포기·잎을 갉아먹음",
+      "prevention": "예찰, 성페로몬",
+      "control": "어린 애벌레 때 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "벼룩잎벌레·진딧물",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "육묘·정식 초기",
+      "symptom": "잎에 작은 구멍 / 흡즙·바이러스 전염",
+      "prevention": "한랭사·망 피복",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "조기 추대",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "씨·모종이 0~13°C (특히 2~5°C) 저온 경과",
+      "symptom": "꽃대가 올라와 결구 불량",
+      "prevention": "육묘 최저 13°C 이상 보온, 만추대 품종",
+      "control": "적기 파종으로 저온 회피"
+    },
+    {
+      "type": "생리장해",
+      "name": "석회·붕소 결핍 (속잎갈변)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "건조, 질소·칼리 과다, 산성 토양",
+      "symptom": "속잎 끝 갈변·잎자루 균열",
+      "prevention": "석회 80~120kg·붕사 1~1.5kg 밑거름",
+      "control": "칼슘·붕소 엽면 살포"
+    },
+    {
+      "type": "생리장해",
+      "name": "동해",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "-3°C 급랭, -8°C 이하",
+      "symptom": "겉잎이 얼었다 녹으며 물러짐",
+      "prevention": "적기 수확, 피복",
+      "control": "피해 잎 정리"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이128 배추 p.13 - 작형 (가을배추 8월 중순 파종·10월 말부터 수확, 주산지)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이128 배추 p.24·27 - 꽃눈 분화 0~13°C, 생육 적온 18~20°C·결구 15~18°C, 동해 -3~-8°C",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이128 배추 p.28 - 토양 pH 6.0~6.5",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이128 배추 p.33~36 - 파종 깊이 6~8mm, 플러그 육묘 20~25일, 정식 본잎 3~4매, 재식거리 60×35~45cm",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이128 배추 p.36 - 밑거름 (퇴비 3,000kg, 질소 20~26·인산 12~20·칼리 20~30kg)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이128 배추 p.37 <표 2-4> - 가을배추 시비 예 (요소 65·염화칼륨 45·용성인비 100kg, 웃거름 4회)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이128 배추 p.62~93 - 병해충 (무름병·뿌리혹병·노균병·검은무늬병·배추좀나방·파밤나방)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이128 배추 p.96 - 수확 시기 (결구도 80~90%)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전남 해남군 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "가을배추 노지재배 (8월 중순 파종·9월 상순 정식·10월 말~12월 수확)",
+    "startDate": "2027-08-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (25일)",
+        "startMonth": 8,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착·외엽 생육 (40일)",
+        "startMonth": 9,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "결구·수확 (40일)",
+        "startMonth": 10,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 13.8,
+        "P": 20.0,
+        "K": 13.8
+      },
+      "top": {
+        "N": 16.1,
+        "P": 0,
+        "K": 13.2
+      },
+      "compost": 3000,
+      "note": "웃거름 정식 후 15·30·45·60일 4회. 비료 무게→성분량 환산. 석회 100·붕사 1.5kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

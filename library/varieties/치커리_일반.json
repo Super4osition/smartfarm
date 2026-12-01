@@ -1,0 +1,341 @@
+{
+  "id": "치커리_일반",
+  "status": "draft",
+  "name": "치커리 (일반)",
+  "aliases": [
+    "치커리",
+    "잎치커리",
+    "라디치오",
+    "chicory",
+    "Cichorium intybus"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "잎을 샐러드·쌈용으로 쓰는 국화과 다년생 채소로 쌉쌀한 맛과 독특한 향이 있다. 15~20°C에서 잘 자라고 더위와 추위에 비교적 강하며, 6°C 이하 저온 후 고온 장일에서 꽃대가 올라온다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "플러그 트레이·스펀지 육묘 30일, 본잎 4매 정식",
+    "media": "원예용 상토 (플러그)",
+    "depth": "0 ~ 3mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4~7일 (일반)",
+    "moisture": "관수가 매우 중요하다. 잎 생산에 물이 많이 필요하므로 건조하지 않게 관리"
+  },
+  "durations": {
+    "germination": "5일",
+    "seedling": "25일",
+    "transplant": "5일",
+    "growth": "16일",
+    "harvest": "40일",
+    "total": "약 91일",
+    "note": "가을(비촉성): 7~8월 파종, 8~9월 정식, 정식 후 3주부터 9~12월 잎 수확"
+  },
+  "spacing": {
+    "plant": "20",
+    "row": "20~30"
+  },
+  "harvestInfo": {
+    "criteria": "잎 길이 10cm 이상부터, 15cm 내외가 상품성 좋음. 포기 수확은 파종 후 50~60일"
+  },
+  "region": "수도권 시설 (쌈채소)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        400,
+        600
+      ],
+      "harvest": [
+        400,
+        600
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        85
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        13,
+        18
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        8,
+        12
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        10000,
+        20000
+      ],
+      "grow": [
+        20000,
+        30000
+      ],
+      "harvest": [
+        20000,
+        30000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "무름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습, 수확 상처 (일반)",
+      "symptom": "잎자루·포기 밑이 물러 썩음",
+      "prevention": "환기, 수확 후 습도 낮추기",
+      "control": "병든 잎 제거"
+    },
+    {
+      "type": "병해",
+      "name": "노균병·잿빛곰팡이병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습 (일반)",
+      "symptom": "잎 황색 병반 / 잿빛 곰팡이",
+      "prevention": "환기, 밀식 피하기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄·가을 시설 (일반)",
+      "symptom": "새잎 흡즙·위축",
+      "prevention": "방충망, 끈끈이 트랩",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "아메리카잎굴파리·총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "시설 봄~가을 (일반)",
+      "symptom": "잎 속 굴 / 긁힌 자국",
+      "prevention": "끈끈이 트랩 예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "6°C 이하 저온 후 고온 장일",
+      "symptom": "꽃대가 올라와 잎 품질 저하",
+      "prevention": "저온기 육묘 보온, 적기 수확",
+      "control": "추대 전 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "팁번·건조 장해",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "건조·고온 (일반)",
+      "symptom": "잎끝 갈변, 잎이 질겨짐",
+      "prevention": "고른 관수",
+      "control": "관수 강화"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이140 엽채류 p.171 - 치커리 내력·이용 (잎 샐러드용·뿌리 치콘용)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.172 - 특성 (15~20°C 발아·생육, 6°C 이하 꽃눈 분화, 고온장일 추대), 재배작형 표",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.173 - 품종, 육묘 (30일, 본잎 4매), 정식 (30×20 또는 20×20cm)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.174 <표 9-10> - 표준 시비량 (비촉성: 질소 20, 인산 23, 칼리 23, 퇴구비 1,500kg/10a)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.174 - 관수 관리, 수확 (잎 10~15cm, 정식 후 3주부터)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경기도 시설하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "가을 비촉성 재배 (7~8월 파종·8~9월 정식·9~12월 잎 수확)",
+    "startDate": "2027-07-20",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (30일)",
+        "startMonth": 7,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·생육 (21일)",
+        "startMonth": 8,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "잎 수확 (40일~)",
+        "startMonth": 9,
+        "durationMonths": 3,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 10.0,
+        "P": 23.0,
+        "K": 13.0
+      },
+      "top": {
+        "N": 10.0,
+        "P": 0,
+        "K": 12.0
+      },
+      "compost": 1500,
+      "note": "웃거름은 정식 1개월 뒤부터 3주 간격 2~3회. 고토석회 200kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

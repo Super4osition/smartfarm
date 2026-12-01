@@ -1,0 +1,340 @@
+{
+  "id": "쌈추_일반",
+  "status": "draft",
+  "name": "쌈추 (일반)",
+  "aliases": [
+    "쌈추",
+    "세리나",
+    "플러스쌈추"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "배추와 양배추를 종간교잡해 만든 국산 쌈채소로 배추의 쌉쌀함과 양배추의 단맛을 함께 가진다. 칼슘·철·비타민 C가 많고, 손바닥 크기 잎을 상추처럼 따서 쌈·샐러드로 먹는다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": -3,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "포트당 1~2알 파종, 12~20일 육묘 후 정식",
+    "media": "무균 상토 또는 깨끗한 모래로 복토",
+    "depth": "3 ~ 5mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3~5일 (일반)",
+    "moisture": "밭이 너무 건조하지 않게 하되 심한 과습지는 피한다. 육묘 중 13°C 이상 유지해 추대를 막는다"
+  },
+  "durations": {
+    "germination": "4일",
+    "seedling": "14일",
+    "transplant": "5일",
+    "growth": "12일",
+    "harvest": "60일",
+    "total": "약 95일",
+    "note": "시설 잎따내기: 파종 후 약 1개월부터 2~3일 간격으로 잎 수확, 연중 재배"
+  },
+  "spacing": {
+    "plant": "15~18",
+    "row": "15~20"
+  },
+  "harvestInfo": {
+    "criteria": "어른 손바닥 크기의 바깥잎을 하나씩 따서 수확 (2~3일 간격)"
+  },
+  "region": "시설 하우스 (연중 잎따내기 재배)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.8
+      ],
+      "grow": [
+        5.5,
+        6.8
+      ],
+      "harvest": [
+        5.5,
+        6.8
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        400,
+        600
+      ],
+      "harvest": [
+        400,
+        600
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        18,
+        20
+      ],
+      "harvest": [
+        18,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        13,
+        18
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        50000
+      ],
+      "harvest": [
+        30000,
+        50000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "무름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습, 잎 딴 상처",
+      "symptom": "잎자루·포기 밑이 물러 썩음",
+      "prevention": "수확 후 환기, 고온다습 피하기",
+      "control": "병든 잎 제거"
+    },
+    {
+      "type": "병해",
+      "name": "무사마귀병 (뿌리혹병)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "pH 5.5 이하 산성 토양",
+      "symptom": "뿌리 혹, 생육 저하",
+      "prevention": "석회로 산도 교정",
+      "control": "토양 처리 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "배추좀나방·벼룩잎벌레",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "늦봄~가을 (일반)",
+      "symptom": "잎에 구멍",
+      "prevention": "토양살충제 묻힌 왕겨 피복, 방충망",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄·가을 시설 (일반)",
+      "symptom": "흡즙, 바이러스 전염",
+      "prevention": "방충망, 끈끈이 트랩",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "석회결핍",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "산성 토양, 고온·건조",
+      "symptom": "잎끝·새잎 갈변",
+      "prevention": "석회·붕사 기비",
+      "control": "염화칼슘 0.3% 5일 간격 3회"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "육묘 중 13°C 미만 저온 감응",
+      "symptom": "꽃대 발생",
+      "prevention": "육묘 13°C 이상 유지",
+      "control": "적기 수확"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이140 엽채류 p.142~146 - 쌈추 육성 내력·특성·영양 성분, 주요 품종 (세리나·플러스·알파 등)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.145 - 재배 환경 (pH 5.5~6.8, 육묘 13°C 이상, 시설 연중 재배)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.147 - 육묘 12~20일, 재식거리 15×15~18×20cm, 비료 원예복비 30kg·석회·붕사",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.148 - 수확 (파종 후 1개월부터 2~3일 간격 잎따기)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이128 배추 p.37 <표 2-4> - 배추 시비 예 (쌈추 성분량 대용, 일반)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경기도 시설하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "시설 잎따내기 재배 (연중, 파종 후 1개월부터 수확)",
+    "startDate": "2027-03-01",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (18일)",
+        "startMonth": 3,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·생육 (17일)",
+        "startMonth": 3,
+        "durationMonths": 0.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "잎 연속 수확 (60일)",
+        "startMonth": 4,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 13.8,
+        "P": 20.0,
+        "K": 13.8
+      },
+      "top": {
+        "N": 16.1,
+        "P": 0,
+        "K": 13.2
+      },
+      "compost": 2000,
+      "note": "교본은 원예복비(엽채류용) 30kg만 제시해 배추 시비 예로 대체 (일반). 석회·붕사 기비, 철 3~4배"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

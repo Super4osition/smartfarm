@@ -1,0 +1,397 @@
+{
+  "id": "고추_일반",
+  "status": "draft",
+  "name": "고추 (일반)",
+  "aliases": [
+    "고추",
+    "홍고추",
+    "건고추",
+    "hot pepper",
+    "Capsicum annuum"
+  ],
+  "categories": [
+    "과채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "향신·약용"
+  ],
+  "purposeEtc": "",
+  "description": "건고추·풋고추로 쓰는 대표 양념 채소로, 2월 육묘 후 서리가 끝난 5월 초 노지에 심는 노지조숙재배가 가장 일반적이다. 장마철 역병과 수확기 탄저병 관리가 수량을 좌우한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "플러그 트레이 셀당 1립 파종, 발아실 25~30°C에서 발아",
+    "media": "원예용 상토",
+    "depth": "약 5mm (버미큘라이트 복토)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4~6일 (발아 적온 25~30°C)",
+    "moisture": "발아까지 상토 온도를 25~30°C로 유지하며 마르지 않게 관리, 아주심기 전 순화 기간에는 관수를 줄인다"
+  },
+  "durations": {
+    "germination": "6일",
+    "seedling": "70일",
+    "transplant": "10일",
+    "growth": "50일",
+    "harvest": "120일",
+    "total": "약 256일",
+    "note": "중부 2월 상순 파종, 서리 끝난 4월 하순~5월 상순 아주심기, 7~10월 홍고추 수확"
+  },
+  "spacing": {
+    "plant": "30~40",
+    "row": "150~160 (2열)"
+  },
+  "harvestInfo": {
+    "criteria": "과실이 완전히 붉게 익으면 수확 (풋고추는 크기에 맞춰 수시 수확)"
+  },
+  "region": "경북 (노지 건고추 면적 23.5%, 영양·안동), 전남·전북·충남·충북",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.0
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        80,
+        90
+      ],
+      "harvest": [
+        80,
+        90
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        25,
+        28
+      ],
+      "grow": [
+        25,
+        30
+      ],
+      "harvest": [
+        25,
+        30
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        23
+      ],
+      "grow": [
+        18,
+        20
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        50000
+      ],
+      "harvest": [
+        30000,
+        50000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "역병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "장마철 고온다습, 토양·빗물로 빠르게 전염",
+      "symptom": "줄기 밑동이 검게 썩고 포기가 시듦",
+      "prevention": "높은 두둑·배수, 저항성 품종, 단작 피하기",
+      "control": "병든 포기 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수확기 고온다습, 빗물·스프링클러로 전염",
+      "symptom": "익은 과실에 움푹 꺼진 둥근 무늬, 과실 썩음",
+      "prevention": "비가림 재배, 머리 위 관수 피하기, 병든 과실 제거",
+      "control": "발생 전 예방 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "풋마름병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온(병원균 적온 35~37°C)·다습",
+      "symptom": "잎이 푸른 채 갑자기 시들어 죽음",
+      "prevention": "배수, 연작 피하기",
+      "control": "병든 포기 즉시 제거"
+    },
+    {
+      "type": "병해",
+      "name": "바이러스병 (칼라병 등)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "진딧물·총채벌레가 옮김",
+      "symptom": "잎 얼룩·괴사, 과실 기형",
+      "prevention": "저항성(Rr) 품종, 매개충 방제",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "담배나방",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "연 3회 발생, 6월 중하순·7월 하순~8월 상순·9월 상순 최성기",
+      "symptom": "애벌레가 과실 속을 파먹음",
+      "prevention": "피해 과실 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물·총채벌레",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "건조한 시기, 정식 후 생육기에 많음",
+      "symptom": "새잎 오그라듦, 바이러스 전염",
+      "prevention": "육묘기부터 방제, 끈끈이 트랩",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "일소과",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "고온·강한 직사광 (과실 노출)",
+      "symptom": "햇볕 받은 면이 하얗게 데어 마름",
+      "prevention": "2열 지그재그 심기로 잎 그늘 확보",
+      "control": "피해 과실 제거"
+    },
+    {
+      "type": "생리장해",
+      "name": "낙화·착과 불량",
+      "stages": [
+        "grow"
+      ],
+      "condition": "15°C 이하 또는 30°C 이상에서 꽃가루 발아 불량",
+      "symptom": "꽃이 떨어지고 열매가 달리지 않음",
+      "prevention": "꽃 필 때 20~25°C 유지",
+      "control": "온도 관리"
+    }
+  ],
+  "references": [
+    {
+      "title": "고추 교본(5) p.35 - 꽃가루 발아 적온 20~25°C (15°C 이하·30°C 이상 불량)",
+      "url": null
+    },
+    {
+      "title": "고추 교본(5) p.78 - 발아 적온 25~30°C, 4~6일 발아",
+      "url": null
+    },
+    {
+      "title": "고추 교본(5) p.109 - 노지조숙재배 작부체계 (2월 파종, 4월 하순~5월 상순 아주심기)",
+      "url": null
+    },
+    {
+      "title": "고추 교본(5) p.113 - 표준 시비량 (N 19.0·P 11.2·K 14.9, 인산 전량·질소·칼리 60% 밑거름, 퇴비 3,000kg)",
+      "url": null
+    },
+    {
+      "title": "고추 교본(5) p.123 - 재식거리 (이랑 150~160cm, 포기 사이 30~40cm, 2열)",
+      "url": null
+    },
+    {
+      "title": "고추 교본(5) p.164~176 - 역병·탄저병·바이러스 예방, 일소과",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.68·78 - 가짓과 역병, 풋마름병 (적온 35~37°C)",
+      "url": null
+    },
+    {
+      "title": "고추 교본(5) p.13 - 2018년 노지 건고추 지역별 면적 (경북 23.5%, 전남 15.5%, 전북 14.1%)",
+      "url": null
+    },
+    {
+      "title": "고추 교본(5) p.33~34 - 육묘 온도 (발아 28~30°C, 발아 후 낮 27~28·밤 22~23°C, 순화기 낮 22~23·밤 14~15°C), 최저 기온 18~20°C",
+      "url": null
+    },
+    {
+      "title": "고추 교본(5) p.37 - 광포화점 3만 lux, 맑은 날 광도 5만 lux",
+      "url": null
+    },
+    {
+      "title": "고추 교본(5) p.40 - 토양 pH 6.0~6.5",
+      "url": null
+    },
+    {
+      "title": "고추 교본(5) p.78 - 플러그 셀당 1립 파종, 버미큘라이트 약 5mm 복토",
+      "url": null
+    },
+    {
+      "title": "고추 교본(5) p.140~141 - 비가림 낮 30°C 이하·밤 18~20°C, 변온 관리 20→17→15~16°C, 착과 습도 80% 이상 (17°C 90%, 18°C 85%)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.317 - 담배나방 연 3회 발생, 최성기",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경북 영양군 고추밭",
+    "facility": "노지 재배",
+    "croppingType": "노지조숙재배 (2월 파종·5월 상순 아주심기·7~10월 수확)",
+    "startDate": "2027-02-05",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (76일)",
+        "startMonth": 2,
+        "durationMonths": 2,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "아주심기·활착 및 생육 (60일)",
+        "startMonth": 5,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "홍고추 연속 수확 (120일)",
+        "startMonth": 7,
+        "durationMonths": 4,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 11.4,
+        "P": 11.2,
+        "K": 8.9
+      },
+      "top": {
+        "N": 7.6,
+        "P": 0,
+        "K": 6.0
+      },
+      "compost": 3000,
+      "note": "인산 전량·질소·칼리 60% 밑거름. 웃거름은 아주심기 25~30일 후부터 30일 간격 4회"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

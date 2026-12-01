@@ -1,0 +1,433 @@
+{
+  "id": "잎들깨_일반",
+  "status": "draft",
+  "name": "잎들깨 (일반)",
+  "aliases": [
+    "잎들깨",
+    "깻잎",
+    "들깻잎",
+    "perilla leaf",
+    "Perilla frutescens"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "잎을 따서 먹는 들깨로 생육 적온 20°C 전후이며 강한 빛을 좋아한다. 단일에서 꽃이 피므로 겨울 시설재배는 밤에 전등을 켜 개화를 막으며 10월부터 이듬해 5월까지 잎을 딴다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "단일성 (짧은 낮에 개화)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "70% 이상 (일반)",
+    "method": "7×7cm 간격 구멍당 5~6알 직파, 1본 남기고 솎음",
+    "media": "하우스 토양 (직파)",
+    "depth": "0 ~ 5mm (일반)",
+    "lightCondition": "광발아 (복토 얇게/무복토)",
+    "days": "4~7일 (일반)",
+    "moisture": "파종 후 충분히 관수하고 차광막을 7일간 덮는다. 싹이 난 뒤 과습하면 잘록병이 생긴다"
+  },
+  "durations": {
+    "germination": "7일",
+    "seedling": "13일",
+    "transplant": "0일",
+    "growth": "20일",
+    "harvest": "210일",
+    "total": "약 250일",
+    "note": "촉성: 8월 중하순 직파, 파종 후 약 40일부터 이듬해 5월까지 잎 수확"
+  },
+  "spacing": {
+    "plant": "7",
+    "row": "7"
+  },
+  "harvestInfo": {
+    "criteria": "4본엽부터 상품 잎(13cm 내외)을 마디마다 따서 수확"
+  },
+  "region": "경남 밀양·충남 금산 (전국 면적의 50% 이상)",
+  "writtenDate": "2026-11-29",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.5,
+        7.0
+      ],
+      "grow": [
+        6.5,
+        7.0
+      ],
+      "harvest": [
+        6.5,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        600,
+        1000
+      ],
+      "harvest": [
+        600,
+        1000
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.0
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        85
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        20,
+        25
+      ],
+      "harvest": [
+        20,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        15
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        7,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        40000,
+        80000
+      ],
+      "harvest": [
+        40000,
+        80000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "24°C 이하·포화습도 6~9시간, 최적 18~23°C",
+      "symptom": "잎·줄기가 물러지고 회색 곰팡이",
+      "prevention": "강제 환기로 습도 낮추기",
+      "control": "병든 잎 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온다습 15~20°C, 큰 일교차",
+      "symptom": "잎에 황색 병반, 뒷면 곰팡이",
+      "prevention": "통풍·배수, 잎 물방울 방지",
+      "control": "맑은 날 오전 7~10일 간격 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "26°C 이상·습도 90% 이상, 장마철",
+      "symptom": "갈색 윤문 병반, 흑갈색 반점",
+      "prevention": "건전 종자, 비가림",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "들불병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "20~25°C 다습, 잦은 강우·일조 부족",
+      "symptom": "잎에 황색 테 두른 갈색 반점",
+      "prevention": "멀칭, 비가림",
+      "control": "병든 잎 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "시들음병·역병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "24~30°C, 산성 사질토(pH 4.5~5.5), 연작",
+      "symptom": "포기가 시들고 줄기 밑동 썩음",
+      "prevention": "건전 상토, 석회로 pH 6.5~7.0",
+      "control": "병든 포기 제거, 윤작"
+    },
+    {
+      "type": "병해",
+      "name": "균핵병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "습도 91~100%, 최적 18~22°C",
+      "symptom": "줄기가 물러 썩고 흰 균사·균핵",
+      "prevention": "일교차 줄이기, 20°C 다습 피하기",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "담배거세미나방·들깨잎말이명나방",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "4~11월, 30°C 이상 고온기",
+      "symptom": "잎을 갉거나 말아 먹음",
+      "prevention": "예찰, 방충망",
+      "control": "어린 애벌레 때 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애·차먼지응애",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온건조, 습도 50~80%",
+      "symptom": "잎 흰 반점·오그라듦",
+      "prevention": "잡초 제거, 천적",
+      "control": "계통 바꿔 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물·들민달팽이",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "시설 내 다습 (달팽이 25°C)",
+      "symptom": "새잎 흡즙·갉아먹음",
+      "prevention": "완숙 퇴비, pH 6.5~7.0",
+      "control": "등록 약제·유인제"
+    },
+    {
+      "type": "생리장해",
+      "name": "저온장해",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "3°C에서 8시간, 0°C에서 4시간 이상",
+      "symptom": "잎이 시들고 갈변",
+      "prevention": "수막·2중 보온, 최저 7°C 유지",
+      "control": "보온 강화"
+    },
+    {
+      "type": "생리장해",
+      "name": "꽃눈 분화 (개화)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "일장 15시간 미만 (단일), 전조 중단",
+      "symptom": "꽃봉오리 출현, 잎 수확 종료",
+      "prevention": "본엽 3매부터 밤 12시~2시 25lux 이상 전조",
+      "control": "전조 유지"
+    },
+    {
+      "type": "생리장해",
+      "name": "염류장해·양분 결핍",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "시설 연작, 과다 시비",
+      "symptom": "아랫잎부터 마름, 잎끝 탐, 하위 잎 황화",
+      "prevention": "토양 검정 시비, 담수·제염 작물",
+      "control": "0.2~0.5% 요소 엽면 살포"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이199 잎들깨 p.12 - 재배 현황 (금산 350ha·밀양 300ha, 전국 50% 이상)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이199 잎들깨 p.18 <표 2-1> - 발아 적온 15~20°C, 생육 적온 20~30°C, 최저 5°C, 개화 한계일장 15시간, 광포화점 120,000lux",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이199 잎들깨 p.19 - 단일성 작물, 일장 반응",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이199 잎들깨 p.34~37 - 재배 양식 (촉성: 8월 중순~9월 초순 파종, 10월~이듬해 5월 수확), 파종 7×7cm, 수확 40일",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이199 잎들깨 p.37~38 - 저온장해, 야간 10~15°C (최저 7°C), 주간 25°C 이상 환기",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이199 잎들깨 p.41 - 시설재배 적정 시비량 (기비 4.1-15.0-4.5, 추비 9.8-0-6.8kg/10a, 퇴비 5,000kg)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이199 잎들깨 p.44 - 전등조명 재배 (본엽 3매부터, 밤 12시 2시간, 25lux 이상)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이199 잎들깨 p.51~87 - 병해충 (잿빛곰팡이병·노균병·탄저병·들불병·시들음병·균핵병·나방류·응애·달팽이)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이199 잎들깨 p.90~92 - 영양결핍증",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경남 밀양시 시설하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "촉성 시설재배 (8월 중하순 직파·10월~이듬해 5월 잎 수확)",
+    "startDate": "2027-08-20",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "전조 25lux 이상 (밤 0~2시)",
+      "photoperiod": "15시간 이상 (전조)",
+      "spectrum": "전조용 전구"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·솎음 (20일)",
+        "startMonth": 8,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "생육·1~3본엽 제거 (20일)",
+        "startMonth": 9,
+        "durationMonths": 0.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "잎 수확 (210일)",
+        "startMonth": 10,
+        "durationMonths": 6,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "수확 마무리",
+        "startMonth": 4,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 4.1,
+        "P": 15.0,
+        "K": 4.5
+      },
+      "top": {
+        "N": 9.8,
+        "P": 0,
+        "K": 6.8
+      },
+      "compost": 5000,
+      "note": "3마디까지 토양 시비 않음. 추비는 10~15일 간격 관비로 소량씩. 석회 150kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
