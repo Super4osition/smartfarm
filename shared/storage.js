@@ -341,7 +341,8 @@
 
   async function isProjectRoot(handle) {
     try {
-      await handle.getFileHandle('CLAUDE.md');
+      // 프로젝트 폴더와 배포판 폴더 모두: 안에 app 과 library 가 있으면 OK
+      await handle.getDirectoryHandle('app');
       await handle.getDirectoryHandle('library');
       return true;
     } catch (e) { return false; }
@@ -368,7 +369,7 @@
   async function pickFolder() {
     const handle = await window.showDirectoryPicker({ id: 'smartfarm', mode: 'readwrite' });
     if (!(await isProjectRoot(handle))) {
-      throw storageError('not_project', '"' + handle.name + '"은(는) 프로젝트 폴더가 아닙니다. CLAUDE.md와 library가 들어 있는 smartfarm 폴더를 골라 주세요.');
+      throw storageError('not_project', '"' + handle.name + '"은(는) 스마트팜 폴더가 아닙니다. 안에 app과 library 폴더가 들어 있는 smartfarm 폴더를 골라 주세요.');
     }
     const p = await handle.requestPermission({ mode: 'readwrite' });
     if (p !== 'granted') throw storageError('permission', '폴더 사용을 허용하지 않았습니다.');

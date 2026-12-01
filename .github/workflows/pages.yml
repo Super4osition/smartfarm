@@ -1,5 +1,6 @@
 # GitHub에 올릴 때마다 웹 공개판을 자동으로 만들어 GitHub Pages에 배포한다.
 #   올라가는 것: app/, shared/, library/ (+ 품종 목록 library/index.json 자동 생성), 첫 화면 index.html
+#   + 내 PC용 배포판 smartfarm.zip (내려받아 압축을 풀면 폴더 연결로 일지까지 사용)
 name: 웹 공개판 배포
 on:
   push:
@@ -32,6 +33,24 @@ jobs:
           print(len(ids), 'varieties')
           PY
           touch _site/.nojekyll
+      - name: 내 PC용 배포판 ZIP 만들기
+        run: |
+          python3 - <<'PY'
+          import os, zipfile
+          items = ['index.html', '사용법.txt', 'app', 'shared', 'library/varieties']
+          with zipfile.ZipFile('_site/smartfarm.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+              for it in items:
+                  if os.path.isfile(it):
+                      z.write(it, 'smartfarm/' + it)
+                  else:
+                      for root, _, files in os.walk(it):
+                          for f in files:
+                              fp = os.path.join(root, f)
+                              z.write(fp, 'smartfarm/' + fp.replace(os.sep, '/'))
+              for d in ['journal/portfolios/', 'journal/photos/', 'backup/deleted/']:
+                  z.writestr('smartfarm/' + d, '')
+          print('zip', os.path.getsize('_site/smartfarm.zip'), 'bytes')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

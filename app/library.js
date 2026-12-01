@@ -198,7 +198,9 @@
       const bar = document.createElement('div');
       bar.id = 'readonly-banner';
       bar.className = 'no-print text-center text-[12px] py-1.5 px-3 bg-amber-50 text-amber-900 border-b border-amber-200';
-      bar.innerHTML = '읽기 전용 공개판입니다. 화면에서 고쳐도 저장되지 않습니다. 편집하려면 <button onclick="connectLocalDirectory()" class="underline font-bold">smartfarm 폴더 연결</button>';
+      bar.innerHTML = '읽기 전용 공개판입니다 (고쳐도 저장되지 않음). 재배 포트폴리오를 쓰려면 '
+        + '<a href="../smartfarm.zip" download class="inline-block mx-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-bold no-underline">📦 내 PC용 배포판 내려받기</a>'
+        + ' · 이미 내려받았다면 <button onclick="connectLocalDirectory()" class="underline font-bold">smartfarm 폴더 연결</button>';
       document.body.prepend(bar);
       showGate(null);
       renderAll();
