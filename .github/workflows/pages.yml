@@ -1,5 +1,6 @@
 # GitHub에 올릴 때마다 웹 공개판을 자동으로 만들어 GitHub Pages에 배포한다.
 #   올라가는 것: app/, shared/, library/ (+ 품종 목록 library/index.json 자동 생성), 첫 화면 index.html
+#   + 품종 읽기 페이지 v/*.html (tools/build_pages.py, 전자책 겸용), sitemap.xml, llms.txt, robots.txt
 #   + 내 PC용 배포판 smartfarm.zip (내려받아 압축을 풀면 폴더 연결로 일지까지 사용)
 name: 웹 공개판 배포
 on:
@@ -33,6 +34,8 @@ jobs:
           print(len(ids), 'varieties')
           PY
           touch _site/.nojekyll
+      - name: 품종 읽기 페이지·sitemap·llms.txt 만들기
+        run: python3 tools/build_pages.py _site
       - name: 내 PC용 배포판 ZIP 만들기
         run: |
           python3 - <<'PY'
