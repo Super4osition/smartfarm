@@ -110,6 +110,14 @@
       /* 포트폴리오: 게시판 대신 조회된 게시글 */
       #portfolio-list-container { display: none !important; }
       #pf-print-all { display: block !important; }
+      /* 포트폴리오 인쇄: 화면 안내 카드·여백을 빼고 게시글만 촘촘하게 (가능하면 한 장) */
+      body.print-pf .pf-screen-only { display: none !important; }
+      body.print-pf #print-doc-header { margin-bottom: 6px !important; padding-bottom: 4px !important; }
+      body.print-pf #tab-portfolio { margin: 0 !important; }
+      body.print-pf #tab-portfolio > *, body.print-pf #tab-portfolio .space-y-4 > * { margin-top: 0 !important; }
+      body.print-pf #pf-print-all > * + * { margin-top: 6px !important; }
+      body.print-pf #pf-print-all article { break-inside: auto !important; page-break-inside: auto !important; padding: 6px 8px !important; }
+      body.print-pf #pf-print-all img { break-inside: avoid; page-break-inside: avoid; }
       /* 참고 자료: 주소도 함께 */
       #refs-list a::after { content: "  " attr(href); display: block; font-size: 8px; font-weight: 400; color: #64748b; word-break: break-all; }
     }
@@ -172,7 +180,7 @@
   </div>
 
   <!-- 인쇄 전용 문서 헤더 -->
-  <div class="hidden print-only border-b-2 border-slate-800 pb-3 mb-6">
+  <div id="print-doc-header" class="hidden print-only border-b-2 border-slate-800 pb-3 mb-6">
     <div class="flex justify-between items-end">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">SMART FARM CULTIVATION RECORD</span>
@@ -836,7 +844,7 @@
     <!-- ===================================================================== -->
     <section id="tab-portfolio" class="tab-panel hidden space-y-6 print-page-break">
       <!-- 상단 배너 -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="pf-screen-only bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800">서식 03 · 반복 활용형 재배 포트폴리오</span>
           <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">재배 포트폴리오 게시판 (작성 · 저장 · 열람)</h2>
@@ -947,7 +955,7 @@
 
       <!-- 누적 AI 포트폴리오 타임라인 & 리포트 목록 -->
       <div class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-slate-200 card-shadow">
+        <div class="pf-screen-only flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-slate-200 card-shadow">
           <div>
             <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <span class="text-emerald-600 not-italic leading-none" aria-hidden="true">🔖</span>재배 포트폴리오 게시판
@@ -3212,7 +3220,7 @@
           <h4 class="text-lg font-bold text-slate-900">${pfEsc(entry.task)}</h4>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          ${photoSrc ? `<div class="lg:col-span-4"><img src="${photoSrc}" alt="${pfEsc(entry.task)}" class="w-full max-h-72 object-cover rounded-xl border border-slate-200"></div>` : ''}
+          ${photoSrc ? `<div class="lg:col-span-4"><img src="${photoSrc}" alt="${pfEsc(entry.task)}" class="w-full max-h-72 object-contain bg-slate-50 rounded-xl border border-slate-200"></div>` : ''}
           <div class="${photoSrc ? 'lg:col-span-8' : 'lg:col-span-12'} space-y-3">
             <div class="flex flex-wrap gap-2 text-xs">${chip('온도', m.temp, '°C')}${chip('습도', m.humidity, '%')}${chip('EC', m.ec, ' dS/m')}${chip('pH', m.ph, '')}${chip('CO₂', m.co2, ' ppm')}</div>
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">

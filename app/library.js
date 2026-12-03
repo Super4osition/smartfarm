@@ -657,7 +657,7 @@
     const g = $('pf-photo-grid'); if (!g) return;
     g.innerHTML = pfPhotos.map((p, i) => `
       <div class="relative group rounded-lg overflow-hidden border ${i === 0 ? 'border-purple-400 ring-2 ring-purple-200' : 'border-slate-200'} bg-white">
-        <img src="${p.url}" class="w-full h-20 object-cover" alt="">
+        <img src="${p.url}" class="w-full h-20 object-contain bg-slate-100" alt="">
         ${i === 0 ? '<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-purple-600 text-white text-[10px] font-bold">대표</span>' : ''}
         <div class="absolute bottom-0 inset-x-0 flex justify-between bg-slate-900/60 text-white text-[11px]">
           <button type="button" onclick="movePfPhoto(${i},-1)" class="px-1.5" title="앞으로">◀</button>
@@ -808,7 +808,7 @@
     const srcs = photoSrcs(crop, entry);
     const m = entry.metrics || {};
     const chip = (k, val, u) => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">${k}: ${pfEsc(val) || '-'}${val ? u : ''}</span>`;
-    const photos = srcs.length ? `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${srcs.map((s, i) => `<button type="button" onclick="openPhotoViewer('${entry.id}',${i})" class="block rounded-xl overflow-hidden border border-slate-200 hover:ring-2 hover:ring-purple-300"><img src="${s}" alt="" class="w-full h-40 object-cover"></button>`).join('')}</div>` : '';
+    const photos = srcs.length ? `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${srcs.map((s, i) => `<button type="button" onclick="openPhotoViewer('${entry.id}',${i})" class="block rounded-xl overflow-hidden border border-slate-200 hover:ring-2 hover:ring-purple-300"><img src="${s}" alt="" class="w-full h-48 object-contain bg-slate-50"></button>`).join('')}</div>` : '';
     return `<article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 no-print">
         <button type="button" onclick="pfBack()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">← 목록으로</button>
@@ -1008,7 +1008,7 @@
           </div>
           <p class="text-sm whitespace-pre-wrap"><b class="text-xs text-slate-500">관찰</b> ${pfEsc(e.memo)}</p>
           ${e.issue ? `<p class="text-sm whitespace-pre-wrap mt-1"><b class="text-xs text-slate-500">조치</b> ${pfEsc(e.issue)}</p>` : ''}
-          ${imgs.length ? `<div class="grid grid-cols-3 gap-1.5 mt-2">${imgs.map(s => `<img src="${s}" class="w-full h-32 object-cover rounded border border-slate-200">`).join('')}</div>` : ''}
+          ${imgs.length ? `<div class="grid grid-cols-2 gap-2 mt-2">${imgs.map(s => `<img src="${s}" class="block mx-auto w-auto h-auto max-w-full max-h-[72mm] rounded border border-slate-200">`).join('')}</div>` : ''}
           ${opened.length && e.aiSummary ? [['작업·관찰 요약', 'workSummary'], ['생육·환경 비교 분석', 'growthAnalysis'], ['문제 조치 및 차기 계획', 'actionAndNext']]
             .filter(([, k]) => e.aiSummary[k]).map(([t, k]) => `<p class="text-sm whitespace-pre-wrap mt-1.5"><b class="text-xs text-slate-500">${t}</b> ${pfEsc(e.aiSummary[k])}</p>`).join('') : ''}
         </article>`;
