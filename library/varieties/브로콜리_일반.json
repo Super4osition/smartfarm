@@ -1,0 +1,397 @@
+{
+  "id": "브로콜리_일반",
+  "status": "draft",
+  "name": "브로콜리 (일반)",
+  "aliases": [
+    "브로콜리",
+    "녹색꽃양배추",
+    "broccoli",
+    "Brassica oleracea var. italica"
+  ],
+  "categories": [
+    "화채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "꽃봉오리(화뢰)를 먹는 배추과 채소로 비타민·칼슘이 많고 설포라판을 함유한다. 잎·줄기는 15~25°C, 꽃봉오리는 15~18°C가 알맞으며 제주는 10월~5월에 출하한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "128공 트레이에 1립씩 파종, 비닐하우스 육묘",
+    "media": "원예용 상토 (시판 상토)",
+    "depth": "5 ~ 10mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3~5일 (일반)",
+    "moisture": "여름 파종은 하루 1회 오전에 관수하되, 고온기 웃자람을 막으려 약간 건조하게 관리한다"
+  },
+  "durations": {
+    "germination": "5일",
+    "seedling": "30일",
+    "transplant": "10일",
+    "growth": "50일",
+    "harvest": "10일",
+    "total": "약 105일",
+    "note": "여름 파종 육묘 30~35일(겨울 50일)→정식→20~25·35~45일 웃거름→출뢰·수확"
+  },
+  "spacing": {
+    "plant": "35",
+    "row": "60"
+  },
+  "harvestInfo": {
+    "criteria": "화뢰가 단단하고 작은 꽃봉오리가 벌어지기 전에 줄기를 붙여 수확 (일반)"
+  },
+  "region": "제주 애월·한림·한경·성산 (전국 재배면적의 85%)",
+  "writtenDate": "2026-12-04",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        25
+      ],
+      "grow": [
+        15,
+        25
+      ],
+      "harvest": [
+        15,
+        18
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        13,
+        15
+      ],
+      "grow": [
+        12,
+        20
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "germ",
+        "harvest"
+      ],
+      "condition": "늦가을부터 일조 부족·저온다습, 발병 적온 8~16°C",
+      "symptom": "잎 뒷면 흰 포자, 화뢰 기형·줄기 속 흑변",
+      "prevention": "저항성 품종 재배",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은썩음병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "봄·가을",
+      "symptom": "잎 가장자리 V자 황색 병반이 자흑색으로",
+      "prevention": "건전 종자, 균형 시비",
+      "control": "예방 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "무름병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "여름 고온",
+      "symptom": "잎 밑동·줄기가 물러 썩고 악취",
+      "prevention": "병든 포기 일찍 제거, 연작 피하기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "뿌리혹병 (무사마귀병)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "봄·여름·가을, 연작지",
+      "symptom": "잎이 시들고 뿌리에 혹",
+      "prevention": "저항성 품종, 연작 피하기",
+      "control": "예방 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "배추좀나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "연중",
+      "symptom": "애벌레가 잎 뒤 가해, 화뢰 안쪽에 번데기",
+      "prevention": "예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "파밤나방·도둑나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "4~10월, 밤에 활동",
+      "symptom": "4~5령 유충이 잎에 큰 구멍",
+      "prevention": "부화 직후 어린 유충기 방제",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "배추흰나비·고자리파리",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "봄·가을",
+      "symptom": "어린잎 섭식 / 뿌리 속 애벌레로 시듦",
+      "prevention": "정식 전 토양 처리",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "붕소결핍",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "과다 시비, 석회·칼리 과잉, 고온기",
+      "symptom": "줄기 균열·속 공동, 화뢰 속 수침상",
+      "prevention": "퇴비 시용, 붕사 0.8~1kg",
+      "control": "붕소 엽면 시비"
+    },
+    {
+      "type": "생리장해",
+      "name": "조기출뢰",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "어린 묘가 심한 저온, 질소·인산 부족",
+      "symptom": "포기가 작을 때 작은 화뢰 형성",
+      "prevention": "육묘 최저 10°C 이상, 평균 10°C 이상에 정식",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "엽출현상·부정형 꽃봉오리",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "화뢰 비대기 고온, 과잉 시비",
+      "symptom": "화뢰 사이 작은 잎, 비대 불균일",
+      "prevention": "비대기 과잉 시비 피하기, 적기 파종",
+      "control": "선별"
+    }
+  ],
+  "references": [
+    {
+      "title": "제주특별자치도농업기술원 - 양채류(브로콜리) 재배기술 (고순보) p.1~2 - 재배면적 (전국 1,545ha 중 제주 85%), 주요 재배작형 (봄·여름·가을·겨울 파종·수확기)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%96%91%EC%B1%84%EB%A5%98(%EB%B8%8C%EB%A1%9C%EC%BD%9C%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 양채류(브로콜리) 재배기술 (고순보) p.3~4 - 생육온도 (발아 25°C, 잎·줄기 15~25°C, 꽃봉오리 15~18°C), 꽃눈분화 온도, 파종·육묘 (128공, 육묘온도, 육묘기간 30~50일)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%96%91%EC%B1%84%EB%A5%98(%EB%B8%8C%EB%A1%9C%EC%BD%9C%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 양채류(브로콜리) 재배기술 (고순보) p.5 - 재식밀도 (이랑 60cm·포기 25~40cm), 시비량 (10a당 질소 20·인산 15·칼리 20~23kg, 밑거름 2/3·웃거름 1/3)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%96%91%EC%B1%84%EB%A5%98(%EB%B8%8C%EB%A1%9C%EC%BD%9C%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 양채류(브로콜리) 재배기술 (고순보) p.5~11 - 주요 품종 (생육일수 100일 이하~120일 이상), 수확기별 품종 수량 (재식거리 60×35cm)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%96%91%EC%B1%84%EB%A5%98(%EB%B8%8C%EB%A1%9C%EC%BD%9C%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 양채류(브로콜리) 재배기술 (고순보) p.11~12 - 생리장해 (붕소결핍·조기출뢰·엽출현상·부정형 꽃봉오리)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%96%91%EC%B1%84%EB%A5%98(%EB%B8%8C%EB%A1%9C%EC%BD%9C%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 양채류(브로콜리) 재배기술 (고순보) p.14~17 - 주요 병해충 (검은썩음병·무름병·노균병·뿌리혹병, 배추흰나비·고자리파리·배추좀나방·파밤나방·도둑나방), 노균병 발병 적온 8~16°C",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%96%91%EC%B1%84%EB%A5%98(%EB%B8%8C%EB%A1%9C%EC%BD%9C%EB%A6%AC).pdf"
+    },
+    {
+      "title": "채소 토양관리 p.36 <표 2-6> - 채소 종류별 적정 토양 pH (브로콜리 6.0~6.5)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "제주 제주시 한림읍 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "가을재배 정화뢰 (7월 하순 파종·11월 상순 수확)",
+    "startDate": "2027-07-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "트레이 육묘 (7월 하순~8월, 35일)",
+        "startMonth": 7,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·활착·웃거름 (9월, 30일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "생육·출뢰 (10월, 30일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "화뢰 비대·수확 (11월 상순, 15일)",
+        "startMonth": 11,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 14.3,
+        "P": 15.0,
+        "K": 15.6
+      },
+      "top": {
+        "N": 6.0,
+        "P": 0,
+        "K": 6.6
+      },
+      "compost": 1500,
+      "note": "요소 31·용성인비 75·염화가리 26kg 밑거름, 웃거름 정식 20~25·35~45일 2회. 석회 100~150·붕사 1kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

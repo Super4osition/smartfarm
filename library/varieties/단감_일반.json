@@ -1,0 +1,364 @@
+{
+  "id": "단감_일반",
+  "status": "draft",
+  "name": "단감 (일반)",
+  "aliases": [
+    "단감",
+    "감",
+    "부유",
+    "sweet persimmon",
+    "Diospyros kaki"
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "떫은맛이 나무 위에서 빠지는 감으로 연평균 13°C 이상 남부에서 재배한다. 대표 품종 부유는 6월 상순 만개, 11월 상순 숙기이며 과중 220g, 당도 15.5Brix다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -15,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "접목묘",
+    "rate": "접목묘 활착률 90% 이상 (일반)",
+    "method": "대목에 3~4월 깎기접한 묘를 낙엽 후~발아 전 정식",
+    "media": "토양 (양토~식양토, 지하수위 1m 이상)",
+    "depth": "접목 부위가 흙에 묻히지 않게 심기",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4월 눈 트기 (일반)",
+    "moisture": "심은 뒤 반드시 관수하고 검은 비닐로 멀칭한다. 생육기 토양습도 30~40%, 연 강우 1,200mm 기준"
+  },
+  "durations": {
+    "germination": "30일",
+    "seedling": "0일",
+    "transplant": "15일",
+    "growth": "140일",
+    "harvest": "15일",
+    "total": "약 200일",
+    "note": "4월 눈 트기→6월 상순 만개(부유)→여름 비대·가을 착색→11월 상순 수확"
+  },
+  "spacing": {
+    "plant": "600",
+    "row": "600"
+  },
+  "harvestInfo": {
+    "criteria": "부유는 11월 상순 숙기에 착색이 좋고 형태가 바른 과실부터 골라 수확 (일반)"
+  },
+  "region": "경남·전남 등 남부 단감 주산지 (연평균 13°C 이상)",
+  "writtenDate": "2026-12-04",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        1.8,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        22,
+        28
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        10
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        5,
+        10
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "둥근무늬낙엽병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5월 중순~6월 하순 감염, 9~10월 발병, 5~6월 비 많은 해",
+      "symptom": "잎에 흑색 둥근 반점, 조기 낙엽·낙과",
+      "prevention": "병든 낙엽 소각",
+      "control": "6월 상순부터 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "7~8월 비가 많을 때 전반, 8~9월 심함 (부유 약함)",
+      "symptom": "과실·신초에 움푹한 흑갈색 병반, 낙과",
+      "prevention": "병든 가지·과실 제거",
+      "control": "발아 직후, 7~9월 비 오기 전 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "줄기마름병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "7~8월 고온다습, 일소·동해 받은 2~3년생 가지",
+      "symptom": "줄기·가지 병반이 갈라지고 말라 죽음",
+      "prevention": "수세 유지, 전정 상처 도포",
+      "control": "병든 부위 제거 후 약제 도포"
+    },
+    {
+      "type": "해충",
+      "name": "감꼭지나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "연 2회, 1화기 6월 상중순·2화기 8월 상순",
+      "symptom": "꼭지로 파고들어 과육을 먹어 낙과",
+      "prevention": "겨울 전정 때 거친 껍질 벗기기",
+      "control": "1·2화기 성충 발생기 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "꼭지들림",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "9월 중하순 2차 비대기, 토양수분 급변, 10월 중순 많음",
+      "symptom": "꼭지와 과육 사이 틈, 기부가 붉게 무르거나 부패",
+      "prevention": "토양수분 고르게 관리, 적정 착과",
+      "control": "피해 과실 선별"
+    },
+    {
+      "type": "생리장해",
+      "name": "녹반증",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "망간 많은 강산성 토양, 7~9월 강우, 10~15년생 부유",
+      "symptom": "과피에 녹색 반점, 저장 중 진행",
+      "prevention": "석회·유기물로 pH 6.0~6.5 교정",
+      "control": "반점 과실 제거, 장기 저장 금지"
+    }
+  ],
+  "references": [
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.67 - 재배환경 (연평균 11~15°C, 강우 1,200mm, 토양습도 30~40%, 양토~식양토, pH 5.5~6.0, 서리·태풍 상습지 제외)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.68 - 조추 (부유·차량 재배지역은 연평균 13°C 이상)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.70 <표 3> - 부유 생육 특성 (만개 6.4, 숙기 11.4, 과중 220g, 당도 15.5Brix), 녹반증 대책 pH 6.0~6.5",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.79 - 대목 양성·접목 (3~4월 깎기접)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.81 <표 16> - 재식 (낙엽 후~발아 전, 부유 비옥지 6×6m·28주/1,000m²), 접목 부위 노출, 관수·멀칭",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.88~89 <표 19> - 감나무 수령별 표준 시비량 (11년 이상 질소 25·인산 12·칼리 24kg/1,000m²), 밑거름·여름·가을 거름",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.90~92 - 생리장해 (꼭지들림·녹반증)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.92~105 - 병해충 (둥근무늬낙엽병·탄저병·줄기마름병·감꼭지나방)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    }
+  ],
+  "plan": {
+    "region": "경남 창원시 단감원",
+    "facility": "노지 재배",
+    "croppingType": "노지 개심자연형 재배 (부유, 11월 상순 수확)",
+    "startDate": "2027-01-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밑거름·겨울 전정 (1~2월, 60일)",
+        "startMonth": 1,
+        "durationMonths": 2,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "눈 트기·신초 생장 (4월, 30일)",
+        "startMonth": 4,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "개화·적뢰·적과 (5~6월 상순, 40일)",
+        "startMonth": 5,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "여름 거름·과실 비대·착색 (6월 중순~10월, 140일)",
+        "startMonth": 6,
+        "durationMonths": 5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확·가을 거름 (11월, 30일)",
+        "startMonth": 11,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 12.5,
+        "P": 12.0,
+        "K": 12.5
+      },
+      "top": {
+        "N": 12.5,
+        "P": 0,
+        "K": 12.0
+      },
+      "compost": 2000,
+      "note": "11년 이상 기준. 웃거름 2회 분시(질소 50:50, 칼리 70:30), 여름 거름 6월 중하순. 퇴비 일반값"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

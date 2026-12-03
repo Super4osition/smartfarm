@@ -1,0 +1,453 @@
+{
+  "id": "복숭아_일반",
+  "status": "draft",
+  "name": "복숭아 (일반)",
+  "aliases": [
+    "복숭아",
+    "복숭아나무",
+    "백도",
+    "황도",
+    "peach",
+    "Prunus persica"
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "연평균기온 12~15°C에서 자라는 온대 낙엽과수로 6월 하순~9월 중순 품종별로 수확한다. 꽃눈은 7.2°C 이하 약 1,000시간을 지나야 깨어나며, 겨울 -18°C 이하에서는 동해 위험이 크다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -18,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "접목묘",
+    "rate": "접목묘 활착률 90% 이상 (일반)",
+    "method": "접목묘를 이른 봄에 수직으로 심고 약간 강하게 절단",
+    "media": "토양 (배수 좋은 사양토, 유기물 2.5~3%)",
+    "depth": "접목부가 땅 위로 나오게 심기 (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3월 하순~4월 상순 눈 트기 (일반)",
+    "moisture": "정식 뒤 충분히 관수한다. 과습에 약해 배수로를 만들고, 토양수분 -30kPa에서 관수를 시작한다"
+  },
+  "durations": {
+    "germination": "20일",
+    "seedling": "0일",
+    "transplant": "15일",
+    "growth": "105일",
+    "harvest": "15일",
+    "total": "약 155일",
+    "note": "4월 중순 개화(중부)→수정 12~14일→적과·봉지·비대→만개 115~125일 수확(천중도백도)"
+  },
+  "spacing": {
+    "plant": "500",
+    "row": "600"
+  },
+  "harvestInfo": {
+    "criteria": "품종별 숙기(천중도백도 만개 후 115~125일, 8월 중순)에 과피 바탕색·크기를 보고 2일 간격, 최성기 매일 수확"
+  },
+  "region": "경북 청도·영천·영덕 등 경북 주산지 (일반)",
+  "writtenDate": "2026-12-04",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.0
+      ],
+      "grow": [
+        5.5,
+        6.0
+      ],
+      "harvest": [
+        5.5,
+        6.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        2.0,
+        2.5
+      ],
+      "grow": [
+        2.0,
+        2.5
+      ],
+      "harvest": [
+        2.0,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        20,
+        25
+      ],
+      "harvest": [
+        20,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        0,
+        8
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "세균성구멍병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5월 하순부터 연중, 비바람·상처로 전염",
+      "symptom": "잎에 수침상 반점 뒤 구멍, 과실 검은 반점·터짐",
+      "prevention": "병든 잎·과실·줄기 궤양 제거",
+      "control": "개화 전 석회보르도액, 5월 중하순 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "6~9월, 장마 이후 급격히 발생",
+      "symptom": "과피에 작은 반점이 커지며 움푹 꺼짐",
+      "prevention": "병든 과실 조기 제거",
+      "control": "5월 하순부터 예방 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛무늬병",
+      "stages": [
+        "germ",
+        "harvest"
+      ],
+      "condition": "5~9월, 개화기 꽃 감염 후 성숙기 과실",
+      "symptom": "꽃·과실에 회색 포자, 가지 마름",
+      "prevention": "전년 피해가지 전정 제거",
+      "control": "개화기·6월 이후 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잎오갈병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "5~6월 새잎 시기 저온다습·잦은 비, 24°C 이상 적음",
+      "symptom": "신초에 붉은 혹, 잎 오그라듦",
+      "prevention": "병든 잎·잔가지 제거",
+      "control": "발아기 석회유황합제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "5~6월 상순, 건조한 날씨",
+      "symptom": "과실 표면에 흰 곰팡이 반점",
+      "prevention": "병든 과실·궤양 부위 제거",
+      "control": "봉지 씌우기 전 예방 약제"
+    },
+    {
+      "type": "해충",
+      "name": "복숭아순나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "4~9월, 연 4회, 수확기 과실 피해 큼",
+      "symptom": "유충이 새순·과실 속 섭식, 진액·배설물",
+      "prevention": "피해 순 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "복숭아심식나방",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "6~9월, 연 2회",
+      "symptom": "과실에 구멍, 속을 종횡으로 섭식",
+      "prevention": "피해 과실 수거, 봉지 씌우기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "복숭아혹진딧물",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "4~9월, 연 10회 이상",
+      "symptom": "신초·새잎 즙액 흡즙, 그을음병",
+      "prevention": "월동기 기계유유제",
+      "control": "개화 전·낙화 후 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애·사과응애",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5~9월, 고온 건조할 때 급증",
+      "symptom": "잎 엽록소가 빠져 흰 반점, 거미줄",
+      "prevention": "거친 껍질 제거, 기계유유제",
+      "control": "잎당 1~2마리 때 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "복숭아유리나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "5~10월, 3월 하순 월동 유충 활동",
+      "symptom": "껍질과 목질부 사이 가해, 적갈색 배설물",
+      "prevention": "주간부 관찰",
+      "control": "3월 하순~4월 상순 침투성 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "동해·서리 피해",
+      "stages": [
+        "germ"
+      ],
+      "condition": "겨울 -18°C 이하, 개화 직전 -4.5°C·만개~유과기 -2°C",
+      "symptom": "꽃눈·가지 고사, 꽃·어린 과실 얼어 죽음",
+      "prevention": "적지 선정, 방상팬, 보온",
+      "control": "피해 정도 보고 결실 조절"
+    },
+    {
+      "type": "생리장해",
+      "name": "고온 과육 갈변",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수확기 주야 30/20°C 이상 고온",
+      "symptom": "과육이 붉게 변하고 갈변",
+      "prevention": "반사필름·관수로 수관 온도 낮추기",
+      "control": "피해 과실 선별"
+    }
+  ],
+  "references": [
+    {
+      "title": "복숭아 Fruit Essence (국립원예특작과학원) p.5~6 - 복숭아 재배력 (휴면·발아·개화·비대·수확, 웃거름·봉지·방제 시기)",
+      "url": null
+    },
+    {
+      "title": "복숭아 Fruit Essence (국립원예특작과학원) p.18~20 - 개화 (평균기온 10.3°C, 벌 15°C 이하 활동 못함), 수정 12~14일, 서리 피해 한계온도 (-4.5·-3·-2°C)",
+      "url": null
+    },
+    {
+      "title": "복숭아 Fruit Essence (국립원예특작과학원) p.21 - 잎오갈병 저온다습 발생, 24°C 이상 적음 / 복숭아유리나방 방제 시기",
+      "url": null
+    },
+    {
+      "title": "복숭아 Fruit Essence (국립원예특작과학원) p.34 - 복숭아 과원 토양화학성 기준 (pH 5.5~6.0, 유기물 2.5~3.0%)",
+      "url": null
+    },
+    {
+      "title": "복숭아 Fruit Essence (국립원예특작과학원) p.43~56 - 품종 특성 (겨울 최저기온 -18°C 이하 지역 재배 삼가)",
+      "url": null
+    },
+    {
+      "title": "복숭아 Fruit Essence (국립원예특작과학원) p.61~62 - 수형·재식 (수직 재식, 묘목 약간 강하게 절단)",
+      "url": null
+    },
+    {
+      "title": "복숭아 Fruit Essence (국립원예특작과학원) p.71~84 - 연간 방제력 (세균성구멍병·탄저병·잿빛무늬병·잎오갈병·흰가루병·순나방·심식나방·진딧물·응애·유리나방)",
+      "url": null
+    },
+    {
+      "title": "복숭아 Fruit Essence (국립원예특작과학원) p.87~88 - 품종별 숙기 (천중도백도 8월 중순, 만개 후 115~125일), 수확 방법",
+      "url": null
+    },
+    {
+      "title": "GLOBAL GAP인증 대만 수출용 복숭아 p.29 - 자발휴면 (7.2°C 이하 약 1,000시간)",
+      "url": null
+    },
+    {
+      "title": "한국토양비료학회지 46(6) 2013 - 박진면 외, 복숭아 SCB 액비 관비 (RDA 2010 시비처방 N 90·P 40~50·K 55kg/ha, 기비:추비 N 5:5·K 8:2, 재식 6×5m, -30kPa 관수)",
+      "url": "https://koreascience.kr/article/JAKO201307954672523.pdf"
+    },
+    {
+      "title": "시설원예·식물공장 29(1) 2020 - 윤석규 외(국립원예특작과학원), 복숭아나무 엽온·수분스트레스 (연평균기온 12~15°C, -50kPa 수분 스트레스)",
+      "url": "https://koreascience.or.kr/article/JAKO202006533659623.pdf"
+    },
+    {
+      "title": "경상국립대 - 복숭아 과실 고온 생리장해 평가 (주야 30/20·35/25°C에서 과육 적변·갈변)",
+      "url": "https://scholarworks.gnu.ac.kr/item/b812dbcc-9d10-40f2-ba19-2f39114017d8"
+    },
+    {
+      "title": "한국토양비료학회지 - 경북지역 복숭아 과수원 토양 화학성 조사 (청도·영덕·영천 주산지)",
+      "url": "https://koreascience.kr/article/JAKO200221162190274.page?lang=ko"
+    }
+  ],
+  "plan": {
+    "region": "경북 청도군 복숭아원",
+    "facility": "노지 재배",
+    "croppingType": "노지 개심자연형 재배 (천중도백도, 8월 중순 수확)",
+    "startDate": "2027-02-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "정지전정·동계약제 (2월, 30일)",
+        "startMonth": 2,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "발아·개화·적뢰·적화 (3월 하순~4월, 40일)",
+        "startMonth": 3,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "적과·봉지 씌우기·과실 비대 (5~7월, 90일)",
+        "startMonth": 5,
+        "durationMonths": 3,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "수확 (8월, 25일)",
+        "startMonth": 8,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확 후 관리·가을 시비 (9~10월, 45일)",
+        "startMonth": 9,
+        "durationMonths": 1.5,
+        "color": "amber",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 4.5,
+        "P": 4.5,
+        "K": 4.4
+      },
+      "top": {
+        "N": 4.5,
+        "P": 0,
+        "K": 1.1
+      },
+      "compost": 1000,
+      "note": "RDA 2010 처방(N9·P4~5·K5.5). 질소 기비:추비 5:5, 칼리 8:2, 인산 전량 기비. 퇴비 일반값"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

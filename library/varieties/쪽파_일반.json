@@ -1,0 +1,379 @@
+{
+  "id": "쪽파_일반",
+  "status": "draft",
+  "name": "쪽파 (일반)",
+  "aliases": [
+    "쪽파",
+    "씨쪽파",
+    "실파",
+    "shallot",
+    "Allium wakegi"
+  ],
+  "categories": [
+    "인경채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "향신·약용"
+  ],
+  "purposeEtc": "",
+  "description": "잎이 파보다 가늘고 분얼이 많은 양념 채소로 꽃이 불임이라 비늘줄기(종구)로 번식한다. 생육 적온 15~20°C의 저온성이며 여름 고온·장일에 구를 맺고 휴면한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "영양번식",
+    "rate": "종구 활착률 90% 이상 (일반)",
+    "method": "씨쪽파 10a당 90~100kg을 1~3구씩 나눠 2~3구씩 붙여 심기",
+    "media": "노지 토양 (배수 좋은 양토~사양토)",
+    "depth": "골 50~100mm, 종구 위 약 25mm 복토",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7~10일 (일반)",
+    "moisture": "건조하면 발아·생육이 늦어지므로 충분히 관수하되, 과습하면 병해충과 쓰러짐이 많아 배수에 유의한다"
+  },
+  "durations": {
+    "germination": "10일",
+    "seedling": "0일",
+    "transplant": "10일",
+    "growth": "30일",
+    "harvest": "20일",
+    "total": "약 70일",
+    "note": "8월 하순~9월 상순 종구 파종→30~40일에 잎 30~40cm→10~11월 3~4회 나눠 수확"
+  },
+  "spacing": {
+    "plant": "10~15",
+    "row": "15~20"
+  },
+  "harvestInfo": {
+    "criteria": "포기가 크고 잎이 긴 것부터 3~4회 나눠 수확, 늦으면 잎이 자라 쓰러짐"
+  },
+  "region": "전남·충남·제주 (무안·진도·부산 명지·예산)",
+  "writtenDate": "2026-12-04",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.7,
+        7.4
+      ],
+      "grow": [
+        5.7,
+        7.4
+      ],
+      "harvest": [
+        5.7,
+        7.4
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        25
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        15
+      ],
+      "grow": [
+        5,
+        15
+      ],
+      "harvest": [
+        5,
+        10
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        50000
+      ],
+      "harvest": [
+        30000,
+        50000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "10~15°C 다습, 사방이 막힌 구릉지·안개 잦은 곳",
+      "symptom": "잎에 길쭉한 황백색 병반, 곰팡이",
+      "prevention": "배수, 통풍 좋은 곳 선택",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "녹병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "22~23°C 이하 비가 많은 해 (24°C 이상 적음)",
+      "symptom": "잎에 주황색 가루 덩이",
+      "prevention": "비료 부족 막기, 병든 잎 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "10~20°C 저온, 과습",
+      "symptom": "잎에 흰 반점, 잎끝 마름",
+      "prevention": "환기·배수, 과습 방지",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "고자리파리",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "미숙 퇴비, 연작지",
+      "symptom": "애벌레가 뿌리·비늘줄기를 갉아 포기가 시듦",
+      "prevention": "파종 전 토양 살충제 10a당 4~5kg",
+      "control": "토양 처리 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "뿌리응애",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "건조할 때, 불량 종구 사용",
+      "symptom": "종구·뿌리 가해, 초기 생육 불량",
+      "prevention": "건전 종구, 관수",
+      "control": "종구 소독"
+    },
+    {
+      "type": "해충",
+      "name": "파총채벌레·파굴파리",
+      "stages": [
+        "grow"
+      ],
+      "condition": "고온 건조기",
+      "symptom": "잎에 흰 굴·긁힌 자국",
+      "prevention": "잡초 제거, 끈끈이 트랩",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해·서릿발",
+      "stages": [
+        "grow"
+      ],
+      "condition": "월동기 배수 불량, 토양 동결",
+      "symptom": "뿌리 썩음, 포기가 들뜸",
+      "prevention": "배수구 정비",
+      "control": "들뜬 포기 눌러주기"
+    },
+    {
+      "type": "생리장해",
+      "name": "쓰러짐",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "과습, 수확 지연, 월동 때 북주기 과다",
+      "symptom": "잎집이 길어져 쓰러져 상품성 저하",
+      "prevention": "배수, 적기 수확, 북주기 조절",
+      "control": "조기 솎음 수확"
+    }
+  ],
+  "references": [
+    {
+      "title": "농업기술길잡이 파 p.14~16 - 쪽파 재배면적 5,643ha, 주산지 (전남·충남·제주)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.84~87 - 쪽파 형태 (비늘줄기 번식), 생육 적온 15~25°C·비늘줄기 비대 20~25°C, 장일 구형성, 재배환경 (사양토, 30~40일에 잎 30~40cm, 뿌리응애)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.87 <표 3-2> - 쪽파 재배작형별 파종·수확 시기 (노지 8월 중순~9월 상순 파종)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.89~90 - 재배 특성 (생육 적온 15~20°C, 0°C 부근 피해 없음, pH 5.7~7.4, 연작 시 퇴비 2,000kg 이상)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.91~93 - 품종, 씨쪽파 준비 (10a당 90~100kg), 파종 (8월 하순~9월 상순, 재식 15×15~20×10cm, 복토 2.5cm), 고자리파리 토양 처리",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.94 <표 3-4> - 쪽파 거름 주는 양 (퇴비 1,500·요소 45·용성인비 50·염화가리 25kg/10a, 웃거름 4회)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.94~96 - 관리 (관수·배수, 북주기, 서릿발), 수확 (3~4회 나눠, 10a당 1,500~3,000kg)",
+      "url": null
+    },
+    {
+      "title": "농업기술길잡이 파 p.105~143 - 파류 병해충 (노균병·녹병·잿빛곰팡이병·고자리파리·파총채벌레·파굴파리)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전남 무안군 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "김장용 노지 재배 (8월 하순 종구 파종·10~11월 수확)",
+    "startDate": "2027-08-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "퇴비·밑거름·종구 준비 (8월 중순, 15일)",
+        "startMonth": 8,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "종구 파종·출현 (8월 하순~9월 상순, 15일)",
+        "startMonth": 8,
+        "durationMonths": 0.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "생육·웃거름·북주기 (9~10월, 45일)",
+        "startMonth": 9,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "나눠 수확 (10월 하순~11월, 30일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 5.1,
+        "P": 10.0,
+        "K": 15.0
+      },
+      "top": {
+        "N": 15.6,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1500,
+      "note": "요소 11·용성인비 50·염화가리 25kg 밑거름, 요소 웃거름 8월 하순·9월 중하순·3월 상순 4회"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "id": "땅콩_일반",
+  "status": "draft",
+  "name": "땅콩 (일반)",
+  "aliases": [
+    "땅콩",
+    "낙화생",
+    "peanut",
+    "Arachis hypogaea"
+  ],
+  "categories": [
+    "두류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "꽃이 진 뒤 자방병이 땅속으로 들어가 꼬투리를 맺는 콩과 작물로 기름이 많다. 생육 적온 26~32°C의 고온성이며 물빠짐 좋은 모래참흙에서 잘 자란다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 12,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "40×25cm에 2립 점파, 5mm 싹틔워 심으면 출현이 빠름",
+    "media": "노지 토양 (물빠짐 좋은 모래참흙)",
+    "depth": "30 ~ 40mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3~5일 (고온), 약 14일 (저온)",
+    "moisture": "파종 전 토양수분을 충분히 하고, 가뭄 때는 4~5cm로 깊게 뿌린다. 결실 최적 토양수분은 40%(용적비)"
+  },
+  "durations": {
+    "germination": "7일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "110일",
+    "harvest": "15일",
+    "total": "약 132일",
+    "note": "5월 상순 파종→7월 초 개화·자방병 침투→꼬투리 비대→9월 중하순 수확"
+  },
+  "spacing": {
+    "plant": "25",
+    "row": "40"
+  },
+  "harvestInfo": {
+    "criteria": "꼬투리의 60~80%에 그물무늬가 뚜렷해졌을 때 (조숙종 9.15~25, 만숙종 9.25~10.5)"
+  },
+  "region": "제주 우도 (소립종), 여주·선산·안동 강변 모래땅, 고창",
+  "writtenDate": "2026-12-04",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        7.0
+      ],
+      "grow": [
+        6.0,
+        7.0
+      ],
+      "harvest": [
+        6.0,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        23,
+        30
+      ],
+      "grow": [
+        26,
+        32
+      ],
+      "harvest": [
+        22,
+        28
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        20,
+        24
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        40000,
+        80000
+      ],
+      "harvest": [
+        40000,
+        80000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "갈색무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "7월 중순부터 등숙 후기까지",
+      "symptom": "담황색 테두리 병반, 회색 곰팡이로 낙엽",
+      "prevention": "건전 종자, 돌려짓기",
+      "control": "7월 하순~8월 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "생육 중후기",
+      "symptom": "작은 갈색 병반이 흑갈색으로, 뒷면 흑색 소립",
+      "prevention": "진단 즉시 방제",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "그물무늬병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "8월 중순 이후 다발생",
+      "symptom": "황갈색 그물모양 병반, 조기 낙엽",
+      "prevention": "병든 잎 제거",
+      "control": "8월 중하순~9월 상순 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은뿌리썩음병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "이어짓기 포장",
+      "symptom": "포기 전체 황화, 뿌리·꼬투리 흑색 병반",
+      "prevention": "콩과 이외 작물과 3년 1기 돌려짓기",
+      "control": "토양 소독"
+    },
+    {
+      "type": "병해",
+      "name": "흰비단병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "이어짓기, 고온기",
+      "symptom": "줄기에 흰 비단 모양 균사와 균핵",
+      "prevention": "소석회 150~250kg/10a",
+      "control": "토양 소독, 병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "굼벵이 (풍뎅이류)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "7~8월 결협·등숙 초기",
+      "symptom": "애벌레가 꼬투리를 갉아먹음",
+      "prevention": "파종 시 토양 처리",
+      "control": "7월 중순 토양 살충제"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애·콩줄기명나방·파밤나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "7월 하순~9월 상순",
+      "symptom": "잎 흡즙·줄기 가해·잎 갉음",
+      "prevention": "예찰, 동시 방제",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "한해 (가뭄)",
+      "stages": [
+        "germ",
+        "harvest"
+      ],
+      "condition": "꼬투리 발육 후기 2~3주 수분 부족",
+      "symptom": "결실 불량, 빈 꼬투리",
+      "prevention": "깊게 파종, 배토·피복으로 증발 억제",
+      "control": "관수"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해·빈꼬투리",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "침수, 배수 불량 / 석회 부족",
+      "symptom": "꼬투리 부패, 빈 꼬투리",
+      "prevention": "배수로 정비, 석회 100~150kg",
+      "control": "요소 2% 엽면 시비 2회"
+    }
+  ],
+  "references": [
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(땅콩) 재배기술 (문창준) p.1 - 기원·재배현황 (여주·선산·안동 강변 모래땅, 고창, 제주 우도 소립종), 온도 (발아 최저 12°C·적온 23~30°C, 생육 적온 26~32°C, 꼬투리 발육 31~33°C)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%95%85%EC%BD%A9).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(땅콩) 재배기술 (문창준) p.2 - 적산온도, 토양수분 (결실 최적 40%), 재배적지 (모래참흙, pH 6.0~7.0, 최적 6.8), 3년 1기 돌려짓기·개량제",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%95%85%EC%BD%A9).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(땅콩) 재배기술 (문창준) p.3 - 생리 (발아 3~5일·저온 2주, 7월 초 개화, 자방병 땅속 3~5cm에서 꼬투리 형성)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%95%85%EC%BD%A9).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(땅콩) 재배기술 (문창준) p.4 - 장려 품종, 파종 (봄뿌림 5월 상순, 종자량, 40×25cm 2립 점파·복토 3~4cm, 비닐피복)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%95%85%EC%BD%A9).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(땅콩) 재배기술 (문창준) p.5 - 싹틔워 심기 (최아 5mm, 발아적온 20°C), 10a당 거름 (봄뿌림 질소 8·인산 12·칼리 13kg, 석회고토 100~150kg)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%95%85%EC%BD%A9).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(땅콩) 재배기술 (문창준) p.6~7 - 병해충 (갈색무늬병·검은무늬병·그물무늬병·검은뿌리썩음병·흰비단병·굼벵이·응애·나방류), 동시 방제 기준",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%95%85%EC%BD%A9).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(땅콩) 재배기술 (문창준) p.8 - 기상재해 (한해·습해), 수확 (그물무늬 60~80%, 조숙종 9.15~25·만숙종 9.25~10.5)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%95%85%EC%BD%A9).pdf"
+    }
+  ],
+  "plan": {
+    "region": "제주 제주시 우도면 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "봄뿌림 무피복 (5월 상순 파종·9월 중하순 수확)",
+    "startDate": "2027-05-10",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·파종·출현 (5월 상중순, 15일)",
+        "startMonth": 5,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "영양생장 (5월 하순~6월, 45일)",
+        "startMonth": 5,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "개화·자방병 침투·결협 (7~8월, 60일)",
+        "startMonth": 7,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "꼬투리 비대·수확·건조 (9월, 30일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 8.0,
+        "P": 12.0,
+        "K": 13.0
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1000,
+      "note": "봄뿌림 기준 전량 밑거름 (배분은 일반값), 석회고토 100~150kg. 연작지 퇴비 1,000~1,500kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

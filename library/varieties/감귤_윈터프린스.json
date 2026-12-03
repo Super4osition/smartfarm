@@ -1,0 +1,439 @@
+{
+  "id": "감귤_윈터프린스",
+  "status": "draft",
+  "name": "감귤 (윈터프린스)",
+  "aliases": [
+    "윈터프린스",
+    "Winter Prince",
+    "만감류"
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "하레히메×태전병감 교배 만감류로 과중 180g 전후, 씨·가시·열과가 거의 없고 껍질이 잘 벗겨진다. 무가온 시설에서 12월 상중순 수확하며 수세가 강하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 0,
+    "max": 32
+  },
+  "germination": {
+    "propagation": "접목묘",
+    "rate": "접목묘 활착률 90% 이상 (일반)",
+    "method": "부직포 포트로 잔뿌리 많은 묘를 키워 2년생 이상 정식",
+    "media": "토양 (pH 5.5~6.2, 배수 좋은 곳)",
+    "depth": "포트묘 뿌리가 감기지 않게 펴서 심기 (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3월 하순~4월 봄순 발아 (일반)",
+    "moisture": "3~5일 간격으로 월 관수량을 나눠 준다(300평 4월 110톤). 4월 중순 꽃이 자라면 토양에 관수한다"
+  },
+  "durations": {
+    "germination": "30일",
+    "seedling": "0일",
+    "transplant": "20일",
+    "growth": "180일",
+    "harvest": "20일",
+    "total": "약 250일",
+    "note": "봄순 발아→5월 개화·결실→여름~가을 비대·착색→12월 상중순 수확(무가온)"
+  },
+  "spacing": {
+    "plant": "250~300",
+    "row": "260"
+  },
+  "harvestInfo": {
+    "criteria": "당도 12.5°Bx 이상, 산 함량 1.20% 이하가 되는 12월 상순 수확 (늦으면 부피 심해짐)"
+  },
+  "region": "제주 서귀포 등 시설 만감류 재배지 (일반)",
+  "writtenDate": "2026-12-04",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.2
+      ],
+      "grow": [
+        5.5,
+        6.2
+      ],
+      "harvest": [
+        5.5,
+        6.2
+      ]
+    },
+    "ec": {
+      "germ": [
+        0.1,
+        0.5
+      ],
+      "grow": [
+        0.1,
+        0.5
+      ],
+      "harvest": [
+        0.1,
+        0.5
+      ]
+    },
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        2.0,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        18,
+        25
+      ],
+      "grow": [
+        25,
+        30
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        3,
+        10
+      ],
+      "grow": [
+        18,
+        22
+      ],
+      "harvest": [
+        5,
+        10
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "궤양병 (세균)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "빗물이 시설에 들어올 때",
+      "symptom": "잎·과실에 코르크 모양 병반",
+      "prevention": "빗물 유입 차단, 상처 줄이기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은점무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "빗물 유입, 죽은 가지에서 전염",
+      "symptom": "과실에 검은 작은 점",
+      "prevention": "죽은 가지 제거, 빗물 차단",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "더뎅이병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "빗물 유입, 새순·어린 과실 시기",
+      "symptom": "잎·과실에 사마귀 모양 돌기",
+      "prevention": "빗물 차단",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "꽃잎이 떨어질 때 다습",
+      "symptom": "꽃잎·어린 과실에 회색 곰팡이",
+      "prevention": "환기로 습도 낮추기",
+      "control": "낙화기 등록 약제 1회"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물·귤굴나방",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "1~2년차 새순 시기, 연 3~4회 순 발생",
+      "symptom": "새순 흡즙·잎에 굴, 순 생육 불량",
+      "prevention": "새순 관찰, 5~7일 간격 교호 살포",
+      "control": "기작 다른 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "꽃노랑총채벌레·볼록총채벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "개화기 이후, 6월 하순부터 볼록총채벌레",
+      "symptom": "새순·어린 과실 상처",
+      "prevention": "예찰, 교호 살포",
+      "control": "등록 약제 (기계유유제 500배 혼용)"
+    },
+    {
+      "type": "해충",
+      "name": "응애 (귤응애·녹응애 등)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "시설 내 건조·고온",
+      "symptom": "잎·과실 흡즙으로 탈색",
+      "prevention": "개화 직전 기계유유제 120배",
+      "control": "등록 약제, 32°C 이상에서 살포 금지"
+    },
+    {
+      "type": "해충",
+      "name": "깍지벌레 (화살깍지·이세리아)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "가지·잎에 정착해 연중",
+      "symptom": "흡즙, 그을음, 수세 약화",
+      "prevention": "피해 가지 전정",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "서리 피해",
+      "stages": [
+        "germ"
+      ],
+      "condition": "4월 봄순 생육기 급격한 추위",
+      "symptom": "봄순·꽃이 얼어 꽃 없는 순 발생",
+      "prevention": "4월 최저 3°C 보조 가온",
+      "control": "피해 순 정리"
+    },
+    {
+      "type": "생리장해",
+      "name": "마그네슘 결핍",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "착과 과다, 뿌리 상태 불량",
+      "symptom": "잎이 노랗게 변하고 생기 없음",
+      "prevention": "적과로 과다 착과 방지",
+      "control": "황산마그네슘 300평당 20kg 토양 살포"
+    },
+    {
+      "type": "생리장해",
+      "name": "배꼽 이상과·부피",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "품종 특성, 수확이 늦을 때 부피 심함",
+      "symptom": "배꼽 부위 이상, 껍질 들뜸",
+      "prevention": "적과 때 우선 제거, 적기 수확",
+      "control": "선별"
+    }
+  ],
+  "references": [
+    {
+      "title": "감귤 윈터프린스 재배매뉴얼 (국립원예특작과학원 감귤연구소, 2023) p.2 - 품종 특성 (하레히메×태전병감, 과중 180g, 무가온 12월 상중순 수확)",
+      "url": null
+    },
+    {
+      "title": "감귤 윈터프린스 재배매뉴얼 (국립원예특작과학원 감귤연구소, 2023) p.3~10 - 묘목 키우기·포트묘·재식거리 (기둥에서 1.3m, 나무 앞뒤 2.5~3.0m)·적심",
+      "url": null
+    },
+    {
+      "title": "감귤 윈터프린스 재배매뉴얼 (국립원예특작과학원 감귤연구소, 2023) p.13~14 - 시기별 과실 비대 (수확 시 횡경 약 85mm)",
+      "url": null
+    },
+    {
+      "title": "감귤 윈터프린스 재배매뉴얼 (국립원예특작과학원 감귤연구소, 2023) p.16 - 정상 토양 양분 (pH 5.5~6.2, EC 0.1~0.5), 만감류 고형비료 성분량 (화산회토 10년 이상 36-31.5-22.5kg/10a)",
+      "url": null
+    },
+    {
+      "title": "감귤 윈터프린스 재배매뉴얼 (국립원예특작과학원 감귤연구소, 2023) p.17 - 만감류 액비 시비 기준·관비 방법",
+      "url": null
+    },
+    {
+      "title": "감귤 윈터프린스 재배매뉴얼 (국립원예특작과학원 감귤연구소, 2023) p.19~20 - 물 관리(월별 관수량), 온도 관리(4월 최저 3°C 보조 가온)",
+      "url": null
+    },
+    {
+      "title": "감귤 윈터프린스 재배매뉴얼 (국립원예특작과학원 감귤연구소, 2023) p.21~22 - 시설 병해충 방제 (진딧물·귤굴나방·응애·총채벌레, 빗물 유입 시 궤양병·검은점무늬병·더뎅이병)",
+      "url": null
+    },
+    {
+      "title": "감귤 윈터프린스 재배매뉴얼 (국립원예특작과학원 감귤연구소, 2023) p.26~28 - 수확 적정 시기 (당도 12.5°Bx 이상, 산 1.20% 이하), 시기별 당도·산 변화",
+      "url": null
+    },
+    {
+      "title": "감귤 윈터프린스 재배매뉴얼 (국립원예특작과학원 감귤연구소, 2023) p.31~34 - 생리장해 (마그네슘 결핍·배꼽 이상), 주요 병해충 (화살깍지벌레·이세리아깍지벌레·응애)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "제주 서귀포시 만감류 시설",
+    "facility": "단동 비닐하우스",
+    "croppingType": "무가온 시설 재배 (12월 상중순 수확)",
+    "startDate": "2027-03-01",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "봄 시비·봄순 관리 (3~4월, 45일)",
+        "startMonth": 3,
+        "durationMonths": 1.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "개화·결실·생리낙과 (5~6월, 45일)",
+        "startMonth": 5,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "적과·과실 비대 (7~9월, 90일)",
+        "startMonth": 7,
+        "durationMonths": 3,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "착색·당도 관리 (10~11월, 60일)",
+        "startMonth": 10,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확 (12월 상중순, 20일)",
+        "startMonth": 12,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 8.0,
+        "P": 7.0,
+        "K": 5.0
+      },
+      "top": {
+        "N": 27.5,
+        "P": 23.5,
+        "K": 17.5
+      },
+      "compost": 2000,
+      "note": "화산회토 10년 이상 기준. 2월 밑거름, 4·6·8월 각 8-7-5, 10월 3.5-2.5-2.5 (표 합계 36-31.5-22.5). 퇴비 일반값"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비·액비 관비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

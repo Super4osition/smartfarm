@@ -1,0 +1,398 @@
+{
+  "id": "생강_일반",
+  "status": "draft",
+  "name": "생강 (일반)",
+  "aliases": [
+    "생강",
+    "근생강",
+    "ginger",
+    "Zingiber officinale"
+  ],
+  "categories": [
+    "근채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "향신·약용"
+  ],
+  "purposeEtc": "",
+  "description": "땅속 덩이줄기(괴경)를 먹는 열대성 다년초로 고온다습에서 잘 자라고 우리나라에서는 1년생처럼 재배한다. 연작장해가 심해 3~5년 돌려짓기가 필요하며 충남 서산이 주산지다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 13,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "영양번식",
+    "rate": "출현율 85% 이상",
+    "method": "종생강을 소생강 40~50g·중생강 80~100g으로 나눠 소독 후 구덩이당 2~3편",
+    "media": "토양 (비옥하고 배수 좋은 충적토)",
+    "depth": "30 ~ 50mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "약 30일 (싹 틔워 심으면 절반)",
+    "moisture": "뿌리가 얕아 생육 초기 3~5본 분얼기까지 4일에 1회 20mm 또는 매일 5mm 관수한다"
+  },
+  "durations": {
+    "germination": "30일",
+    "seedling": "0일",
+    "transplant": "20일",
+    "growth": "110일",
+    "harvest": "15일",
+    "total": "약 175일",
+    "note": "4월 하순~5월 상순 식재→약 30일 출현→분얼·비대→10~11월 상순 수확"
+  },
+  "spacing": {
+    "plant": "25~30",
+    "row": "60~65"
+  },
+  "harvestInfo": {
+    "criteria": "서리·13°C 이하 저온 전 10~11월 상순 수확 (가공용은 경엽이 약간 누렇게 될 때)"
+  },
+  "region": "충남 서산 (전국 재배면적 2,264ha, 2005)",
+  "writtenDate": "2026-12-04",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.0
+      ],
+      "grow": [
+        5.5,
+        6.0
+      ],
+      "harvest": [
+        5.5,
+        6.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        85
+      ],
+      "grow": [
+        70,
+        85
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        28
+      ],
+      "grow": [
+        25,
+        30
+      ],
+      "harvest": [
+        20,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        18,
+        22
+      ],
+      "harvest": [
+        13,
+        18
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        50000
+      ],
+      "harvest": [
+        30000,
+        50000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "뿌리썩음병 (근경부패병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "6~8월, 특히 다습할 때, 연작지",
+      "symptom": "근경 땅가 부위가 황갈색 수침상으로 썩음",
+      "prevention": "윤작, 종생강 소독",
+      "control": "등록 약제 10일 간격 3회"
+    },
+    {
+      "type": "병해",
+      "name": "도열병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "6월 하순경부터",
+      "symptom": "청백색 수침상 반점이 갈색 원형 병반으로",
+      "prevention": "건전 종생강",
+      "control": "6월 하순부터 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰별무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "연중, 가을에 많음, 비료 부족",
+      "symptom": "잎에 회백색 원형 반점, 잎이 말라 죽음",
+      "prevention": "퇴비 충분히, 비료 부족 방지",
+      "control": "등록 약제 (15°C 이하·32°C 이상 살포 주의)"
+    },
+    {
+      "type": "병해",
+      "name": "잎집무늬마름병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "온도가 높고 토양이 다습할 때",
+      "symptom": "줄기 밑에 긴 타원형 반점, 줄기가 물러 썩음",
+      "prevention": "배수, 다습 방지",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "파밤나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "성충 5~10월, 8~10월 피해 심함, 연 4회",
+      "symptom": "잡식성 유충이 잎을 갉아먹음",
+      "prevention": "예찰, 어린 유충기 방제",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "조명나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "5~10월 중순, 연 2~3회, 밤에 활동",
+      "symptom": "줄기를 뚫고 들어가 내부를 갉음",
+      "prevention": "피해 줄기 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "거세미나방",
+      "stages": [
+        "germ"
+      ],
+      "condition": "생육 초기, 주변 잡초에 서식",
+      "symptom": "유충이 잎·새순을 갉고 줄기를 자름",
+      "prevention": "주변 잡초 제거",
+      "control": "등록 약제 적기 살포"
+    },
+    {
+      "type": "해충",
+      "name": "뿌리혹선충 (근류선충)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "연작지",
+      "symptom": "생육장해, 종생강으로 못 씀",
+      "prevention": "3~5년 윤작, 토양 소독",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "저온 피해",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "13°C 이하 저온이 이어지거나 서리",
+      "symptom": "유아·괴경이 얼어 저장 중 부패·고사",
+      "prevention": "서리 전 적기 수확, 지온 13~15°C 저장",
+      "control": "피해 괴경 선별"
+    },
+    {
+      "type": "생리장해",
+      "name": "건조 피해",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "뿌리가 얕아 생육 초기 3~5본 분얼기 가뭄",
+      "symptom": "출현·분얼 불량, 생육 부진",
+      "prevention": "4일 1회 20mm 또는 매일 5mm 관수",
+      "control": "관수"
+    }
+  ],
+  "references": [
+    {
+      "title": "제주농업기술센터 - 135 주요작물 핵심재배기술지도요강 근채류 (생강, 송문영) p.848~849 - 재배면적, 품종 (소생강·중생강·대생강 괴경 무게), 재배작형 (보통재배 5월 식재·8~11월 수확), 주산지 충남 서산",
+      "url": "https://agri.jeju.go.kr/files/board/%EA%B7%BC%EC%B1%84%EB%A5%9801.pdf"
+    },
+    {
+      "title": "제주농업기술센터 - 135 주요작물 핵심재배기술지도요강 근채류 (생강, 송문영) p.850 - 근생강 노지 작형 (4월 하순~5월 상순 정식·10~11월 수확), 형태·생장 특성, 고온다습 선호",
+      "url": "https://agri.jeju.go.kr/files/board/%EA%B7%BC%EC%B1%84%EB%A5%9801.pdf"
+    },
+    {
+      "title": "제주농업기술센터 - 135 주요작물 핵심재배기술지도요강 근채류 (생강, 송문영) p.851 - 연작장해 (근경부패병·근류선충, 3~5년 윤작), 종생강 40~100g·소요량, 시비 (퇴비 2,000·질소 24·인산 20·칼리 24kg/10a), 최저지온 15°C 이상 식재",
+      "url": "https://agri.jeju.go.kr/files/board/%EA%B7%BC%EC%B1%84%EB%A5%9801.pdf"
+    },
+    {
+      "title": "제주농업기술센터 - 135 주요작물 핵심재배기술지도요강 근채류 (생강, 송문영) p.852 - 재식거리 (이랑 60~65cm·포기 25~30cm), 복토 3~5cm, 관수, 출현율 85% 이상, 뿌리썩음병",
+      "url": "https://agri.jeju.go.kr/files/board/%EA%B7%BC%EC%B1%84%EB%A5%9801.pdf"
+    },
+    {
+      "title": "제주농업기술센터 - 135 주요작물 핵심재배기술지도요강 근채류 (생강, 송문영) p.853~854 - 도열병·흰별무늬병·잎집무늬마름병·파밤나방·조명나방·거세미나방",
+      "url": "https://agri.jeju.go.kr/files/board/%EA%B7%BC%EC%B1%84%EB%A5%9801.pdf"
+    },
+    {
+      "title": "제주농업기술센터 - 135 주요작물 핵심재배기술지도요강 근채류 (생강, 송문영) p.855 - 수확 (13°C 이하 저온·서리 전 10~11월 상순), 저장 (지온 13~15°C, 습도 70~80%)",
+      "url": "https://agri.jeju.go.kr/files/board/%EA%B7%BC%EC%B1%84%EB%A5%9801.pdf"
+    },
+    {
+      "title": "채소 토양관리 p.36 <표 2-6> - 채소 종류별 적정 토양 pH (생강 5.5~6.0)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "충남 서산시 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "보통재배 (4월 하순~5월 상순 식재·10~11월 상순 수확)",
+    "startDate": "2027-04-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "종생강 준비·소독·싹 틔우기 (4월, 15일)",
+        "startMonth": 4,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "식재·출현 (5월, 30일)",
+        "startMonth": 5,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "분얼·괴경 비대·웃거름 (6~9월, 120일)",
+        "startMonth": 6,
+        "durationMonths": 4,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "수확·저장 (10~11월 상순, 40일)",
+        "startMonth": 10,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 7.2,
+        "P": 20.0,
+        "K": 7.2
+      },
+      "top": {
+        "N": 16.8,
+        "P": 0,
+        "K": 16.8
+      },
+      "compost": 2000,
+      "note": "퇴비·인산 전량, 질소·칼리 30% 밑거름. 나머지는 식재 후 한 달 간격 2회"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

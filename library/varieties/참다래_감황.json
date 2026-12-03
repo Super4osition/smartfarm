@@ -1,0 +1,400 @@
+{
+  "id": "참다래_감황",
+  "status": "draft",
+  "name": "참다래 (감황)",
+  "aliases": [
+    "감황",
+    "골드키위 감황",
+    "키위 감황",
+    "Garmhwang",
+    "키위",
+    "Actinidia chinensis"
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "국립원예특작과학원이 육성한 황육 골드키위로 과중 약 140g, 당도 18°Brix, 산 0.36%로 단맛이 높다. 5월 중순 만개, 10월 중순 수확해 수확기 서리 걱정이 적다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -10,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "접목묘",
+    "rate": "접목묘 활착률 90% 이상 (일반)",
+    "method": "휴면기 묘목을 폭 1m·깊이 40~50cm 구덩이에 심기",
+    "media": "토양 (pH 6.0~6.5, 토심 40~50cm 이상)",
+    "depth": "접목부가 땅 위로 나오게 심기 (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3월 26~28일 발아 (감황, 남해)",
+    "moisture": "새 가지가 자랄 때까지 2~3일 간격 관수. 건조와 과습 모두에 약해 배수와 보수력을 함께 갖춘다"
+  },
+  "durations": {
+    "germination": "45일",
+    "seedling": "0일",
+    "transplant": "10일",
+    "growth": "150일",
+    "harvest": "10일",
+    "total": "약 215일",
+    "note": "3월 하순 발아→5월 중순 만개·인공수분→만개 후 165~170일 10월 중하순 수확"
+  },
+  "spacing": {
+    "plant": "600",
+    "row": "600"
+  },
+  "harvestInfo": {
+    "criteria": "만개 후 165~170일, 색차계 H값 103 이하로 황색이 나고 당도 7.5~8.5°Brix 이상일 때 (10월 중하순)"
+  },
+  "region": "전남·경남 남해안과 제주 (겨울 최저 -10°C 이상 지역)",
+  "writtenDate": "2026-12-04",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        20,
+        25
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        10
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        8,
+        13
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "세균성 궤양병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "4~5월 신초 시기, 비바람·상처로 전염",
+      "symptom": "가지·주간 균열에서 세균 수액, 신초 고사",
+      "prevention": "통풍·채광 전정, 병든 나무 소각",
+      "control": "전정 부위 유합제, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "점무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습, 7월 이후·장마·태풍 뒤 급증",
+      "symptom": "잎에 갈색 반점, 조기 낙엽·품질 저하",
+      "prevention": "비가림 재배, 통풍",
+      "control": "발병 1개월 전부터 6월 이후 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "저장병 (과실무름병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "생육기 감염, 후숙 온도 18°C 이상",
+      "symptom": "후숙·저장 중 과육이 물러 썩음",
+      "prevention": "전정 가지 제거, 여름 전정",
+      "control": "생육기 등록 약제, 후숙 18°C 미만"
+    },
+    {
+      "type": "해충",
+      "name": "깍지벌레 (뽕나무깍지벌레 등)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "연중, 겨울에 밀도 결정",
+      "symptom": "즙액 흡즙, 나무 쇠약·고사",
+      "prevention": "묘목 단계 제거, 2월 전 기계유유제",
+      "control": "약충 이동기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "노린재 (풀색·갈색날개·썩덩나무)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "6~7월 1세대, 9월 성충 가해",
+      "symptom": "어린 열매 흡즙으로 낙과",
+      "prevention": "페로몬 트랩 예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "동해",
+      "stages": [
+        "germ"
+      ],
+      "condition": "겨울 -10°C 이하, -14~-15°C 이하 위험",
+      "symptom": "원줄기·지제부 터짐, 나무 고사",
+      "prevention": "지제부 보온 피복, 볏짚·수성 페인트",
+      "control": "피해 부위 정리"
+    },
+    {
+      "type": "생리장해",
+      "name": "동상해 (서리)",
+      "stages": [
+        "germ"
+      ],
+      "condition": "3월 하순~4월 상순 발아기 꽃샘추위",
+      "symptom": "새순·꽃눈이 얼어 고사",
+      "prevention": "살수·연소·송풍법",
+      "control": "피해 순 정리"
+    },
+    {
+      "type": "생리장해",
+      "name": "건조 피해·비대 불량",
+      "stages": [
+        "grow"
+      ],
+      "condition": "6~7월 비대 초기 수분 부족",
+      "symptom": "초기 비대 불량으로 소과",
+      "prevention": "6~7월 계획 관수",
+      "control": "관수"
+    },
+    {
+      "type": "생리장해",
+      "name": "수정 불량",
+      "stages": [
+        "grow"
+      ],
+      "condition": "개화기 저온 (꽃가루 발아 한계 13°C)",
+      "symptom": "착과 불량, 소과",
+      "prevention": "냉동 보관 꽃가루로 인공수분",
+      "control": "맑은 날 오후 인공수분"
+    }
+  ],
+  "references": [
+    {
+      "title": "골드키위 감황 재배매뉴얼 (국립원예특작과학원 남해출장소) p.7~9 - 감황 육성경위·주요특성 (과중 140g, 당도 18°Brix, 만개 5월 중순, 수확 10월 중순), 재배상 유의점 (만개 후 165~170일 수확)",
+      "url": null
+    },
+    {
+      "title": "골드키위 감황 재배매뉴얼 (국립원예특작과학원 남해출장소) p.12~13 - 재배 적지 (연평균 14°C 이상, 겨울 최저 -10°C 안전·-14~-15°C 이하 동해 대책, 발아기 동상해)",
+      "url": null
+    },
+    {
+      "title": "골드키위 감황 재배매뉴얼 (국립원예특작과학원 남해출장소) p.14~15 - 강수량·토양 (6~7월 관수, pH 6.5 전후, 토심 40~50cm)",
+      "url": null
+    },
+    {
+      "title": "골드키위 감황 재배매뉴얼 (국립원예특작과학원 남해출장소) p.17~18 - 암거배수 (재식거리 6m×6m 가정), 덕 지주 간격",
+      "url": null
+    },
+    {
+      "title": "골드키위 감황 재배매뉴얼 (국립원예특작과학원 남해출장소) p.19~21 - 번식·나무 심기 (구덩이 폭 1m·깊이 40~50cm, 퇴비 40~50kg, 삽목상 30°C 이하)",
+      "url": null
+    },
+    {
+      "title": "골드키위 감황 재배매뉴얼 (국립원예특작과학원 남해출장소) p.40 - 꽃가루 발아 적온 20~25°C, 한계 13°C",
+      "url": null
+    },
+    {
+      "title": "골드키위 감황 재배매뉴얼 (국립원예특작과학원 남해출장소) p.70~80 - 병해충 (세균성 궤양병·점무늬병·저장병·깍지벌레·노린재)",
+      "url": null
+    },
+    {
+      "title": "한국환경농학회지 41(3) 2022 - 김홍림 외(국립원예특작과학원 남해출장소), 국내 키위 주산지 토양 및 엽 화학성과 과실 특성 (연간 흡수량 N·K 12.5~14kg, P 2.5kg/1,000m², 토양 pH 6.0~6.5)",
+      "url": "https://koreascience.kr/article/JAKO202227755133231.page"
+    }
+  ],
+  "plan": {
+    "region": "경남 남해군 키위원",
+    "facility": "노지 재배",
+    "croppingType": "노지 덕식 재배 (감황, 10월 중하순 수확)",
+    "startDate": "2027-01-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "겨울 전정·기계유유제 (1~2월, 45일)",
+        "startMonth": 1,
+        "durationMonths": 1.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "발아·신초 관리 (3월 하순~4월, 45일)",
+        "startMonth": 3,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "개화·인공수분·적과 (5~6월 상순, 30일)",
+        "startMonth": 5,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "과실 비대·여름 전정 (6~9월, 120일)",
+        "startMonth": 6,
+        "durationMonths": 4,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확·후숙 (10월 중하순, 20일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 8.0,
+        "P": 2.5,
+        "K": 8.0
+      },
+      "top": {
+        "N": 5.0,
+        "P": 0,
+        "K": 5.0
+      },
+      "compost": 2000,
+      "note": "연간 흡수량(N·K 12.5~14, P 2.5kg/10a)에 맞춘 값으로 밑·웃거름 배분은 일반값. 퇴비도 일반값 (일반)"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

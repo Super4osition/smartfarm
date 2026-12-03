@@ -1,0 +1,389 @@
+{
+  "id": "망고_어윈",
+  "status": "draft",
+  "name": "망고 (어윈)",
+  "aliases": [
+    "어윈",
+    "Irwin",
+    "애플망고",
+    "망고",
+    "Mangifera indica"
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "제주에서 애플망고로 불리는 주력 품종으로 수고가 낮아 시설 재배에 알맞다. 과중 350~500g, 암적색에 섬유질이 없고 향이 좋으며 6~7월에 익는다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 37
+  },
+  "germination": {
+    "propagation": "접목묘",
+    "rate": "접목묘 활착률 90% 이상 (일반)",
+    "method": "접목 후 2년 이상 키운 묘를 3~4월 봄순 발아 전 정식",
+    "media": "토양 (pH 5.5~6.5, 토층 깊고 배수 좋은 곳)",
+    "depth": "깊게 심지 않고 복토 후 충분히 관수",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "정식 후 가지 끝 맹아 (일반)",
+    "moisture": "세근이 적어 과도한 건조는 피하고, 과실 비대기에는 충분히 관수하되 화아분화기에는 관수를 줄인다"
+  },
+  "durations": {
+    "germination": "30일",
+    "seedling": "0일",
+    "transplant": "30일",
+    "growth": "125일",
+    "harvest": "30일",
+    "total": "약 215일",
+    "note": "11월 화아분화(20°C 이하·건조)→출뢰·개화(충매, 1달 이상)→개화 후 125~135일 완숙→6~7월 수확"
+  },
+  "spacing": {
+    "plant": "400",
+    "row": "500"
+  },
+  "harvestInfo": {
+    "criteria": "어깨부터 과정부까지 과피가 홍색에서 선홍색으로 변하고 향이 날 때, 완숙 2~3일 전 조금 일찍"
+  },
+  "region": "제주 서귀포 (국내 재배의 98%, 시설 재배)",
+  "writtenDate": "2026-12-04",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.5
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        600
+      ],
+      "grow": [
+        400,
+        600
+      ],
+      "harvest": [
+        400,
+        600
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        75
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        24,
+        27
+      ],
+      "grow": [
+        24,
+        27
+      ],
+      "harvest": [
+        25,
+        30
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        18,
+        20
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        20,
+        24
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "우기 비로 포자 이동, 과습이 몇 시간 지속될 때",
+      "symptom": "꽃 감염 시 착과 불량, 유통 중 과실 반점",
+      "prevention": "비가림, 개화~착과기 정기 예방",
+      "control": "등록 약제, 수확 후 살균 온수 침지"
+    },
+    {
+      "type": "병해",
+      "name": "궤양병 (세균)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "5월 이후 기온 상승, 이른 봄 비가 많은 해",
+      "symptom": "과실·잎에 검은 병반",
+      "prevention": "병든 잎·가지 소각, 방풍",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "통기 불량, 일조 부족",
+      "symptom": "꽃·화경·과실에 흰 가루, 낙화·기형과",
+      "prevention": "시설 환기, 병든 부위 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "과경부썩음병·검은곰팡이병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수확기 비, 절단된 과경·상처",
+      "symptom": "과경부·과피가 갈색~검게 부패",
+      "prevention": "수확 시 상처 방지, 과경 절단면 살균",
+      "control": "저장 10~15°C, 살균 온수 침지"
+    },
+    {
+      "type": "해충",
+      "name": "총채벌레류",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "새순·출뢰기·만개 시, 시설재배에 많음",
+      "symptom": "잎·유과를 긁어 상처",
+      "prevention": "흑색·백색 용지로 조기 발견",
+      "control": "3일 간격 3회 이상 집중 방제"
+    },
+    {
+      "type": "생리장해",
+      "name": "저온 피해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "개화·유과기 5°C 이하, 10°C 이하 신초 정지",
+      "symptom": "꽃·유과 피해, 어린 나무 고사",
+      "prevention": "겨울 가온, 최저 온도 관리",
+      "control": "피해 화방 정리"
+    },
+    {
+      "type": "생리장해",
+      "name": "고온장해",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "37°C 이상",
+      "symptom": "잎·과실 일소, 생육 저하",
+      "prevention": "환기·차광",
+      "control": "피해 과실 선별"
+    },
+    {
+      "type": "생리장해",
+      "name": "염류장해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "토양 염류 집적 (염류에 민감)",
+      "symptom": "잎끝·가장자리가 타고 뒤틀림, 낙엽",
+      "prevention": "과잉 시비 피하기, 관수로 염류 제거",
+      "control": "토양 개량"
+    }
+  ],
+  "references": [
+    {
+      "title": "제주특별자치도농업기술원 - 아열대과수(망고) 재배기술 (고승찬) p.2~3 - 형태 (충매화, 개화 후 125~135일 완숙, 과중 50g~1.4kg)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%95%84%EC%97%B4%EB%8C%80%EA%B3%BC%EC%88%98(%EB%A7%9D%EA%B3%A0).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 아열대과수(망고) 재배기술 (고승찬) p.4~6 - 재배 동향 (제주 서귀포 98%, 시설 재배), 주요 품종 (어윈: 성숙기 6~7월, 과중 350~500g, 애플망고)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%95%84%EC%97%B4%EB%8C%80%EA%B3%BC%EC%88%98(%EB%A7%9D%EA%B3%A0).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 아열대과수(망고) 재배기술 (고승찬) p.10~11 - 재배환경 (생육적온 24~27°C, 개화·유과기 5°C 이하 피해, 18°C 이하 생장 완만·10°C 이하 정지, 37°C 이상 고온장해, 토양 pH 5.5~6.5, 염류 민감), 정식 시기 3~4월",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%95%84%EC%97%B4%EB%8C%80%EA%B3%BC%EC%88%98(%EB%A7%9D%EA%B3%A0).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 아열대과수(망고) 재배기술 (고승찬) p.12 - 정식 방법, 계획밀식 (4×5m·5×5m, 3년차부터 수확)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%95%84%EC%97%B4%EB%8C%80%EA%B3%BC%EC%88%98(%EB%A7%9D%EA%B3%A0).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 아열대과수(망고) 재배기술 (고승찬) p.13~14 - 생육상 (영양생장기·화아분화기·출뢰기·개화결실기), 화아분화 촉진 (20°C 이하 저온, 토양 건조)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%95%84%EC%97%B4%EB%8C%80%EA%B3%BC%EC%88%98(%EB%A7%9D%EA%B3%A0).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 아열대과수(망고) 재배기술 (고승찬) p.16 - 방화곤충 수분 (연두금파리 18°C 이상 45일)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%95%84%EC%97%B4%EB%8C%80%EA%B3%BC%EC%88%98(%EB%A7%9D%EA%B3%A0).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 아열대과수(망고) 재배기술 (고승찬) p.20 - 전정 (후기가온 시 최저 20°C 이상 유지)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%95%84%EC%97%B4%EB%8C%80%EA%B3%BC%EC%88%98(%EB%A7%9D%EA%B3%A0).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 아열대과수(망고) 재배기술 (고승찬) p.23 - 결과수 연간 시비량 (5년 이후 질소 20kg, 5-7-5 비료 400kg: 화아분화 후 160·수확 직후 240kg), 수확 적기",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%95%84%EC%97%B4%EB%8C%80%EA%B3%BC%EC%88%98(%EB%A7%9D%EA%B3%A0).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 아열대과수(망고) 재배기술 (고승찬) p.27~30 - 병해충 (탄저병·궤양병·흰가루병·과경부썩음병·검은곰팡이병·총채벌레)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%95%84%EC%97%B4%EB%8C%80%EA%B3%BC%EC%88%98(%EB%A7%9D%EA%B3%A0).pdf"
+    }
+  ],
+  "plan": {
+    "region": "제주 서귀포시 망고 하우스",
+    "facility": "단동 비닐하우스",
+    "croppingType": "가온 시설 재배 (어윈, 6~7월 수확)",
+    "startDate": "2027-07-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "수확 후 전정·시비 (7월, 30일)",
+        "startMonth": 7,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "신초 발생·녹화 (8~10월, 90일)",
+        "startMonth": 8,
+        "durationMonths": 3,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "화아분화 저온·건조 (11~12월, 60일)",
+        "startMonth": 11,
+        "durationMonths": 2,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "출뢰·개화·수분 (1~3월, 90일)",
+        "startMonth": 1,
+        "durationMonths": 3,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "과실 비대·수확 (4~7월, 120일)",
+        "startMonth": 4,
+        "durationMonths": 4,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 12.0,
+        "P": 16.8,
+        "K": 12.0
+      },
+      "top": {
+        "N": 8.0,
+        "P": 11.2,
+        "K": 8.0
+      },
+      "compost": 2000,
+      "note": "5년 이후, 5-7-5 비료 수확 직후 240kg(밑거름)·화아분화 후 160kg(웃거름) 환산. 퇴비 일반값"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
