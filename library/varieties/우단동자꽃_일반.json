@@ -1,0 +1,373 @@
+{
+  "id": "우단동자꽃_일반",
+  "status": "draft",
+  "name": "우단동자꽃 (일반)",
+  "aliases": [
+    "우단동자",
+    "로즈캠피온",
+    "rose campion",
+    "Lychnis coronaria",
+    "Silene coronaria"
+  ],
+  "categories": [
+    "화훼류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "관상용"
+  ],
+  "purposeEtc": "",
+  "description": "은회색 벨벳 같은 털잎에 진분홍 꽃(지름 약 3cm)이 피는 석죽과 단명 다년초로 키 50~80cm다. 추위·건조에 강하나 겨울 과습에 약하고, 씨를 뿌리면 이듬해부터 꽃이 핀다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -20,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "60% 이상 (일반)",
+    "method": "냉장 2~3주 저온 처리 후 흙을 덮지 않고 눌러 파종",
+    "media": "배수 좋은 원예용 상토",
+    "depth": "0 ~ 1mm",
+    "lightCondition": "광발아 (복토 얇게/무복토)",
+    "days": "20~28일",
+    "moisture": "발아까지 고르게 촉촉하게 유지하고, 자란 뒤에는 주 1회 흠뻑 주되 과습(특히 겨울)은 피한다"
+  },
+  "durations": {
+    "germination": "25일",
+    "seedling": "40일",
+    "transplant": "15일",
+    "growth": "200일",
+    "harvest": "120일",
+    "total": "약 400일",
+    "note": "가을 파종→육묘·정식→월동→이듬해 초여름~가을 개화 (꽃 따면 개화 연장)"
+  },
+  "spacing": {
+    "plant": "20~45",
+    "row": "45~50"
+  },
+  "harvestInfo": {
+    "criteria": "관상용: 시든 꽃을 따 주면 개화가 길어지고, 씨를 남기면 저절로 퍼진다"
+  },
+  "region": "전국 노지 화단·정원 (월동 가능)",
+  "writtenDate": "2026-12-07",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        7.5
+      ],
+      "grow": [
+        6.0,
+        7.5
+      ],
+      "harvest": [
+        6.0,
+        7.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        2.0,
+        2.7
+      ],
+      "harvest": [
+        2.0,
+        2.7
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        50,
+        70
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        22
+      ],
+      "grow": [
+        15,
+        25
+      ],
+      "harvest": [
+        18,
+        28
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        18,
+        20
+      ],
+      "grow": [
+        5,
+        15
+      ],
+      "harvest": [
+        12,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        5000,
+        15000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "서늘하고 비가 잦은 때",
+      "symptom": "꽃·잎에 잿빛 곰팡이, 무름",
+      "prevention": "통풍, 밤 관수 피하기",
+      "control": "병든 부위 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "알터나리아 점무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "따뜻하고 습하거나 비가 잦을 때",
+      "symptom": "잎에 갈색 반점",
+      "prevention": "잎에 물 닿지 않게 관수, 통풍",
+      "control": "병든 잎 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "셉토리아 점무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "장마철, 촘촘하게 심었을 때",
+      "symptom": "잎에 작은 반점, 잎 마름",
+      "prevention": "잔재물 제거, 돌려 심기, 주변 잡초 제거",
+      "control": "병든 잎 제거"
+    },
+    {
+      "type": "병해",
+      "name": "녹병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "다습할 때 (일반)",
+      "symptom": "잎 뒷면에 녹슨 가루 덩이",
+      "prevention": "돌려 심기, 병든 포기 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "뿌리썩음병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "배수 불량, 겨울 과습",
+      "symptom": "포기가 시들고 뿌리가 썩음",
+      "prevention": "배수 좋은 곳, 돌려 심기",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "새순이 자랄 때",
+      "symptom": "새순·꽃봉오리 흡즙",
+      "prevention": "무당벌레 등 천적 보호",
+      "control": "강한 물 분사, 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "민달팽이",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "습한 밤, 어린 모",
+      "symptom": "어린잎을 갉아먹음",
+      "prevention": "밤에 손으로 잡기, 유인 트랩",
+      "control": "규조토 등으로 막기"
+    },
+    {
+      "type": "생리장해",
+      "name": "겨울 과습 피해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "겨울철 젖은 흙 (멀칭이 줄기에 닿을 때)",
+      "symptom": "줄기 밑동이 썩어 월동 실패",
+      "prevention": "배수 좋은 곳, 멀칭을 줄기에서 띄우기",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "웃자람·쓰러짐",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "비료 과다, 키 큰 품종",
+      "symptom": "줄기가 웃자라 쓰러짐",
+      "prevention": "비료 적게, 봄에 순 지르기",
+      "control": "지주 세우기"
+    }
+  ],
+  "references": [
+    {
+      "title": "RHS (영국왕립원예협회) - Lychnis coronaria - 생활형 (2년초~단명 다년초, 키 0.5~1m, 성숙 1~2년), 늦여름 개화, 양지~반음지, 배수 좋은 양토·사토, pH 무관, 내한성 H7 (-20°C 이하), 민달팽이, 꽃 따기",
+      "url": "https://www.rhs.org.uk/Plants/10602/Lychnis-coronaria/Details"
+    },
+    {
+      "title": "Burpee - Lychnis (재배 백과) - 냉장 2주 저온 처리, 서리 뒤 직파, 20cm 간격·무복토 (광발아), 21~28일 발아, 주 1회 관수, 척박한 땅 선호·비료 과다 금지, 이듬해 개화, 병해충 (잿빛곰팡이병·알터나리아·셉토리아·녹병·뿌리썩음병·진딧물·민달팽이)",
+      "url": "https://www.burpee.com/blog/encyclopedia__lychnis-article.html"
+    },
+    {
+      "title": "UC ANR (캘리포니아대 농업·자연자원부) 마스터가드너 - Rose Campion - 키 80cm·폭 45cm, 늦가을·이른 봄 파종, 무복토, 냉장 3주 후 21°C(70°F)에서 20~25일 발아, 과습 불가·건조 견딤, 초여름~늦가을 개화, 내한 구역 3~9",
+      "url": "https://class.ucanr.edu/sites/default/files/2013-02/161372.pdf"
+    }
+  ],
+  "plan": {
+    "region": "경기 노지 화단",
+    "facility": "노지 재배",
+    "croppingType": "가을 파종 육묘·정식 (이듬해 6~10월 개화)",
+    "startDate": "2027-09-01",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "종자 저온 처리·파종·발아 (9월, 30일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "육묘·정식 (10~11월 상순, 45일)",
+        "startMonth": 10,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "월동·봄 생육 (11월~이듬해 5월, 180일)",
+        "startMonth": 11,
+        "durationMonths": 6,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "개화·꽃 따기 (6~10월, 150일)",
+        "startMonth": 6,
+        "durationMonths": 5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 5.0,
+        "P": 5.0,
+        "K": 5.0
+      },
+      "top": {
+        "N": 3.0,
+        "P": 0,
+        "K": 3.0
+      },
+      "compost": 1000,
+      "note": "척박한 땅을 좋아해 비료는 적게, 봄에 퇴비를 얇게 (수치는 일반값)"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

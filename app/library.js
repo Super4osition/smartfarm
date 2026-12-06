@@ -538,7 +538,7 @@
   // 단계 표시 이름: 대분류에 맞게 (데이터 키 germ·grow·harvest는 같음)
   function stagesOf(c) {
     const cats = (c && c.categories) || [];
-    const n = cats.includes('과수') ? ['발아·전엽', '개화·비대', '수확'] : cats.includes('버섯류') ? ['접종·배양', '발이·생육', '수확'] : ['발아·육묘', '생육', '수확'];
+    const n = cats.includes('과수') ? ['발아·전엽', '개화·비대', '수확'] : cats.includes('버섯류') ? ['접종·배양', '발이·생육', '수확'] : cats.includes('화훼류') ? ['발아·육묘', '생육', '개화'] : ['발아·육묘', '생육', '수확'];
     return STAGES.map(([k], i) => [k, n[i]]);
   }
   // 카드 순서 = 묶음 순서: 공기 → 뿌리·양액 → 광

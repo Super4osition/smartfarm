@@ -1,0 +1,360 @@
+{
+  "id": "비트_일반",
+  "status": "draft",
+  "name": "비트 (일반)",
+  "aliases": [
+    "비트",
+    "레드비트",
+    "비트루트",
+    "table beet",
+    "beetroot",
+    "Beta vulgaris var. conditiva"
+  ],
+  "categories": [
+    "근채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "땅 위에서 둥글게 비대하는 붉은 뿌리를 먹는 채소로 자르면 동심원 무늬가 보인다. 생육 적온 13~18°C의 서늘한 기후를 좋아하며 조생종은 약 60일, 중생종은 65~70일에 수확한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 4,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "씨 1개에서 싹 1~2개 (다배 종자)",
+    "method": "하룻밤 물에 불려 줄간격 30cm에 2.5cm 간격 줄뿌림, 10a당 약 2kg",
+    "media": "노지 토양 (배수·보습 좋은 약산성 토양)",
+    "depth": "20 ~ 30mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7~14일",
+    "moisture": "파종 전 종자를 물에 담가 2~3차례 물을 갈아 주고, 생육 중에는 알맞게 관수하며 1~2회 중경·제초한다"
+  },
+  "durations": {
+    "germination": "10일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "50일",
+    "harvest": "20일",
+    "total": "약 80일",
+    "note": "파종 후 1~2주 발아→키 2~7cm에 솎아 10cm 간격→뿌리 비대→파종 60~70일 수확"
+  },
+  "spacing": {
+    "plant": "10",
+    "row": "30"
+  },
+  "harvestInfo": {
+    "criteria": "조생종은 뿌리 직경 3cm 내외, 중생종은 약 5cm가 되면 수확"
+  },
+  "region": "제주 제주시·충북 제천·강원 평창 (출하량 상위)",
+  "writtenDate": "2026-12-04",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.6,
+        6.7
+      ],
+      "grow": [
+        5.6,
+        6.7
+      ],
+      "harvest": [
+        5.6,
+        6.7
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        22
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        13,
+        18
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        13
+      ],
+      "grow": [
+        10,
+        13
+      ],
+      "harvest": [
+        8,
+        12
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        30000,
+        50000
+      ],
+      "harvest": [
+        30000,
+        50000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잘록병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "오염된 토양·종자, 이어짓기",
+      "symptom": "어린 싹 땅가 줄기가 잘록하게 썩어 쓰러짐",
+      "prevention": "토양·종자 소독, 돌려짓기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "갈색점무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "생육 중후기",
+      "symptom": "잎에 둥글고 붉은 반점",
+      "prevention": "저항성 품종 (Pacemaker Ⅲ, Red Ace)",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물류 (일반)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "봄·가을 건조기",
+      "symptom": "잎 흡즙, 잎 오그라듦",
+      "prevention": "주변 잡초 제거, 예찰 (일반)",
+      "control": "등록 약제 (일반)"
+    },
+    {
+      "type": "생리장해",
+      "name": "붕소결핍증",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "붕소 부족 토양 (붕소 결핍에 매우 민감)",
+      "symptom": "잎이 비틀리고 생장점 고사, 뿌리 속 검은 반점",
+      "prevention": "10a당 붕사 1kg 시용",
+      "control": "붕소 엽면 시비"
+    },
+    {
+      "type": "생리장해",
+      "name": "기지현상 (연작장해)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "시금치 재배 직후 비트 재배",
+      "symptom": "생육 불량",
+      "prevention": "시금치 뒤 바로 심지 않기, 돌려짓기",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "고온 생육 억제",
+      "stages": [
+        "grow"
+      ],
+      "condition": "22°C 이상 고온",
+      "symptom": "동화기능 저하로 생육 억제, 품질 저하",
+      "prevention": "서늘한 시기 작형 선택",
+      "control": "적기 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대",
+      "stages": [
+        "grow"
+      ],
+      "condition": "발아 후 4~10°C 저온 15일 이상 뒤 14시간 이상 장일",
+      "symptom": "꽃대가 올라와 뿌리 품질 저하",
+      "prevention": "저온기 파종 피하기, 적기 파종",
+      "control": "조기 수확"
+    }
+  ],
+  "references": [
+    {
+      "title": "제주특별자치도농업기술원 - 양채류(비트) 재배기술 (고보성) p.1~2 - 명칭·원산지, 주요 품종 (조생종 약 60일, 중생종 65~70일, 만생종 100일 이상)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%96%91%EC%B1%84%EB%A5%98(%EB%B9%84%ED%8A%B8).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 양채류(비트) 재배기술 (고보성) p.3 - 형태적 특성 (환상비대형 뿌리, 2n=18, 1,000립중 10~13g), 갈색점무늬병 내성 품종",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%96%91%EC%B1%84%EB%A5%98(%EB%B9%84%ED%8A%B8).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 양채류(비트) 재배기술 (고보성) p.4 - 생리·생태 (발아온도 8~30°C·최적 11°C·4°C 발아 안 됨, 생육 적온 13~18°C·22°C 이상 억제, 추대 조건, pH 5.6~6.7, 시금치 기지), 시비량 (질소 15·인산 11~15·칼리 24kg/10a, 붕사 1kg)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%96%91%EC%B1%84%EB%A5%98(%EB%B9%84%ED%8A%B8).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 양채류(비트) 재배기술 (고보성) p.5 - 출하지역 (제주 40.3%, 충북 18.5%, 경기 17.0%, 강원 15.6%)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%96%91%EC%B1%84%EB%A5%98(%EB%B9%84%ED%8A%B8).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 양채류(비트) 재배기술 (고보성) p.6 - 재배작형 (봄뿌림 3~5월·여름뿌림 6월·가을뿌림 8~9월), 파종방법 (줄간격 30cm, 솎음 10cm, 10a당 2kg, 깊이 2~3cm)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%96%91%EC%B1%84%EB%A5%98(%EB%B9%84%ED%8A%B8).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 양채류(비트) 재배기술 (고보성) p.7 - 이식 (파종 후 30일 이내), 병해충 (잘록병·갈색점무늬병·붕소결핍증), 수확 (직경 3~5cm, 10a당 2,500~4,000kg), 저장 (0~5°C, 습도 90~95%)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%96%91%EC%B1%84%EB%A5%98(%EB%B9%84%ED%8A%B8).pdf"
+    }
+  ],
+  "plan": {
+    "region": "제주 제주시 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "가을뿌림 재배 (8~9월 파종·10~11월 수확)",
+    "startDate": "2027-08-20",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·밑거름·붕사 (8월 중순, 15일)",
+        "startMonth": 8,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "파종·발아·솎음 (8월 하순~9월, 30일)",
+        "startMonth": 8,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "뿌리 비대·웃거름 (9월 하순~10월, 45일)",
+        "startMonth": 9,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "수확 (10월 하순~11월, 30일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 7.5,
+        "P": 13.0,
+        "K": 12.0
+      },
+      "top": {
+        "N": 7.5,
+        "P": 0,
+        "K": 12.0
+      },
+      "compost": 1500,
+      "note": "질소·칼리 절반은 근비대기 웃거름, 붕사 1kg/10a. 퇴비 일반값"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
