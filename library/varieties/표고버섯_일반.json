@@ -1,0 +1,366 @@
+{
+  "id": "표고버섯_일반",
+  "status": "draft",
+  "name": "표고버섯 (일반)",
+  "aliases": [
+    "표고",
+    "표고버섯",
+    "참나무버섯",
+    "향심",
+    "shiitake",
+    "oak mushroom",
+    "Lentinula edodes"
+  ],
+  "categories": [
+    "버섯류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "향신·약용"
+  ],
+  "purposeEtc": "",
+  "description": "참나무 등 활엽수 톱밥배지나 원목에서 자라는 버섯으로 송이·능이와 함께 맛이 좋은 3대 버섯이다. 톱밥봉지재배는 접종 후 약 90일 배양하고 침수로 발이시켜 3주기까지 수확한다.",
+  "traits": {
+    "light": "음지성 (약광 적응)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "해당 없음 (뿌리 없음)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종균",
+    "rate": "접종량 15~20g/배지 1kg, 잡균 없이 만연",
+    "method": "121°C 고압살균·냉각한 봉지 배지에 무균 접종",
+    "media": "참나무톱밥+미강 8:2, 수분 65±5%",
+    "depth": "0 ~ 0mm",
+    "lightCondition": "암발아 (충분한 복토/차광)",
+    "days": "50~60일 (균사 만연)",
+    "moisture": "배지 수분을 65±5%로 맞추고, 숙성이 끝난 배지는 24시간 침수해 발이를 유도한다. 발이 뒤에는 살수하지 않는다"
+  },
+  "durations": {
+    "germination": "1일",
+    "seedling": "89일",
+    "transplant": "3일",
+    "growth": "7일",
+    "harvest": "45일",
+    "total": "약 145일",
+    "note": "암배양→빛으로 갈변·숙성(약 90일)→침수 발이→생육→수확 후 10~15일 휴양, 3주기"
+  },
+  "spacing": {
+    "plant": "12~15",
+    "row": "15~20"
+  },
+  "harvestInfo": {
+    "criteria": "갓이 60~65% 핀 것을 칼로 배지에 바싹 붙여 수확, 1주기 뒤 20°C에서 10~15일 휴양"
+  },
+  "region": "전국 공조 재배사·간이 재배사 (옛 주산지 경상·전라·제주)",
+  "writtenDate": "2026-12-08",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.2,
+        5.9
+      ],
+      "grow": [
+        5.2,
+        5.9
+      ],
+      "harvest": [
+        5.2,
+        5.9
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        2000
+      ],
+      "grow": [
+        400,
+        800
+      ],
+      "harvest": [
+        400,
+        800
+      ]
+    },
+    "pf": null,
+    "humidity": {
+      "germ": [
+        60,
+        70
+      ],
+      "grow": [
+        85,
+        95
+      ],
+      "harvest": [
+        80,
+        90
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        19,
+        23
+      ],
+      "grow": [
+        18,
+        22
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        19,
+        23
+      ],
+      "grow": [
+        12,
+        18
+      ],
+      "harvest": [
+        12,
+        18
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        0,
+        350
+      ],
+      "grow": [
+        150,
+        250
+      ],
+      "harvest": [
+        150,
+        250
+      ]
+    },
+    "general": [
+      "co2",
+      "humidity"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "푸른곰팡이병 (트리코더마)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "25~30°C, 습도 86% 이상, pH 4~5",
+      "symptom": "배지에 흰 균사→푸른 포자, 표고 균사 사멸",
+      "prevention": "접종실·도구·작업자 소독, 통풍",
+      "control": "오염 배지 즉시 제거"
+    },
+    {
+      "type": "병해",
+      "name": "세균·잡균 오염",
+      "stages": [
+        "germ"
+      ],
+      "condition": "살균 부족, 산패한 미강, 오염된 침수용 물",
+      "symptom": "균사 생장 부진, 배지 변색·부패",
+      "prevention": "신선한 재료, 충분한 살균, 깨끗한 지하수",
+      "control": "오염 배지 격리·폐기"
+    },
+    {
+      "type": "해충",
+      "name": "톡톡이 (보라톡톡이)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "재배사 주변 낙엽·폐배지",
+      "symptom": "버섯을 갉아 상품성 저하",
+      "prevention": "주변 유기물 제거, 방충망",
+      "control": "버섯 발생 중 약제 사용 불가"
+    },
+    {
+      "type": "해충",
+      "name": "민달팽이",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "습한 재배사",
+      "symptom": "자실체를 갉아먹음",
+      "prevention": "주변 정리",
+      "control": "손으로 잡아 없앰"
+    },
+    {
+      "type": "해충",
+      "name": "큰무늬벌레·표고나방",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수확 후 일광 건조·저장 중",
+      "symptom": "주름살 갈변, 건조버섯을 가루로 만듦",
+      "prevention": "화력건조 후 밀봉 저온 저장",
+      "control": "다시 열풍(화력)건조"
+    },
+    {
+      "type": "생리장해",
+      "name": "물버섯",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "습도 과다, 발이 후 살수",
+      "symptom": "수분이 많아 품질·저장성 저하",
+      "prevention": "발이 후 살수 금지, 습도 80~90% 유지",
+      "control": "환기로 습도 낮추기"
+    },
+    {
+      "type": "생리장해",
+      "name": "대 길어짐·갓 작아짐",
+      "stages": [
+        "grow"
+      ],
+      "condition": "고온, CO₂ 1,600ppm 이상, 빛 부족",
+      "symptom": "대가 길고 갓이 작아짐",
+      "prevention": "환기, 15±3°C, 200 lux 내외 조명",
+      "control": "환기량 늘리기"
+    },
+    {
+      "type": "생리장해",
+      "name": "건조 고사·기형",
+      "stages": [
+        "grow"
+      ],
+      "condition": "습도 50% 이하 1주일",
+      "symptom": "발생한 버섯이 말라 죽거나 기형",
+      "prevention": "발이실로 옮긴 직후 살수, 습도 90% 내외",
+      "control": "가습"
+    },
+    {
+      "type": "생리장해",
+      "name": "갓색 흑변",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "저온, 상대습도 과다",
+      "symptom": "갓이 검게 변해 저급품",
+      "prevention": "품종별 적정 온도, 습도 관리",
+      "control": "해당 없음 (예방 위주)"
+    }
+  ],
+  "references": [
+    {
+      "title": "국립원예특작과학원 - 표고 톱밥봉지재배 매뉴얼 (2018) p.5~6 - 균사 생장온도 5~35°C(적온 25~28°C), 자실체 생장온도 5~30°C, 습도 80~90%, 빛 필요, 종균 보관 10°C 이하",
+      "url": null
+    },
+    {
+      "title": "국립원예특작과학원 - 표고 톱밥봉지재배 매뉴얼 (2018) p.7~10 - 톱밥재배 기간 80~190일, 자연재배 배양 80~120일, 배양실 23°C, 발이실 조명 150 lux 이상",
+      "url": null
+    },
+    {
+      "title": "국립원예특작과학원 - 표고 톱밥봉지재배 매뉴얼 (2018) p.11~14 - 품종 (농진고 발생 15~23°C, 산조701호 18~25°C), 배지 재료·혼합 8:2, 배지 pH 5.2~5.9, 배양기간 86~123일, 입봉 1~1.5kg",
+      "url": null
+    },
+    {
+      "title": "국립원예특작과학원 - 표고 톱밥봉지재배 매뉴얼 (2018) p.16~20 - 배양 25~30°C·후기 20~23°C, 원기 형성 250~350 lux, 발생실 15±3°C·습도 90%·200 lux, 휴양 20°C 10~15일, 갓 60~65% 수확, 광질·습도·온도·CO₂(800~2,400ppm) 영향",
+      "url": null
+    },
+    {
+      "title": "국립원예특작과학원 - 표고 톱밥봉지재배 매뉴얼 (2018) p.21~24 - 병해충 (푸른곰팡이병 25~30°C·pH 4~5, 전염원, 건조 표고 해충)",
+      "url": null
+    },
+    {
+      "title": "국립원예특작과학원 - 표고 톱밥봉지재배 매뉴얼 (2018) p.26 - 표고버섯 봉지재배 기술 요약 (암배양 20±1°C, 명배양 21±1°C, 90일 내외, 침수 24시간, 발생 20±1°C, 생육 18~20°C, 습도 90% 이상)",
+      "url": null
+    },
+    {
+      "title": "농촌진흥청 - 농업기술길잡이 9 식용버섯 제5장 표고 p.236~238 - 일반 특성, 균사·자실체 생장온도, 습도, 종균",
+      "url": null
+    },
+    {
+      "title": "농촌진흥청 - 농업기술길잡이 9 식용버섯 제5장 표고 p.263~276 - 병해 (푸른곰팡이병 습도 86% 이상, 검은혹버섯, 치마버섯 등), 해충 (톡톡이·민달팽이·큰무늬벌레·표고나방·하늘소류)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "충북 공조 버섯 재배사 (일반)",
+    "facility": "완전제어형 식물공장 (수직농장)",
+    "croppingType": "톱밥봉지 공조재배 (3월 접종·90일 배양·6~7월 3주기 수확)",
+    "startDate": "2027-03-02",
+    "targetYield": "",
+    "systems": [
+      "고형 배지경"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "톱밥배지"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "200 lux 내외 (발이·생육 중 계속)",
+      "photoperiod": "배양 전기 암흑, 후기·발생 중 조명",
+      "spectrum": "녹색+백색 LED (청색광은 갓 크게, 적색광은 대 길게)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "배지 제조·살균·접종 (3월 상순, 15일)",
+        "startMonth": 3,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "암배양·명배양 갈변 숙성 (3~5월, 90일)",
+        "startMonth": 3,
+        "durationMonths": 3,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "침수·발이 유도 (6월 상순, 15일)",
+        "startMonth": 6,
+        "durationMonths": 0.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "생육·1~3주기 수확·휴양 (6~7월, 60일)",
+        "startMonth": 6,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {},
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (버섯, 배지 영양으로 재배)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "id": "매실_일반",
+  "status": "draft",
+  "name": "매실 (일반)",
+  "aliases": [
+    "매실",
+    "매화나무",
+    "청매",
+    "Japanese apricot",
+    "Prunus mume"
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "3월 중하순에 꽃이 피고 5월 하순~6월 중순에 열매를 거두는 과수로 청매·절임용으로 쓴다. 자가결실성이 낮아 수분수를 섞어 심어야 하며 개화기 서리 피해가 적은 남부해안이 적지다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -5,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "접목묘",
+    "rate": "접목묘 활착률 90% 이상 (일반)",
+    "method": "수분수 25~30%(3~4품종)를 섞어 낙엽 후~발아 전 정식",
+    "media": "토양 (배수 좋고 통풍 좋은 경사지)",
+    "depth": "접목 부위가 흙에 묻히지 않게 심기",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "2월 하순~3월 초 발아",
+    "moisture": "가뭄 때는 과실 비대 불량·수확기 일소가 생기므로 관수하고, 장마철 토양 습해에 대비해 배수한다"
+  },
+  "durations": {
+    "germination": "15일",
+    "seedling": "0일",
+    "transplant": "20일",
+    "growth": "60일",
+    "harvest": "15일",
+    "total": "약 110일",
+    "note": "3월 개화·전엽→1·2차 과실비대·생리낙과→6월 상중순 수확 (남고)"
+  },
+  "spacing": {
+    "plant": "500~600",
+    "row": "600"
+  },
+  "harvestInfo": {
+    "criteria": "청매용은 과실 20~25g 규격과, 품종별 수확기 (남고 6월 상·중순)"
+  },
+  "region": "전남 광양·경남 하동 등 남부해안 (연평균 13°C 이상)",
+  "writtenDate": "2026-12-07",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.5
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        1.8,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        10,
+        18
+      ],
+      "grow": [
+        18,
+        25
+      ],
+      "harvest": [
+        20,
+        28
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        0,
+        8
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "검은별무늬병 (흑성병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5월 중순~6월 중순, 비가 많을 때",
+      "symptom": "과실에 검은 점무늬, 상품성 저하",
+      "prevention": "발아 전 석회유황합제",
+      "control": "낙화 후~수확 30일 전 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "세균성구멍병 (궤양병)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "발아기~낙화 후, 비바람",
+      "symptom": "잎에 구멍, 과실·가지에 궤양",
+      "prevention": "발아 직전 석회유황합제, 방풍",
+      "control": "개화 직전·낙화 후 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛무늬병",
+      "stages": [
+        "germ",
+        "harvest"
+      ],
+      "condition": "개화기·성숙기 다습",
+      "symptom": "꽃·과실이 잿빛 곰팡이로 썩음",
+      "prevention": "병든 꽃·과실 제거",
+      "control": "개화 직전 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "성숙기에 비가 잦을 때, 저장 중",
+      "symptom": "과실에 움푹한 병반",
+      "prevention": "병든 잎·열매 모아 묻거나 태우기",
+      "control": "발병 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "고약병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "깍지벌레 발생 나무",
+      "symptom": "가지에 고약 같은 균사막",
+      "prevention": "깍지벌레 철저 방제",
+      "control": "발아 직전 석회유황합제"
+    },
+    {
+      "type": "해충",
+      "name": "깍지벌레",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "월동 후, 수확 후 7~8월",
+      "symptom": "가지 흡즙, 고약병 유발",
+      "prevention": "낙엽 직후 기계유유제",
+      "control": "발아 직전 석회유황합제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물류·잎말이나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "낙화 후~5월 중순",
+      "symptom": "새순·잎 흡즙·말림",
+      "prevention": "예찰",
+      "control": "낙화 후 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "복숭아유리나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "낙화 후~8월 하순",
+      "symptom": "유충이 줄기·가지 속을 갉아 진이 나옴",
+      "prevention": "피해 부위 유충 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "복숭아씨살이좀벌",
+      "stages": [
+        "grow"
+      ],
+      "condition": "4월 하순~5월 상순 산란",
+      "symptom": "씨 속 유충이 과실을 떨어뜨림",
+      "prevention": "피해 과실 모아 없애기",
+      "control": "산란기 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "개화기 저온 피해",
+      "stages": [
+        "germ"
+      ],
+      "condition": "개화기 -5°C 이하, 어린 과실 4°C 이하",
+      "symptom": "결실 불량, 불완전화",
+      "prevention": "서리 적은 곳 선정, 수분수·방상팬",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "수확기 일소·과실비대 불량",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "가뭄·건조",
+      "symptom": "과실이 덜 크고 햇볕 데임",
+      "prevention": "관수, 적정 착과",
+      "control": "피해 과실 선별"
+    },
+    {
+      "type": "생리장해",
+      "name": "도장지 과다·저장양분 부족",
+      "stages": [
+        "grow"
+      ],
+      "condition": "장마·일조 부족, 수세 과다",
+      "symptom": "꽃눈 형성 불량, 결실 불량",
+      "prevention": "여름 전정, 개심자연형·Y자 수형",
+      "control": "도장지 제거"
+    }
+  ],
+  "references": [
+    {
+      "title": "농촌진흥청 - 품목별 농업소득 향상 운영 매뉴얼(과수분야) 매실 (2011) p.1~2 - 재배 안전지역 (개화기 3월 중하순, 연평균 12~15°C, 어린 과실 한계 4°C, 서리·냉기류 적은 곳, 수분수·방상팬)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/937/100200_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농촌진흥청 - 품목별 농업소득 향상 운영 매뉴얼(과수분야) 매실 (2011) p.3 <매실 재배지대 구분> - 최적지·적지 연평균 13°C 이상, 개화기 -5°C 이하 저온 횟수",
+      "url": "https://www.nongsaro.go.kr/cms_contents/937/100200_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농촌진흥청 - 품목별 농업소득 향상 운영 매뉴얼(과수분야) 매실 (2011) p.3~4 <주요 품종 생육 특성> - 남고 6월 상중순 수확·3월 중하 개화, 수분수 25~30% 혼식",
+      "url": "https://www.nongsaro.go.kr/cms_contents/937/100200_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농촌진흥청 - 품목별 농업소득 향상 운영 매뉴얼(과수분야) 매실 (2011) p.4~5 - 개심자연형·Y자 수형, 재식거리 6×5m 이상, 과실 20~25g, 10a당 1,500kg",
+      "url": "https://www.nongsaro.go.kr/cms_contents/937/100200_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농촌진흥청 - 품목별 농업소득 향상 운영 매뉴얼(과수분야) 매실 (2011) p.5 - 병해충 방제 연 6~7회 (검은별무늬병·세균성구멍병·잿빛무늬병·고약병·깍지벌레·진딧물류)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/937/100200_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농촌진흥청 - 품목별 농업소득 향상 운영 매뉴얼(과수분야) 매실 (2011) p.7 재배력 - 생육과정, 기상재해, 재식거리 (비옥지 5~6×6m), 시비 (4하~5상 8-4.8-6.4, 7중하 6-3.6-4.8, 11상~12상 6-3.6-4.8kg/10a)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/937/100200_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농촌진흥청 - 품목별 농업소득 향상 운영 매뉴얼(과수분야) 매실 (2011) p.8 병해충 방제력 - 시기별 대상 병해충 (괴양병·회색곰팡이병·검은별무늬병·진딧물·유리나방·잎말이나방·반점성낙엽병·깍지벌레)",
+      "url": "https://www.nongsaro.go.kr/cms_contents/937/100200_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농촌진흥청 웹진 - 매실 병해충 관리 (2020.04) - 탄저병 (성숙기 비), 검은별무늬병 (5월 중순~6월 중순), 복숭아씨살이좀벌 (4월 하순~5월 상순 산란), 고약병",
+      "url": "https://www.rda.go.kr/webzine/2020/04/sub2-4.html"
+    }
+  ],
+  "plan": {
+    "region": "전남 광양시 매실원",
+    "facility": "노지 재배",
+    "croppingType": "노지 개심자연형 재배 (남고, 6월 상중순 수확)",
+    "startDate": "2027-01-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "겨울 전정·발아 전 방제 (1~2월, 60일)",
+        "startMonth": 1,
+        "durationMonths": 2,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "개화·전엽·수분 (3월, 30일)",
+        "startMonth": 3,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "1차 웃거름·과실 비대·적과 (4~5월, 60일)",
+        "startMonth": 4,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "수확 (6월 상중순, 15일)",
+        "startMonth": 6,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "2차 웃거름·여름 전정·밑거름 (7~12월, 180일)",
+        "startMonth": 7,
+        "durationMonths": 6,
+        "color": "amber",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 6.0,
+        "P": 3.6,
+        "K": 4.8
+      },
+      "top": {
+        "N": 14.0,
+        "P": 8.4,
+        "K": 11.2
+      },
+      "compost": 2000,
+      "note": "밑거름 11상~12상, 웃거름 4하~5상(8-4.8-6.4)·7중하(6-3.6-4.8). 퇴비 일반값"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "id": "보리_맥주보리",
+  "status": "draft",
+  "name": "보리 (맥주보리)",
+  "aliases": [
+    "보리",
+    "맥주보리",
+    "두줄보리",
+    "호품보리",
+    "백호보리",
+    "malting barley",
+    "Hordeum vulgare"
+  ],
+  "categories": [
+    "곡류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "맥아(엿기름)로 맥주를 만드는 두줄보리로 가을에 뿌려 겨울을 나고 5월 하순에 거둔다. 단백질 10.5~12.5%, 발아율 95% 이상이 품질 기준이며 제주·전남·경남이 주산지다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": -7,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "발아율 95% 이상 (시험 6일 후), 발아세 90% 이상 (3일 후)",
+    "method": "종자 소독 후 줄뿌림 14kg/10a 또는 로터리 산파 16~18kg/10a",
+    "media": "노지 토양 (pH 6.5~7.0 밭)",
+    "depth": "20 ~ 30mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3~6일",
+    "moisture": "파종 당일 경운하고 고르게 복토한다. 겨울 과습은 황화를 부르므로 배수로를 정비하고, 가물면 웃거름 시기를 조절한다"
+  },
+  "durations": {
+    "germination": "20일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "140일",
+    "harvest": "45일",
+    "total": "약 205일",
+    "note": "11월 파종→월동·분얼→4월 상중순 출수→출수 후 40~45일 성숙, 5월 하순 수확"
+  },
+  "spacing": {
+    "plant": "1~2",
+    "row": "20~25"
+  },
+  "harvestInfo": {
+    "criteria": "출수 후 40~45일, 이삭이 황색으로 변하고 수분 약 36%일 때, 건조 후 수분 13% 이하"
+  },
+  "region": "제주 (해안·중산간), 전남·경남",
+  "writtenDate": "2026-12-07",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.5,
+        7.0
+      ],
+      "grow": [
+        6.5,
+        7.0
+      ],
+      "harvest": [
+        6.5,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        2.0,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        12,
+        20
+      ],
+      "grow": [
+        5,
+        18
+      ],
+      "harvest": [
+        18,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        10
+      ],
+      "grow": [
+        -3,
+        5
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        50000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        40000,
+        80000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "보리호위축병 (누른모자이크병)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "월동 후~신장기 이전 (3~4월초)",
+      "symptom": "잎에 모자이크 반점·황화, 키가 작아지고 고사",
+      "prevention": "저항성 품종, 약간 늦게 파종",
+      "control": "약제 효과 없음"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5월경 비가 잦고 흐리며 기온 낮을 때",
+      "symptom": "잎에 밀가루 같은 흰 반점, 잎이 노랗게 마름",
+      "prevention": "적정 파종량, 질소 과다 피하기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "붉은곰팡이병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "출수기 비가 잦고 기온 높을 때",
+      "symptom": "낟알 갈색→붉은색, 곰팡이 독소",
+      "prevention": "출수기 예방 살포",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "줄무늬병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "온난 18~32°C, 습한 환경, 종자 전염",
+      "symptom": "갈색~황갈색 줄 병반, 뿌리 부패",
+      "prevention": "종자 소독, 잡초 제거, 이병주 제거",
+      "control": "등록 약제 종자 분의"
+    },
+    {
+      "type": "병해",
+      "name": "깜부기병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "출수 후, 종자 전염",
+      "symptom": "이삭이 검은색 가루로 변함",
+      "prevention": "무병지 채종, 종자 소독",
+      "control": "파종 하루 전 등록 약제 분의"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물류",
+      "stages": [
+        "grow"
+      ],
+      "condition": "3월부터, 4월에 많음",
+      "symptom": "흡즙, 황화위축병 바이러스 매개",
+      "prevention": "예찰",
+      "control": "밀도 높을 때 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "황화현상 (습해)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "겨울 습한 날씨, 토양 과습",
+      "symptom": "양분 흡수 불량으로 잎이 누렇게 됨",
+      "prevention": "배수로 정비",
+      "control": "요소 2%액 100L/10a 2~3회 엽면시비"
+    },
+    {
+      "type": "생리장해",
+      "name": "한해 (추위 피해)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "월동 중 저온, 늦은 파종",
+      "symptom": "포기가 얼어 말라 죽음",
+      "prevention": "적기 파종, 인산·가리 증시, 균일한 복토",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "수발아",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수확기 비",
+      "symptom": "이삭에서 싹이 터 발아력·품질 저하",
+      "prevention": "적기 예취·탈곡",
+      "control": "신속 건조 (45~50°C 이내)"
+    }
+  ],
+  "references": [
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(맥주보리) 재배기술 (강형식) p.1~2 - 품종 (호품보리·백호보리), 재배현황, 원맥조건 (단백질 10.5~12.5%, 발아세 90%·발아율 95% 이상, 수분 13% 이하)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%A7%A5%EC%A3%BC%EB%B3%B4%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(맥주보리) 재배기술 (강형식) p.3 - 종자소독, 퇴비 1,500kg/10a, 석회 (pH 6.5~7.0), 파종시기 (중산간 10월 하순~11월 상순, 해안 11월 상중순)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%A7%A5%EC%A3%BC%EB%B3%B4%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(맥주보리) 재배기술 (강형식) p.4 - 파종량 (줄뿌림 14kg, 산파 16~18kg/10a), 10a당 거름량 (화산회토 밑거름 질소 4.4·인산 16·가리 3.6, 웃거름 질소 3.2 1월 하순), 수확적기 출수 후 40~45일",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%A7%A5%EC%A3%BC%EB%B3%B4%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(맥주보리) 재배기술 (강형식) p.5 - 건조 (수분 13% 이하, 열풍 45~50°C 이내), 검사규격",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%A7%A5%EC%A3%BC%EB%B3%B4%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(맥주보리) 재배기술 (강형식) p.6~9 - 병해충 (보리호위축병·흰가루병·붉은곰팡이병·줄무늬병 18~32°C·깜부기병·진딧물류), 잡초방제",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%A7%A5%EC%A3%BC%EB%B3%B4%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(맥주보리) 재배기술 (강형식) p.10~12 - 기상재해·생리장해 (만파·한해·습해·가뭄해·수발아, 황화현상), 백호보리 (출수 4월 13일·성숙 5월 24일, 10a 667kg)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%A7%A5%EC%A3%BC%EB%B3%B4%EB%A6%AC).pdf"
+    }
+  ],
+  "plan": {
+    "region": "제주 서귀포시 해안 밭",
+    "facility": "노지 재배",
+    "croppingType": "가을뿌림 월동 재배 (11월 상순 파종·5월 하순 수확)",
+    "startDate": "2027-11-05",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "경운·밑거름·파종 (11월 상순, 15일)",
+        "startMonth": 11,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "출아·분얼·월동, 1월 하순 웃거름 (11~1월, 90일)",
+        "startMonth": 11,
+        "durationMonths": 3,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "신장기 (2~3월, 60일)",
+        "startMonth": 2,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "출수·등숙 (4월, 30일)",
+        "startMonth": 4,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확·건조 (5월 하순, 30일)",
+        "startMonth": 5,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 4.4,
+        "P": 16.0,
+        "K": 3.6
+      },
+      "top": {
+        "N": 3.2,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1500,
+      "note": "화산회토 기준, 웃거름 1월 하순. 비화산회토는 인산 9kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "id": "도라지_일반",
+  "status": "draft",
+  "name": "도라지 (일반)",
+  "aliases": [
+    "도라지",
+    "길경",
+    "백도라지",
+    "balloon flower",
+    "Platycodon grandiflorum"
+  ],
+  "categories": [
+    "특용작물"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "향신·약용"
+  ],
+  "purposeEtc": "",
+  "description": "곧은 뿌리를 나물로 먹고 말려 약재(길경)로 쓰는 다년생 숙근초다. 추위에 강해 전국에서 기르며 봄에 직파하면 파종 2년차 가을에 뿌리 20~30cm를 거두고, 약용은 3~4년 키운다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": -10,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% (채종 9개월 이내 종자)",
+    "method": "3~4월 두둑 90~120cm에 줄뿌림·흩어뿌림, 10a당 3~4L, 톱밥과 섞어 뿌림",
+    "media": "노지 토양 (토심 깊은 사양토~식양토)",
+    "depth": "0 ~ 3mm",
+    "lightCondition": "광발아 (복토 얇게/무복토)",
+    "days": "10~14일",
+    "moisture": "파종 후 눌러 주고 볏짚을 덮어 물을 충분히 주며, 장마철에는 습해·토양전염병을 막도록 배수를 철저히 한다"
+  },
+  "durations": {
+    "germination": "14일",
+    "seedling": "30일",
+    "transplant": "0일",
+    "growth": "150일",
+    "harvest": "60일",
+    "total": "약 254일",
+    "note": "1년 주기 기준. 7월 개화, 파종 2년차 가을 수확 (약용 3~4년)"
+  },
+  "spacing": {
+    "plant": "4~6",
+    "row": "6~9"
+  },
+  "harvestInfo": {
+    "criteria": "가을 지상부가 완전히 말라죽은 뒤나 봄 해동 뒤, 2년차 뿌리 약 25g·길이 20~30cm"
+  },
+  "region": "전국 (경남 밀양·봉화·진안·함양 지역적응 시험)",
+  "writtenDate": "2026-12-07",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.5
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        2.0,
+        2.5
+      ],
+      "harvest": [
+        2.0,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        25
+      ],
+      "grow": [
+        20,
+        28
+      ],
+      "harvest": [
+        15,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        15
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        5,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        50000
+      ],
+      "grow": [
+        40000,
+        80000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "점무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄~가을, 여름에 심함, 비바람",
+      "symptom": "잎에 회백색 반점이 흑갈색 병무늬로 확대",
+      "prevention": "이어짓기 피하기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "고온다습한 여름",
+      "symptom": "줄기에 황갈색 점무늬→흑갈색으로 말라죽음",
+      "prevention": "병든 부위 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "균핵병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄, 병든 식물체·토양 균핵에서 월동",
+      "symptom": "뿌리가 물러 썩고 땅가 줄기에 흰 균사",
+      "prevention": "병든 포기 뽑아 태우고 균핵 깊이 묻기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "시들음병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "연작지, 토양 전염",
+      "symptom": "도관 변색, 포기가 시듦, 어린 모 입고",
+      "prevention": "이어짓기 피하기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "줄기마름병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "비가 많은 여름, 종자·잎 전염",
+      "symptom": "줄기에 갈색 반점, 조직 부패해 고사",
+      "prevention": "무병 포장 종자 사용",
+      "control": "병든 포기 뽑아 소각"
+    },
+    {
+      "type": "병해",
+      "name": "역병·모잘록병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "장마철 과습, 배수 불량",
+      "symptom": "어린 모·줄기가 썩어 쓰러짐",
+      "prevention": "배수 철저",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "거세미나방류",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "유묘기 (일반)",
+      "symptom": "어린 줄기를 잘라 결주",
+      "prevention": "토양 살충제",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물류 (도라지수염진딧물)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "생육기 (일반)",
+      "symptom": "잎·줄기 흡즙, 생육 저하",
+      "prevention": "예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "응애류·뿌리혹선충",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온 건조 (응애), 연작지 (선충)",
+      "symptom": "잎이 하얗게 변하거나 뿌리 혹",
+      "prevention": "돌려짓기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "여름 장마, 물빠짐 나쁜 밭",
+      "symptom": "뿌리 썩음, 토양전염병 증가",
+      "prevention": "배수로 정비, 높은 두둑",
+      "control": "조기 배수"
+    },
+    {
+      "type": "생리장해",
+      "name": "생리적 쓰러짐",
+      "stages": [
+        "grow"
+      ],
+      "condition": "개화기",
+      "symptom": "땅가 줄기가 꺾여 쓰러지고 병 증가",
+      "prevention": "꽃대 자르기, 배수",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "뿌리 비대 불량·잔뿌리 과다",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "거친 모래·자갈땅, 가뭄, 이식 때 상처",
+      "symptom": "잔뿌리가 많고 굵어지지 않음",
+      "prevention": "토심 깊은 땅에 직파",
+      "control": "해당 없음 (예방 위주)"
+    }
+  ],
+  "references": [
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 도라지 p.541 - 식물 특성 (다년생 숙근초, 줄기 50~120cm, 파종 당년 7월 상순·이듬해 6월 하순 개화, 천립중 0.8~1g)",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_05.pdf"
+    },
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 도라지 p.542 - 재배환경 (추위에 강함, 양지, 발아적온 20~25°C, 꽃눈 15°C 이상 분화, 사양토~식양토)",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_05.pdf"
+    },
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 도라지 p.543 <표 1> - 장백도라지 (2년생 건근 324kg/10a), 발아력 (상온 9개월 85%·12개월 42%), 비료 (퇴비 1,500kg·계분 150kg, 질소 9·인산 18·칼륨 15kg, 질소 4.5kg 밑거름, 6월 20일 2.3kg·7월 20일 2.2kg 웃거름)",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_05.pdf"
+    },
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 도라지 p.544 - 심기 (주로 직파, 3~4월 파종, 발아 10~14일, 두둑 90~120cm, 6~9cm 줄뿌림, 10a 3~4L, 얇게 복토), 솎음 (본잎 3~4매, 4~6cm)",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_05.pdf"
+    },
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 도라지 p.545 - 배수, 생리적 쓰러짐, 꽃대 자르기, 잡초방제 (6월 상순·7월 상순)",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_05.pdf"
+    },
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 도라지 p.546~550 - 병충해 (점무늬병·탄저병·균핵병·시들음병·줄기마름병, 역병 등 <표 3>, 나방류·진딧물·응애·선충 <표 4>)",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_05.pdf"
+    },
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 도라지 p.550 - 수확 (약용 3~4년, 지상부 고사 후 또는 봄 해동 후, 2년차 생뿌리 25g·20~30cm), 건조 50~60°C 3~4일",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_05.pdf"
+    }
+  ],
+  "plan": {
+    "region": "경남 밀양시 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "봄 직파 재배 (4월 파종·2년차 가을 수확)",
+    "startDate": "2027-04-01",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밑거름·파종·발아 (4월, 30일)",
+        "startMonth": 4,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "솎음·제초·웃거름 (5~6월, 60일)",
+        "startMonth": 5,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "개화·2차 웃거름 (7~8월, 60일)",
+        "startMonth": 7,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "뿌리 비대·지상부 고사·수확 (9~11월, 90일)",
+        "startMonth": 9,
+        "durationMonths": 3,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 4.5,
+        "P": 18.0,
+        "K": 15.0
+      },
+      "top": {
+        "N": 4.5,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1500,
+      "note": "웃거름 질소 6월 20일 2.3kg·7월 20일 2.2kg, 계분 150kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

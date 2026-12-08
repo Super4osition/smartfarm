@@ -1,0 +1,419 @@
+{
+  "id": "녹두_일반",
+  "status": "draft",
+  "name": "녹두 (일반)",
+  "aliases": [
+    "녹두",
+    "mung bean",
+    "greengram",
+    "Vigna radiata"
+  ],
+  "categories": [
+    "두류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "종실 단백질이 약 22%인 기타두류로 녹두나물·청포묵 원료다. 생육 적온 28~30°C의 고온성 단일 작물로 생육기간이 짧아 마늘·양파 뒷그루로 많이 재배한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "단일성 (짧은 낮에 개화)"
+  },
+  "tempLimit": {
+    "min": 18,
+    "max": 40
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "육지는 점파, 제주 뒷그루는 산파. 비닐 멀칭 시 출현율 16% 증가",
+    "media": "노지 토양 (배수 좋은 밭)",
+    "depth": "30 ~ 40mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4~5일",
+    "moisture": "토양 용수량 70%가 알맞고 가뭄 때 10~20mm 관수한다. 습해에 약해 배수 불량지는 피한다"
+  },
+  "durations": {
+    "germination": "5일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "55일",
+    "harvest": "40일",
+    "total": "약 100일",
+    "note": "파종 후 4~5일 출아→35일경 화아분화·개화→개화 후 약 20일 성숙→수시 수확"
+  },
+  "spacing": {
+    "plant": "10~15",
+    "row": "40~60"
+  },
+  "harvestInfo": {
+    "criteria": "꼬투리가 검게 익으면 성숙 후 15~20일 간격으로 2~3회 손수확"
+  },
+  "region": "제주 구좌 등 동부지역 (마늘·양파 뒷그루)",
+  "writtenDate": "2026-12-07",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        7.0
+      ],
+      "grow": [
+        6.0,
+        7.0
+      ],
+      "harvest": [
+        6.0,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        2.0,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        25,
+        30
+      ],
+      "grow": [
+        28,
+        30
+      ],
+      "harvest": [
+        25,
+        30
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        20,
+        22
+      ],
+      "grow": [
+        20,
+        24
+      ],
+      "harvest": [
+        18,
+        22
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        40000,
+        80000
+      ],
+      "harvest": [
+        40000,
+        80000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "바이러스병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "생육 중기부터 많음, 종자 전염",
+      "symptom": "잎에 황색 모자이크, 위축·왜소, 수량 30~40% 감소",
+      "prevention": "저항성 품종, 보급 종자",
+      "control": "초생엽 전개 때 이병주 제거"
+    },
+    {
+      "type": "병해",
+      "name": "갈색무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "서늘하고 비가 많을 때, 꼬투리 생긴 뒤",
+      "symptom": "잎·줄기·꼬투리에 황색→흑갈색 병반, 조기 낙엽",
+      "prevention": "종자 소독, 윤작·경운",
+      "control": "개화기·꼬투리 비대기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "여름 고온기, 종자 전염",
+      "symptom": "잎 뒷면 황록색→갈색 반점, 낙엽",
+      "prevention": "건전 종자, 강수 적을 때 성숙하게 파종기 조절",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병·녹병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "장마기·생육 중기 이후",
+      "symptom": "잎에 흰 가루 또는 녹색 가루 덩이",
+      "prevention": "저항성 품종, 적정 시비",
+      "control": "갈색무늬병과 동시 방제"
+    },
+    {
+      "type": "병해",
+      "name": "입고병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "조파해 유묘기 일교차가 클 때",
+      "symptom": "어린 모가 쓰러져 말라 죽음",
+      "prevention": "적기 파종, 종자 소독",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "팥나방·콩명나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "생육 중기 이후",
+      "symptom": "유충이 줄기를 파먹거나 종실 식해",
+      "prevention": "예찰, 병 방제 때 혼용",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "팥바구미",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수확 전 꼬투리 산란, 저장 중",
+      "symptom": "유충이 종실을 먹고 성충이 구멍 내고 탈출",
+      "prevention": "바구미 저항성 품종 (장안녹두)",
+      "control": "수확 후 철저히 건조, 저온 저장"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물·근류선충",
+      "stages": [
+        "grow"
+      ],
+      "condition": "연작지 (선충)",
+      "symptom": "흡즙·바이러스 매개, 뿌리 혹",
+      "prevention": "3~4년 간격 윤작",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "본엽 출현 전 장마, 배수 불량",
+      "symptom": "입모 불량, 생육 부진·수량 감소",
+      "prevention": "높은이랑 재배, 기상예보 보고 파종",
+      "control": "배수로 정비"
+    },
+    {
+      "type": "생리장해",
+      "name": "연작장해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "2~3년 이어짓기",
+      "symptom": "식물체 위축, 수량 감소",
+      "prevention": "3~4년 간격 윤작",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "저온 피해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "18°C 이하",
+      "symptom": "생육 정지·고사, 개화 지연",
+      "prevention": "적기 파종 (파종 시 15°C 이상)",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "과번무·도복",
+      "stages": [
+        "grow"
+      ],
+      "condition": "비료 과다",
+      "symptom": "웃자라 쓰러지고 병 증가",
+      "prevention": "적정 시비",
+      "control": "해당 없음 (예방 위주)"
+    }
+  ],
+  "references": [
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(녹두) 재배기술 (송효선) p.1 - 분류·기원 (기타두류, 종실 단백질 약 22%)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%85%B9%EB%91%90).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(녹두) 재배기술 (송효선) p.5 - 형태 (100립중 3~7g, 꽃송이당 8~15꽃, 꼬투리 5~14cm, 키 60~80cm)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%85%B9%EB%91%90).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(녹두) 재배기술 (송효선) p.6 - 환경과 생육 (생육 적온 28~30°C, 18°C 이하 생육 정지·고사, 단일 12~13시간 개화, 토양수분 50%, 발아 최저 0~2°C·최적 36~38°C·파종 시 15°C 이상, 발아 후 35일 화아분화, 개화 후 20일 성숙)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%85%B9%EB%91%90).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(녹두) 재배기술 (송효선) p.7 - 파종적기 (중부 6월 중순, 남부 6월 중하순, 출아 4~5일), 작부체계 (3~4년 윤작), 표준 시비 (질소·인산·가리 4·7·6kg/10a 전량 기비, 추비 질소 2kg 2회)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%85%B9%EB%91%90).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(녹두) 재배기술 (송효선) p.8 - 파종깊이 3~4cm, 재식밀도 (단작 60×10~15cm, 제주 6월 14일 파종 40×10cm), 토양수분 (용수량 70%, 가뭄 시 10~20mm), 병해 (바이러스·갈색무늬병·탄저병·흰가루병·녹병)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%85%B9%EB%91%90).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(녹두) 재배기술 (송효선) p.9 - 충해 (팥나방·콩명나방·팥바구미·근류선충·진딧물), 저항성 품종, 재배적 방제",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%85%B9%EB%91%90).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(녹두) 재배기술 (송효선) p.10~11 - 수확 (성숙 후 15~20일 간격 2~3회 손수확), 건조·저장, 범용콤바인 일시수확 (7월 20~30일 파종, 10월 하순~11월 상순)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%85%B9%EB%91%90).pdf"
+    }
+  ],
+  "plan": {
+    "region": "제주 제주시 구좌읍 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "적기 단작 (6월 중순 파종·9월 수시 수확)",
+    "startDate": "2027-06-14",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·밑거름 (6월 상순, 15일)",
+        "startMonth": 6,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "파종·출아·영양생장 (6월 중순~7월, 45일)",
+        "startMonth": 6,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "개화·꼬투리 비대 (8월, 30일)",
+        "startMonth": 8,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "수시 수확·건조 (9월, 30일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 4.0,
+        "P": 7.0,
+        "K": 6.0
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1000,
+      "note": "전량 밑거름. 생육 불량 시 개화기·개화 15일 후 질소 2kg씩 추비. 퇴비 일반값"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

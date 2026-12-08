@@ -1,0 +1,407 @@
+{
+  "id": "더덕_일반",
+  "status": "draft",
+  "name": "더덕 (일반)",
+  "aliases": [
+    "더덕",
+    "양유",
+    "사삼",
+    "lance asiabell",
+    "Codonopsis lanceolata"
+  ],
+  "categories": [
+    "특용작물"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "향신·약용"
+  ],
+  "purposeEtc": "",
+  "description": "굵은 곧은 뿌리를 나물·약용으로 쓰는 다년생 덩굴식물로 지주를 세워 덩굴을 올린다. 연중 30°C보다 서늘하고 일교차가 큰 양지에서 뿌리 품질이 좋으며, 묘를 아주심기한 뒤 2~3년차 가을에 거둔다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -10,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "95% (1~4°C 7일 저온처리 또는 노천매장)",
+    "method": "이른 봄 묘판에 흩어뿌림·10cm 줄뿌림, 1년 기른 종근을 이듬해 4월 아주심기",
+    "media": "노지 토양 (토심 40~50cm 사양토)",
+    "depth": "5 ~ 10mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "8~10일 (저온처리 종자)",
+    "moisture": "파종 후 짚·풀로 덮어 마르지 않게 하고, 습에 약하나 수분을 요구하므로 5~6월·8~9월 가뭄 때 관수한다"
+  },
+  "durations": {
+    "germination": "10일",
+    "seedling": "0일",
+    "transplant": "30일",
+    "growth": "150일",
+    "harvest": "60일",
+    "total": "약 250일",
+    "note": "묘판 1년 육묘 후 이식, 1년 주기 기준. 2~3년차 가을 수확"
+  },
+  "spacing": {
+    "plant": "10",
+    "row": "30"
+  },
+  "harvestInfo": {
+    "criteria": "아주심기 2~3년차 가을 잎·줄기가 누렇게 진 10월~이듬해 싹 트기 전, 뿌리 50g 내외"
+  },
+  "region": "전국 (강원·충북·경북 산간지 자생, 해안 해풍지·음지 제외)",
+  "writtenDate": "2026-12-07",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        2.0,
+        2.5
+      ],
+      "harvest": [
+        2.0,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        22
+      ],
+      "grow": [
+        20,
+        28
+      ],
+      "harvest": [
+        15,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        12
+      ],
+      "grow": [
+        12,
+        20
+      ],
+      "harvest": [
+        5,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        50000
+      ],
+      "grow": [
+        40000,
+        80000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "녹병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "동해 받은 포지, 장마철",
+      "symptom": "잎에 황색 반점이 커져 잎 전체가 노랗게 말라 죽음",
+      "prevention": "동해 방지, 병든 잎 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "점무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습한 여름 장마철",
+      "symptom": "잎에 갈색 테두리 작은 점무늬, 조기 낙엽",
+      "prevention": "병든 잎 제거, 통풍",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "비 많은 여름·가을, 비바람",
+      "symptom": "잎·줄기에 갈색 병반, 잎이 마름",
+      "prevention": "덕 설치로 통풍·햇볕",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "뿌리썩음병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "질소 과다로 조직 연약, 월동 중",
+      "symptom": "뿌리가 썩음",
+      "prevention": "질소 적정 시비, 배수",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "차응애·점박이응애",
+      "stages": [
+        "grow"
+      ],
+      "condition": "고온 건조 (일반)",
+      "symptom": "잎 뒷면 흡즙, 흰 점→황변·조기 낙엽",
+      "prevention": "예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "뿌리혹선충",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "연작지",
+      "symptom": "뿌리에 혹, 생육 저하",
+      "prevention": "돌려짓기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "거세미나방·굼벵이류",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "이식 초기·토양 해충",
+      "symptom": "어린 줄기를 자르거나 뿌리를 갉음",
+      "prevention": "토양 살충제",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "동해",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "겨울·해빙기",
+      "symptom": "뿌리 상처, 녹병 증가",
+      "prevention": "가을 퇴비 피복",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "장마철 과습, 진흙땅",
+      "symptom": "뿌리 발육 불량, 썩음",
+      "prevention": "물빠짐 좋은 사양토, 배수",
+      "control": "조기 배수"
+    },
+    {
+      "type": "생리장해",
+      "name": "뿌리 기형·잔뿌리 과다",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "자갈·모래땅, 가뭄, 비스듬히 심기",
+      "symptom": "뿌리 흠, 잔뿌리 많고 구부러짐",
+      "prevention": "토심 깊은 땅, 종근 똑바로 심기",
+      "control": "해당 없음 (예방 위주)"
+    }
+  ],
+  "references": [
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 더덕 p.518 - 재배환경 (전국, 연중 30°C 이하·일조 길고 일교차 큰 곳, 토심 30cm 이상 사양토, pH 6.0)",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_04.pdf"
+    },
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 더덕 p.519 <표 1> - 종자 휴면 120일, 저온(1~4°C) 처리 7일 발아 8~10일·95%, 토심 40~50cm",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_04.pdf"
+    },
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 더덕 p.520 - 직파 (3월 하순~4월 중순·10월 중하순, 10a 3~4L, 퇴비 3,000kg·용과린 37kg·초목회 56kg, 7×7cm 비닐 구멍)",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_04.pdf"
+    },
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 더덕 p.524~527 <표 3> - 육묘이식 재배력 (묘판 파종 0.5~1cm 복토, 4월 중순 아주심기 30×10cm, 지주 세우기, 순지르기 6월 하순)",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_04.pdf"
+    },
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 더덕 p.528 - 꽃 몽우리 제거, 관수 (5~6월·8~9월), 비료 (퇴비 1,500kg, 질소·인산·칼륨 각 6kg/10a, 질소 70% 밑거름·30% 7월 중하순)",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_04.pdf"
+    },
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 더덕 p.529~533 - 병해충 (녹병·점무늬병·탄저병·차응애·뿌리혹선충·거세미나방, 적용약제 표)",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_04.pdf"
+    },
+    {
+      "title": "산림청 국립산림과학원 - 임산물 재배기술 (산나물류) 더덕 p.533 - 수확 (아주심기 2~3년차 가을 10월~이듬해 봄, 뿌리 50g, 10a 1,000kg)",
+      "url": "https://nifos.forest.go.kr/kfs/images/data/down/imsan/imsan_03_04.pdf"
+    }
+  ],
+  "plan": {
+    "region": "강원 횡성군 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "육묘 이식 재배 (4월 중순 아주심기·2~3년차 가을 수확)",
+    "startDate": "2027-04-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "아주심기·밑거름 (4월, 30일)",
+        "startMonth": 4,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "지주·덕 세우기·제초 (5~6월, 60일)",
+        "startMonth": 5,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "순지르기·꽃 몽우리 제거·웃거름 (7월, 30일)",
+        "startMonth": 7,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "뿌리 비대·관수 (8~9월, 60일)",
+        "startMonth": 8,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확·저장 (10~11월, 60일)",
+        "startMonth": 10,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 4.2,
+        "P": 6.0,
+        "K": 6.0
+      },
+      "top": {
+        "N": 1.8,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1500,
+      "note": "질소 30%는 7월 중하순 웃거름, 척박지는 퇴비 3,000kg·계분 200kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

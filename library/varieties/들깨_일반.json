@@ -1,0 +1,433 @@
+{
+  "id": "들깨_일반",
+  "status": "draft",
+  "name": "들깨 (일반)",
+  "aliases": [
+    "들깨",
+    "종실용 들깨",
+    "임자",
+    "perilla",
+    "Perilla frutescens"
+  ],
+  "categories": [
+    "특용작물"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "씨앗으로 들기름을 짜는 꿀풀과 1년생 유지작물로 오메가-3 지방산이 많다. 생육 적온 20~30°C의 전형적인 단일성 작물이라 8월 하순부터 꽃눈이 생기며 척박지에도 잘 적응하나 과습에 약하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "단일성 (짧은 낮에 개화)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "80% 이상 (일반)",
+    "method": "6월 상순 모판에 12×10cm 점뿌림, 30~40일 육묘 후 6월 하순~7월 상순 정식",
+    "media": "노지 토양 (배수 좋은 사양토~양토)",
+    "depth": "5 ~ 10mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7~10일",
+    "moisture": "발아와 이식 직후 입모까지는 물을 충분히 주고, 그 뒤에는 수분 요구가 적어 과습하면 웃자라므로 배수를 철저히 한다"
+  },
+  "durations": {
+    "germination": "10일",
+    "seedling": "30일",
+    "transplant": "5일",
+    "growth": "65일",
+    "harvest": "30일",
+    "total": "약 140일",
+    "note": "파종 후 9~10일 출현→9월 상순 개화→개화 후 29~32일 수확"
+  },
+  "spacing": {
+    "plant": "20~25",
+    "row": "60"
+  },
+  "harvestInfo": {
+    "criteria": "줄기·잎이 누렇게 변하고 꼭대기 꽃송이 종실이 60~80% 갈변할 때 아침·저녁에 벤다"
+  },
+  "region": "전국 밭·논 (2019년 3만 7천ha, 밭 96%)",
+  "writtenDate": "2026-12-07",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        2.0,
+        2.5
+      ],
+      "harvest": [
+        2.0,
+        2.7
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        50,
+        70
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        20,
+        30
+      ],
+      "harvest": [
+        20,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        15
+      ],
+      "grow": [
+        10,
+        20
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        50000
+      ],
+      "grow": [
+        40000,
+        100000
+      ],
+      "harvest": [
+        40000,
+        100000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "녹병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "여름 잦은 비·일조 부족·고습, 밀식",
+      "symptom": "잎 뒷면에 황색 반점과 포자 가루, 조기 낙엽",
+      "prevention": "재식 거리 넓히기, 측지 제거, 통풍",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "노균병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "저온 다습, 습도 100% 6시간 이상, 15~20°C",
+      "symptom": "잎에 황색 부정형 무늬, 뒷면에 흰 곰팡이",
+      "prevention": "통풍·배수, 병든 잎 제거",
+      "control": "발병 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "종자 전염, 비 많을 때, 질소 과용",
+      "symptom": "잎에 갈색 윤문, 줄기에 병반",
+      "prevention": "건전 종자·무병묘 사용",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "시들음병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "24~30°C, 산성(pH 4.5~5.5) 사질양토, 연작",
+      "symptom": "아랫잎부터 누렇게 시들고 줄기 도관 갈변",
+      "prevention": "돌려짓기, 석회로 산도 교정",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "역병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "배수 불량·과습, 습도 91~100%, 18~22°C",
+      "symptom": "잎·줄기가 물러 포기 전체 고사",
+      "prevention": "잦은 관수 피하고 배수, 포장 청결",
+      "control": "병든 잎·줄기 제거·소각"
+    },
+    {
+      "type": "병해",
+      "name": "잘록병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "육묘기 과습 (일반)",
+      "symptom": "어린 모 줄기 밑이 잘록해져 쓰러짐",
+      "prevention": "종자 소독, 상토 과습 피하기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "건조할 때, 개화 후 결실기",
+      "symptom": "수액을 빨아 결실 불량",
+      "prevention": "예찰, 약제 교체 사용",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "잎말이나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "7~8월 생육 왕성기",
+      "symptom": "잎을 갉고 말아 그 속에서 번데기",
+      "prevention": "예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "거세미나방",
+      "stages": [
+        "germ"
+      ],
+      "condition": "6월 중하순 생육 초기, 이른 새벽",
+      "symptom": "줄기·생장점을 갉아 생육 정지",
+      "prevention": "정식 전 토양 살충제",
+      "control": "피해 포기 주변 입제"
+    },
+    {
+      "type": "생리장해",
+      "name": "야간 조명 장해",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "가로등·차량 불빛 5lux 이상",
+      "symptom": "개화 지연·등숙 불량, 50lux 이상 개화 안 됨",
+      "prevention": "조명 비추는 곳 재배 피하기",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "장마철 과습, 논 재배",
+      "symptom": "뿌리 호흡 장해로 시듦·고사, 병 증가",
+      "prevention": "높은 이랑(30cm), 배수로 정비",
+      "control": "엽면시비"
+    },
+    {
+      "type": "생리장해",
+      "name": "도복·풍수해",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "태풍, 8월 하순 이후 키 큰 상태",
+      "symptom": "쓰러져 수정 장해·종실 탈립",
+      "prevention": "키 작은 품종, 적기 파종, 북주기",
+      "control": "지주·결속"
+    }
+  ],
+  "references": [
+    {
+      "title": "참깨·들깨 생산 전과정 기계화 재배기술 (농촌진흥청) p.87 - 재배면적·생산 (2019년 37.4천ha, 밭 96%)",
+      "url": null
+    },
+    {
+      "title": "참깨·들깨 생산 전과정 기계화 재배기술 (농촌진흥청) p.110 - 주요 병해 (잘록병·돌림병·시들음병·풋마름병·잎마름병), 진딧물",
+      "url": null
+    },
+    {
+      "title": "참깨·들깨 생산 전과정 기계화 재배기술 (농촌진흥청) p.116 - 수확 적기 (개화 후 29~32일, 10월 상중순, 최정단 화방군 60~80% 갈변)",
+      "url": null
+    },
+    {
+      "title": "참깨·들깨 생산 전과정 기계화 재배기술 (농촌진흥청) p.126~127 <표 2-1> - 적정 생육 환경 (발아적온 15~20°C, 발아 최저 10°C, 생육적온 20~30°C, 생육 최저 5°C, 개화 한계일장 15시간), 광보상점 5,000lux·광포화점 120,000lux, 생육기간 130일, 사양토~양토",
+      "url": null
+    },
+    {
+      "title": "참깨·들깨 생산 전과정 기계화 재배기술 (농촌진흥청) p.143 - 직파 재배 (5월 말 파종, 60×25cm, 4-3-2kg/10a)",
+      "url": null
+    },
+    {
+      "title": "참깨·들깨 생산 전과정 기계화 재배기술 (농촌진흥청) p.144 <표 2-5> - 종실용 들깨 표준시비량 (밑거름 3.8-1.5-1.0, 웃거름 8.8-0-1.5kg/10a, 퇴구비 1,500kg, 석회 200kg), 육묘 이식 (6월 상순 파종, 30~40일 육묘, 60×20cm)",
+      "url": null
+    },
+    {
+      "title": "참깨·들깨 생산 전과정 기계화 재배기술 (농촌진흥청) p.146~148 <표 2-8~2-10> - 파종기별 출현·개화 (6.10 파종 → 6.19 출현 → 9월 상순 개화), 파종 한계기",
+      "url": null
+    },
+    {
+      "title": "참깨·들깨 생산 전과정 기계화 재배기술 (농촌진흥청) p.149~150 - 생육 적온 낮 20~30°C·밤 10~20°C, 5°C 저온 생육 지연, 결빙점 이하 동해",
+      "url": null
+    },
+    {
+      "title": "참깨·들깨 생산 전과정 기계화 재배기술 (농촌진흥청) p.155~157 <표 2-18> - 풍수해·도복, 습해, 야간 조명 장해 (5lux부터 수량 급감)",
+      "url": null
+    },
+    {
+      "title": "참깨·들깨 생산 전과정 기계화 재배기술 (농촌진흥청) p.158~164 - 병해충 (녹병·노균병·탄저병·잿빛곰팡이병·시들음병·역병·진딧물·잎말이나방·응애·거세미나방)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "충남 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "육묘 이식 재배 (6월 상순 파종·10월 상순 수확)",
+    "startDate": "2027-06-05",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "육묘·밭 준비·밑거름 (6월, 30일)",
+        "startMonth": 6,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "정식·영양생장·웃거름 (7~8월, 60일)",
+        "startMonth": 7,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "개화·결실·2차 웃거름 (9월, 30일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "수확·건조·탈곡 (10월, 30일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 3.8,
+        "P": 1.5,
+        "K": 1.0
+      },
+      "top": {
+        "N": 8.8,
+        "P": 0,
+        "K": 1.5
+      },
+      "compost": 1500,
+      "note": "웃거름 2회 (7월 말·9월 초), 석회 200kg. 직파는 4-3-2kg 밑거름"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

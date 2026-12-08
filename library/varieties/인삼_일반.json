@@ -1,0 +1,451 @@
+{
+  "id": "인삼_일반",
+  "status": "draft",
+  "name": "인삼 (일반)",
+  "aliases": [
+    "인삼",
+    "고려인삼",
+    "수삼",
+    "Korean ginseng",
+    "Panax ginseng"
+  ],
+  "categories": [
+    "특용작물"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "향신·약용"
+  ],
+  "purposeEtc": "",
+  "description": "뿌리를 수삼·백삼·홍삼으로 쓰는 다년생 반음지성 약용작물이다. 고온·강한 빛·과습에 약해 해가림 시설 아래에서 기르며, 묘삼을 옮겨 심은 뒤 4~6년근으로 수확한다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "70% 이상 (일반)",
+    "method": "개갑 종자를 10월 하순~11월 중순 3×3cm 점파, 이듬해 봄 묘삼을 본밭에 이식",
+    "media": "노지 토양 (예정지 관리한 사양토~양토)",
+    "depth": "15 ~ 30mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "이듬해 4월 중하순 출아",
+    "moisture": "포장용수량 60%(건토 수분 18~21%)가 되게 관수하고, 과습하면 적변·뿌리썩음이 생기므로 배수를 철저히 한다"
+  },
+  "durations": {
+    "germination": "30일",
+    "seedling": "0일",
+    "transplant": "30일",
+    "growth": "120일",
+    "harvest": "30일",
+    "total": "약 210일",
+    "note": "본밭 1년 주기 기준. 묘삼 1년+본밭 3~5년 뒤 4~6년근 수확"
+  },
+  "spacing": {
+    "plant": "13~15",
+    "row": "18~20"
+  },
+  "harvestInfo": {
+    "criteria": "홍삼용 6년근 9~10월, 백삼용 4~5년근 8~10월. 지상부 건전하면 9월 하순 이후"
+  },
+  "region": "전국 인삼 재배지 (북향·북동향 완경사지, 여름이 서늘한 곳)",
+  "writtenDate": "2026-12-07",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.0,
+        6.0
+      ],
+      "grow": [
+        5.0,
+        6.0
+      ],
+      "harvest": [
+        5.0,
+        6.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        90
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        10,
+        20
+      ],
+      "grow": [
+        20,
+        27
+      ],
+      "harvest": [
+        18,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        10
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        5000,
+        10000
+      ],
+      "grow": [
+        5000,
+        20000
+      ],
+      "harvest": [
+        5000,
+        15000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잘록병·지제부 잿빛곰팡이병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "4월 초순~5월 상순 출아기",
+      "symptom": "줄기 땅가가 갈색으로 잘록해지거나 썩어 고사",
+      "prevention": "월동 전 약제 살포, 병든 잎·줄기 소각",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "점무늬병 (줄기·잎)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "4월 중순~8월 상순, 출아기 강풍 상처",
+      "symptom": "줄기·잎에 흑갈색 부정형 병반, 고사",
+      "prevention": "출아기 측면 차광망 올리기, 줄기 상처 방지",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "균핵병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "4월 하순~6월 상순",
+      "symptom": "잎 가장자리부터 황화·시듦, 흰 균사와 흑색 균핵",
+      "prevention": "배수, 병든 포기 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "역병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "5월 상순~6월 상순, 누수·과습",
+      "symptom": "잎에 수침상 병반, 잎자루가 축 늘어져 고사",
+      "prevention": "해가림 누수 방지, 배수",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "5월 하순~8월 하순",
+      "symptom": "잎에 둥근 갈색 반점이 합쳐져 큰 병반",
+      "prevention": "해가림 관리, 월동 전 잎·줄기 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "뿌리썩음병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "6월 이후 기온 상승, 연작지",
+      "symptom": "잎이 일찍 붉어지고 뿌리가 적갈색으로 썩음",
+      "prevention": "밭 10년·논 5년 이상 돌려짓기",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병 (월동)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "10~11월 감염, 이듬해 2~3월 발생, 15~20°C",
+      "symptom": "뇌두가 연한 갈색으로 물러 썩어 결주",
+      "prevention": "낙엽기 1~2회 약제, 황토 2~3cm 덮기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "민달팽이류",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "4월 하순~7월",
+      "symptom": "새순·줄기·잎을 갉아 구멍",
+      "prevention": "포장 주변 정리, 예찰",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "가루깍지벌레·미국선녀벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5~10월",
+      "symptom": "잎·줄기 흡즙, 그을음 증상, 지상부 고사",
+      "prevention": "예찰, 주변 기주 관리",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "풍뎅이류·선충",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5~6월·9~10월, 선충은 연중",
+      "symptom": "뿌리를 갉거나 혹을 만들어 시듦",
+      "prevention": "돌려짓기, 예정지 관리",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "황화형 (염류 장해)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "척박지·염류농도 과다 (EC 0.5dS/m 이상)",
+      "symptom": "잎 전체가 연한 황록색, 조기 낙엽",
+      "prevention": "예정지 녹비·볏짚, 부초",
+      "control": "건조기 소량 관수"
+    },
+    {
+      "type": "생리장해",
+      "name": "적변",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "과습·누수, 가축분 과다",
+      "symptom": "뿌리 표피가 적갈색",
+      "prevention": "배수, 해가림 누수 방지, 미숙 유기물 금지",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "고온 장해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "7~8월 해가림 안 30°C 이상",
+      "symptom": "잎 가장자리가 타 들어가며 고사",
+      "prevention": "측렴·후렴으로 통풍, 투광 5~10%",
+      "control": "건조한 토양 관수"
+    },
+    {
+      "type": "생리장해",
+      "name": "저온 냉해·해빙기 동해",
+      "stages": [
+        "germ"
+      ],
+      "condition": "발아기 급격한 저온, 해빙기 일교차",
+      "symptom": "싹·뇌두 동해, 부패",
+      "prevention": "복토·부초, 출아 전 해가림 피복",
+      "control": "해당 없음 (예방 위주)"
+    }
+  ],
+  "references": [
+    {
+      "title": "농촌진흥청 고시 제2025-20호 - 표준인삼경작방법 (2025.10.21 일부개정) 제2조·별표 2 - 반음지성·고온·강광·과습에 약함, 예정지 선정 (북향·북동향), 돌려짓기 (밭 10년·논 5년), 토양 화학성 (pH 5.0~6.0, EC 0.5dS/m 미만), 볏짚 1,800kg/10a, 본밭 웃거름 하지 않음",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=157417727"
+    },
+    {
+      "title": "농촌진흥청 고시 제2025-20호 - 표준인삼경작방법 (2025.10.21 일부개정) 제3조 - 모밭 (가을 파종 10월 하순~11월 중순, 3×3cm, 복토 1.5~2cm), 관수 (포장용수량 60%, 건토 18~21%), 월동 관리",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=157417727"
+    },
+    {
+      "title": "농촌진흥청 고시 제2025-20호 - 표준인삼경작방법 (2025.10.21 일부개정) 제3조 ⑦ - 개갑처리 (7월 중하순~11월, 90~100일, 적온 15~20°C)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=157417727"
+    },
+    {
+      "title": "농촌진흥청 고시 제2025-20호 - 표준인삼경작방법 (2025.10.21 일부개정) 제4조·별표 11 - 본밭 이식 (3월 상~하순·10월 중~하순), 재식거리 13~15×18~20cm, 해가림 (4월 중하순 출아 50% 때 피복), 꽃대 자르기 (5월 상순~6월 상순), 월동 관리 (잿빛곰팡이병 최적 15~20°C)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=157417727"
+    },
+    {
+      "title": "농촌진흥청 고시 제2025-20호 - 표준인삼경작방법 (2025.10.21 일부개정) 제5조 - 수확 (4~6년근, 홍삼 9~10월, 백삼 8~10월), 수삼 저장 3~8°C",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=157417727"
+    },
+    {
+      "title": "농촌진흥청 고시 제2025-20호 - 표준인삼경작방법 (2025.10.21 일부개정) 별표 18~20 - 주요 병해충 (모밭·본밭), 생리장해 (황화형·적변·은피), 기상재해 (고온 투광 5~10%, 발아기 5°C 이상 생장)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=157417727"
+    },
+    {
+      "title": "성봉재 외 - 해가림 자재별 고려인삼의 생육특성 및 품질 비교, 한국작물학회지 59(4):505~510 (2014) - 해가림 아래 6~8월 평균 기온 25~27°C, 광량 90~382µmol/m²/s, 고온기 습도 47~97%",
+      "url": "https://koreascience.kr/article/JAKO201405458146421.pdf"
+    }
+  ],
+  "plan": {
+    "region": "충남 금산군 인삼포",
+    "facility": "노지 재배",
+    "croppingType": "해가림 이식재배 (3월 묘삼 이식·6년근 9~10월 수확)",
+    "startDate": "2027-03-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광, 해가림 차광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "묘삼 이식·해가림 설치 (3월, 30일)",
+        "startMonth": 3,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "출아·전엽·피복 (4월, 30일)",
+        "startMonth": 4,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "개화·꽃대 자르기 (5월, 30일)",
+        "startMonth": 5,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "뿌리 비대·고온기 관리 (6~9월, 120일)",
+        "startMonth": 6,
+        "durationMonths": 4,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확 또는 월동 관리 (9~11월, 60일)",
+        "startMonth": 9,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1800,
+      "note": "예정지 관리 때 볏짚 등 건물 1,800kg·녹비작물, 본밭 웃거름은 주지 않음"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

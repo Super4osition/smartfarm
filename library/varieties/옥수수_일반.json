@@ -1,0 +1,411 @@
+{
+  "id": "옥수수_일반",
+  "status": "draft",
+  "name": "옥수수 (일반)",
+  "aliases": [
+    "옥수수",
+    "풋옥수수",
+    "찰옥수수",
+    "단옥수수",
+    "초당옥수수",
+    "corn",
+    "maize",
+    "Zea mays"
+  ],
+  "categories": [
+    "곡류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "덜 익은 이삭을 쪄 먹는 간식용 풋옥수수(찰·단·초당옥수수)를 기준으로 한다. 낮 26~32°C를 좋아하는 고온성 작물로 수염이 나오는 개화기에 물이 가장 많이 필요하며 강원·충북에서 많이 재배한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "단일성 (짧은 낮에 개화)"
+  },
+  "tempLimit": {
+    "min": 10,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "종자 소독 후 비닐 구멍당 1~2알 점파, 2~3엽기에 1본만 남기고 솎음",
+    "media": "노지 토양 (양토~식양토)",
+    "depth": "30 ~ 50mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4~10일",
+    "moisture": "토양수분을 최대용수량의 60~80%로 유지하고, 수꽃·수염이 나오는 개화기 전후에는 가뭄 때 꼭 관수한다"
+  },
+  "durations": {
+    "germination": "6일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "60일",
+    "harvest": "25일",
+    "total": "약 91일",
+    "note": "지온 21°C 이상 4~6일 출아→7~8엽기 웃거름→출사→출사 후 20~27일 수확"
+  },
+  "spacing": {
+    "plant": "25",
+    "row": "60"
+  },
+  "harvestInfo": {
+    "criteria": "단옥수수 출사 후 20~25일, 초당 23~25일, 찰옥수수 25~27일. 이른 아침 수확"
+  },
+  "region": "강원·충북 (재배면적 강원 39.8%, 충북 20.7%)",
+  "writtenDate": "2026-12-07",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        7.0
+      ],
+      "grow": [
+        6.0,
+        7.0
+      ],
+      "harvest": [
+        6.0,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        21,
+        32
+      ],
+      "grow": [
+        26,
+        32
+      ],
+      "harvest": [
+        26,
+        32
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        13,
+        18
+      ],
+      "grow": [
+        16,
+        18
+      ],
+      "harvest": [
+        16,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        40000,
+        80000
+      ],
+      "grow": [
+        50000,
+        100000
+      ],
+      "harvest": [
+        50000,
+        100000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "깜부기병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "후막포자가 토양에서 5~7년 생존, 연작지",
+      "symptom": "이삭·줄기·잎이 이상 비대해 검은 혹이 됨",
+      "prevention": "종자 소독, 연작 피하기, 병든 포기 일찍 소각",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은줄오갈병 (바이러스)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "애멸구가 옮김",
+      "symptom": "마디가 짧아져 위축, 잎 가장자리 찢어짐, 이삭 기형",
+      "prevention": "저항성 품종, 애멸구 방제",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "병해",
+      "name": "깨씨무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "생육 후기 고온·잦은 비",
+      "symptom": "잎에 갈색 반점이 방추형·타원형 병반으로 커짐",
+      "prevention": "저항성 품종, 종자 소독 (200배 20시간 침지)",
+      "control": "수확 후 병든 식물체 제거"
+    },
+    {
+      "type": "병해",
+      "name": "이삭썩음병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "종자 전염, 수확기 다습 (일반)",
+      "symptom": "이삭이 곰팡이로 썩음",
+      "prevention": "종자 소독",
+      "control": "병든 이삭 제거"
+    },
+    {
+      "type": "해충",
+      "name": "조명나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "연 2~3회, 6월 중순·7월 하순 발생",
+      "symptom": "어린 유충이 잎을 먹고 줄기 속을 파고 듦",
+      "prevention": "예찰",
+      "control": "발아최성기 등록 약제 (입제는 수확 45일 전까지)"
+    },
+    {
+      "type": "해충",
+      "name": "멸강나방",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "5월 상~6월 상, 7월 중, 8월 하~9월 상",
+      "symptom": "어린 옥수수 생장점을 먹어 다시 자라지 못함",
+      "prevention": "발생 예찰",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "담배나방",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "6~8월, 암이삭 출현기",
+      "symptom": "수염을 먹고 이삭 속을 파고 들어 상품성 잃음",
+      "prevention": "예찰",
+      "control": "수염이 나올 때 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "고온 수정 불량",
+      "stages": [
+        "grow"
+      ],
+      "condition": "꽃가루 날리는 시기 35°C 이상",
+      "symptom": "수정률이 떨어져 이삭끝 알이 빔",
+      "prevention": "파종기 조절, 관수",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "저온·서리 피해",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "10°C 이하 생육 정지, -1.7°C 이하 동사",
+      "symptom": "출아 지연, 어린 모 고사",
+      "prevention": "지온 확보 뒤 파종, 비닐 피복",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "가뭄 피해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "개화기 전후 토양 건조",
+      "symptom": "수염 늦게 나옴, 이삭 작아짐",
+      "prevention": "최대용수량 60~80% 유지",
+      "control": "관수"
+    },
+    {
+      "type": "생리장해",
+      "name": "도복 (쓰러짐)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "곁가지 늦게 제거, 태풍",
+      "symptom": "줄기가 쓰러져 수량 감소",
+      "prevention": "곁가지는 제거하지 않거나 일찍 제거",
+      "control": "해당 없음 (예방 위주)"
+    }
+  ],
+  "references": [
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(단옥수수) 재배기술 (강성민) p.1~3 - 용도별 분류 (찰·단·초당옥수수), 재배면적 (강원 39.8%, 충북 20.7%)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%8B%A8%EC%98%A5%EC%88%98%EC%88%98).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(단옥수수) 재배기술 (강성민) p.4~5 - 기상 (발아 적온 32~34°C, 지온별 발아일수, 생육 적온 낮 26~32°C·밤 16~18°C, 10°C 이하 생육 정지, -1.7°C 동사, 개화기 35°C 이상 수정 불량), 토양 (양토~식양토, pH 5.5~8.0, 최적 6.5, 최대용수량 60~80%)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%8B%A8%EC%98%A5%EC%88%98%EC%88%98).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(단옥수수) 재배기술 (강성민) p.6~7 <표 2> 작형 (하우스·터널·비닐피복 4월 상순 파종 7월 상중순 수확·보통·가을재배), 육묘 15~20일, 재식거리 60×25cm (10a 6,600주)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%8B%A8%EC%98%A5%EC%88%98%EC%88%98).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(단옥수수) 재배기술 (강성민) p.8 - 시비량 (풋옥수수 질소 15~18·인산 13·칼리 13kg/10a, 퇴비 1,500kg 이상, 질소 절반 7~8엽기 웃거름), 종자 소독",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%8B%A8%EC%98%A5%EC%88%98%EC%88%98).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(단옥수수) 재배기술 (강성민) p.9~11 <표 5~12> - 곁가지 제거 효과, 잡초 방제·제초제",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%8B%A8%EC%98%A5%EC%88%98%EC%88%98).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(단옥수수) 재배기술 (강성민) p.12~14 - 병해 (깜부기병·애멸구 매개 위축·깨씨무늬병), 충해 (조명나방·멸강나방·담배나방)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%8B%A8%EC%98%A5%EC%88%98%EC%88%98).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(단옥수수) 재배기술 (강성민) p.14~15 <표 12> - 수확 적기 (단옥수수 출사 후 20~25일, 초당 23~25일, 찰 25~27일), 저장관리",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%8B%A8%EC%98%A5%EC%88%98%EC%88%98).pdf"
+    }
+  ],
+  "plan": {
+    "region": "강원 홍천군 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "비닐피복 재배 (4월 상순 파종·7월 상중순 수확)",
+    "startDate": "2027-04-05",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·밑거름·비닐 피복 (3월 하순, 15일)",
+        "startMonth": 3,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "파종·출아·솎음 (4월, 30일)",
+        "startMonth": 4,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "생육·웃거름 (5~6월, 60일)",
+        "startMonth": 5,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "출사·풋옥수수 수확 (7월, 30일)",
+        "startMonth": 7,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 7.5,
+        "P": 13.0,
+        "K": 13.0
+      },
+      "top": {
+        "N": 7.5,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1500,
+      "note": "질소 절반은 7~8엽기(무릎 높이) 웃거름. 퇴비 없으면 질소 18kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
