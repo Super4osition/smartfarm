@@ -278,11 +278,11 @@
     myList = new Set();
     try { if (await S.exists(localDirHandle, MY_LIST)) (await S.readJSON(localDirHandle, MY_LIST)).ids.forEach(id => myList.add(id)); } catch (e) { /* 없으면 전체 */ }
   }
-  async function saveMyList() { await S.writeJSON(localDirHandle, MY_LIST, { _note: '위쪽 품종 선택 목록에 보일 품종 (비어 있으면 전체)', ids: [...myList] }); }
+  async function saveMyList() { if (!localDirHandle) return; /* 웹 공개판: 이번 화면에서만 유지 */ await S.writeJSON(localDirHandle, MY_LIST, { _note: '위쪽 품종 선택 목록에 보일 품종 (비어 있으면 전체)', ids: [...myList] }); }
 
   window.openAddCropModal = () => openLibraryManager();
   window.openLibraryManager = function () {
-    if (!localDirHandle) { showToast('먼저 폴더를 연결해 주세요.', 'error'); return; }
+    if (!appState.crops.length) { showToast('먼저 폴더를 연결해 주세요.', 'error'); return; }
     const cats = [...new Set(appState.crops.flatMap(c => c.categories || []))];
     $('lib-cat').innerHTML = '<option value="ALL">전체 대분류</option>' + ALL_CATEGORIES.map(c => `<option value="${c}">${c}${cats.includes(c) ? '' : ' (없음)'}</option>`).join('') + '<option value="NONE">미분류</option>';
     renderLibraryManager();
@@ -316,7 +316,7 @@
         <td class="py-2 px-2">${ok ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">검증 완료</span>' : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">AI 초안</span>'}</td>
         <td class="py-2 px-2 text-right whitespace-nowrap">
           <button type="button" onclick="openFromLibrary('${c.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">열기</button>
-          <button type="button" onclick="removeVariety('${c.id}')" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-500 hover:text-rose-600 hover:bg-rose-50">보관함으로</button>
+          ${localDirHandle ? `<button type="button" onclick="removeVariety('${c.id}')" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-500 hover:text-rose-600 hover:bg-rose-50">보관함으로</button>` : ''}
         </td></tr>`;
     }).join('') : '<tr><td colspan="6" class="py-8 text-center text-sm text-slate-500">조건에 맞는 품종이 없습니다.</td></tr>';
   };
@@ -336,6 +336,7 @@
     await selectCrop(id);
   };
   window.removeVariety = function (id) {
+    if (!localDirHandle) { showToast('먼저 폴더를 연결해 주세요.', 'error'); return; }
     const c = appState.crops.find(x => x.id === id); if (!c) return;
     openConfirmModal('품종을 보관함으로', `'${c.name}'을(를) 라이브러리에서 빼서 backup/deleted/로 옮길까요? (영구 삭제 아님, 일지·사진은 그대로 둠)`, async () => {
       try {
