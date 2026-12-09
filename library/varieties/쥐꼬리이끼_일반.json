@@ -1,0 +1,458 @@
+{
+  "id": "쥐꼬리이끼_일반",
+  "status": "draft",
+  "name": "쥐꼬리이끼 (일반)",
+  "aliases": [
+    "쥐꼬리이끼",
+    "Myuroclada maximowiczii",
+    "Myuroclada maximoviczii"
+  ],
+  "categories": [
+    "이끼류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "관상용"
+  ],
+  "purposeEtc": "",
+  "description": "양털이끼과 이끼로 줄기가 쥐꼬리처럼 둥글고 길게 뻗는다. 숲속 나무 밑동·바위에 자라며, 잘게 갈아 뿌리면 18주쯤 매트가 되어 실내 조경·화분에 쓴다.",
+  "traits": {
+    "light": "음지성 (약광 적응)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "해당 없음 (뿌리 없음)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "포자",
+    "rate": "분쇄 살포 시 18주에 매트 완성 (+++)",
+    "method": "이끼를 믹서로 갈아 물 100mL에 섞어 고루 뿌림",
+    "media": "원예상토 2.5cm 위에 천을 덮음",
+    "depth": "0 ~ 0mm",
+    "lightCondition": "광발아 (복토 얇게/무복토)",
+    "days": "약 28일 (새 줄기 확인)",
+    "moisture": "뿌린 뒤 하루 4번(9·12·15·18시) 안개 분무로 천과 이끼가 마르지 않게 한다."
+  },
+  "durations": {
+    "germination": "28일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "98일",
+    "harvest": "7일",
+    "total": "약 133일",
+    "note": "분쇄 살포→4주 새싹→18주 매트 완성→천째 떼어 출하 (2013 시험 6~10월)"
+  },
+  "spacing": {
+    "plant": "전면 살포 (용기당 4g)",
+    "row": "용기 27×17×3cm"
+  },
+  "harvestInfo": {
+    "criteria": "천 전체가 빈틈없이 초록 매트로 덮이면 천째 떼어 출하"
+  },
+  "region": "충북 청주 시험 재배 (국내 주산지 자료 없음)",
+  "writtenDate": "2026-12-09",
+  "guide": {
+    "ph": null,
+    "ec": null,
+    "co2": null,
+    "pf": null,
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        23
+      ],
+      "grow": [
+        20,
+        23
+      ],
+      "harvest": [
+        20,
+        23
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        20,
+        23
+      ],
+      "grow": [
+        20,
+        23
+      ],
+      "harvest": [
+        20,
+        23
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        1850,
+        7400
+      ],
+      "grow": [
+        1850,
+        7400
+      ],
+      "harvest": [
+        1850,
+        7400
+      ]
+    },
+    "general": [
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "곰팡이 괴사 (푸사리움·알터나리아)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "늘 젖어 있고 통풍 나쁨, 암모늄 많을 때",
+      "symptom": "이끼가 검게 썩거나 말라 죽음 (일반)",
+      "prevention": "통풍, 한 판에 한 종만 넓게 깔지 않기",
+      "control": "병든 부분 걷어내기 (등록 약제 없음)"
+    },
+    {
+      "type": "병해",
+      "name": "변색·황화 (클라도스포리움 등)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고습, 통풍 나쁨",
+      "symptom": "이끼 끝이 누렇거나 얼룩지게 변함 (일반)",
+      "prevention": "분무 뒤 환기",
+      "control": "심한 부분 걷어내기"
+    },
+    {
+      "type": "해충",
+      "name": "민달팽이",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "습하고 배수 나쁜 곳, 밤·흐린 날",
+      "symptom": "새싹을 갉아 먹고 점액 자국 (일반)",
+      "prevention": "용기 주변 정리·배수",
+      "control": "밤에 잡아내기, 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "비료 과다 장해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "20-20-20 비료 1.0g/L 이상 분무",
+      "symptom": "생육 절반 이하로 줄어듦",
+      "prevention": "4주마다 0.25g/L만",
+      "control": "맑은 물 분무로 씻어 내기"
+    },
+    {
+      "type": "생리장해",
+      "name": "건조 갈변",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "습도 50% 아래, 분무 끊김",
+      "symptom": "이끼가 갈색으로 말라 오그라듦 (일반)",
+      "prevention": "하루 4번 분무 유지",
+      "control": "분무 늘리고 차광"
+    }
+  ],
+  "manual": {
+    "basis": "쥐꼬리이끼 분쇄 살포 매트 재배 (원예상토+천, 용기 27×17×3cm, 70% 차광 온실)",
+    "goal": "빈틈없는 이끼 매트 빨리 만들기",
+    "summary": [
+      {
+        "title": "쥐꼬리이끼는 잘게 갈아 뿌려서 매트로 키우는 이끼입니다.",
+        "text": "믹서로 간 이끼를 물에 섞어 원예상토 위에 깐 천에 뿌리면, 4주쯤 새싹이 돋고 18주쯤 천 전체가 초록 매트가 됩니다. 매트를 천째 떼어 화분·실내 정원에 씁니다."
+      },
+      {
+        "title": "흙은 원예상토, 그 위에 천.",
+        "text": "천만 깔거나 상토만 쓴 것보다 상토 위에 천을 덮은 것이 잘 자라고 떼어내기도 쉽습니다. 피트모스는 거의 자라지 않았습니다."
+      },
+      {
+        "title": "용기(27×17cm)마다 4g을 뿌립니다.",
+        "text": "1g·2g보다 4g이 무게도 두 배, 줄기 수도 두 배였습니다."
+      },
+      {
+        "title": "온도 20~23℃, 빛은 약해도 됩니다.",
+        "text": "23℃에서 가장 잘 자랐고, 쥐꼬리이끼는 빛 세기에 따른 차이가 없었습니다."
+      },
+      {
+        "title": "비료는 아주 묽게.",
+        "text": "4주마다 0.25g/L만 뿌립니다. 1g/L이면 오히려 절반 이하로 줄어듭니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "뿌리고 자리 잡기",
+        "phase": "germ",
+        "when_start": "원예상토 위에 천을 깔고 잘게 간 이끼를 뿌렸을 때",
+        "expected_days": "약 4주",
+        "day_temp_c": {
+          "target": 23,
+          "min": 20,
+          "max": 23
+        },
+        "night_temp_c": {
+          "target": 23,
+          "min": 20,
+          "max": 23
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 62,
+          "min": 25,
+          "max": 100,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "하루 4번(오전 9시·낮 12시·오후 3시·6시) 안개처럼 물을 뿌려 천과 이끼가 늘 촉촉하게 둡니다."
+        },
+        "next_when": "천 위에 초록 새싹(새 줄기)이 점점이 보이면",
+        "how_change": "4주마다 묽은 비료 분무를 시작합니다. 온도·빛은 그대로.",
+        "src": [
+          "온도·빛: 손기호 외 (2021) 화훼연구 29(2):93-100 초록 (23℃에서 가장 좋음, 권장 20~23℃·25~100µmol, 쥐꼬리이끼는 빛 세기 차이 없음, 4주 뒤 평가)",
+          "물: 조주성·이철희 (2013) 한국자원식물학회지 26(1):52-59 재료 및 방법 (1일 4회 09·12·15·18시 분무, 4 L/hr)",
+          "습도: 쥐꼬리이끼 자료 없음 → 서종택 외 (2010) 한국자원식물학회지 23(4):379-385 (나무이끼) 용기 안 수분 60~80% 사용 (⚠ 다른 종)"
+        ],
+        "ec": null,
+        "ph": null,
+        "night_light": "off"
+      },
+      {
+        "id": 2,
+        "name": "매트 키우기",
+        "phase": "grow",
+        "when_start": "새싹이 보이기 시작했을 때",
+        "expected_days": "약 14주",
+        "day_temp_c": {
+          "target": 23,
+          "min": 20,
+          "max": 23
+        },
+        "night_temp_c": {
+          "target": 23,
+          "min": 20,
+          "max": 23
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 62,
+          "min": 25,
+          "max": 100,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "하루 4번 안개 분무는 그대로. 4주에 한 번 비료(질소·인산·칼리 20-20-20)를 물 1L에 0.25g 타서 뿌립니다."
+        },
+        "next_when": "천 전체가 빈틈없이 초록 매트로 덮이면",
+        "how_change": "분무·온도는 그대로 두고, 매트째 떼어낼 준비를 합니다.",
+        "src": [
+          "양액: 조주성·이철희 (2013) 한국자원식물학회지 26(1):52-59 표5 (20-20-20 비료 4주마다 분무, 0.25g/L에서 생체중 22.49g으로 가장 높음, 1.0g/L은 8.23g으로 해로움)",
+          "기간: 조주성·이철희 (2013) 한국자원식물학회지 26(1):52-59 시험 기간 2011.6.1~10.5 (18주)",
+          "온도·빛: 손기호 외 (2021) 화훼연구 29(2):93-100 초록",
+          "습도: 서종택 외 (2010) 한국자원식물학회지 23(4):379-385 (나무이끼) (⚠ 다른 종)"
+        ],
+        "ec": null,
+        "ph": null,
+        "night_light": "off"
+      },
+      {
+        "id": 3,
+        "name": "매트 떼어 내보내기",
+        "phase": "harvest",
+        "when_start": "천 전체가 초록 매트로 덮였을 때",
+        "expected_days": "약 1주",
+        "day_temp_c": {
+          "target": 23,
+          "min": 20,
+          "max": 23
+        },
+        "night_temp_c": {
+          "target": 23,
+          "min": 20,
+          "max": 23
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 62,
+          "min": 25,
+          "max": 100,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "하루 4번(오전 9시·낮 12시·오후 3시·6시) 안개처럼 물을 뿌려 천과 이끼가 늘 촉촉하게 둡니다."
+        },
+        "next_when": "매트를 모두 떼어 냈으면",
+        "how_change": "다음 판을 준비합니다 (상토·천 새로 깔고 다시 뿌리기).",
+        "src": [
+          "수확: 조주성·이철희 (2013) 한국자원식물학회지 26(1):52-59 표1 (상토 위 천에서 매트가 완전히 생겨 떼어내기 매우 쉬움 +++)",
+          "습도: 서종택 외 (2010) 한국자원식물학회지 23(4):379-385 (나무이끼) (⚠ 다른 종)"
+        ],
+        "ec": null,
+        "ph": null,
+        "night_light": "off"
+      }
+    ],
+    "water": {
+      "text": "하루 4번 안개 분무는 그대로. 4주에 한 번 비료(질소·인산·칼리 20-20-20)를 물 1L에 0.25g 타서 뿌립니다."
+    },
+    "alarms": [
+      {
+        "if": "온도가 30℃를 넘음",
+        "rule": "temp_c >= 30",
+        "do": "환기·차광. 권장 20~23℃보다 많이 높습니다 (⚠ 이끼 한계 온도 자료는 약함)."
+      },
+      {
+        "if": "습도가 50% 아래로 내려감",
+        "rule": "humidity_pct <= 50",
+        "do": "분무 횟수를 늘립니다. 이끼가 마르면 갈색으로 변합니다."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "조주성·이철희 - 몇 가지 재배조건이 물가양털이끼와 쥐꼬리이끼의 생육에 미치는 영향, 한국자원식물학회지 26(1):52-59 (2013) - 상토 위 천, 분쇄 살포 4.0g/용기, 20-20-20 0.25g/L 4주마다, 1일 4회 분무, 18주",
+      "url": "https://koreascience.kr/article/JAKO201309256123128.page"
+    },
+    {
+      "title": "손기호·정경진·최성환·윤재길 - 날개양털이끼와 쥐꼬리이끼 분쇄번식 시 몇 가지 환경 조건이 초기 생육에 미치는 영향, 화훼연구 29(2):93-100 (2021) - 23℃ 최적, 20~23℃·25~100µmol, 쥐꼬리이끼는 빛 세기 차이 없음, 다스란·원예상토",
+      "url": "https://db.koreascholar.com/Article/Detail/408779"
+    },
+    {
+      "title": "서종택 외 - 나무이끼의 투명컵 재배시 용토 및 습도가 생육에 미치는 영향, 한국자원식물학회지 23(4):379-385 (2010) - 용기 안 수분 60~80% (습도 참고, 다른 종)",
+      "url": "https://koreascience.kr/article/JAKO201026064156456.page"
+    },
+    {
+      "title": "Infection of the Sunagoke moss panels with fungal pathogens hampers sustainable greening in urban environments - 이끼 패널 곰팡이병 (Fusarium·Alternaria 괴사, Cladosporium 변색, 암모늄이 악화)",
+      "url": "https://agris.fao.org/search/en/records/65de79a3b766d82b18fd8da0"
+    },
+    {
+      "title": "Ontario OMAFRA - Controlling slugs and snails in the greenhouse - 습하고 배수 나쁜 곳, 밤 활동",
+      "url": "https://www.ontario.ca/page/controlling-slugs-and-snails-greenhouse"
+    },
+    {
+      "title": "GBIF - Myuroclada maximowiczii 분포",
+      "url": "https://gbif.org/species/2680281"
+    }
+  ],
+  "plan": {
+    "region": "충북 청주 시험 재배 (일반)",
+    "facility": "스마트 연동형 온실 (유리/비닐)",
+    "croppingType": "차광 온실 분무 매트재배 (6월 살포·10월 매트 출하)",
+    "startDate": "2027-06-01",
+    "targetYield": "",
+    "systems": [
+      "고형 배지경"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광 70% 차광 (LED면 25~100 µmol/m²/s)",
+      "photoperiod": "자연 일장",
+      "spectrum": "백색광 (빛 세기 영향 적음)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "상토·천 깔기, 분쇄 살포 (6월 상순, 7일)",
+        "startMonth": 6,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "자리 잡기·새싹 (6월, 28일)",
+        "startMonth": 6,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "매트 키우기·4주마다 묽은 비료 (7~9월, 98일)",
+        "startMonth": 7,
+        "durationMonths": 3,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "매트 완성·떼어 출하 (10월 상순, 7일)",
+        "startMonth": 10,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {},
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (이끼, 배양액 대신 4주마다 20-20-20 비료 0.25g/L 분무)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
