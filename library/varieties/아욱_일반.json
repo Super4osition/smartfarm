@@ -1,0 +1,552 @@
+{
+  "id": "아욱_일반",
+  "status": "draft",
+  "name": "아욱 (일반)",
+  "aliases": [
+    "아욱",
+    "치마아욱",
+    "동규",
+    "Malva verticillata"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "아욱과 잎채소로 잎이 둥글고 부드러워 국으로 많이 먹는다. 서늘한 15~20℃를 좋아하고 봄·가을에 직파해 40~50일부터 잎과 줄기를 여러 번 딴다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "자료 없음 (일반 엽채류 80% 이상)",
+    "method": "이랑에 줄뿌림 또는 점뿌림 후 2~3번 솎음",
+    "media": "밭흙 (물빠짐 좋은 땅)",
+    "depth": "5 ~ 10mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "5~10일 (일반)",
+    "moisture": "싹이 트고 자리 잡을 때까지 흙이 마르지 않게 자주 물을 준다. 과습과 건조 모두 피한다."
+  },
+  "durations": {
+    "germination": "7일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "33일",
+    "harvest": "30일",
+    "total": "약 70일",
+    "note": "직파(육묘 없음)→솎기 2~3번→파종 40~50일부터 여러 번 수확"
+  },
+  "spacing": {
+    "plant": "12~20",
+    "row": "100~120"
+  },
+  "harvestInfo": {
+    "criteria": "포기 키 20~30cm, 잎이 부드러울 때 2~3마디 남기고 잘라 여러 번 수확"
+  },
+  "region": "전국 노지 텃밭·근교 채소밭",
+  "writtenDate": "2026-12-09",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        400
+      ],
+      "grow": [
+        400,
+        400
+      ],
+      "harvest": [
+        400,
+        400
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        25
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        15
+      ],
+      "grow": [
+        10,
+        15
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        50000
+      ],
+      "grow": [
+        30000,
+        50000
+      ],
+      "harvest": [
+        30000,
+        50000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잘록병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "어린 모, 서늘하고 습한 흙",
+      "symptom": "땅가 줄기가 물러 쓰러짐",
+      "prevention": "깨끗한 씨, 배수, 돌려짓기",
+      "control": "병든 포기 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "균핵병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "20℃ 안팎 저온 다습",
+      "symptom": "줄기·잎이 갈색으로 물러 썩고 흰 곰팡이·검은 균핵",
+      "prevention": "배수, 병든 잔재물 제거",
+      "control": "병든 포기 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "비가 잦은 여름·가을",
+      "symptom": "잎에 갈색 둥근 무늬, 줄기에 방추형 무늬",
+      "prevention": "빗물 튐 막기, 병든 잎 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "건조할 때 많이 발생",
+      "symptom": "새순·잎 뒷면에서 즙을 빨아 잎이 오그라듦",
+      "prevention": "발생 초기 관찰, 무당벌레",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "파밤나방·목화바둑명나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "6월~늦가을, 9월 중순 많음",
+      "symptom": "애벌레가 잎 뒷면을 갉아 구멍을 냄",
+      "prevention": "방충망, 알덩어리 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "꽃대 서기 (추대)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온·긴 낮(6~7월), 건조·척박한 땅",
+      "symptom": "꽃대가 서고 잎이 질겨짐",
+      "prevention": "제때 파종, 물·거름 충분히",
+      "control": "꽃대 뽑기, 일찍 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "고온 발아·생육 불량",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "25℃ 이상",
+      "symptom": "싹이 잘 안 트고 자라기가 늦음",
+      "prevention": "서늘할 때 파종, 한낮 파종 피함",
+      "control": "차광·물주기"
+    }
+  ],
+  "manual": {
+    "basis": "아욱 노지 줄뿌림 재배 (가을 작형, 토양 재배)",
+    "goal": "부드러운 잎 수량 최대",
+    "summary": [
+      {
+        "title": "아욱은 씨를 바로 뿌려 어린 잎과 줄기를 따 먹는 채소입니다.",
+        "text": "봄(3월 중순~4월)이나 가을(8월 하순~9월)에 줄뿌림하고 → 두세 번 솎아 포기 사이 12~20cm로 두고 → 웃거름 3번 주며 키워 → 파종 40~50일부터 여러 번 따 먹습니다."
+      },
+      {
+        "title": "서늘한 15~20℃를 좋아합니다.",
+        "text": "25℃를 넘으면 싹이 잘 안 트고 자라기도 나빠집니다. 한여름에는 서늘할 때 뿌립니다."
+      },
+      {
+        "title": "덥고 낮이 길면 꽃대가 섭니다.",
+        "text": "6~7월에 꽃이 피면 잎이 질겨집니다. 땅이 메마르거나 가물면 꽃대가 더 빨리 섭니다."
+      },
+      {
+        "title": "2~3마디 남기고 자르면 곁순이 또 납니다.",
+        "text": "키 30cm쯤에서 잘라 거두면 곁순이 자라 여러 번 딸 수 있습니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "싹 트고 솎기",
+        "phase": "germ",
+        "when_start": "씨를 줄뿌림하고 싹이 올라왔을 때",
+        "expected_days": "약 3주",
+        "day_temp_c": {
+          "target": 20,
+          "min": 15,
+          "max": 25
+        },
+        "night_temp_c": {
+          "target": 12,
+          "min": 10,
+          "max": 15,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 40000,
+          "min": 30000,
+          "max": 50000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "싹이 트고 자리 잡을 때까지 흙이 마르지 않게 자주 물을 줍니다."
+        },
+        "next_when": "본잎이 나고 포기 사이를 12~20cm로 두 번 솎았으면 (파종 약 20일)",
+        "how_change": "첫 웃거름을 줍니다.",
+        "src": [
+          "낮 온도: 중앙화훼종묘 아욱 일미치마 (싹 트는 적온 20℃ 정도), 쉼놀 아욱 재배법 (농촌진흥청 재배력 인용) (25℃ 넘으면 싹 트기·생육 불량)",
+          "밤 온도: 자료 없음 → 토종씨드림 아욱 성장온도 10~25℃의 아래쪽 ⚠",
+          "습도: 아욱 자료 없음 → 엽채류 일반 60~80% ⚠",
+          "빛: 노지 자연광, 숫자 자료 없음 → 엽채류 일반 ⚠",
+          "물: 토종씨드림 아욱 (물을 자주 주어 초기 성장을 돕는다)",
+          "솎기: 대덕구청 로하스 도시농업 작물 재배방법 (싹 튼 뒤 10~15cm, 다시 20~30cm), 쉼놀 아욱 재배법 (농촌진흥청 재배력 인용) (2~3번 솎아 12~20cm)"
+        ],
+        "ec": null,
+        "ph": null,
+        "night_light": "off"
+      },
+      {
+        "id": 2,
+        "name": "잎 키우기 (웃거름)",
+        "phase": "grow",
+        "when_start": "두 번 솎기를 끝냈을 때",
+        "expected_days": "약 3주",
+        "day_temp_c": {
+          "target": 18,
+          "min": 15,
+          "max": 20
+        },
+        "night_temp_c": {
+          "target": 12,
+          "min": 10,
+          "max": 15,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 40000,
+          "min": 30000,
+          "max": 50000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 마르지 않게 하고, 가물면 이랑에 물을 흠뻑 줍니다. 파종 20·35·50일쯤 웃거름을 줍니다."
+        },
+        "next_when": "포기 키가 20~30cm가 되면 (파종 40~50일)",
+        "how_change": "어린 잎과 줄기를 따기 시작합니다.",
+        "src": [
+          "낮 온도: 대덕구청 로하스 도시농업 작물 재배방법 (서늘한 15~20℃가 좋음)",
+          "밤 온도: 자료 없음 → 토종씨드림 아욱 성장온도 10~25℃의 아래쪽 ⚠",
+          "습도: 아욱 자료 없음 → 엽채류 일반 60~80% ⚠",
+          "빛: 노지 자연광, 숫자 자료 없음 → 엽채류 일반 ⚠",
+          "물·웃거름: 쉼놀 아욱 재배법 (농촌진흥청 재배력 인용) (가물면 흠뻑, 웃거름 3번 2주 간격)"
+        ],
+        "ec": null,
+        "ph": null,
+        "night_light": "off"
+      },
+      {
+        "id": 3,
+        "name": "따서 거두기",
+        "phase": "harvest",
+        "when_start": "포기 키가 20~30cm가 되었을 때",
+        "expected_days": "약 30일 (꽃대가 서거나 서리 전까지)",
+        "day_temp_c": {
+          "target": 18,
+          "min": 15,
+          "max": 20
+        },
+        "night_temp_c": {
+          "target": 12,
+          "min": 10,
+          "max": 15,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 40000,
+          "min": 30000,
+          "max": 50000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "가물면 흠뻑 줍니다. 잎을 계속 따는 밭은 보름 뒤 웃거름을 한 번 더 줍니다."
+        },
+        "next_when": "꽃대가 올라와 잎이 질겨지거나 서리가 내리기 전",
+        "how_change": "거두기를 끝냅니다.",
+        "src": [
+          "수확: 대덕구청 로하스 도시농업 작물 재배방법 (20cm부터 솎아 수확, 30cm쯤 2~3마디 남기고 잘라 곁순 받기), 쉼놀 아욱 재배법 (농촌진흥청 재배력 인용) (파종 40~50일부터, 6~7월 꽃 피면 잎이 질겨짐)",
+          "낮 온도: 대덕구청 로하스 도시농업 작물 재배방법 (15~20℃)",
+          "밤 온도: 자료 없음 → 토종씨드림 아욱 성장온도 10~25℃의 아래쪽 ⚠",
+          "습도: 아욱 자료 없음 → 엽채류 일반 60~80% ⚠",
+          "빛: 노지 자연광, 숫자 자료 없음 → 엽채류 일반 ⚠"
+        ],
+        "ec": null,
+        "ph": null,
+        "night_light": "off"
+      }
+    ],
+    "water": {
+      "text": "흙이 마르지 않게 하고, 가물면 이랑에 물을 흠뻑 줍니다."
+    },
+    "alarms": [
+      {
+        "if": "낮 온도가 25℃를 넘음",
+        "rule": "temp_c >= 25",
+        "do": "차광·물주기. 싹 트기와 자라기가 나빠지고 꽃대가 빨리 섭니다."
+      },
+      {
+        "if": "밤 온도가 5℃ 아래로 내려감",
+        "rule": "temp_c <= 5",
+        "do": "보온하거나 거두기를 서두릅니다. 서리를 맞으면 잎이 상합니다 (⚠ 한계 온도 자료는 약함)."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "농촌진흥청 - 농업기술길잡이47 채소병해충 p.221 아욱의 병해 - 잘록병(Rhizoctonia solani), 균핵병(20℃ 내외 저온), 탄저병(Colletotrichum malvarum, 비가 잦을 때)",
+      "url": null
+    },
+    {
+      "title": "농촌진흥청 - 농업기술길잡이47 채소병해충 p.339 - 목화바둑명나방 (아욱 잎 뒷면 가해)",
+      "url": null
+    },
+    {
+      "title": "농촌진흥청 - 농업기술길잡이140 엽채류 p.78·99·101 - 아욱 진딧물 등록 약제 방제, 여름 고온기에 견디는 엽채류",
+      "url": null
+    },
+    {
+      "title": "대전 대덕구청 - 로하스 도시농업 작물 재배방법 아욱 - 15~20℃가 좋음, 줄뿌림 포기 사이 20cm, 솎기 10~15→20~30cm, 20cm부터 수확, 30cm에서 2~3마디 남기고 절단, 진딧물",
+      "url": "https://www.daedeok.go.kr/uap/goContents.do?link=%2Fuap%2Fuap03%2FUAP0304&menuId=UAP0304"
+    },
+    {
+      "title": "쉼놀 - 아욱 재배법 (농촌진흥청 재배력·NCPMS 인용) - 봄 3월 중순~4월 하순·가을 8월 하순~9월 하순 파종, 25℃ 이상 불량, 이랑 100~120cm·포기 12~20cm, 퇴비 1,500·질소 밑15+웃5×3·인산 5·칼리 밑7+웃2×3 kg/10a, 파종 40~50일 수확, 병해충",
+      "url": "https://shimplay.com/crops/mallow"
+    },
+    {
+      "title": "토종씨드림 - 아욱 (발아 10~30℃, 성장 10~25℃, 4월 초순·8월 하순 파종, 물 자주)",
+      "url": "https://www.seedream.org/seed/categorydetail/127"
+    },
+    {
+      "title": "중앙화훼종묘 - 아욱 일미치마 (발아 적온 20℃, 척박·건조하면 추대 빨라짐)",
+      "url": "https://goodgarden.kr/shop/item.php?it_id=GD003609"
+    }
+  ],
+  "plan": {
+    "region": "전국 노지 채소밭 (일반)",
+    "facility": "노지 재배",
+    "croppingType": "가을 노지 직파 (8월 하순 파종·10월 수확)",
+    "startDate": "2027-08-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 만들기·밑거름 (8월 중순, 14일)",
+        "startMonth": 8,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "줄뿌림·솎기 (8월 하순~9월 중순, 20일)",
+        "startMonth": 8,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "잎 키우기·웃거름 3번 (9월, 30일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "여러 번 따서 수확 (10월~서리 전, 30일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 15,
+        "P": 5,
+        "K": 7
+      },
+      "top": {
+        "N": 15,
+        "P": 0,
+        "K": 6
+      },
+      "compost": 1500,
+      "note": "파종 20·35·50일쯤 웃거름 3번 (질소 5·칼리 2kg/10a씩), 석회 100kg"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
