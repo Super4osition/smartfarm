@@ -105,7 +105,7 @@
       label:has(input[type="checkbox"]:not(:checked)), label:has(input[type="radio"]:not(:checked)) { display: none !important; }
       #p-soil-types button.bg-white { display: none !important; }
       /* 인쇄 범위: 서식(품종 정보서+재배계획서) 또는 포트폴리오(조회한 글) 중 하나. 참고 자료는 인쇄 안 함 */
-      #tab-refs, body.print-docs #tab-portfolio, body.print-pf #tab-variety, body.print-pf #tab-plan { display: none !important; }
+      #tab-refs, #tab-manual, body.print-docs #tab-portfolio, body.print-pf #tab-variety, body.print-pf #tab-plan { display: none !important; }
       body.print-pf #tab-portfolio { page-break-before: auto !important; }
       /* 포트폴리오: 게시판 대신 조회된 게시글 */
       #portfolio-list-container { display: none !important; }
@@ -269,12 +269,16 @@
           <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">2</span>
           재배계획서 <span class="text-xs font-normal text-slate-400 hidden md:inline">(연간 일정 & 환경·배양액)</span>
         </button>
-        <button onclick="switchTab('tab-portfolio')" id="btn-tab-portfolio" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center gap-2 transition">
+        <button onclick="switchTab('tab-manual')" id="btn-tab-manual" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center gap-2 transition">
           <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">3</span>
+          재배 매뉴얼 <span class="text-xs font-normal text-slate-400 hidden md:inline">(단계별 맞출 값)</span>
+        </button>
+        <button onclick="switchTab('tab-portfolio')" id="btn-tab-portfolio" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center gap-2 transition">
+          <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">4</span>
           재배 포트폴리오 <span class="text-xs font-normal text-slate-400 hidden md:inline">(일지 게시판)</span>
         </button>
         <button onclick="switchTab('tab-refs')" id="btn-tab-refs" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center gap-2 transition">
-          <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">4</span>
+          <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">5</span>
           참고 자료 <span class="text-xs font-normal text-slate-400 hidden md:inline">(출처)</span>
         </button>
       </nav>
@@ -407,7 +411,7 @@
           <div>
             <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-teal-800">번식 방식
               <select id="g-propagation" onchange="updateGermField('propagation', this.value)" class="px-2 py-0.5 rounded bg-teal-100 text-teal-900 text-[11px] font-bold border border-teal-200">
-                <option value="종자">종자</option><option value="영양번식">영양번식 (자묘·삽목·포기나누기)</option><option value="접목묘">접목묘</option><option value="종균">종균 (버섯)</option>
+                <option value="종자">종자</option><option value="영양번식">영양번식 (자묘·삽목·포기나누기)</option><option value="접목묘">접목묘</option><option value="포자">포자 (이끼: 포자·조각 뿌리기)</option><option value="종균">종균 (버섯)</option>
               </select></label>
             <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1 flex items-center gap-2">
               <span class="text-teal-600 not-italic leading-none" aria-hidden="true">🌱</span><span id="g-title">3. 번식·육묘 기준</span>
@@ -842,6 +846,10 @@
     <!-- ===================================================================== -->
     <!-- [탭 3] 재배 포트폴리오 (일지 기록 & AI 리포트 자동 정리)                -->
     <!-- ===================================================================== -->
+    <section id="tab-manual" class="tab-panel hidden space-y-6 print-page-break">
+      <div id="manual-root" class="space-y-6"></div>
+    </section>
+
     <section id="tab-portfolio" class="tab-panel hidden space-y-6 print-page-break">
       <!-- 상단 배너 -->
       <div class="pf-screen-only bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1014,7 +1022,7 @@
     // =========================================================================
     const STORAGE_KEY = 'smartfarm_integrated_dashboard_v1';
 
-    const ALL_CATEGORIES = ['엽채류', '과채류', '근채류', '인경채류', '화채류', '줄기채소류', '허브류', '관엽식물', '화훼류', '과수', '버섯류', '두류', '곡류', '특용작물'];
+    const ALL_CATEGORIES = ['엽채류', '과채류', '근채류', '인경채류', '화채류', '줄기채소류', '허브류', '관엽식물', '화훼류', '과수', '버섯류', '이끼류', '두류', '곡류', '특용작물'];
     const ALL_PURPOSES = ['식용', '향신·약용', '관상용', '교육·실험용'];
     const LIGHT_TRAITS = ['호광성 (강광 선호)', '반음지성 (중광 적응)', '음지성 (약광 적응)'];
     const TEMP_TRAITS = ['호냉성 (15~20°C 선호)', '중간성 (18~25°C 적응)', '호온성 (22~30°C 선호)'];

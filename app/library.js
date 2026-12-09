@@ -389,7 +389,7 @@
     $('v-spacing-plant').value = (c.spacing || {}).plant || ''; $('v-spacing-row').value = (c.spacing || {}).row || '';
     $('v-harvest-criteria').value = (c.harvestInfo || {}).criteria || '';
     $('p-target-yield').value = (c.plan || {}).targetYield || '';
-    renderDurations(c); renderPests(c); renderGuide(c); renderRefs(c);
+    renderDurations(c); renderPests(c); renderGuide(c); renderRefs(c); renderManual(c);
     applyLock(c);
   };
   // 검증 완료 품종은 보기 전용. "✏️ 수정"을 눌러야 고칠 수 있음 (고치면 AI 초안으로 돌아감)
@@ -456,12 +456,14 @@
     '종자': ['1) 발아율 (%)', '2) 파종 방식', '3) 파종 매체 (배지)', '4) 파종 깊이 (mm)', '5) 발아 광 조건', '6) 발아 소요일', '7) 발아기 수분 관리'],
     '영양번식': ['1) 활착률 (%)', '2) 번식 방법', '3) 육묘 매체', '4) 심는 깊이', '5) 광 조건', '6) 발근 소요일', '7) 육묘기 수분 관리'],
     '접목묘': ['1) 접목묘 활착률', '2) 묘목·대목', '3) 심는 곳 (토양)', '4) 심는 깊이', '5) 광 조건', '6) 눈 트는 시기', '7) 정식 후 수분 관리'],
-    '종균': ['1) 균사 활착률', '2) 접종 방법', '3) 배지 재료', '4) 접종량·깊이', '5) 광 조건', '6) 균사 배양 일수', '7) 배양기 수분 관리']
+    '종균': ['1) 균사 활착률', '2) 접종 방법', '3) 배지 재료', '4) 접종량·깊이', '5) 광 조건', '6) 균사 배양 일수', '7) 배양기 수분 관리'],
+    '포자': ['1) 자리 잡는 비율 (%)', '2) 번식 방법 (포자·조각 뿌리기)', '3) 뿌리는 바탕 (배지)', '4) 뿌리는 두께', '5) 광 조건', '6) 자리 잡는 소요일', '7) 초기 수분 관리']
   };
   // 예전 파일(번식 방식 칸 없음)은 대분류·글로 짐작해서 보여 줌 (파일은 바꾸지 않음)
   function guessPropagation(c) {
     const cats = c.categories || [], g = c.germination || {};
     if (cats.includes('버섯류')) return '종균';
+    if (cats.includes('이끼류')) return '포자';
     if (cats.includes('과수') || /접목/.test(g.method || '')) return '접목묘';
     if (/자묘|런너|삽목|포기나누기/.test((g.method || '') + (g.rate || ''))) return '영양번식';
     return '종자';
@@ -538,7 +540,7 @@
   // 단계 표시 이름: 대분류에 맞게 (데이터 키 germ·grow·harvest는 같음)
   function stagesOf(c) {
     const cats = (c && c.categories) || [];
-    const n = cats.includes('과수') ? ['발아·전엽', '개화·비대', '수확'] : cats.includes('버섯류') ? ['접종·배양', '발이·생육', '수확'] : cats.includes('화훼류') ? ['발아·육묘', '생육', '개화'] : ['발아·육묘', '생육', '수확'];
+    const n = cats.includes('과수') ? ['발아·전엽', '개화·비대', '수확'] : cats.includes('버섯류') ? ['접종·배양', '발이·생육', '수확'] : cats.includes('이끼류') ? ['뿌리기·자리 잡기', '덮여 퍼지기', '수확'] : cats.includes('화훼류') ? ['발아·육묘', '생육', '개화'] : ['발아·육묘', '생육', '수확'];
     return STAGES.map(([k], i) => [k, n[i]]);
   }
   // 카드 순서 = 묶음 순서: 공기 → 뿌리·양액 → 광
@@ -585,6 +587,90 @@
     $('refs-meta').textContent = `${c.name} · 작성 기준일 ${c.writtenDate || '-'}`;
     $('refs-list').innerHTML = refs.length ? refs.map((r, i) => `<li class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm"><span class="text-slate-400 mr-2">${i + 1}.</span>${r.url ? `<a href="${r.url}" target="_blank" rel="noopener" class="text-emerald-700 font-semibold hover:underline">${pfEsc(r.title)} ↗</a>` : pfEsc(r.title)}</li>`).join('')
       : `<li class="text-sm text-slate-500">등록된 참고 자료가 없습니다.${c.source ? ' (이전 출처 기록: ' + pfEsc(c.source) + ')' : ''}</li>`;
+  }
+  // ===== 재배 매뉴얼 (docs/09 6절, v4) — 단계별 맞출 값. 숫자 칸 {target,min,max}, null = 자료 없음, "off" = 하지 않음 =====
+  let manualStage = {};
+  function mVal(x, unit) {
+    if (x == null) return null;
+    if (x.steps) { const { steps, ...rest } = x; const v = mVal(rest, unit); return v + `<small class="block text-xs font-normal text-slate-600">시간표: ${steps.map(t => t.hours.replace(/:00/g, '시').replace('-', '~') + ' ' + t.temp_c + unit).join(' → ')}</small>`; }
+    const u = x.uncertain ? '<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 align-middle">⚠ 부정확</span>' : '';
+    const sm = t => `<small class="block text-xs font-normal text-slate-500">${t}</small>`;
+    const lo = x.min != null, hi = x.max != null;
+    if (x.target == null) return lo && hi ? `${x.min}~${x.max}${unit}${u}` : hi ? `${x.max}${unit} 이하${u}${sm('이 위로 올라가지 않게')}` : lo ? `${x.min}${unit} 이상${u}${sm('이 아래로 내려가지 않게')}` : null;
+    if (lo && hi) return `${x.target}${unit}${u}${sm(`${x.min}~${x.max}${unit}면 괜찮음`)}`;
+    if (lo) return `${x.target}${unit}${u}${sm(x.min === x.target ? '이 아래로 내려가지 않게' : `${x.min}${unit} 이상이면 괜찮음`)}`;
+    if (hi) return `${x.target}${unit}${u}${sm(`${x.max}${unit} 이하면 괜찮음`)}`;
+    return `${x.target}${unit}${u}${sm('괜찮은 범위: 자료 없음')}`;
+  }
+  const mOff = t => `<span class="text-sm font-semibold text-slate-600">${pfEsc(t)}</span>`;
+  function mLight(L) {
+    if (L == null) return null;
+    if (L === 'off') return mOff('켜지 않음');
+    const unit = L.unit === 'lux' ? ' lux' : ' µmol';
+    const hrs = L.hours ? L.hours.replace('-', '~') : '';
+    const bo = L.blackout_hours ? `<small class="block text-xs font-normal text-slate-500">빛 가림(검은 막): ${L.blackout_hours.replace('-', '~')}</small>` : '';
+    if (L.target == null && L.min == null && bo) return `빛 가림${bo}`;
+    if (L.fill_when_below) return `${L.min}${unit} 이상<small class="block text-xs font-normal text-slate-500">${hrs}. 햇빛이 이보다 약하면 LED가 켜져 채움</small>${bo}`;
+    const v = mVal(L, unit); return v ? v.replace('<small class="block text-xs font-normal text-slate-500">', `<small class="block text-xs font-normal text-slate-500">${hrs ? hrs + ' 켜기 · ' : ''}`) + bo : null;
+  }
+  function mCo2(x) {
+    if (x == null) return null;
+    if (x === 'off') return mOff('주지 않음');
+    const v = mVal(x, 'ppm');
+    const extra = [x.hours ? x.hours.replace('-', '~') : '', x.only_when_closed ? '하우스를 닫았을 때만' : '', x.until ? x.until + '까지' : ''].filter(Boolean).join(', ');
+    return extra ? v.replace('<small class="block text-xs font-normal text-slate-500">', `<small class="block text-xs font-normal text-slate-500">${extra} · `) : v;
+  }
+  function mNight(n) {
+    if (n == null) return null;
+    if (n === 'off') return mOff('켜지 않음');
+    const t = Array.isArray(n.times_per_night) ? (n.note || n.times_per_night.join('→') + '번') : `하룻밤 ${n.times_per_night}번`;
+    return `${pfEsc(t)}<small class="block text-xs font-normal text-slate-500">1시간마다 ${n.minutes_each}분 켜기${n.lux ? ', ' + n.lux + ' lux' : ''}</small>`;
+  }
+  function manualJson(c) {
+    const m = c.manual; const strip = o => { const r = {}; for (const k in o) if (k !== 'src' && !k.endsWith('_note')) r[k] = o[k]; return r; };
+    return { crop: c.name, basis: m.basis, goal: m.goal, stages: (m.stages || []).map(strip), water: m.water ? strip(m.water) : null,
+      alarms: (m.alarms || []).map(a => ({ rule: a.rule, message: a.do })) };
+  }
+  window.downloadManualJson = function () {
+    const c = getCurrentCrop(); if (!c || !c.manual) return;
+    const blob = new Blob([JSON.stringify(manualJson(c), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (c.id || c.name) + '.json'; a.click();
+  };
+  window.pickManualStage = function (i) { const c = getCurrentCrop(); manualStage[c.id] = i; renderManual(c); };
+  function renderManual(c) {
+    const root = $('manual-root'); if (!root) return;
+    const m = c.manual;
+    if (!m || !(m.stages || []).length) {
+      root.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 card-shadow text-sm text-slate-500"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">재배 매뉴얼</span>
+        <p class="mt-3">${pfEsc(c.name)}은(는) 아직 재배 매뉴얼이 없습니다.</p></div>`;
+      return;
+    }
+    const st = m.stages; let i = manualStage[c.id] ?? 0; if (i >= st.length) i = 0;
+    const s = st[i]; const water = s.water || m.water;
+    const card = 'bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow';
+    const row = (label, html) => `<tr class="border-b border-slate-100"><td class="py-2.5 pr-3 w-36 font-bold text-slate-800 align-top">${label}</td>${html ? `<td class="py-2.5 text-[15px] font-bold text-emerald-800">${html}</td>` : '<td class="py-2.5 text-sm font-semibold text-slate-400">자료 없음</td>'}</tr>`;
+    root.innerHTML = `
+      <div class="${card}"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">재배 매뉴얼</span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">${pfEsc(c.name)} 키우기 — 핵심</h2>
+        <p class="text-xs text-slate-500 mt-0.5">기준: ${pfEsc(m.basis || '-')} · 목표: ${pfEsc(m.goal || '-')}</p>
+        <ul class="mt-3 space-y-1.5 list-disc pl-5 text-sm text-slate-700">${(m.summary || []).map(x => `<li><b class="text-slate-900">${pfEsc(x.title)}</b> ${pfEsc(x.text)}</li>`).join('')}</ul></div>
+      <div class="${card}"><h3 class="font-bold text-slate-900">단계 <span class="text-xs font-normal text-slate-500">— 누르면 그 단계의 값이 아래에 나옵니다</span></h3>
+        <div class="mt-3 flex gap-2 overflow-x-auto">${st.map((t, j) => `<button onclick="pickManualStage(${j})" class="lock-skip flex-1 min-w-[150px] text-left rounded-xl px-3 py-2.5 border ${j === i ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-emerald-50 border-emerald-100 text-slate-800 hover:bg-emerald-100'}"><b class="block text-sm">${j + 1}. ${pfEsc(t.name)}${t.year ? ` <span class="font-normal opacity-80">(${t.year}년째)</span>` : ''}</b><span class="block text-xs opacity-80 mt-0.5">${pfEsc(t.when_start || '')}</span></button>`).join('')}</div></div>
+      <div class="${card}"><h3 class="font-bold text-slate-900">${i + 1}. ${pfEsc(s.name)}${s.year ? ` (${s.year}년째)` : ''} — 맞출 값</h3>
+        <table class="w-full mt-2 text-sm">
+          ${row('낮 온도', mVal(s.day_temp_c, '℃'))}${row('밤 온도', mVal(s.night_temp_c, '℃'))}${row('습도', mVal(s.humidity_pct, '%'))}
+          ${row('빛', mLight(s.light))}${row('탄산가스', mCo2(s.co2_ppm))}${s.night_light !== undefined ? row('밤 전등', mNight(s.night_light)) : ''}
+          ${s.ec !== undefined ? row('양액 농도 (EC)', mVal(s.ec, '')) : ''}${s.ph !== undefined ? row('양액 산도 (pH)', mVal(s.ph, '')) : ''}
+          ${row('물 주기', water === 'off' ? mOff('주지 않음') : water ? pfEsc(water.text || '') : null)}
+        </table>
+        <div class="mt-3 rounded-xl bg-slate-100 p-3 text-sm text-slate-700 space-y-0.5">
+          <div><b>얼마나:</b> ${pfEsc(s.expected_days || '자료 없음')}</div>
+          <div><b>다음 단계로 넘어가는 때:</b> ${pfEsc(s.next_when || '-')}</div>
+          <div><b>넘어갈 때 바꾸는 법:</b> ${pfEsc(s.how_change || '-')}</div></div>
+        <div class="mt-3 text-xs text-slate-500">📚 근거<br>${(s.src || []).map(x => '· ' + pfEsc(x)).join('<br>')}${water && water !== 'off' && water.src ? '<br>· 물 주기: ' + pfEsc(water.src) : ''}</div></div>
+      ${(m.alarms || []).length ? `<div class="${card}"><h3 class="font-bold text-slate-900">⚠️ 위험 알림 <span class="text-xs font-normal text-slate-500">— 모든 단계 공통</span></h3>
+        <table class="w-full mt-2 text-sm">${m.alarms.map(a => `<tr class="border-b border-slate-100"><td class="py-2 font-bold">${pfEsc(a.if)}</td><td class="py-2"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 whitespace-nowrap">위험</span></td><td class="py-2">${pfEsc(a.do)}</td></tr>`).join('')}</table></div>` : ''}
+      <div class="text-right pt-2"><button onclick="downloadManualJson()" class="lock-skip px-4 py-2 rounded-lg border border-emerald-600 text-emerald-700 font-bold text-sm bg-white hover:bg-emerald-50">⬇ AI용 JSON 코드 내려받기</button></div>`;
   }
   const origSelectorRender = window.renderCropSelector;
   window.renderCropSelector = function () {
@@ -703,7 +789,8 @@
     '종자': ['파종·발아기', '육묘기', '정식·활착기', '생육기', '수확기'],
     '영양번식': ['번식·발근기', '육묘기', '정식·활착기', '생육·개화기', '수확기'],
     '접목묘': ['휴면·전정기', '눈 트기·전엽기', '개화·수정기', '적과·과실 비대기', '착색·수확기', '수확 후 관리기'],
-    '종균': ['접종기', '균사 배양기', '발이 유도기', '자실체 생육기', '수확기']
+    '종균': ['접종기', '균사 배양기', '발이 유도기', '자실체 생육기', '수확기'],
+    '포자': ['포자·조각 뿌리기', '자리 잡기', '덮여 퍼지기', '수확기']
   };
   const PF_COMMON = '병해충 방제 및 환경 점검';
   function pfStageList(c) {

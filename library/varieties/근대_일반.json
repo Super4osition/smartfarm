@@ -117,8 +117,8 @@
     },
     "tempDay": {
       "germ": [
-        20,
-        25
+        9,
+        28
       ],
       "grow": [
         15,
@@ -251,6 +251,191 @@
       "control": "손바닥 크기에 따기"
     }
   ],
+  "manual": {
+    "basis": "근대, 밭·비닐하우스 공통 (직접 씨 뿌리기), 씨 뿌린 때부터",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "근대는 더위에 강한 잎채소입니다.",
+        "text": "씨를 뿌리고 → 싹이 트면 솎으며 키우고 → 잎이 손바닥만 할 때부터 계속 땁니다. 15~18℃가 가장 알맞지만 한여름에도 잘 자랍니다."
+      },
+      {
+        "title": "싹 틀 때는 25℃.",
+        "text": "9℃ 아래나 28℃ 위에서는 싹이 잘 트지 않습니다."
+      },
+      {
+        "title": "빛은 많이.",
+        "text": "근대는 아주 밝은 빛(약 900µmol)까지 광합성이 늘어납니다. 햇빛을 잘 받게 합니다."
+      },
+      {
+        "title": "잎은 제때 땁니다.",
+        "text": "늦으면 잎이 커지고 질겨져 팔 수 없습니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "씨 뿌린 뒤 싹 틀 때",
+        "phase": "germ",
+        "when_start": "씨를 뿌렸을 때 (여름재배 7월)",
+        "expected_days": "7일",
+        "day_temp_c": {
+          "target": 25,
+          "min": 9,
+          "max": 28
+        },
+        "night_temp_c": {
+          "target": 17.5,
+          "min": 15,
+          "max": 20,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": "off",
+        "co2_ppm": null,
+        "water": {
+          "text": "1주일에 한 번쯤 땅속 깊이 스며들 만큼 충분히 줍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.05,
+            "min": 1.8,
+            "max": 2.3,
+            "uncertain": true
+          }
+        },
+        "next_when": "싹이 트면",
+        "how_change": "솎아 주고 온도를 낮춥니다.",
+        "src": [
+          "온도: 농업기술길잡이140 엽채류 p.209 (발아 최저 9℃, 최고 28℃, 최적 25℃)",
+          "밤 온도: 숫자 없음 — 품종정보서 발아기 밤 범위 가운데 값 ⚠ 부정확",
+          "습도: 교본·농촌진흥청 자료·해외 논문에서 근대 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 — ⚠ 부정확",
+          "빛: 싹 트기 전에는 빛이 필요 없음",
+          "물: 농업기술길잡이140 엽채류 p.212 (1주일에 한 번 깊이 스며들게, 시설은 위쪽 소형 스프링클러)"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "자랄 때",
+        "phase": "grow",
+        "when_start": "싹이 튼 뒤",
+        "expected_days": "35일",
+        "day_temp_c": {
+          "target": 16.5,
+          "min": 15,
+          "max": 18
+        },
+        "night_temp_c": {
+          "target": 14,
+          "min": 12,
+          "max": 16,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 900,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "1주일에 한 번쯤 땅속 깊이 스며들 만큼 충분히 줍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.05,
+            "min": 1.8,
+            "max": 2.3,
+            "uncertain": true
+          }
+        },
+        "next_when": "잎이 손바닥만 해지면",
+        "how_change": "값은 그대로 두고 잎을 따기 시작합니다.",
+        "src": [
+          "온도: 농업기술길잡이140 엽채류 p.209 (생육 적온 15~18℃, 더위에 아주 강해 한여름에도 잘 자람, 추위에는 약함)",
+          "밤 온도: 낮·밤을 나눈 숫자가 없어 품종정보서 밤 온도 범위의 가운데 값 — ⚠ 부정확",
+          "습도: 교본·농촌진흥청 자료·해외 논문에서 근대 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 — ⚠ 부정확",
+          "빛: Erwin & Gesick 2017 (미네소타대, 근대·케일·시금치 광합성 시험: 근대 광포화 약 880~980µmol) — 햇빛을 잘 받게",
+          "물: 농업기술길잡이140 엽채류 p.212 (1주일에 한 번 깊이 스며들게, 시설은 위쪽 소형 스프링클러)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "잎 따는 때",
+        "phase": "harvest",
+        "when_start": "잎이 손바닥만 할 때",
+        "expected_days": "60일",
+        "day_temp_c": {
+          "target": 16.5,
+          "min": 15,
+          "max": 18
+        },
+        "night_temp_c": {
+          "target": 14,
+          "min": 12,
+          "max": 16,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 900,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "1주일에 한 번쯤 땅속 깊이 스며들 만큼 충분히 줍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.05,
+            "min": 1.8,
+            "max": 2.3,
+            "uncertain": true
+          }
+        },
+        "next_when": "꽃대가 올라오면 (고온·긴 낮, 6월쯤) 끝",
+        "how_change": "끝.",
+        "src": [
+          "온도: 농업기술길잡이140 엽채류 p.209 (생육 적온 15~18℃, 더위에 아주 강해 한여름에도 잘 자람, 추위에는 약함)",
+          "밤 온도: 낮·밤을 나눈 숫자가 없어 품종정보서 밤 온도 범위의 가운데 값 — ⚠ 부정확",
+          "습도: 교본·농촌진흥청 자료·해외 논문에서 근대 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 — ⚠ 부정확",
+          "빛: Erwin & Gesick 2017 (미네소타대, 근대·케일·시금치 광합성 시험: 근대 광포화 약 880~980µmol) — 햇빛을 잘 받게",
+          "물: 농업기술길잡이140 엽채류 p.212 (1주일에 한 번 깊이 스며들게, 시설은 위쪽 소형 스프링클러)",
+          "수확: 농업기술길잡이140 엽채류 p.212~213 (쌈용은 손바닥만 할 때, 늦으면 굳어 상품성 없음)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "1주일에 한 번쯤 땅속 깊이 스며들 만큼 충분히 줍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+      "start_pf": {
+        "target": 2.05,
+        "min": 1.8,
+        "max": 2.3,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "기온이 5℃ 아래로 내려감",
+        "rule": "temp_c <= 5",
+        "do": "보온. 추위에 약해 자람이 멈춥니다."
+      }
+    ]
+  },
   "references": [
     {
       "title": "농업기술길잡이140 엽채류 p.209 - 근대 특성 (발아 9~28°C·최적 25°C, 생육 15~18°C, 내서·내건성, 6월 추대, pH 6.0~7.0), 재배작형",
@@ -271,6 +456,10 @@
     {
       "title": "농업기술길잡이140 엽채류 p.213 - 수확 기준, 병해충 (반점병·균핵병·노균병·진딧물·파밤나방)",
       "url": null
+    },
+    {
+      "title": "Erwin & Gesick (2017) Photosynthetic responses of swiss chard, kale, and spinach cultivars to irradiance and CO2 - 근대 광포화 약 880~980µmol",
+      "url": "https://experts.umn.edu/en/publications/photosynthetic-responses-of-swiss-chard-kale-and-spinach-cultivar/"
     }
   ],
   "plan": {

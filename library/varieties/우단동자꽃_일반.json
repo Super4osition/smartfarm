@@ -274,6 +274,195 @@
       "control": "지주 세우기"
     }
   ],
+  "manual": {
+    "basis": "우단동자꽃, 밭 가을 씨 뿌림 (이듬해 6~10월 꽃), 씨 뿌린 때부터",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "우단동자꽃은 은회색 털 잎에 진분홍 꽃이 피는 두해살이 꽃입니다.",
+        "text": "가을에 씨를 뿌려 모를 기르고 → 옮겨 심어 겨울을 나고 → 이듬해 초여름부터 가을까지 꽃이 핍니다."
+      },
+      {
+        "title": "척박하고 물 빠짐 좋은 땅을 좋아합니다.",
+        "text": "비료와 물이 많으면 오히려 약해집니다."
+      },
+      {
+        "title": "숫자 대부분이 ⚠ 부정확.",
+        "text": "꽃 작물이라 재배 수치 자료가 거의 없어 품종정보서 범위의 가운데 값입니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "씨 뿌려 모 기를 때",
+        "phase": "germ",
+        "when_start": "가을 씨를 뿌렸을 때 (흙 덮지 않음)",
+        "expected_days": "65일",
+        "day_temp_c": {
+          "target": 21,
+          "min": 20,
+          "max": 22
+        },
+        "night_temp_c": {
+          "target": 19,
+          "min": 18,
+          "max": 20,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 10000,
+          "min": 5000,
+          "max": 15000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "주 1회쯤, 흙 겉이 마르면 줍니다. 물 빠짐이 좋아야 하고 늘 젖어 있으면 안 됩니다. 흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값.",
+          "start_pf": {
+            "target": 2.35,
+            "min": 2.0,
+            "max": 2.7,
+            "uncertain": true
+          }
+        },
+        "next_when": "본잎이 몇 장 나오면",
+        "how_change": "밭에 옮겨 심습니다.",
+        "src": [
+          "온도: UC ANR 마스터가드너 (냉장 3주 뒤 21℃에서 20~25일이면 싹 틈)",
+          "밤 온도: 숫자 없음 — 품종정보서 범위 가운데 값 ⚠ 부정확",
+          "습도: 숫자를 찾지 못해 품종정보서 범위의 가운데 값 — ⚠ 부정확",
+          "빛: Burpee (빛이 있어야 싹 틈 — 흙 덮지 않음). lux 숫자는 ⚠ 부정확",
+          "물: Burpee (주 1회 물주기, 척박하고 물 빠짐 좋은 땅 선호). 흙 수분 숫자는 ⚠ 부정확"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "옮겨 심고 겨울 날 때",
+        "phase": "grow",
+        "when_start": "옮겨 심은 뒤",
+        "expected_days": "215일",
+        "day_temp_c": {
+          "target": 20,
+          "min": 15,
+          "max": 25,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 10,
+          "min": 5,
+          "max": 15,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 60,
+          "min": 50,
+          "max": 70,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "주 1회쯤, 흙 겉이 마르면 줍니다. 물 빠짐이 좋아야 하고 늘 젖어 있으면 안 됩니다. 흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값.",
+          "start_pf": {
+            "target": 2.35,
+            "min": 2.0,
+            "max": 2.7,
+            "uncertain": true
+          }
+        },
+        "next_when": "이듬해 초여름 꽃대가 올라오면",
+        "how_change": "꽃을 봅니다.",
+        "src": [
+          "온도: 우단동자꽃만의 낮·밤 온도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 — ⚠ 부정확",
+          "습도: 숫자를 찾지 못해 품종정보서 범위의 가운데 값 — ⚠ 부정확",
+          "빛: RHS (해가 잘 드는 곳~반그늘). lux 숫자는 품종정보서 범위의 가운데 값 — ⚠ 부정확",
+          "물: Burpee (주 1회 물주기, 척박하고 물 빠짐 좋은 땅 선호). 흙 수분 숫자는 ⚠ 부정확"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "꽃 피는 때",
+        "phase": "harvest",
+        "when_start": "이듬해 6월",
+        "expected_days": "120일",
+        "day_temp_c": {
+          "target": 23,
+          "min": 18,
+          "max": 28,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 16,
+          "min": 12,
+          "max": 20,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 60,
+          "min": 50,
+          "max": 70,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "주 1회쯤, 흙 겉이 마르면 줍니다. 물 빠짐이 좋아야 하고 늘 젖어 있으면 안 됩니다. 흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값.",
+          "start_pf": {
+            "target": 2.35,
+            "min": 2.0,
+            "max": 2.7,
+            "uncertain": true
+          }
+        },
+        "next_when": "가을 꽃이 끝나면",
+        "how_change": "끝. 시든 꽃을 따 주면 오래 핍니다.",
+        "src": [
+          "온도: 우단동자꽃만의 낮·밤 온도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 — ⚠ 부정확",
+          "습도: 숫자를 찾지 못해 품종정보서 범위의 가운데 값 — ⚠ 부정확",
+          "빛: RHS (해가 잘 드는 곳~반그늘). lux 숫자는 품종정보서 범위의 가운데 값 — ⚠ 부정확",
+          "물: Burpee (주 1회 물주기, 척박하고 물 빠짐 좋은 땅 선호). 흙 수분 숫자는 ⚠ 부정확"
+        ]
+      }
+    ],
+    "water": {
+      "text": "주 1회쯤, 흙 겉이 마르면 줍니다. 물 빠짐이 좋아야 하고 늘 젖어 있으면 안 됩니다. 흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값.",
+      "start_pf": {
+        "target": 2.35,
+        "min": 2.0,
+        "max": 2.7,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "흙이 늘 젖어 있음",
+        "rule": "soil_wet_days > 3",
+        "do": "물을 멈춥니다. 뿌리가 썩습니다."
+      }
+    ]
+  },
   "references": [
     {
       "title": "RHS (영국왕립원예협회) - Lychnis coronaria - 생활형 (2년초~단명 다년초, 키 0.5~1m, 성숙 1~2년), 늦여름 개화, 양지~반음지, 배수 좋은 양토·사토, pH 무관, 내한성 H7 (-20°C 이하), 민달팽이, 꽃 따기",

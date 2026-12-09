@@ -120,12 +120,12 @@
         31
       ],
       "grow": [
-        20,
-        25
+        18,
+        23
       ],
       "harvest": [
         18,
-        25
+        23
       ]
     },
     "tempNight": {
@@ -259,6 +259,174 @@
       "control": "보파"
     }
   ],
+  "manual": {
+    "basis": "메밀, 밭 가을재배 (7월 하순 씨 뿌림, 10월 수확), 씨 뿌린 때부터",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "메밀은 서늘한 날씨를 좋아하는 짧은 곡식입니다.",
+        "text": "씨를 뿌리면 → 한 달쯤에 꽃이 피고 → 씨가 검게 익으면 벱니다. 10~12주면 끝납니다."
+      },
+      {
+        "title": "18℃ 안팎이 씨가 가장 잘 맺힙니다.",
+        "text": "18℃에서 25℃보다 씨가 40% 많이 맺혔고, 27℃부터 꽃과 씨가 떨어지고 30℃면 씨 맺힐 곳이 크게 망가집니다."
+      },
+      {
+        "title": "15℃ 아래도 나쁩니다.",
+        "text": "15℃ 아래면 꽃이 덜 피고, 10℃ 아래면 꽃이 시듭니다."
+      },
+      {
+        "title": "꽃 필 때 물이 모자라지 않게.",
+        "text": "가벼운 물 부족도 씨맺음을 줄입니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "씨 뿌린 뒤 싹 틀 때",
+        "phase": "germ",
+        "when_start": "7월 하순 씨를 뿌렸을 때",
+        "expected_days": "5일",
+        "day_temp_c": {
+          "target": 26,
+          "min": 21,
+          "max": 31,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 17.5,
+          "min": 15,
+          "max": 20,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": "off",
+        "co2_ppm": null,
+        "water": {
+          "text": "싹 튼 뒤 약 70mm, 꽃 필 때 약 20mm의 비(또는 물)가 필요합니다. 꽃 필 때 물이 모자라면 씨가 덜 맺힙니다. 물이 고이면 안 됩니다."
+        },
+        "next_when": "싹이 올라오면",
+        "how_change": "그대로 키웁니다.",
+        "src": [
+          "온도: 싹 트는 온도 숫자는 품종정보서 범위 가운데 값 ⚠ 부정확",
+          "밤 온도: 낮·밤을 나눈 숫자가 없어 품종정보서 밤 범위의 가운데 값 — ⚠ 부정확",
+          "습도: 공공 자료·논문에서 메밀 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 — ⚠ 부정확 (서늘하고 습한 기후를 좋아함, 제주농업기술원 p.3)",
+          "빛: 싹 트기 전 필요 없음",
+          "물: 제주특별자치도농업기술원 - 식량작물(메밀) 재배기술 p.3 (강우 70+20mm), Slawinska (가벼운 물 부족도 씨맺음 감소)"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "자라고 꽃 필 때",
+        "phase": "grow",
+        "when_start": "싹이 튼 뒤",
+        "expected_days": "50일",
+        "day_temp_c": {
+          "target": 18,
+          "min": 18,
+          "max": 23
+        },
+        "night_temp_c": {
+          "target": 15.5,
+          "min": 13,
+          "max": 18,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 60000,
+          "min": 40000,
+          "max": 80000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "싹 튼 뒤 약 70mm, 꽃 필 때 약 20mm의 비(또는 물)가 필요합니다. 꽃 필 때 물이 모자라면 씨가 덜 맺힙니다. 물이 고이면 안 됩니다."
+        },
+        "next_when": "씨가 75~80% 검게 익으면",
+        "how_change": "오전에 벱니다.",
+        "src": [
+          "온도: 생육 적온 18~23℃ (여러 논문), Slawinska 외 - Seed Science Research, 메밀 씨맺음의 온도·물 부족 시험 (18℃가 25℃보다 씨맺음 약 40% 많음), PMC6480298 (2019) 메밀 고온 시험 (30℃에서 밑씨 발달이 급히 나빠짐), 27℃에서 꽃·씨가 떨어짐 (2020 비교 시험). 15℃ 아래면 꽃이 덜 피고 10℃ 아래면 꽃이 시듦",
+          "밤 온도: 낮·밤을 나눈 숫자가 없어 품종정보서 밤 범위의 가운데 값 — ⚠ 부정확",
+          "습도: 공공 자료·논문에서 메밀 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 — ⚠ 부정확 (서늘하고 습한 기후를 좋아함, 제주농업기술원 p.3)",
+          "빛: 공공 자료·논문에서 메밀 밝기 숫자를 찾지 못해 품종정보서 범위의 가운데 값 — ⚠ 부정확",
+          "물: 제주특별자치도농업기술원 - 식량작물(메밀) 재배기술 p.3 (강우 70+20mm), Slawinska (가벼운 물 부족도 씨맺음 감소)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "익어서 베는 때",
+        "phase": "harvest",
+        "when_start": "씨가 검게 익기 시작할 때",
+        "expected_days": "20일",
+        "day_temp_c": {
+          "target": 18,
+          "min": 18,
+          "max": 23
+        },
+        "night_temp_c": {
+          "target": 12.5,
+          "min": 10,
+          "max": 15,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 60,
+          "min": 50,
+          "max": 70,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 60000,
+          "min": 40000,
+          "max": 80000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "싹 튼 뒤 약 70mm, 꽃 필 때 약 20mm의 비(또는 물)가 필요합니다. 꽃 필 때 물이 모자라면 씨가 덜 맺힙니다. 물이 고이면 안 됩니다."
+        },
+        "next_when": "씨 75~80%가 검게 되면 벰 (10월)",
+        "how_change": "끝.",
+        "src": [
+          "온도: Slawinska 외 - Seed Science Research, 메밀 씨맺음의 온도·물 부족 시험 (18℃가 25℃보다 씨맺음 약 40% 많음)",
+          "밤 온도: 낮·밤을 나눈 숫자가 없어 품종정보서 밤 범위의 가운데 값 — ⚠ 부정확",
+          "습도: ⚠ 부정확",
+          "빛: 공공 자료·논문에서 메밀 밝기 숫자를 찾지 못해 품종정보서 범위의 가운데 값 — ⚠ 부정확",
+          "수확: 제주특별자치도농업기술원 - 식량작물(메밀) 재배기술 p.5 (75~80% 흑변 시 오전 예취)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "싹 튼 뒤 약 70mm, 꽃 필 때 약 20mm의 비(또는 물)가 필요합니다. 꽃 필 때 물이 모자라면 씨가 덜 맺힙니다. 물이 고이면 안 됩니다."
+    },
+    "alarms": [
+      {
+        "if": "기온이 27℃를 넘음 (꽃 필 때)",
+        "rule": "temp_c >= 27",
+        "do": "꽃·씨가 떨어집니다."
+      },
+      {
+        "if": "기온이 10℃ 아래로 내려감",
+        "rule": "temp_c < 10",
+        "do": "꽃이 시듭니다."
+      }
+    ]
+  },
   "references": [
     {
       "title": "제주특별자치도농업기술원 - 식량작물(메밀) 재배기술 p.2 - 단메밀·쓴메밀, 양절메밀 (봄·여름파종, 생육일수 60~64일, 탈립·도복에 강함)",
@@ -275,6 +443,14 @@
     {
       "title": "제주특별자치도농업기술원 - 식량작물(메밀) 재배기술 p.5 - 수확 (종실 75~80% 흑변, 오전 예취, 수분 16% 이하·10일 건조, 건조기 45°C 이하), 병해충 (반점병·뿌리썩음병·줄기썩음병·진딧물), 잡초방제",
       "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%A9%94%EB%B0%80).pdf"
+    },
+    {
+      "title": "Slawinska 외 - Seed Science Research, 메밀 씨맺음의 온도·물 부족 시험 (18℃가 25℃보다 씨맺음 약 40% 많음)",
+      "url": "https://www.cambridge.org/core/journals/seed-science-research/article/buckwheat-seed-set-in-planta-and-during-in-vitro-inflorescence-culture-evaluation-of-temperature-and-water-deficit-stress/AEB0C1A0AA785974D4D34CA726B556DF"
+    },
+    {
+      "title": "Effects of High Temperature on Embryological Development and Hormone Profile in Flowers and Leaves of Common Buckwheat (2019)",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6480298/"
     }
   ],
   "plan": {
