@@ -25,7 +25,7 @@ jobs:
       - name: 공개할 파일 모으기
         run: |
           mkdir -p _site
-          cp -r app shared library index.html _site/
+          cp -r app shared library index.html googlef*.html _site/
           python3 - <<'PY'
           import json, os
           d = '_site/library/varieties'
