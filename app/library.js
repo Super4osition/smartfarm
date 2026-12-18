@@ -817,6 +817,13 @@
     origOpen(editId);
     const crop = getCurrentCrop();
     pfPhotos = [];
+    // 일장·수온: 수정이면 그 글 값, 새 글이면 일장은 가장 최근 글 값을 이어받음 (자주 바뀌지 않는 값)
+    const em = editId ? (((crop.portfolios || []).find(p => p.id === editId) || {}).metrics || {}) : null;
+    const lastDay = (crop.portfolios || []).filter(p => p.metrics && p.metrics.dayStart && p.metrics.dayEnd).sort((a, b) => (b.no || 0) - (a.no || 0))[0];
+    const dm = em || (lastDay ? lastDay.metrics : {});
+    $('log-day-start').value = dm.dayStart || ''; $('log-day-end').value = dm.dayEnd || '';
+    $('log-wtemp').value = em ? (em.waterTemp || '') : '';
+    updateDayHours();
     if (editId) {
       const e = (crop.portfolios || []).find(p => p.id === editId);
       if (e) {
@@ -833,7 +840,8 @@
     const v = id => $(id).value.trim();
     const date = v('log-date') || today(), stage = $('log-stage').value, task = v('log-task'), memo = v('log-memo'), issue = v('log-issue');
     if (!task || !memo) { showToast('주요 작업명과 생육 관찰 메모를 입력해 주세요.', 'error'); return; }
-    const metrics = { temp: v('log-temp'), humidity: v('log-humidity'), ec: v('log-ec'), ph: v('log-ph'), co2: v('log-co2') };
+    const dayStart = v('log-day-start'), dayEnd = v('log-day-end');
+    const metrics = { dayStart, dayEnd, dayHours: dayHours(dayStart, dayEnd), temp: v('log-temp'), waterTemp: v('log-wtemp'), humidity: v('log-humidity'), ec: v('log-ec'), ph: v('log-ph'), co2: v('log-co2') };
     crop.portfolios = crop.portfolios || [];
     const old = pfEditId ? crop.portfolios.find(p => p.id === pfEditId) : null;
     const no = old ? (old.no || 0) : crop.portfolios.reduce((m, p) => Math.max(m, p.no || 0), 0) + 1;
@@ -855,7 +863,7 @@
       if (old) for (const n of old.photos || []) if (!names.includes(n)) await moveToDeleted(`${PHOTO_DIR}/${crop.id}/${n}`);
       const entry = { id: old ? old.id : `pf-${Date.now()}`, no, date, stage, task, metrics, memo, issue, photos: names };
       if (old) crop.portfolios[crop.portfolios.indexOf(old)] = entry; else crop.portfolios.unshift(entry);
-      ['log-task', 'log-memo', 'log-issue', 'log-temp', 'log-humidity', 'log-ec', 'log-ph', 'log-co2'].forEach(id => { $(id).value = ''; });
+      ['log-task', 'log-memo', 'log-issue', 'log-temp', 'log-wtemp', 'log-humidity', 'log-ec', 'log-ph', 'log-co2'].forEach(id => { $(id).value = ''; });
       pfPhotos = []; renderPhotoGrid();
       saveState(false); await writeChain;
       pfEditId = null; pfViewId = entry.id;
@@ -911,7 +919,7 @@
         <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-100 text-purple-800">${pfEsc(entry.stage)}</span>
         <h4 class="text-lg font-bold text-slate-900">${pfEsc(entry.task)}</h4>
       </div>
-      <div class="flex flex-wrap gap-2 text-xs">${chip('온도', m.temp, '°C')}${chip('습도', m.humidity, '%')}${chip('EC', m.ec, ' dS/m')}${chip('pH', m.ph, '')}${chip('CO₂', m.co2, ' ppm')}</div>
+      <div class="flex flex-wrap gap-2 text-xs">${m.dayStart && m.dayEnd ? chip('일장', dayText(m), '') : ''}${chip('온도', m.temp, '°C')}${m.waterTemp ? chip('수온', m.waterTemp, '°C') : ''}${chip('습도', m.humidity, '%')}${chip('EC', m.ec, ' dS/m')}${chip('pH', m.ph, '')}${chip('CO₂', m.co2, ' ppm')}</div>
       <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
         <p class="text-xs font-bold text-slate-700">생육 관찰 메모 (사실 기록)</p>
         <p class="text-sm text-slate-800 whitespace-pre-wrap">${pfEsc(entry.memo)}</p>
@@ -925,6 +933,7 @@
   window.renderPortfolioView = function () {
     fillStageSelects(getCurrentCrop());
     origRenderPf();
+    renderPfChart();
     // 목록에 대표 사진·글번호 넣기
     const crop = getCurrentCrop(); if (!crop || pfViewId) return;
     const container = $('portfolio-list-container');
@@ -938,6 +947,74 @@
         cells[3].innerHTML = `<div class="flex items-center gap-2.5"><img src="${src}" alt="" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0"><div class="min-w-0">${cells[3].innerHTML.replace(/ <span aria-hidden="true">📷<\/span>/, '')}${(e.photos || []).length > 1 ? ` <span class="text-[11px] text-slate-400">📷 ${e.photos.length}</span>` : ''}</div></div>`;
       }
     });
+  };
+
+  // ------------------------------------------------------------------
+  // 일장 (시작~끝 [총 시간]) — 끝이 시작보다 이르면 다음 날로 계산
+  // ------------------------------------------------------------------
+  function dayHours(a, b) {
+    if (!a || !b) return '';
+    const t = x => { const [h, m] = x.split(':').map(Number); return h * 60 + m; };
+    let d = t(b) - t(a); if (d <= 0) d += 1440;
+    return String(Math.round(d / 6) / 10);
+  }
+  const hoursText = h => h ? `${h}시간` : '-';
+  function dayText(m) { return `${m.dayStart}~${m.dayEnd} [${hoursText(m.dayHours || dayHours(m.dayStart, m.dayEnd))}]`; }
+  window.updateDayHours = function () { $('log-day-hours').textContent = hoursText(dayHours($('log-day-start').value, $('log-day-end').value)); };
+
+  // ------------------------------------------------------------------
+  // 현장 실측 누적 그래프 + 품종 목표 범위 띠 (각 글의 생육 단계에 맞춘 guide 값)
+  // ------------------------------------------------------------------
+  const PF_METRICS = [
+    ['dayHours', '일장', '시간', '#d97706', null], ['temp', '온도', '°C', '#e11d48', 'tempDay'], ['waterTemp', '수온', '°C', '#0284c7', 'waterTemp'],
+    ['humidity', '습도', '%', '#0d9488', 'humidity'], ['ec', 'EC', 'dS/m', '#7c3aed', 'ec'], ['ph', 'pH', '', '#4f46e5', 'ph'], ['co2', 'CO₂', 'ppm', '#475569', 'co2']
+  ];
+  // 게시글의 생육 단계 이름 → 품종 지표 단계(germ·grow·harvest). 공통 점검 글·수확 후 관리는 범위 없음
+  function phaseOfStage(st) {
+    if (!st || st === PF_COMMON || /수확 후/.test(st)) return null;
+    if (/수확/.test(st)) return 'harvest';
+    if (/발아|육묘|번식|접종|균사|포자|자리 잡기|휴면|눈 트기/.test(st)) return 'germ';
+    return 'grow';
+  }
+  window.renderPfChart = function () {
+    const box = $('pf-chart'), sel = $('chart-metric'); if (!box || !sel) return;
+    const crop = getCurrentCrop(); if (!crop) { box.innerHTML = ''; return; }
+    if (!sel.options.length) sel.innerHTML = PF_METRICS.map(([k, n, u]) => `<option value="${k}">${n}${u ? ` (${u})` : ''}</option>`).join('');
+    const [key, name, unit, color, gk] = PF_METRICS.find(x => x[0] === sel.value) || PF_METRICS[0];
+    const type = $('chart-type').value;
+    const g = (crop.guide || {})[gk];
+    const val = e => { const m = e.metrics || {}; const x = key === 'dayHours' ? (m.dayHours || dayHours(m.dayStart, m.dayEnd)) : m[key]; const n = parseFloat(x); return isFinite(n) ? n : null; };
+    const pts = (crop.portfolios || []).filter(e => val(e) !== null).slice()
+      .sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.no || 0) - (b.no || 0))
+      .map(e => { const ph = phaseOfStage(e.stage), r = g && ph && Array.isArray(g[ph]) ? g[ph] : null; return { e, v: val(e), r }; });
+    if (!pts.length) { box.innerHTML = `<p class="text-sm text-slate-500 py-8 text-center">${name} 값이 입력된 게시글이 아직 없습니다.</p>`; return; }
+    const W = 800, H = 260, L = 48, Rt = 16, T = 16, B = 40;
+    const all = pts.flatMap(p => p.r ? [p.v, p.r[0], p.r[1]] : [p.v]);
+    let lo = Math.min(...all), hi = Math.max(...all);
+    if (type === 'bar') lo = Math.min(0, lo);
+    if (lo === hi) { lo -= 1; hi += 1; }
+    const pad = (hi - lo) * 0.1; lo -= type === 'bar' && lo === 0 ? 0 : pad; hi += pad;
+    const step = (W - L - Rt) / pts.length, X = i => L + step * (i + 0.5), Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+    const fmt = v => Math.abs(v) >= 100 ? Math.round(v) : Math.round(v * 10) / 10;
+    let svg = '';
+    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); svg += `<line x1="${L}" x2="${W - Rt}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${fmt(v)}</text>`; }
+    // 목표 범위 띠 (그 글의 단계 기준)
+    pts.forEach((p, i) => { if (p.r) svg += `<rect x="${X(i) - step / 2}" y="${Y(p.r[1])}" width="${step}" height="${Math.max(1, Y(p.r[0]) - Y(p.r[1]))}" fill="#10b981" fill-opacity="0.13"/>`; });
+    const out = p => p.r && (p.v < p.r[0] || p.v > p.r[1]);
+    if (type === 'line') svg += `<polyline fill="none" stroke="${color}" stroke-width="2" points="${pts.map((p, i) => `${X(i)},${Y(p.v)}`).join(' ')}"/>`;
+    pts.forEach((p, i) => {
+      const tip = `<title>${pfEsc(p.e.date)} · ${pfEsc(p.e.stage)} · ${fmt(p.v)}${unit}${p.r ? ` (목표 ${p.r[0]}~${p.r[1]})` : ''}</title>`;
+      if (type === 'bar') { const y0 = Y(Math.max(lo, 0)), y = Y(p.v); svg += `<rect x="${X(i) - step * 0.3}" y="${Math.min(y, y0)}" width="${step * 0.6}" height="${Math.max(1, Math.abs(y0 - y))}" fill="${out(p) ? '#f43f5e' : color}" fill-opacity="0.85">${tip}</rect>`; }
+      else svg += `<circle cx="${X(i)}" cy="${Y(p.v)}" r="${type === 'dot' ? 5 : 4}" fill="${out(p) ? '#f43f5e' : color}" stroke="#fff" stroke-width="1.5">${tip}</circle>`;
+    });
+    const every = Math.ceil(pts.length / 10);
+    pts.forEach((p, i) => { if (i % every === 0) svg += `<text x="${X(i)}" y="${H - B + 16}" text-anchor="middle" font-size="11" fill="#64748b">${pfEsc((p.e.date || '').slice(5))}</text>`; });
+    const vs = pts.map(p => p.v), withR = pts.filter(p => p.r), outN = withR.filter(out).length;
+    const avg = vs.reduce((a, b) => a + b, 0) / vs.length;
+    const band = withR.length ? ` · <span class="inline-block w-3 h-3 align-middle rounded-sm bg-emerald-500/20 border border-emerald-300"></span> 품종 목표 범위${gk === 'tempDay' ? '(주간)' : ''} — 범위 밖 <b class="${outN ? 'text-rose-600' : 'text-emerald-700'}">${outN}건</b>/${withR.length}건`
+      : gk ? ' · 이 품종에 목표 범위 자료 없음' : '';
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="${name} 누적 그래프">${svg}</svg>
+      <p class="text-xs text-slate-500 mt-1">${pts.length}건 · 최저 ${fmt(Math.min(...vs))} · 평균 ${fmt(avg)} · 최고 ${fmt(Math.max(...vs))}${unit ? ' ' + unit : ''}${band}</p>`;
   };
 
   // 사진 크게 보기
@@ -1086,7 +1163,7 @@
         .slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
       box.innerHTML = posts.length ? posts.map(e => {
         const m = e.metrics || {};
-        const meas = [['온도', m.temp, '°C'], ['습도', m.humidity, '%'], ['EC', m.ec, ' dS/m'], ['pH', m.ph, ''], ['CO₂', m.co2, ' ppm']].filter(x => x[1]).map(x => `${x[0]} ${pfEsc(x[1])}${x[2]}`).join(' · ');
+        const meas = [['일장', m.dayStart && m.dayEnd ? dayText(m) : '', ''], ['온도', m.temp, '°C'], ['수온', m.waterTemp, '°C'], ['습도', m.humidity, '%'], ['EC', m.ec, ' dS/m'], ['pH', m.ph, ''], ['CO₂', m.co2, ' ppm']].filter(x => x[1]).map(x => `${x[0]} ${pfEsc(x[1])}${x[2]}`).join(' · ');
         const imgs = photoSrcs(c, e);
         return `<article class="rounded-xl border border-slate-300 p-3">
           <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-1.5 mb-1.5">
