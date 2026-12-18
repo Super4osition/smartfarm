@@ -1,0 +1,586 @@
+{
+  "id": "금화규_일반",
+  "status": "draft",
+  "name": "금화규 (일반)",
+  "aliases": [
+    "금화규",
+    "닥풀",
+    "황촉규",
+    "황금해바라기",
+    "야생부용",
+    "Abelmoschus manihot"
+  ],
+  "categories": [
+    "특용작물"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "향신·약용",
+    "관상용"
+  ],
+  "purposeEtc": "",
+  "description": "아욱과 한해살이풀로 키 1.5~2.5m, 크고 노란 꽃이 7월부터 서리 전까지 핀다. 잎은 식용, 꽃·뿌리는 차·화장품 원료로 쓴다. 더위에 강하고 추위에 약하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 16,
+    "max": 36
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "자료 없음",
+    "method": "육묘 포트에 파종해 약 40일 기른 뒤 아주심기",
+    "media": "원예용 상토 (육묘 포트)",
+    "depth": "자료 없음",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "약 10일 (중국 자료)",
+    "moisture": "싹이 틀 때까지 상토가 마르지 않게 하되, 물이 고이지 않게 물빠짐을 좋게 한다."
+  },
+  "durations": {
+    "germination": "10일",
+    "seedling": "30일",
+    "transplant": "7일",
+    "growth": "45일",
+    "harvest": "110일",
+    "total": "약 202일",
+    "note": "중부 3월 하순 파종·40일 육묘→5월 초 정식→7월~서리 전 꽃 수확"
+  },
+  "spacing": {
+    "plant": "50",
+    "row": "90"
+  },
+  "harvestInfo": {
+    "criteria": "잎은 꽃봉오리 전 5~6월부터 20일 간격, 꽃은 7월~서리 전, 뿌리는 11월"
+  },
+  "region": "충북 괴산 등 중부 노지 (5월 이후 아주심기면 전국)",
+  "writtenDate": "2026-12-18",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        7.0
+      ],
+      "grow": [
+        5.5,
+        7.0
+      ],
+      "harvest": [
+        5.5,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        400
+      ],
+      "grow": [
+        400,
+        400
+      ],
+      "harvest": [
+        400,
+        400
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        22,
+        30
+      ],
+      "grow": [
+        22,
+        30
+      ],
+      "harvest": [
+        22,
+        30
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        16,
+        22
+      ],
+      "grow": [
+        16,
+        22
+      ],
+      "harvest": [
+        16,
+        22
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "줄기썩음병 (피시움)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습 28℃·습도 90%, 물 고인 땅",
+      "symptom": "줄기 속 관다발이 갈색~검게 변하고 속이 비어 쓰러짐",
+      "prevention": "물빠짐 좋은 밭, 밀식 피하기",
+      "control": "병든 포기 뽑아 없앰, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "포기 사이가 좁아 바람이 안 통할 때",
+      "symptom": "잎 앞뒤에 흰 가루 같은 곰팡이",
+      "prevention": "포기 간격 50cm 지켜 통풍",
+      "control": "병든 잎 따서 없앰, 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온 건조, 시설 안",
+      "symptom": "잎 뒷면에서 즙을 빨아 잎에 흰 점, 거미줄",
+      "prevention": "건조 피하기, 잡초 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "온실가루이",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "시설 재배, 여름~가을",
+      "symptom": "잎 뒷면 흰 날벌레가 즙을 빨고 그을음",
+      "prevention": "황색 끈끈이, 방충망",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "민달팽이",
+      "stages": [
+        "grow"
+      ],
+      "condition": "비 오는 습한 날, 어린 모",
+      "symptom": "어린잎을 갉아 구멍을 냄",
+      "prevention": "주변 풀·잔재물 정리, 물빠짐",
+      "control": "유인 트랩, 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "냉해",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "16℃ 아래 저온, 서리",
+      "symptom": "자라기가 멈추고 잎이 상하며 꽃이 덜 핌",
+      "prevention": "5월 초 이후 아주심기, 육묘 중 보온",
+      "control": "보온, 서리 전 수확 마무리"
+    },
+    {
+      "type": "생리장해",
+      "name": "밀식 장해",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "포기 간격 50cm보다 좁게 심었을 때",
+      "symptom": "통풍·햇빛 부족으로 웃자라고 수량 감소",
+      "prevention": "열 90cm·포기 50cm 간격",
+      "control": "아랫잎·약한 포기 정리"
+    }
+  ],
+  "manual": {
+    "basis": "금화규 노지 토양 재배 (중부, 3월 하순 파종·5월 초 아주심기)",
+    "goal": "잎·꽃 수량 최대",
+    "summary": [
+      {
+        "title": "금화규는 모종을 길러 밭에 심고 잎·꽃·뿌리를 차례로 거두는 작물입니다.",
+        "text": "3월 하순 하우스에서 씨를 뿌려 40일 기르고 → 5월 초 밭에 심고 → 5~6월 잎을 20일마다 따고 → 7월부터 서리 전까지 꽃을 따고 → 11월에 뿌리를 캡니다."
+      },
+      {
+        "title": "더운 22~30℃를 좋아하고 추위에 약합니다.",
+        "text": "16℃ 아래로 내려가면 자라기가 멈추고 냉해를 입습니다. 고추 모종 심는 때(5월 초) 이후에 밭에 심습니다."
+      },
+      {
+        "title": "촘촘히 심지 않습니다.",
+        "text": "줄 사이 90cm, 포기 사이 50cm를 지켜야 바람과 햇빛이 잘 들어 병과 장해가 적고 수확이 많습니다."
+      },
+      {
+        "title": "질소는 10a당 12kg, 반은 밑거름·반은 웃거름.",
+        "text": "심기 2주 전 인산 5kg·칼리 7kg·퇴비 1,000kg과 질소 6kg을 넣고, 나머지 질소 6kg은 두 번 나눠 웃거름으로 줍니다."
+      },
+      {
+        "title": "물이 고이지 않게 합니다.",
+        "text": "덥고 습한 땅에서는 줄기가 속부터 썩는 병이 생깁니다. 물빠짐 좋은 밭에 심습니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "뿌리내릴 때",
+        "phase": "grow",
+        "when_start": "40일 기른 모종을 밭에 아주 심었을 때 (5월 초)",
+        "expected_days": "약 1주",
+        "day_temp_c": {
+          "target": 26,
+          "min": 22,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 19,
+          "min": 16,
+          "max": 22,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "심은 뒤 흠뻑 주고, 뿌리내릴 때까지 흙이 마르지 않게 합니다. 물이 고이지 않게 합니다."
+        },
+        "ec": null,
+        "ph": {
+          "target": null,
+          "min": 5.5,
+          "max": 7.0
+        },
+        "night_light": "off",
+        "next_when": "새잎이 나오며 자라기 시작하면",
+        "how_change": "잎을 키우며 따기 시작할 준비를 합니다.",
+        "src": [
+          "아주심기: 충북도농업기술원 (농사로 이색 작목 2025) - 금화규 재배법 (중부 3월 25~30일 파종, 약 40일 육묘, 5월 3~8일 아주심기, 열 90·포기 50cm)",
+          "낮 온도: FAO EcoCrop - Abelmoschus manihot (알맞은 온도 22~30℃, 자랄 수 있는 범위 16~36℃)",
+          "밤 온도: 금화규 밤 온도 숫자 자료 없음 → FAO EcoCrop - Abelmoschus manihot 자랄 수 있는 최저 16℃ ~ 알맞은 최저 22℃ 사이 ⚠. 百度百科 黄蜀葵 (밤 14℃ 아래면 생육 불량 — 검색 요약, 원문 확인 못 함)",
+          "습도: 금화규 자료 없음 → 노지 작물 일반 60~80% ⚠",
+          "빛: RHS - Abelmoschus manihot (양지 full sun), FAO EcoCrop - Abelmoschus manihot (매우 밝은 빛) — 숫자 없음 → 일반값 ⚠",
+          "pH: FAO EcoCrop - Abelmoschus manihot (알맞은 pH 5.5~7.0)",
+          "물: RHS - Abelmoschus manihot (촉촉하되 물빠짐 좋은 흙), FAO EcoCrop - Abelmoschus manihot (물빠짐 좋은 땅)"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "잎 키우며 따기",
+        "phase": "grow",
+        "when_start": "뿌리내리고 새잎이 자랄 때 (5월 중순)",
+        "expected_days": "약 6~7주 (꽃봉오리가 맺힐 때까지)",
+        "day_temp_c": {
+          "target": 26,
+          "min": 22,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 19,
+          "min": 16,
+          "max": 22,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙 겉이 마르면 흠뻑 줍니다. 물이 고이면 줄기썩음병이 생기기 쉽습니다."
+        },
+        "ec": null,
+        "ph": {
+          "target": null,
+          "min": 5.5,
+          "max": 7.0
+        },
+        "night_light": "off",
+        "next_when": "꽃봉오리가 맺히면 (7월 초)",
+        "how_change": "잎 따기를 멈추고 꽃을 거둘 준비를 합니다.",
+        "src": [
+          "잎 수확: 충북도농업기술원 (농사로 이색 작목 2025) - 금화규 재배법 (꽃봉오리 맺히기 전 5~6월부터 20일 간격으로 잎 수확, 질소 10a당 12kg)",
+          "낮 온도: FAO EcoCrop - Abelmoschus manihot (알맞은 온도 22~30℃, 자랄 수 있는 범위 16~36℃)",
+          "밤 온도: 금화규 밤 온도 숫자 자료 없음 → FAO EcoCrop - Abelmoschus manihot 자랄 수 있는 최저 16℃ ~ 알맞은 최저 22℃ 사이 ⚠. 百度百科 黄蜀葵 (밤 14℃ 아래면 생육 불량 — 검색 요약, 원문 확인 못 함)",
+          "습도: 금화규 자료 없음 → 노지 작물 일반 60~80% ⚠",
+          "빛: RHS - Abelmoschus manihot (양지 full sun), FAO EcoCrop - Abelmoschus manihot (매우 밝은 빛) — 숫자 없음 → 일반값 ⚠",
+          "pH: FAO EcoCrop - Abelmoschus manihot (알맞은 pH 5.5~7.0)",
+          "물: RHS - Abelmoschus manihot (촉촉하되 물빠짐 좋은 흙), Qu 외 (2022) Plant Disease 106(2):771 (28℃·습도 90%에서 줄기썩음병 발병)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "꽃 필 때 (꽃 따기)",
+        "phase": "harvest",
+        "when_start": "꽃이 피기 시작할 때 (7월)",
+        "expected_days": "약 3~4개월 (서리 내릴 때까지)",
+        "day_temp_c": {
+          "target": 26,
+          "min": 22,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 19,
+          "min": 16,
+          "max": 22,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "가물면 물을 주되 물이 고이지 않게 합니다."
+        },
+        "ec": null,
+        "ph": {
+          "target": null,
+          "min": 5.5,
+          "max": 7.0
+        },
+        "night_light": "off",
+        "next_when": "서리가 내려 꽃과 잎이 모두 지면 (11월)",
+        "how_change": "꽃 따기를 끝내고 11월에 뿌리를 캡니다.",
+        "src": [
+          "꽃·뿌리 수확: 충북도농업기술원 (농사로 이색 작목 2025) - 금화규 재배법 (5월 중순 심으면 7월부터 서리 내릴 때까지 꽃 수확, 꽃과 잎이 진 11월 뿌리 수확)",
+          "낮 온도: FAO EcoCrop - Abelmoschus manihot (알맞은 온도 22~30℃, 자랄 수 있는 범위 16~36℃)",
+          "밤 온도: 금화규 밤 온도 숫자 자료 없음 → FAO EcoCrop - Abelmoschus manihot 자랄 수 있는 최저 16℃ ~ 알맞은 최저 22℃ 사이 ⚠. 百度百科 黄蜀葵 (밤 14℃ 아래면 생육 불량 — 검색 요약, 원문 확인 못 함)",
+          "습도: 금화규 자료 없음 → 노지 작물 일반 60~80% ⚠",
+          "빛: RHS - Abelmoschus manihot (양지 full sun), FAO EcoCrop - Abelmoschus manihot (매우 밝은 빛) — 숫자 없음 → 일반값 ⚠",
+          "pH: FAO EcoCrop - Abelmoschus manihot (알맞은 pH 5.5~7.0)",
+          "꽃: 百度百科 黄蜀葵 (꽃 필 때 적온 26~28℃, 17℃ 아래면 꽃이 덜 핌 — 검색 요약, 원문 확인 못 함)",
+          "물: RHS - Abelmoschus manihot (촉촉하되 물빠짐 좋은 흙)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "물빠짐 좋은 밭에서 흙 겉이 마르면 흠뻑 줍니다. 물이 고이면 줄기썩음병이 생기기 쉽습니다."
+    },
+    "alarms": [
+      {
+        "if": "밤 온도가 16℃ 아래로 내려감",
+        "rule": "temp_c <= 16",
+        "do": "보온합니다. 자라기가 멈추고 냉해를 입습니다."
+      },
+      {
+        "if": "낮 온도가 36℃를 넘음",
+        "rule": "temp_c >= 36",
+        "do": "물을 주고 열을 식힙니다. 자랄 수 있는 한계를 넘었습니다."
+      },
+      {
+        "if": "28℃ 안팎에서 습도 90% 이상이 이어짐",
+        "rule": "humidity_pct >= 90",
+        "do": "환기·배수합니다. 줄기썩음병이 잘 생기는 조건입니다."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "충북도농업기술원 (농사로 이색 작목 2025) - 금화규 재배법 (중부 3월 25~30일 파종·40일 육묘·5월 3~8일 아주심기, 열 90·포기 50·이랑 너비 80cm, 질소 12·인산 5·칼리 7·퇴비 1,000kg/10a, 잎 20일 간격 수확, 7월~서리 전 꽃, 11월 뿌리, 15℃ 이상 잘 자람·냉해)",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psx/psxs/newsMainView.ps?newsSeqNo=123930&menuId=PS65437"
+    },
+    {
+      "title": "농민신문 디지털농업 - 이색 작목 금화규 p.88~89 (같은 기사 원문)",
+      "url": "https://www.nongmin.com/article/20250613500262"
+    },
+    {
+      "title": "FAO EcoCrop - Abelmoschus manihot (알맞은 온도 22~30℃, 한계 16~36℃, pH 5.5~7.0, 긴 낮, 물빠짐 좋은 흙)",
+      "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=290"
+    },
+    {
+      "title": "RHS - Abelmoschus manihot (양지, 키 1.5~2.5m, 점박이응애·온실가루이·민달팽이, 흰가루병)",
+      "url": "https://www.rhs.org.uk/plants/26083/abelmoschus-manihot-edible-hibiscus-aibika/details"
+    },
+    {
+      "title": "Qu 외 (2022) Plant Disease 106(2):771 - Pythium aphanidermatum에 의한 금화규 줄기썩음병 (28℃·습도 90%)",
+      "url": "https://doi.org/10.1094/PDIS-06-21-1133-PDN"
+    },
+    {
+      "title": "百度百科 黄蜀葵 (꽃 필 때 26~28℃, 17℃ 아래 개화 불량, 밤 14℃ 아래 생육 불량, 파종 뒤 약 10일 출아 — 검색 요약, 원문 확인 못 함)",
+      "url": "https://baike.baidu.com/item/%E9%BB%84%E8%9C%80%E8%91%B5/4976013"
+    }
+  ],
+  "plan": {
+    "region": "충북 괴산",
+    "facility": "노지 재배",
+    "croppingType": "중부 노지 (3월 하순 하우스 육묘, 5월 초 아주심기)",
+    "startDate": "2027-03-27",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [
+      "원예용 상토"
+    ],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "파종·육묘 (3월 하순~5월 초, 40일)",
+        "startMonth": 3,
+        "durationMonths": 1.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "밭 만들기·밑거름 (4월 하순, 14일)",
+        "startMonth": 4,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "아주심기·잎 수확 (5월 초~6월, 60일)",
+        "startMonth": 5,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "꽃 수확 (7월~서리 전, 110일)",
+        "startMonth": 7,
+        "durationMonths": 4,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "뿌리 수확 (11월, 14일)",
+        "startMonth": 11,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 6,
+        "P": 5,
+        "K": 7
+      },
+      "top": {
+        "N": 6,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1000,
+      "note": "아주심기 2주 전 밑거름, 질소 절반은 웃거름 2번 (3kg씩)"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
