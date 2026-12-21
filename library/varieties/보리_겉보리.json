@@ -1,0 +1,653 @@
+{
+  "id": "보리_겉보리",
+  "status": "draft",
+  "name": "보리 (겉보리)",
+  "aliases": [
+    "겉보리",
+    "큰알보리1호",
+    "싹이랑",
+    "hulled barley",
+    "Hordeum vulgare"
+  ],
+  "categories": [
+    "곡류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "껍질이 낟알에 붙어 있는 보리로 보리밥·보리차·새싹보리에 쓴다. 가을에 뿌려 겨울을 나고 5월 하순~6월 상순에 거두며, 큰알보리1호가 재배의 70%를 차지한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": -10,
+    "max": 25
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "보급종 사용, 늦파종 시 파종량 20~30% 증량",
+    "method": "흩어뿌림 17~20kg, 줄뿌림 12~14kg/10a",
+    "media": "노지 논·밭 토양 (pH 6.5~7.0)",
+    "depth": "20 ~ 36mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7~10일 (11월 초순까지 파종 시)",
+    "moisture": "흙이 너무 젖었을 때는 뿌리지 않는다. 뿌린 뒤 배수로를 내어 겨울 습해를 막고, 서릿발이 서면 밟아 준다"
+  },
+  "durations": {
+    "germination": "30일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "145일",
+    "harvest": "40일",
+    "total": "약 215일",
+    "note": "10월 하순 파종→월동→4월 중하순 이삭 패기→40~45일 뒤 수확"
+  },
+  "spacing": {
+    "plant": "5",
+    "row": "26"
+  },
+  "harvestInfo": {
+    "criteria": "이삭 팬 뒤 40~45일, 이삭이 누렇게 익었을 때, 건조 후 수분 13% 이하"
+  },
+  "region": "전북·전남·경남·경북 평야지 논 (벼 뒷그루)",
+  "writtenDate": "2026-12-21",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.5,
+        7.0
+      ],
+      "grow": [
+        6.5,
+        7.0
+      ],
+      "harvest": [
+        6.5,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        1.8,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        12,
+        20
+      ],
+      "grow": [
+        20,
+        20
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        10
+      ],
+      "grow": [
+        15,
+        15
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ],
+      "germ": [
+        20000,
+        50000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "보리호위축병 (누른모자이크병)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "월동 후~줄기 자라기 전 (3~4월초)",
+      "symptom": "잎에 모자이크·황화, 키가 작아짐",
+      "prevention": "저항성 품종, 약간 늦게 파종",
+      "control": "약제 효과 없음"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5월경 비가 잦고 흐리며 기온 낮을 때",
+      "symptom": "잎에 밀가루 같은 흰 반점",
+      "prevention": "적정 파종량, 질소 과다 피하기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "붉은곰팡이병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "이삭 팰 때 비가 잦고 기온 높을 때",
+      "symptom": "낟알 갈색→붉은색, 곰팡이 독소",
+      "prevention": "출수기 예방 살포",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "줄무늬병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "온난 18~32°C, 습한 환경, 종자 전염",
+      "symptom": "갈색~황갈색 줄 병반",
+      "prevention": "종자 소독, 병든 포기 제거",
+      "control": "등록 약제 종자 분의"
+    },
+    {
+      "type": "병해",
+      "name": "깜부기병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "이삭 팬 뒤, 종자 전염",
+      "symptom": "이삭이 검은 가루로 변함",
+      "prevention": "무병지 채종, 종자 소독",
+      "control": "파종 하루 전 등록 약제 분의"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물류",
+      "stages": [
+        "grow"
+      ],
+      "condition": "3월부터, 4월에 많음",
+      "symptom": "즙을 빨고 바이러스를 옮김",
+      "prevention": "예찰",
+      "control": "밀도 높을 때 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해 (황화)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "겨울 습한 날씨, 토양 과습",
+      "symptom": "양분 흡수 불량으로 잎이 누렇게 됨",
+      "prevention": "배수로 정비",
+      "control": "요소 2%액 100L/10a 2~3회 엽면시비"
+    },
+    {
+      "type": "생리장해",
+      "name": "동해 (추위 피해)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "1월 최저기온 평균 -10°C 아래, 늦은 파종",
+      "symptom": "포기가 얼어 말라 죽음",
+      "prevention": "적기 파종, 복토 3cm 안팎, 밟기",
+      "control": "해당 없음 (예방 위주)"
+    },
+    {
+      "type": "생리장해",
+      "name": "수발아",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수확기 비",
+      "symptom": "이삭에서 싹이 터 품질 저하",
+      "prevention": "적기 수확",
+      "control": "신속 건조 (45~50°C 이내)"
+    }
+  ],
+  "manual": {
+    "basis": "겉보리 (큰알보리1호), 논 이모작 가을뿌림 (10월 하순 씨 뿌림, 겨울나기, 5월 하순~6월 상순 수확), 씨 뿌린 때부터",
+    "goal": "낟알 수량 최대",
+    "summary": [
+      {
+        "title": "겉보리는 겨울을 나는 곡식입니다.",
+        "text": "가을에 씨를 뿌리면 → 7~10일에 싹이 트고 → 겨울을 나고 → 봄에 자라 4월에 이삭이 나오고 → 40~45일 여물면 거둡니다."
+      },
+      {
+        "title": "겨울 최저기온 평균 -10℃가 한계입니다.",
+        "text": "1월 평균기온 -4℃ 이상, 1월 최저기온 평균 -10℃ 이상인 곳에서 안전하게 겨울을 납니다."
+      },
+      {
+        "title": "봄에는 서늘하게: 낮 20℃·밤 15℃.",
+        "text": "이삭이 생길 때 25/20℃면 20/15℃보다 이삭이 39% 적습니다. 여물 때도 서늘할수록 낟알이 무겁습니다."
+      },
+      {
+        "title": "물이 고이면 안 됩니다.",
+        "text": "습해가 가장 흔한 피해입니다. 씨 뿌린 뒤 바로 배수로를 냅니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "씨 뿌린 뒤 싹 틀 때",
+        "phase": "germ",
+        "when_start": "10월 하순 씨를 뿌렸을 때",
+        "expected_days": "10일",
+        "day_temp_c": {
+          "target": 16,
+          "min": 12,
+          "max": 20,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 7.5,
+          "min": 5,
+          "max": 10,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": "off",
+        "co2_ppm": null,
+        "water": {
+          "text": "물이 고이지 않게 배수로를 깊게 파 둡니다 (습해가 가장 흔함). 봄 가뭄이 심하면 배수구에만 물을 대었다 바로 뺍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "싹이 트고 잎이 나오면 (10월 중순~11월 초순 파종 시 7~10일)",
+        "how_change": "겨울 전에 잎 4~5장이 되도록 둡니다.",
+        "src": [
+          "온도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확. 출현 일수: 한국작물학회 2019 PA-50 (11월 초순까지 7~10일, 11월 중순 이후 12~92일)",
+          "밤 온도: ⚠ 부정확",
+          "습도: ⚠ 부정확",
+          "빛: 싹 트기 전 필요 없음",
+          "물: 제주농업기술원 식량작물(맥주보리) 재배기술 p.10~12 (습해·가뭄해)"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "겨울나기",
+        "phase": "dormant",
+        "when_start": "12월 추위가 올 때",
+        "expected_days": "90일",
+        "day_temp_c": {
+          "target": 5,
+          "min": 0,
+          "max": 10,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": null,
+          "min": -10,
+          "max": null
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "물이 고이지 않게 배수로를 깊게 파 둡니다 (습해가 가장 흔함). 봄 가뭄이 심하면 배수구에만 물을 대었다 바로 뺍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "2월 하순~3월 다시 자라기 시작하면",
+        "how_change": "웃거름(질소 60%)을 주고 밟아 줍니다.",
+        "src": [
+          "밤 온도: 한국농림기상학회지 2023 맥류 안전재배지대 (겉보리 1월 최저기온 평균 -10℃ 이상, 1월 평균기온 -4℃ 이상)",
+          "낮 온도: 자료 없음 ⚠ 부정확",
+          "습도: ⚠ 부정확",
+          "빛: ⚠ 부정확",
+          "물: 제주농업기술원 식량작물(맥주보리) 재배기술 p.10~12"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "봄에 자라고 이삭 생길 때",
+        "phase": "grow",
+        "when_start": "2월 하순~3월 다시 자랄 때",
+        "expected_days": "50일",
+        "day_temp_c": {
+          "target": 20,
+          "min": null,
+          "max": null
+        },
+        "night_temp_c": {
+          "target": 15,
+          "min": null,
+          "max": null
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "물이 고이지 않게 배수로를 깊게 파 둡니다 (습해가 가장 흔함). 봄 가뭄이 심하면 배수구에만 물을 대었다 바로 뺍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "이삭이 나오면 (4월 중하순)",
+        "how_change": "그대로 둡니다. 서늘할수록 이삭·낟알이 많습니다.",
+        "src": [
+          "온도: 한국작물학회지 1993 보리 등숙 온도 (이삭 발육기 낮 20℃/밤 15℃가 25/20℃보다 이삭 수 39%·낟알 수 41% 많음)",
+          "밤 온도: 같은 시험",
+          "습도: ⚠ 부정확",
+          "빛: ⚠ 부정확",
+          "물: 제주농업기술원 식량작물(맥주보리) 재배기술 p.10~12"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "낟알 여물 때",
+        "phase": "harvest",
+        "when_start": "이삭이 나온 뒤",
+        "expected_days": "40일",
+        "day_temp_c": {
+          "target": 15,
+          "min": 15,
+          "max": 20
+        },
+        "night_temp_c": {
+          "target": 10,
+          "min": null,
+          "max": 15
+        },
+        "humidity_pct": {
+          "target": 60,
+          "min": 50,
+          "max": 70,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "물이 고이지 않게 배수로를 깊게 파 둡니다 (습해가 가장 흔함). 봄 가뭄이 심하면 배수구에만 물을 대었다 바로 뺍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "이삭이 누렇게 익으면 (이삭 나오고 40~45일, 5월 하순~6월 상순)",
+        "how_change": "베고 수분 13% 이하로 말립니다.",
+        "src": [
+          "온도: 한국작물학회지 1993 보리 등숙 온도 (여물 때 15/10℃에서 낟알 가장 무겁고 25/20℃는 천립중 30% 감소)",
+          "밤 온도: 같은 시험",
+          "습도: ⚠ 부정확",
+          "빛: ⚠ 부정확",
+          "물: 제주농업기술원 식량작물(맥주보리) 재배기술 p.4, 10~12 (수확 출수 후 40~45일)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "물이 고이지 않게 배수로를 깊게 파 둡니다 (습해가 가장 흔함). 봄 가뭄이 심하면 배수구에만 물을 대었다 바로 뺍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+      "start_pf": {
+        "target": 2.15,
+        "min": 1.8,
+        "max": 2.5,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "겨울 기온이 -10℃ 아래로 내려감",
+        "rule": "temp_c <= -10",
+        "do": "언 피해. 밟아 주기·복토를 살핍니다."
+      },
+      {
+        "if": "이삭 생길 때 기온이 25℃를 넘음",
+        "rule": "temp_c >= 25",
+        "do": "이삭·낟알이 줄어듭니다."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "한국작물학회 2019 추계 PA-28 (국립식량과학원) - 기후변화에 따른 맥류 적정 파종방법 재설정 (겉보리 큰알보리1호·밀 새금강, 휴립광산파 16kg·세조파 15kg/10a, N-P2O5-K2O 9.1-7.4-3.9, 질소 기비:분얼비 4:6, 복토 3.6cm, 겉보리 514~516kg/10a)",
+      "url": "https://koreascience.kr/article/CFKO201932468201061.pdf"
+    },
+    {
+      "title": "한국작물학회 2019 춘계 PA-50 (경북·전남·전북·경남·충남농업기술원, 국립식량과학원) - 겉보리(큰알보리1호) 지역별 파종시기에 따른 월동 후 생육정도 (16kg/10a 휴립광산파, 10월 중순~11월 초순 파종 시 출현 7~10일)",
+      "url": "https://koreascience.kr/article/CFKO201932468198770.pdf"
+    },
+    {
+      "title": "한국농림기상학회지 2023 - 기후변화에 따른 맥류 안전재배지대 변화 (겉보리 1월 평균기온 -4℃ 이상·1월 최저기온 평균 -10℃ 이상)",
+      "url": "https://koreascience.kr/article/JAKO202317972013682.pdf"
+    },
+    {
+      "title": "농촌진흥청 보도자료 2023.08.14 - 겉보리 '싹이랑' (큰알보리1호가 겉보리 재배의 70%, 재배 가능 1월 최저 평균 -6~-8℃, 수량 557kg/10a)",
+      "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156585314"
+    },
+    {
+      "title": "농촌진흥청 맥류 파종 당부 - 표준 파종량 겉보리 흩어뿌림 17~20kg·줄뿌림 12~14kg/10a, 늦파종 20~30% 증량",
+      "url": null
+    },
+    {
+      "title": "한국작물학회지 1993 - 생육단계별 온도변화가 보리의 등숙에 미치는 영향 (이삭 발육기 25/20℃는 20/15℃보다 이삭 수 39%·낟알 수 41% 적음; 등숙기 15/10℃에서 낟알 가장 무겁고 25/20℃는 천립중 30% 감소)",
+      "url": "https://koreascience.or.kr/article/JAKO199311922904460.page?lang=ko"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(맥주보리) 재배기술 (강형식) p.3~4 - 석회 (pH 6.5~7.0), 수확적기 출수 후 40~45일",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%A7%A5%EC%A3%BC%EB%B3%B4%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(맥주보리) 재배기술 (강형식) p.5 - 건조 (수분 13% 이하, 열풍 45~50°C 이내)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%A7%A5%EC%A3%BC%EB%B3%B4%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(맥주보리) 재배기술 (강형식) p.6~9 - 병해충 (보리호위축병·흰가루병·붉은곰팡이병·줄무늬병 18~32°C·깜부기병·진딧물류)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%A7%A5%EC%A3%BC%EB%B3%B4%EB%A6%AC).pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(맥주보리) 재배기술 (강형식) p.10~12 - 기상재해·생리장해 (한해·습해·가뭄해·수발아, 황화현상 요소 2%액)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EB%A7%A5%EC%A3%BC%EB%B3%B4%EB%A6%AC).pdf"
+    },
+    {
+      "title": "농촌진흥청 국립식량과학원 - 밀·벼 이모작 안정재배 기술 p.11~14 - 맥류 물빠짐 골·밟기·재해별 대책",
+      "url": null
+    },
+    {
+      "title": "농촌진흥청 국립식량과학원 - 밀·벼 이모작 안정재배 기술 p.6~8 - 퇴비 1.2톤/10a (유기물 낮은 논)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전북 부안군 평야지 논 (벼 뒷그루)",
+    "facility": "노지 재배",
+    "croppingType": "논 이모작 가을뿌림 (10월 하순 파종·5월 하순 수확)",
+    "startDate": "2027-10-25",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "경운·밑거름·파종·배수로 (10월 하순, 15일)",
+        "startMonth": 10,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "싹 트기·겨울나기 (11~2월, 120일)",
+        "startMonth": 11,
+        "durationMonths": 4,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "웃거름·다시 자람 (3~4월, 50일)",
+        "startMonth": 3,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "이삭 패기·여묾 (4~5월, 40일)",
+        "startMonth": 4,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확·건조 (5월 하순, 15일)",
+        "startMonth": 5,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 3.6,
+        "P": 7.4,
+        "K": 3.9
+      },
+      "top": {
+        "N": 5.5,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1200,
+      "note": "9.1-7.4-3.9, 질소 밑:웃 4:6(남부), 웃거름 생육재생기"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
