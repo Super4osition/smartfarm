@@ -1,0 +1,769 @@
+{
+  "id": "떫은감_일반",
+  "status": "draft",
+  "name": "떫은감 (일반)",
+  "aliases": [
+    "떫은감",
+    "땡감",
+    "둥시",
+    "청도반시",
+    "astringent persimmon",
+    "Diospyros kaki"
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "딴 뒤 떫은맛을 빼거나 곶감·연시로 만들어 먹는 감이다. 대표 품종 둥시는 5월 하순 만개, 10월 하순 숙기, 150g·21Brix이고 단감보다 추위에 강하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -15,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "접목묘",
+    "rate": "접목묘 활착률 90% 이상 (일반)",
+    "method": "감·고욤 대목에 3~4월 깎기접",
+    "media": "토양 (양토~식양토, 지하수위 1m 이상)",
+    "depth": "접목 부위가 흙에 묻히지 않게 심기",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4월 눈 트기",
+    "moisture": "심은 뒤 반드시 물을 주고 검은 비닐로 덮는다. 생육기 토양습도 30~40%"
+  },
+  "durations": {
+    "germination": "45일",
+    "seedling": "0일",
+    "transplant": "10일",
+    "growth": "110일",
+    "harvest": "30일",
+    "total": "약 195일",
+    "note": "4월 눈 트기→5월 하순 만개→9월 하순 착색→10월 하순 수확"
+  },
+  "spacing": {
+    "plant": "500",
+    "row": "600"
+  },
+  "harvestInfo": {
+    "criteria": "과실 겉의 80~90%가 물든 10월 하순, 곶감용은 단단할 때 수확"
+  },
+  "region": "경북 상주·청도, 충북 영동, 전남 구례, 경남 산청 (연평균 11~15°C)",
+  "writtenDate": "2026-12-22",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.0
+      ],
+      "grow": [
+        5.5,
+        6.0
+      ],
+      "harvest": [
+        5.5,
+        6.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.7
+      ],
+      "grow": [
+        1.8,
+        2.7
+      ],
+      "harvest": [
+        1.8,
+        2.7
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        14,
+        25
+      ],
+      "harvest": [
+        20,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        10
+      ],
+      "grow": [
+        10,
+        25
+      ],
+      "harvest": [
+        20,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "7~8월 비가 많을 때, 8~9월 심함 (둥시 약함)",
+      "symptom": "가지·열매에 움푹한 검은 병반, 낙과",
+      "prevention": "병든 가지·과실 제거",
+      "control": "발아 직후, 7~9월 비 오기 전 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "둥근무늬낙엽병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5~6월 비 많은 해 감염, 9~10월 발병",
+      "symptom": "잎에 흑색 둥근 반점, 조기 낙엽·낙과",
+      "prevention": "병든 낙엽 소각",
+      "control": "6월 상순부터 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "모무늬낙엽병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "6월 초 감염 시작, 8월 급속 발병",
+      "symptom": "잎에 각진 무늬, 착색기 낙엽",
+      "prevention": "병든 낙엽 제거",
+      "control": "7월 중순까지 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "15~25°C, 5~6월 비 많고 서늘한 여름",
+      "symptom": "잎 뒷면 흰 균사, 과실 비대 억제",
+      "prevention": "통풍·채광, 질소 과용 피하기",
+      "control": "5월 상중순부터 잎 뒷면에 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "줄기마름병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "고온다습 7~8월, 언 피해 2~3년생 가지",
+      "symptom": "줄기 병반이 갈라지고 가지가 마름",
+      "prevention": "수세 유지, 전정 상처 도포",
+      "control": "병든 부위 제거 후 약제 도포"
+    },
+    {
+      "type": "해충",
+      "name": "감꼭지나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "연 2회, 6월 상중순·8월 상순",
+      "symptom": "꼭지로 파고들어 과육을 먹어 낙과",
+      "prevention": "겨울에 거친 껍질 벗기기",
+      "control": "성충 발생기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "뿔밀깍지벌레",
+      "stages": [
+        "grow"
+      ],
+      "condition": "연 1회, 6월부터 산란",
+      "symptom": "즙을 빨아 쇠약, 그을음병 유발",
+      "prevention": "겨울 전정 때 가지 살피기",
+      "control": "월동기·어린 벌레 때 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "꼭지들림",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "9월 중하순~10월 중순, 흙 수분 급변",
+      "symptom": "꼭지와 과육 사이 틈, 기부가 무름",
+      "prevention": "물 고르게, 일찍 꽃봉오리 솎기, 수분수",
+      "control": "피해 과실 선별"
+    },
+    {
+      "type": "생리장해",
+      "name": "늦서리 피해",
+      "stages": [
+        "germ"
+      ],
+      "condition": "4월 눈 틀 때 -2°C 3시간",
+      "symptom": "눈이 죽고 달리는 열매가 줄어듦",
+      "prevention": "서리 상습지 피하기",
+      "control": "서리 예보 때 보온·송풍"
+    },
+    {
+      "type": "생리장해",
+      "name": "생리적 낙과",
+      "stages": [
+        "grow"
+      ],
+      "condition": "6월, 수정 불량·질소 과다·흙 수분 급변",
+      "symptom": "어린 열매가 저절로 떨어짐",
+      "prevention": "수분수 10~15% 섞어 심기, 약한 전정",
+      "control": "적정 시비, 고른 물 주기"
+    }
+  ],
+  "manual": {
+    "basis": "떫은감 (둥시·청도반시), 노지 과수원, 4월 눈 트기부터 10월 하순 수확까지",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "떫은감은 딴 뒤에 떫은맛을 빼서 먹는 감입니다.",
+        "text": "4월에 눈이 트고 → 5월 하순에 꽃이 피고 → 여름 동안 열매가 크고 → 10월 하순에 물들면 땁니다. 곶감·연시·홍시로 만듭니다."
+      },
+      {
+        "title": "늦서리가 가장 무섭습니다.",
+        "text": "눈이 막 틀 때 -2℃에 3시간만 있어도 가지 끝에 달리는 열매가 8.1개에서 5.5개로 줄었습니다 (갑주백목 시험)."
+      },
+      {
+        "title": "여름에 너무 더우면 열매가 덜 큽니다.",
+        "text": "열매가 커지다 주춤하는 한여름에는 20~25℃가 알맞습니다. 이때 더위가 길면 다시 크는 때가 늦어집니다."
+      },
+      {
+        "title": "물은 고르게 줍니다.",
+        "text": "흙 수분이 갑자기 바뀌면 꼭지와 열매 사이가 벌어집니다(꼭지들림). 납작한 반시 종류에 많습니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "눈 트고 잎 펼 때",
+        "phase": "germ",
+        "when_start": "4월 눈이 틀 때",
+        "expected_days": "45일",
+        "day_temp_c": {
+          "target": 17.5,
+          "min": 15,
+          "max": 20,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 7.5,
+          "min": 5,
+          "max": 10,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 -50kPa(pF 2.7)까지 마르면 물을 줍니다. 센서는 땅속 20~30cm에 둡니다. 센서가 없으면 모래흙은 4일마다 20mm, 참흙은 7일마다 30mm, 찰흙은 9일마다 35mm 줍니다.",
+          "start_pf": {
+            "target": 2.7,
+            "min": null,
+            "max": 2.7
+          }
+        },
+        "next_when": "꽃이 피기 시작하면 (5월 하순)",
+        "how_change": "꽃 피기 7~10일 전 꽃봉오리를 솎습니다.",
+        "src": [
+          "온도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확. 서리 한계 -2℃: JCCT 5(4) 2019 p.396 (갑주백목 -2℃ 3시간)",
+          "습도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확. 참고: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.67 (한 해 햇빛 2,340시간 필요)",
+          "물: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.87 (물 주기 시작점 -50kPa, 깊이 20~30cm, 토성별 물 주는 양)"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "꽃 필 때",
+        "phase": "grow",
+        "when_start": "5월 하순 꽃이 필 때",
+        "expected_days": "10일",
+        "day_temp_c": {
+          "target": 17.5,
+          "min": 14,
+          "max": 21,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 12.5,
+          "min": 10,
+          "max": 15,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 -50kPa(pF 2.7)까지 마르면 물을 줍니다. 센서는 땅속 20~30cm에 둡니다. 센서가 없으면 모래흙은 4일마다 20mm, 참흙은 7일마다 30mm, 찰흙은 9일마다 35mm 줍니다.",
+          "start_pf": {
+            "target": 2.7,
+            "min": null,
+            "max": 2.7
+          }
+        },
+        "next_when": "꽃이 지고 열매가 달리면 (6월 상순)",
+        "how_change": "벌이 없으면 붓으로 꽃가루를 묻혀 줍니다.",
+        "src": [
+          "낮 온도: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.82 (꽃가루를 나르는 꿀벌이 14~21℃에서 활발) — 나무 자체의 알맞은 온도는 아니어서 ⚠. 밤 온도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확. 참고: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.67 (한 해 햇빛 2,340시간 필요)",
+          "물: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.87 (물 주기 시작점 -50kPa, 깊이 20~30cm, 토성별 물 주는 양)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "열매가 쑥쑥 클 때",
+        "phase": "grow",
+        "when_start": "꽃이 진 뒤 (6월 상순)",
+        "expected_days": "60일",
+        "day_temp_c": {
+          "target": 25,
+          "min": 25,
+          "max": 25,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 22.5,
+          "min": 20,
+          "max": 25,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 -50kPa(pF 2.7)까지 마르면 물을 줍니다. 센서는 땅속 20~30cm에 둡니다. 센서가 없으면 모래흙은 4일마다 20mm, 참흙은 7일마다 30mm, 찰흙은 9일마다 35mm 줍니다.",
+          "start_pf": {
+            "target": 2.7,
+            "min": null,
+            "max": 2.7
+          }
+        },
+        "next_when": "열매 크기가 잠시 멈추면 (8월 상순)",
+        "how_change": "6월 중순 저절로 떨어질 것이 떨어진 뒤 열매를 솎고, 6월 중하순에 웃거름을 줍니다.",
+        "src": [
+          "온도: 나라현 농업연구개발센터 연구보고 53 (2022) p.35~43에 정리된 평핵무(떫은감) 알맞은 온도 (첫 번째 크는 때: 낮밤 25℃ 또는 낮 25℃/밤 20℃) — 검색 발췌로 확인, 원문 PDF는 열지 못해 ⚠",
+          "습도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확. 참고: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.67 (한 해 햇빛 2,340시간 필요)",
+          "물: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.87 (물 주기 시작점 -50kPa, 깊이 20~30cm, 토성별 물 주는 양)"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "크기가 주춤할 때",
+        "phase": "grow",
+        "when_start": "8월 상순 열매 크기가 멈출 때",
+        "expected_days": "50일",
+        "day_temp_c": {
+          "target": 22.5,
+          "min": 20,
+          "max": 25,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 22.5,
+          "min": 20,
+          "max": 25,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 -50kPa(pF 2.7)까지 마르면 물을 줍니다. 센서는 땅속 20~30cm에 둡니다. 센서가 없으면 모래흙은 4일마다 20mm, 참흙은 7일마다 30mm, 찰흙은 9일마다 35mm 줍니다.",
+          "start_pf": {
+            "target": 2.7,
+            "min": null,
+            "max": 2.7
+          }
+        },
+        "next_when": "열매가 노랗게 물들기 시작하면 (9월 하순)",
+        "how_change": "흙 수분이 갑자기 바뀌지 않게 합니다.",
+        "src": [
+          "온도: 나라현 농업연구개발센터 연구보고 53 (2022) p.35~43에 정리된 평핵무(떫은감) 알맞은 온도 (두 번째 주춤하는 때: 낮밤 20~25℃) — 검색 발췌로 확인, 원문 PDF는 열지 못해 ⚠",
+          "습도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확. 참고: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.67 (한 해 햇빛 2,340시간 필요)",
+          "물: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.87 (물 주기 시작점 -50kPa, 깊이 20~30cm, 토성별 물 주는 양)"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "물들고 따는 때",
+        "phase": "harvest",
+        "when_start": "9월 하순 노랗게 물들 때",
+        "expected_days": "30일",
+        "day_temp_c": {
+          "target": 22.5,
+          "min": 20,
+          "max": 25,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 20,
+          "min": null,
+          "max": null,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 67.5,
+          "min": 60,
+          "max": 75,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 -50kPa(pF 2.7)까지 마르면 물을 줍니다. 센서는 땅속 20~30cm에 둡니다. 센서가 없으면 모래흙은 4일마다 20mm, 참흙은 7일마다 30mm, 찰흙은 9일마다 35mm 줍니다.",
+          "start_pf": {
+            "target": 2.7,
+            "min": null,
+            "max": 2.7
+          }
+        },
+        "next_when": "열매 겉의 80~90%가 물들면 땁니다 (10월 하순)",
+        "how_change": "맑은 날 오전 10시 이후에 땁니다. 곶감용은 단단할 때 땁니다.",
+        "src": [
+          "온도: 나라현 농업연구개발센터 연구보고 53 (2022) p.35~43에 정리된 평핵무(떫은감) 알맞은 온도 (세 번째 다시 크는 때: 낮 20~25℃/밤 20℃) — 검색 발췌로 확인, 원문 PDF는 열지 못해 ⚠",
+          "습도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확. 참고: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.67 (한 해 햇빛 2,340시간 필요)",
+          "물: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.87 (물 주기 시작점 -50kPa, 깊이 20~30cm, 토성별 물 주는 양)",
+          "수확: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.115 (착색 80~90%), p.124 (곶감용은 단단한 적숙기)"
+        ]
+      },
+      {
+        "id": 6,
+        "name": "겨울잠",
+        "phase": "dormant",
+        "when_start": "잎이 다 떨어진 뒤 (11월)",
+        "expected_days": "140일",
+        "day_temp_c": {
+          "target": 5,
+          "min": 0,
+          "max": 10,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": null,
+          "min": -15,
+          "max": null
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": "off",
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 -50kPa(pF 2.7)까지 마르면 물을 줍니다. 센서는 땅속 20~30cm에 둡니다. 센서가 없으면 모래흙은 4일마다 20mm, 참흙은 7일마다 30mm, 찰흙은 9일마다 35mm 줍니다.",
+          "start_pf": {
+            "target": 2.7,
+            "min": null,
+            "max": 2.7
+          }
+        },
+        "next_when": "4월 눈이 틀 때",
+        "how_change": "가지치기를 하고 밑거름을 줍니다.",
+        "src": [
+          "밤 온도: JCCT 5(4) 2019 p.396 (겨울 언 피해는 -15℃ 전후부터)",
+          "낮 온도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 잎이 없어 필요 없음",
+          "물: 산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.87 (물 주기 시작점 -50kPa, 깊이 20~30cm, 토성별 물 주는 양)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "흙이 -50kPa(pF 2.7)까지 마르면 물을 줍니다. 센서는 땅속 20~30cm에 둡니다. 센서가 없으면 모래흙은 4일마다 20mm, 참흙은 7일마다 30mm, 찰흙은 9일마다 35mm 줍니다.",
+      "start_pf": {
+        "target": 2.7,
+        "min": null,
+        "max": 2.7
+      }
+    },
+    "alarms": [
+      {
+        "if": "눈 틀 때 기온이 -2℃ 아래로 내려감",
+        "rule": "temp_c <= -2",
+        "do": "늦서리 피해. 찬 공기를 섞거나 물을 뿌려 얼지 않게 합니다.",
+        "src": "JCCT 5(4) 2019 p.396"
+      },
+      {
+        "if": "겨울 기온이 -15℃ 아래로 내려감",
+        "rule": "temp_c <= -15",
+        "do": "줄기를 감싸 언 피해를 막습니다.",
+        "src": "JCCT 5(4) 2019 p.396"
+      },
+      {
+        "if": "기온이 35℃를 넘음",
+        "rule": "temp_c >= 35",
+        "do": "물을 줍니다. 자랄 수 있는 온도의 끝입니다.",
+        "src": "FAO ECOCROP Diospyros kaki"
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.67 - 재배환경 (연평균 11~15℃, 강우 1,200mm, 토양습도 30~40%, 햇빛 2,340시간, pH 5.5~6.0)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.74~78 표10~15 - 떫은감 품종 (청도반시·둥시·사곡시·고종시·월하시·갑주백목·평핵무)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.78~81 - 대목·접목, 재식 (낙엽 후~발아 전, 5×6m 33주/1,000㎡)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.82~84 - 수분수 10~15%, 꿀벌 활동 14~21℃, 꽃봉오리·열매 솎기",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.87~89 - 관수 (개시점 -50kPa), 표19 수령별 표준 시비량 (11년 이상 25-12-24kg/1,000㎡)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.90~91 - 꼭지들림",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.92~107 - 병해충 (낙엽병·탄저병·흰가루병·줄기마름병·감꼭지나방·뿔밀깍지벌레)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「감」 p.115, 124 - 수확기 판정 (착색 80~90%), 곶감용 수확시기",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_02.pdf"
+    },
+    {
+      "title": "문화기술의 융합 5(4):395~399 2019 (원광대 김호철) - 발아 초기 영하온도 처리에 따른 감나무 '갑주백목'의 신초 생장과 착과 특성",
+      "url": "https://koreascience.kr/article/JAKO201935236777389.pdf"
+    },
+    {
+      "title": "나라현 농업연구개발센터 연구보고 53:35~43 2022 - 감 과실 비대와 기온 (평핵무 시기별 알맞은 온도 인용, 검색 발췌로 확인)",
+      "url": "https://www.pref.nara.jp/secure/265397/5.pdf"
+    },
+    {
+      "title": "FAO ECOCROP - Diospyros kaki (자랄 수 있는 온도 8~35℃)",
+      "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=945"
+    }
+  ],
+  "plan": {
+    "region": "경북 상주시 떫은감원",
+    "facility": "노지 재배",
+    "croppingType": "노지 재배 (둥시, 10월 하순 수확)",
+    "startDate": "2027-01-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밑거름·겨울 전정 (1~2월, 60일)",
+        "startMonth": 1,
+        "durationMonths": 2,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "눈 트기·잎 펴기 (4~5월, 45일)",
+        "startMonth": 4,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "개화·꽃봉오리 솎기 (5월 하순, 15일)",
+        "startMonth": 5,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "열매 솎기·웃거름·비대 (6~9월, 110일)",
+        "startMonth": 6,
+        "durationMonths": 4,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "착색·수확 (10월, 30일)",
+        "startMonth": 10,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 12.5,
+        "P": 12.0,
+        "K": 12.5
+      },
+      "top": {
+        "N": 12.5,
+        "P": 0,
+        "K": 12.0
+      },
+      "compost": 2000,
+      "note": "11년 이상 기준. 웃거름 2회(질소 50:50, 칼리 70:30), 여름 거름 6월 중하순. 퇴비 일반값"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

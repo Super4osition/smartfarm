@@ -1,0 +1,734 @@
+{
+  "id": "대추_일반",
+  "status": "draft",
+  "name": "대추 (일반)",
+  "aliases": [
+    "대추",
+    "대추나무",
+    "복조",
+    "보은대추",
+    "무등",
+    "jujube",
+    "Ziziphus jujuba"
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "향신·약용"
+  ],
+  "purposeEtc": "",
+  "description": "6~7월에 꽃이 피고 9월 하순~10월에 익는 과일로 말리거나 생으로 먹는다. 무등은 9~11g·31Brix, 복조는 재배가 많은 품종이며 추위와 더위에 모두 강하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -28,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "접목묘",
+    "rate": "접목 활착률 약 80% (3월 하순~4월 상순)",
+    "method": "멧대추·대추 대목에 3월 하순~4월 중순 깎기접",
+    "media": "토양 (사양토, pH 6.5)",
+    "depth": "접목 부위가 땅 위 5cm에 오게 심기",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4월 하순 눈 트기",
+    "moisture": "심을 때 물을 충분히 주고 투명 비닐로 덮는다. 물이 고이지 않게 배수로를 낸다"
+  },
+  "durations": {
+    "germination": "55일",
+    "seedling": "0일",
+    "transplant": "45일",
+    "growth": "60일",
+    "harvest": "15일",
+    "total": "약 175일",
+    "note": "4월 하순 눈 트기→6월 중순~7월 하순 꽃→9월 하순~10월 수확"
+  },
+  "spacing": {
+    "plant": "400",
+    "row": "600"
+  },
+  "harvestInfo": {
+    "criteria": "착과 후 약 110일, 건과용은 껍질 20~30%·생과용은 70% 착색 때 수확"
+  },
+  "region": "경북 경산·청도·군위, 충북 보은 (연평균 8°C·연 최저 -28°C 이상)",
+  "writtenDate": "2026-12-22",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.5,
+        6.5
+      ],
+      "grow": [
+        6.5,
+        6.5
+      ],
+      "harvest": [
+        6.5,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        1.8,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        80,
+        80
+      ],
+      "grow": [
+        50,
+        80
+      ],
+      "harvest": [
+        50,
+        60
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        28
+      ],
+      "grow": [
+        22,
+        30
+      ],
+      "harvest": [
+        15,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        8,
+        12
+      ],
+      "grow": [
+        15,
+        15
+      ],
+      "harvest": [
+        5,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        76000,
+        76000
+      ],
+      "grow": [
+        76000,
+        76000
+      ],
+      "harvest": [
+        76000,
+        76000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "빗자루병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "접목·마름무늬매미충이 옮김, 2~5년 잠복",
+      "symptom": "잔가지·작은 잎이 빗자루처럼 뭉쳐 고사",
+      "prevention": "건전 묘목, 매개충 방제",
+      "control": "4~5월 등록 항생제 나무주사, 심하면 제거"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "고온다습 7~8월, 9월 하순 발병",
+      "symptom": "열매에 움푹한 적갈색 반점, 쓴맛",
+      "prevention": "병든 열매 즉시 제거",
+      "control": "장마 뒤~9월 등록 약제 3~4회"
+    },
+    {
+      "type": "병해",
+      "name": "녹병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "비 많은 7~8월",
+      "symptom": "잎 뒷면 갈색 돌기, 9~10월 조기 낙엽",
+      "prevention": "병든 잎 소각, 간벌로 통풍",
+      "control": "장마 직후 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "역병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "7~8월 장마기, 최적 25°C, 흙 튐",
+      "symptom": "꼭지부터 적갈색으로 변해 낙과",
+      "prevention": "배수, 아래 가지 높게 배치",
+      "control": "등록 약제 예방 살포"
+    },
+    {
+      "type": "병해",
+      "name": "줄기썩음병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "겨울 언 피해·상처 부위 감염",
+      "symptom": "가지에 흑갈색 병반, 윗부분 고사",
+      "prevention": "줄기 감싸 언 피해 막기",
+      "control": "병든 가지 소각, 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "마름무늬매미충",
+      "stages": [
+        "grow"
+      ],
+      "condition": "연 2회, 7월 하순·9월 중순",
+      "symptom": "잎에 흰 반점, 빗자루병을 옮김",
+      "prevention": "과수원 둘레 잡초 제거",
+      "control": "등록 여부 확인 후 약제"
+    },
+    {
+      "type": "해충",
+      "name": "대추애기잎말이나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "4~8월, 연 3회 정도",
+      "symptom": "잎을 묶고 갉아 먹음, 열매 겉도 피해",
+      "prevention": "봄철 기계유유제로 밀도 낮추기",
+      "control": "성충 발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "박쥐나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "6월, 풀이 많은 과수원",
+      "symptom": "애벌레가 새 가지를 뚫어 시들고 꺾임",
+      "prevention": "과수원 풀 관리",
+      "control": "구멍에 철사 넣어 잡기"
+    },
+    {
+      "type": "생리장해",
+      "name": "열과 (껍질 터짐)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "여름 가뭄 뒤 수확기 비",
+      "symptom": "익은 열매 껍질이 갈라짐",
+      "prevention": "비대기부터 물 주기, 비가림",
+      "control": "비 예보 때 미리 수확·건조"
+    },
+    {
+      "type": "생리장해",
+      "name": "생리적 낙과",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "장마·일조 부족, 건조, 6월 질소 웃거름",
+      "symptom": "꽃 진 뒤~8월 상순, 수확 20일 전 낙과",
+      "prevention": "수분수 20%, 웃거름은 7월 중하순",
+      "control": "가물 때 물 주기, 장마 때 배수"
+    },
+    {
+      "type": "생리장해",
+      "name": "연부과 (무름)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "25~30Brix 열매가 고온에 놓일 때, 칼슘 부족",
+      "symptom": "열매가 물러져 상품성을 잃음",
+      "prevention": "휴면기 석회질 비료",
+      "control": "건과용은 착색 초기 수확"
+    }
+  ],
+  "manual": {
+    "basis": "대추 (복조·보은대추·무등 등 일반 대추), 노지 과수원, 4월 하순 눈 트기부터 10월 수확까지",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "대추는 늦게 깨어나 여름에 꽃이 피는 과일나무입니다.",
+        "text": "4월 하순에 눈이 트고 → 6월 중순부터 40~50일 동안 꽃이 피고 → 열매가 달린 뒤 110일쯤 지나 9월 하순~10월에 익습니다."
+      },
+      {
+        "title": "덥고 마른 날씨를 좋아합니다.",
+        "text": "25~30℃에서 가장 잘 자랍니다. 꽃 필 때 장마가 겹치면 햇빛이 모자라 열매가 잘 안 달립니다."
+      },
+      {
+        "title": "거름은 꽃이 진 뒤에 줍니다.",
+        "text": "다른 과일나무처럼 6월에 웃거름을 주면 가지만 자라고 열매가 떨어집니다. 열매가 달린 7월 중하순에 줍니다."
+      },
+      {
+        "title": "익을 때 비를 맞으면 껍질이 터집니다.",
+        "text": "여름에 흙이 바짝 말랐다가 수확 때 비가 오면 터집니다(열과). 가물 때 미리 물을 주고, 비가 잦으면 일찍 땁니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "눈 트고 잎 펼 때",
+        "phase": "germ",
+        "when_start": "4월 하순 눈이 틀 때",
+        "expected_days": "55일",
+        "day_temp_c": {
+          "target": 24,
+          "min": 20,
+          "max": 28,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 10,
+          "min": 8,
+          "max": 12,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 80,
+          "min": null,
+          "max": null,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 76000,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 품을 수 있는 물의 56~80%를 지킵니다. 마름에는 강하지만 물이 고이면 약하니 배수로를 냅니다. 잎이 시들기 전에 물을 줍니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "꽃이 피기 시작하면 (6월 중순)",
+        "how_change": "웃거름은 아직 주지 않습니다.",
+        "src": [
+          "온도: 중국 단체표준 T/AFFI 027-2022 (온실 겨울대추)·T/GDOAA 0025-2023 눈 틀 때 (낮 20~28℃, 밤 8~12℃) — 검색 발췌로 확인, 원문은 열지 못해 ⚠",
+          "습도: 같은 표준 (약 80%) ⚠",
+          "빛: Photosynthetica 52(2) 2014 p.257 (멧대추 잎이 받아쓰는 빛의 최대 1,410µmol, 햇빛 약 54lux/µmol로 바꿔 약 76,000lux). 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.3 (햇빛이 모자라면 가지가 웃자라고 열매가 안 달림)",
+          "물: Photosynthetica 52(2) 2014 p.253 (흙 수분 56~80%에서 광합성·물 이용이 가장 좋음), 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.3. pF 숫자 없음 ⚠"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "꽃 필 때",
+        "phase": "grow",
+        "when_start": "6월 중순 꽃이 필 때",
+        "expected_days": "45일",
+        "day_temp_c": {
+          "target": 24,
+          "min": 22,
+          "max": 26,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 15,
+          "min": 15,
+          "max": null,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 75,
+          "min": 70,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 76000,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 품을 수 있는 물의 56~80%를 지킵니다. 마름에는 강하지만 물이 고이면 약하니 배수로를 냅니다. 잎이 시들기 전에 물을 줍니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "꽃이 지고 열매가 달리면 (7월 하순)",
+        "how_change": "7월 중하순에 웃거름(질소·칼리 40%)을 줍니다.",
+        "src": [
+          "온도: 중국 단체표준 T/AFFI 027-2022 (온실 겨울대추) 꽃 필 때 (낮 22~26℃, 밤 15℃ 이상) — 검색 발췌로 확인, 원문은 열지 못해 ⚠. 뒷받침: Horticulture Research 7:119 2020 표1 (꽃 필 때 평균기온 22~24℃ 이상)",
+          "습도: 같은 표준 (70~80%) ⚠",
+          "빛: Photosynthetica 52(2) 2014 p.257 (멧대추 잎이 받아쓰는 빛의 최대 1,410µmol, 햇빛 약 54lux/µmol로 바꿔 약 76,000lux). 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.3 (햇빛이 모자라면 가지가 웃자라고 열매가 안 달림)",
+          "물: Photosynthetica 52(2) 2014 p.253 (흙 수분 56~80%에서 광합성·물 이용이 가장 좋음), 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.3. pF 숫자 없음 ⚠"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "열매가 커질 때",
+        "phase": "grow",
+        "when_start": "7월 하순 열매가 달린 뒤",
+        "expected_days": "60일",
+        "day_temp_c": {
+          "target": 27.5,
+          "min": 25,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 15,
+          "min": 15,
+          "max": null,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 55,
+          "min": 50,
+          "max": 60,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 76000,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 품을 수 있는 물의 56~80%를 지킵니다. 마름에는 강하지만 물이 고이면 약하니 배수로를 냅니다. 잎이 시들기 전에 물을 줍니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "열매가 붉어지기 시작하면 (9월 하순)",
+        "how_change": "흙이 바짝 마르지 않게 물을 주어 껍질 터짐을 막습니다.",
+        "src": [
+          "낮 온도: 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.3 (알맞은 온도 25~30℃)",
+          "밤 온도: 중국 단체표준 T/AFFI 027-2022 (온실 겨울대추) 열매 커질 때 (15℃ 이상) — 검색 발췌로 확인, 원문은 열지 못해 ⚠",
+          "습도: 같은 표준 (50~60%) ⚠. 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.4 (자라는 동안 공기 습도가 낮아야 함)",
+          "빛: Photosynthetica 52(2) 2014 p.257 (멧대추 잎이 받아쓰는 빛의 최대 1,410µmol, 햇빛 약 54lux/µmol로 바꿔 약 76,000lux). 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.3 (햇빛이 모자라면 가지가 웃자라고 열매가 안 달림)",
+          "물: Photosynthetica 52(2) 2014 p.253 (흙 수분 56~80%에서 광합성·물 이용이 가장 좋음), 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.3. pF 숫자 없음 ⚠"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "익고 따는 때",
+        "phase": "harvest",
+        "when_start": "9월 하순 열매가 붉어질 때",
+        "expected_days": "15일",
+        "day_temp_c": {
+          "target": 20,
+          "min": 15,
+          "max": 25,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 10,
+          "min": 5,
+          "max": 15,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 55,
+          "min": 50,
+          "max": 60,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 76000,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 품을 수 있는 물의 56~80%를 지킵니다. 마름에는 강하지만 물이 고이면 약하니 배수로를 냅니다. 잎이 시들기 전에 물을 줍니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "말릴 대추는 껍질이 20~30%, 생으로 먹을 대추는 70%쯤 붉어지면 땁니다",
+        "how_change": "비가 잦으면 미리 따서 50℃로 말립니다.",
+        "src": [
+          "온도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 이 단계 숫자가 없어 열매 커질 때 값을 그대로 씀 ⚠",
+          "빛: Photosynthetica 52(2) 2014 p.257 (멧대추 잎이 받아쓰는 빛의 최대 1,410µmol, 햇빛 약 54lux/µmol로 바꿔 약 76,000lux). 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.3 (햇빛이 모자라면 가지가 웃자라고 열매가 안 달림)",
+          "물: Photosynthetica 52(2) 2014 p.253 (흙 수분 56~80%에서 광합성·물 이용이 가장 좋음), 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.3. pF 숫자 없음 ⚠",
+          "수확: 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.33~36 (착과 후 110일, 건과용 20~30%·생과용 70% 착색, 50℃ 건조)"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "겨울잠",
+        "phase": "dormant",
+        "when_start": "잎이 떨어진 뒤 (11월)",
+        "expected_days": "170일",
+        "day_temp_c": {
+          "target": 5,
+          "min": 0,
+          "max": 10,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": null,
+          "min": -28,
+          "max": null
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": "off",
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 품을 수 있는 물의 56~80%를 지킵니다. 마름에는 강하지만 물이 고이면 약하니 배수로를 냅니다. 잎이 시들기 전에 물을 줍니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "4월 하순 눈이 틀 때",
+        "how_change": "가지치기를 하고 밑거름을 줍니다. 어린 나무는 줄기 밑에 흙이나 왕겨를 20~30cm 덮습니다.",
+        "src": [
+          "밤 온도: 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.4 (연 최저기온 -28℃ 이상인 곳), p.31 (다 자란 나무 -30℃, 거름·열매가 지나친 나무는 -20℃에서도 언 피해)",
+          "낮 온도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 잎이 없어 필요 없음",
+          "물: 산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.32 (물이 고이면 추위에 약해짐)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "흙이 품을 수 있는 물의 56~80%를 지킵니다. 마름에는 강하지만 물이 고이면 약하니 배수로를 냅니다. 잎이 시들기 전에 물을 줍니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+      "start_pf": {
+        "target": 2.15,
+        "min": 1.8,
+        "max": 2.5,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "겨울 기온이 -20℃ 아래로 내려감",
+        "rule": "temp_c <= -20",
+        "do": "어린 나무·약한 나무는 줄기를 감싸고 밑동을 덮습니다.",
+        "src": "산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.31"
+      },
+      {
+        "if": "기온이 35℃를 넘음",
+        "rule": "temp_c >= 35",
+        "do": "물을 주고 바람을 통하게 합니다.",
+        "src": "중국 단체표준 T/AFFI 027-2022 (온실 겨울대추) — 검색 발췌로 확인, 원문은 열지 못해 ⚠"
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.3~4 - 생육적온 25~30℃, 표준시비량 12-8-10kg/1,000㎡, 사양토·pH 6.5, 재배적지 (연평균 8℃·1월 평균 -10℃·연 최저 -28℃ 이상)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_01.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.5~7 표1~2 - 품종 특성 (무등·금성·월출·복조·왕대추)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_01.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.12~17 표10~11 - 접목 시기별 활착율, 수분수 20%, 재식거리 4×6m",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_01.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.18~20 표13 - 시비 (밑거름 60%·웃거름 40%, 웃거름 7월 중하순)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_01.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.31~33 - 동해 (성목 -30℃, 약한 나무 -20℃)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_01.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.33~38 - 수확·건조, 열과·생리적 낙과·연부과",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_01.pdf"
+    },
+    {
+      "title": "산림청 - 임산물 재배 매뉴얼 수실류 「대추」 p.39~54 - 병해충 (빗자루병·탄저병·녹병·역병·줄기썩음병·매미충·잎말이나방·박쥐나방)",
+      "url": "https://www.forest.go.kr/kfs/images/data/down/imsan/imsan_01_01.pdf"
+    },
+    {
+      "title": "농촌진흥청 농사로 - 대추의 주요 품종 및 재배기술 (줄 6m·나무 4m, 4월 하순 잎 피기, 10월 수확)",
+      "url": "https://www.nongsaro.go.kr/vod/380"
+    },
+    {
+      "title": "한국산림과학회지 110(4):601~609 2021 (국립산림과학원) - 대추나무 '황실'의 결실·과실 특성 (주산지 경북·충북 80%)",
+      "url": "https://koreascience.kr/article/JAKO202106758717088.pdf"
+    },
+    {
+      "title": "Photosynthetica 52(2):253~261 2014 - 멧대추(Ziziphus jujuba var. spinosus) 흙 수분별 광합성 (광포화점 최대 1,410µmol, 흙 수분 56~80% 최적)",
+      "url": "https://www.ps.ueb.cas.cz/pdfs/phs/2014/02/11.pdf"
+    },
+    {
+      "title": "Horticulture Research 7:119 2020 - 대추 연구 총설 표1 (꽃 필 때 평균기온 22~24℃ 이상)",
+      "url": "https://academic.oup.com/hr/article/6445531"
+    },
+    {
+      "title": "중국 단체표준 T/AFFI 027-2022 - 온실 겨울대추 재배기술규정 (단계별 온도·습도, 검색 발췌로 확인)",
+      "url": "https://www.ttbz.org.cn/upload/file/20230528/6382090182311566679363503.pdf"
+    },
+    {
+      "title": "중국 단체표준 T/GDOAA 0025-2023 - 하우스 겨울대추 (눈 틀 때 온도, 검색 발췌로 확인)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "충북 보은군 대추 과수원",
+    "facility": "노지 재배",
+    "croppingType": "노지 재배 (10월 상순 수확)",
+    "startDate": "2027-02-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "겨울 전정·밑거름 (2~3월, 60일)",
+        "startMonth": 2,
+        "durationMonths": 2,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "눈 트기·잎 펴기 (4월 하순~6월 중순, 55일)",
+        "startMonth": 4,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "꽃·착과 (6월 중순~7월, 45일)",
+        "startMonth": 6,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "웃거름·열매 비대 (8~9월, 60일)",
+        "startMonth": 8,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확·건조 (10월 상순, 15일)",
+        "startMonth": 10,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 7.2,
+        "P": 8.0,
+        "K": 6.0
+      },
+      "top": {
+        "N": 4.8,
+        "P": 0,
+        "K": 4.0
+      },
+      "compost": 2000,
+      "note": "다 자란 나무 기준 12-8-10. 웃거름 40%는 열매가 달린 7월 중하순. 퇴비 일반값"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
