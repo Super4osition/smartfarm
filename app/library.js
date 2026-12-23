@@ -158,16 +158,96 @@
         if (c.id === appState.selectedCropId) renderStatus();
       }
       content.set(c.id, now);
-      await writeIfChanged(VAR_DIR + '/' + c.id + '.json', JSON.stringify(stripPf(c), null, 2));
+      if (await writeIfChanged(VAR_DIR + '/' + c.id + '.json', JSON.stringify(stripPf(c), null, 2))) await noteChange('edited', c.id);
       if ((c.portfolios || []).length || written.has(PF_DIR + '/' + c.id + '.json')) await writeIfChanged(PF_DIR + '/' + c.id + '.json', pfJson(c));
     }
   };
   async function writeIfChanged(path, text) {
-    if (written.get(path) === text) return;
+    if (written.get(path) === text) return false;
     if (!backedUp.has(path)) { await S.backupFile(localDirHandle, path); backedUp.add(path); }
     await S.writeText(localDirHandle, path, text + '\n');
     written.set(path, text);
+    return true;
   }
+
+  // ------------------------------------------------------------------
+  // Update: 웹 공개판에서 새 품종·바뀐 품종만 받아 폴더에 저장 (일지·사진은 건드리지 않음)
+  //   library/my_changes.json = 내가 앱에서 고친 품종(edited)·보관함으로 옮긴 품종(removed)
+  //   고친 품종은 물어보고 바꾸고, 보관함으로 옮긴 품종은 다시 받지 않는다. 바꾸기 전 내용은 backup/에.
+  // ------------------------------------------------------------------
+  const WEB_LIBRARY = 'https://super4osition.github.io/smartfarm/library/';
+  const MY_CHANGES = 'library/my_changes.json';
+  async function readChanges() {
+    if (!(await S.exists(localDirHandle, MY_CHANGES))) return { edited: [], removed: [] };
+    const m = await S.readJSON(localDirHandle, MY_CHANGES);
+    return { edited: m.edited || [], removed: m.removed || [] };
+  }
+  async function noteChange(kind, id) {
+    const m = await readChanges();
+    if (m[kind].includes(id)) return;
+    m[kind].push(id);
+    await S.writeJSON(localDirHandle, MY_CHANGES, m);
+  }
+  async function fetchWeb(path) {
+    const get = async () => { const r = await fetch(WEB_LIBRARY + path, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.text(); };
+    return get().catch(get);   // 한 번 실패하면 다시 한 번
+  }
+  // 저장 순서(writeChain)에 넣어 화면의 자동 저장과 겹치지 않게 한다
+  function saveWeb(items, replaceEdited) {
+    const job = writeChain.then(async () => {
+      for (const it of items) {
+        const path = VAR_DIR + '/' + it.id + '.json';
+        await S.backupFile(localDirHandle, path);
+        await S.writeText(localDirHandle, path, it.text);
+      }
+      if (replaceEdited) {
+        const m = await readChanges();
+        m.edited = m.edited.filter(id => !items.some(it => it.id === id));
+        await S.writeJSON(localDirHandle, MY_CHANGES, m);
+      }
+    });
+    writeChain = job.catch(() => {});
+    return job.finally(() => syncFromLocalDirectory());
+  }
+  window.updateLibrary = async function () {
+    if (!localDirHandle) { showToast('먼저 폴더를 연결해 주세요.', 'error'); return; }
+    const btn = $('update-btn');
+    btn.disabled = true; btn.textContent = '받는 중…';
+    try {
+      // 품종을 만드는 원본 폴더(.git 있음)는 웹보다 새것일 수 있어 덮어쓰지 않는다
+      if (await S.dirAt(localDirHandle, '.git').then(() => true, () => false)) {
+        showToast('이 폴더는 품종을 만드는 원본 폴더라 Update가 필요 없습니다.', 'info'); return;
+      }
+      await writeChain;
+      let ids;
+      try { ids = JSON.parse(await fetchWeb('index.json')).ids.filter(id => !/[\\/:*?"<>|]/.test(id)); }
+      catch (e) { showToast('웹에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.', 'error'); return; }
+      const mine = await readChanges();
+      const fresh = [], changed = [], edited = []; let failed = 0;
+      await Promise.all(ids.map(async id => {
+        let text, web;
+        try {
+          text = await fetchWeb('varieties/' + encodeURIComponent(id) + '.json');
+          web = JSON.parse(text);
+          if (typeof web.name !== 'string' || !web.plan || typeof web.plan !== 'object') throw new Error('형식');
+        } catch (e) { failed++; return; }
+        const path = VAR_DIR + '/' + id + '.json', item = { id, text, name: web.name };
+        if (!(await S.exists(localDirHandle, path))) { if (!mine.removed.includes(id)) fresh.push(item); return; }
+        const old = await S.readJSON(localDirHandle, path).catch(() => null);
+        if (JSON.stringify(old) === JSON.stringify(web)) return;
+        (mine.edited.includes(id) ? edited : changed).push(item);
+      }));
+      if (fresh.length + changed.length) await saveWeb([...fresh, ...changed]);
+      const got = [fresh.length && `새 품종 ${fresh.length}개`, changed.length && `바뀐 품종 ${changed.length}개`].filter(Boolean).join(', ');
+      if (got) showToast(got + '를 받았습니다.', 'success');
+      if (failed) showToast(`${failed}개는 받지 못했습니다. Update를 다시 눌러 주세요.`, 'error');
+      if (!got && !failed && !edited.length) showToast('이미 최신입니다.', 'success');
+      if (edited.length) openConfirmModal('내가 고친 품종',
+        `직접 고친 품종 ${edited.length}개가 웹 내용과 다릅니다: ${edited.map(x => x.name).join(', ')}. 웹 내용으로 바꿀까요? (취소하면 내 내용을 그대로 두고, 바꾸면 지금 내용은 backup 폴더에 남습니다)`,
+        () => saveWeb(edited, true).then(() => showToast(`${edited.length}개를 웹 내용으로 바꿨습니다.`, 'success'), e => showToast('저장하지 못했습니다: ' + e.message, 'error')));
+    } catch (e) { console.error(e); showToast('Update하지 못했습니다: ' + e.message, 'error'); }
+    finally { btn.disabled = false; btn.textContent = 'Update'; }
+  };
 
   // ------------------------------------------------------------------
   // 시작
@@ -342,6 +422,7 @@
       try {
         await writeChain;
         await moveToDeleted(`${VAR_DIR}/${id}.json`);
+        await noteChange('removed', id);
         appState.crops = appState.crops.filter(x => x.id !== id);
         written.delete(`${VAR_DIR}/${id}.json`); content.delete(id);
         if (myList.delete(id)) await saveMyList();

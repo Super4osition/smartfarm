@@ -255,6 +255,7 @@
           <span class="text-indigo-600 hidden md:inline">(품종: <code>library/varieties/작물_품종.json</code> · 일지: <code>journal/portfolios/</code> · 사진: <code>journal/photos/</code>)</span>
         </div>
         <div class="flex items-center gap-2">
+          <button id="update-btn" onclick="updateLibrary()" title="웹에서 새 품종과 바뀐 품종을 받습니다 (일지·사진은 그대로)" class="px-2.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 font-bold text-white">Update</button>
           <button onclick="syncFromLocalDirectory()" class="px-2 py-0.5 rounded bg-white border border-indigo-300 hover:bg-indigo-100 font-semibold text-indigo-800">
             <span class="mr-1 not-italic leading-none" aria-hidden="true">🔄</span>폴더에서 다시 읽기
           </button>
