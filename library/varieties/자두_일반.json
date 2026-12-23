@@ -1,0 +1,751 @@
+{
+  "id": "자두_일반",
+  "status": "draft",
+  "name": "자두 (일반)",
+  "aliases": [
+    "자두",
+    "자두나무",
+    "오얏",
+    "대석조생",
+    "포모사",
+    "추희",
+    "Japanese plum",
+    "Prunus salicina"
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "4월에 꽃이 피고 6월 하순(대석조생)~9월(추희)에 따는 새콤달콤한 핵과류 과일이다. 추위에 강하지만 꽃이 일찍 피어 늦서리에 약하고, 대부분 다른 품종을 섞어 심어야 열매가 달린다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "중근성 (중간 깊이)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -28,
+    "max": 38
+  },
+  "germination": {
+    "propagation": "접목묘",
+    "rate": "접목묘 활착률 90% 이상 (일반)",
+    "method": "11월 중순~12월 상순 또는 땅이 녹은 뒤~3월 하순 심기",
+    "media": "물 빠짐 좋은 사질양토",
+    "depth": "깊이·너비 90~100cm 구덩이에 심기",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "3월 하순 눈 트기, 4월 상중순 개화",
+    "moisture": "심은 뒤 한 그루에 물 30~50L를 준다. 물이 고이지 않게 배수로를 낸다"
+  },
+  "durations": {
+    "germination": "20일",
+    "seedling": "0일",
+    "transplant": "15일",
+    "growth": "85일",
+    "harvest": "10일",
+    "total": "약 130일",
+    "note": "포모사 기준: 3월 하순 눈 트기→4월 상중순 꽃→7월 중순 수확"
+  },
+  "spacing": {
+    "plant": "400~600",
+    "row": "500~600"
+  },
+  "harvestInfo": {
+    "criteria": "대석조생은 1/3 착색, 포모사는 노란 바탕에 붉은색이 돌 때, 오전 10시 전 수확"
+  },
+  "region": "경북 중남부 (김천·경산·영천·의성·군위·청도), 꽃 필 때 서리가 적은 곳",
+  "writtenDate": "2026-12-23",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.5
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        2.0,
+        2.5
+      ],
+      "grow": [
+        2.0,
+        2.5
+      ],
+      "harvest": [
+        2.0,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        80,
+        80
+      ],
+      "grow": [
+        40,
+        70
+      ],
+      "harvest": [
+        50,
+        60
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        8,
+        18
+      ],
+      "grow": [
+        18,
+        28
+      ],
+      "harvest": [
+        20,
+        30
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        5
+      ],
+      "grow": [
+        7,
+        15
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        29700,
+        44442
+      ],
+      "grow": [
+        29700,
+        44442
+      ],
+      "harvest": [
+        29700,
+        44442
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "검은점무늬병 (잉크병)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "5월 상순 시작, 6~7월에 가장 심함",
+      "symptom": "열매에 1~2mm 검자주색 점, 낙과·조기 낙엽",
+      "prevention": "전정 때 병든 가지 제거",
+      "control": "싹트기 전 석회유황합제, 6월 말까지 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "주머니병 (보자기열매병)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "꽃 필 때 비·서늘함, 5월 상중순",
+      "symptom": "열매가 2~3배로 부풀고 흰 가루, 낙과",
+      "prevention": "병든 열매 보는 즉시 제거",
+      "control": "겨울철 석회유황합제"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "꽃 필 때 비, 수확기 비",
+      "symptom": "꽃·열매가 잿빛 곰팡이로 썩음",
+      "prevention": "병든 꽃·열매 제거",
+      "control": "개화 직전·낙화 후 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "세균구멍병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "5월 상순부터, 비바람·상처",
+      "symptom": "잎에 작은 반점 뒤 구멍, 가지에 궤양",
+      "prevention": "병든 가지 제거, 가을 방제",
+      "control": "개화 전 석회보르도액"
+    },
+    {
+      "type": "해충",
+      "name": "복숭아유리나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "애벌레로 겨울나고 봄부터 연중",
+      "symptom": "줄기 껍질 속을 갉아 진과 똥이 나옴",
+      "prevention": "원줄기에 백도제 발라 산란 막기",
+      "control": "구멍 속 애벌레 잡기, 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "복숭아순나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "연 4~5회, 6월 이후 피해",
+      "symptom": "새 가지가 꺾이고 진이 나옴",
+      "prevention": "거친 껍질 벗기기, 피해 순 제거",
+      "control": "6월 이후 등록 약제 2~3회"
+    },
+    {
+      "type": "해충",
+      "name": "깍지벌레·진딧물",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "겨울나기 후 봄",
+      "symptom": "가지·새순 즙을 빨아 세력 약화",
+      "prevention": "겨울철 기계유유제 20~25배",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "응애류",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "7월 하순~9월",
+      "symptom": "잎 색이 바래고 일찍 떨어짐",
+      "prevention": "겨울철 기계유유제",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "개화기 저온 피해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "꽃 활짝 필 때 약 -2.2°C에서 10% 죽음",
+      "symptom": "꽃·어린 열매가 얼어 열매가 안 달림",
+      "prevention": "찬 공기가 고이지 않는 곳, 방상팬",
+      "control": "인공수분으로 보완"
+    },
+    {
+      "type": "생리장해",
+      "name": "생리적 낙과",
+      "stages": [
+        "grow"
+      ],
+      "condition": "개화 직후, 20일 후, 이후 양분 경쟁",
+      "symptom": "어린 열매가 떨어짐",
+      "prevention": "수분수 2~3품종을 20~30% 섞어 심기",
+      "control": "인공수분, 열매솎기"
+    },
+    {
+      "type": "생리장해",
+      "name": "열과 (껍질 터짐)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "가뭄 뒤 한꺼번에 내린 비",
+      "symptom": "열매 껍질이 갈라짐",
+      "prevention": "고르게 물 주기, 배수로",
+      "control": "터진 열매 솎아 내기"
+    }
+  ],
+  "manual": {
+    "basis": "자두 (포모사 등 중생종 기준), 노지 과수원, 3월 하순 눈 트기부터 7월 중순 수확까지",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "자두는 봄 일찍 꽃 피고 여름에 따는 과일나무입니다.",
+        "text": "3월 하순에 눈이 트고 → 4월 상중순에 꽃이 피고 → 100일쯤 지나 7월 중순에 익습니다(포모사 기준). 대석조생은 6월 하순, 추희는 9월에 땁니다."
+      },
+      {
+        "title": "꽃 필 때 추위가 가장 무섭습니다.",
+        "text": "겨울 추위에는 강하지만 꽃은 -2℃쯤에서도 얼기 시작합니다. 찬 공기가 고이는 골짜기는 피합니다."
+      },
+      {
+        "title": "다른 품종을 꼭 섞어 심습니다.",
+        "text": "대부분 자기 꽃가루로는 열매가 안 달립니다. 꽃가루를 줄 나무(수분수)를 2~3품종, 20~30% 섞습니다."
+      },
+      {
+        "title": "열매는 두 번 솎습니다.",
+        "text": "꽃이 활짝 핀 뒤 30일쯤 한 번, 50~60일까지 한 번 더 솎아 6~10cm에 하나씩 남깁니다."
+      },
+      {
+        "title": "질소 거름은 욕심내지 않습니다.",
+        "text": "나무 힘이 세서 질소가 많으면 가지만 자랍니다. 거두고 나서 8월 하순~9월 상순에 가을거름을 줍니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "눈 틀 때",
+        "phase": "germ",
+        "when_start": "3월 하순 눈이 부풀 때",
+        "expected_days": "20일",
+        "day_temp_c": {
+          "target": 13,
+          "min": 8,
+          "max": 18,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 5,
+          "min": 5,
+          "max": null,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 80,
+          "min": null,
+          "max": null,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 700,
+          "min": 550,
+          "max": 823,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 마르지도 질지도 않게 고르게 물을 줍니다. 물이 고이면 뿌리가 숨을 못 쉬니 배수로를 냅니다. 열매가 클 때 가물었다가 한꺼번에 비를 맞으면 껍질이 터집니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.25,
+            "min": 2.0,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "꽃이 피기 시작하면 (4월 상순)",
+        "how_change": "꽃 피기 20~30일 전 겨울 약제(석회유황합제)를 마칩니다.",
+        "src": [
+          "온도: 중국 하우스 자두 재배 자료 (검색 발췌로 확인, 원문은 열지 못해 ⚠) (낮 8~18℃, 밤 5℃ 이상)",
+          "습도: 중국 하우스 자두 재배 자료 (검색 발췌로 확인, 원문은 열지 못해 ⚠) (약 80%)",
+          "빛: Photosynthetica 45(1):59~64 2007 표2 - 살구(같은 속) 잎이 받아쓰는 빛의 최대 550~823µmol",
+          "물: 농촌진흥청 농사로 현장기술지원 (가뭄 뒤 많은 비에 열매 터짐), 나가노현 시비기준 (흙 속 공기 20% 이상 필요). pF 숫자 없음 ⚠"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "꽃 필 때",
+        "phase": "grow",
+        "when_start": "4월 상순 꽃이 필 때",
+        "expected_days": "15일",
+        "day_temp_c": {
+          "target": 20,
+          "min": 18,
+          "max": 22,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 7.5,
+          "min": 7,
+          "max": 8,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 50,
+          "min": 40,
+          "max": 60,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 700,
+          "min": 550,
+          "max": 823,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 마르지도 질지도 않게 고르게 물을 줍니다. 물이 고이면 뿌리가 숨을 못 쉬니 배수로를 냅니다. 열매가 클 때 가물었다가 한꺼번에 비를 맞으면 껍질이 터집니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.25,
+            "min": 2.0,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "꽃잎이 지면 (4월 하순)",
+        "how_change": "꽃이 활짝 핀 뒤 2일 안, 바람 없는 오전에 인공수분을 합니다.",
+        "src": [
+          "온도: 중국 하우스 자두 재배 자료 (검색 발췌로 확인, 원문은 열지 못해 ⚠) (낮 18~22℃, 밤 7~8℃)",
+          "습도: 중국 하우스 자두 재배 자료 (검색 발췌로 확인, 원문은 열지 못해 ⚠) (40~60%, 너무 습하면 꽃가루가 안 날림)",
+          "빛: Photosynthetica 45(1):59~64 2007 표2 - 살구(같은 속) 잎이 받아쓰는 빛의 최대 550~823µmol",
+          "물: 농촌진흥청 농사로 현장기술지원 (가뭄 뒤 많은 비에 열매 터짐), 나가노현 시비기준 (흙 속 공기 20% 이상 필요). pF 숫자 없음 ⚠",
+          "인공수분: 농촌진흥청 농사로 - 자두 재배기술 영상"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "열매가 커질 때",
+        "phase": "grow",
+        "when_start": "4월 하순 꽃이 진 뒤",
+        "expected_days": "85일",
+        "day_temp_c": {
+          "target": 25,
+          "min": 20,
+          "max": 28,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 12.5,
+          "min": 10,
+          "max": 15,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 65,
+          "min": 60,
+          "max": 70,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 700,
+          "min": 550,
+          "max": 823,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 마르지도 질지도 않게 고르게 물을 줍니다. 물이 고이면 뿌리가 숨을 못 쉬니 배수로를 냅니다. 열매가 클 때 가물었다가 한꺼번에 비를 맞으면 껍질이 터집니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.25,
+            "min": 2.0,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "바탕색이 옅어지고 붉은색이 돌면 (7월 상순)",
+        "how_change": "꽃 핀 뒤 30일·50~60일에 열매를 솎고, 5월 하순~6월에 칼리 웃거름을 줍니다.",
+        "src": [
+          "온도: 중국 하우스 자두 재배 자료 (검색 발췌로 확인, 원문은 열지 못해 ⚠) (낮 25~28℃, 밤 10~15℃). 뒷받침: FAO EcoCrop (알맞은 온도 18~34℃)",
+          "습도: 중국 하우스 자두 재배 자료 (검색 발췌로 확인, 원문은 열지 못해 ⚠) (60~70%)",
+          "빛: Photosynthetica 45(1):59~64 2007 표2 - 살구(같은 속) 잎이 받아쓰는 빛의 최대 550~823µmol",
+          "물: 농촌진흥청 농사로 현장기술지원 (가뭄 뒤 많은 비에 열매 터짐), 나가노현 시비기준 (흙 속 공기 20% 이상 필요). pF 숫자 없음 ⚠",
+          "열매솎기: 농촌진흥청 농사로 - 자두 농작업일정"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "익고 따는 때",
+        "phase": "harvest",
+        "when_start": "7월 상순 붉어지기 시작할 때",
+        "expected_days": "10일",
+        "day_temp_c": {
+          "target": 25,
+          "min": 20,
+          "max": 30,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 12.5,
+          "min": 10,
+          "max": 15,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 55,
+          "min": 50,
+          "max": 60,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 700,
+          "min": 550,
+          "max": 823,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 마르지도 질지도 않게 고르게 물을 줍니다. 물이 고이면 뿌리가 숨을 못 쉬니 배수로를 냅니다. 열매가 클 때 가물었다가 한꺼번에 비를 맞으면 껍질이 터집니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.25,
+            "min": 2.0,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "포모사는 노란 바탕에 붉은색이 돌기 시작하면 땁니다",
+        "how_change": "오전 10시 전에 따고, 한낮에 딴 열매는 그늘에서 식힙니다. 수확 뒤 가을거름을 줍니다.",
+        "src": [
+          "온도: 중국 하우스 자두 재배 자료 (검색 발췌로 확인, 원문은 열지 못해 ⚠) (낮 30℃ 넘지 않게, 밤 10~15℃)",
+          "습도: 중국 하우스 자두 재배 자료 (검색 발췌로 확인, 원문은 열지 못해 ⚠) (50~60%)",
+          "빛: Photosynthetica 45(1):59~64 2007 표2 - 살구(같은 속) 잎이 받아쓰는 빛의 최대 550~823µmol",
+          "물: 농촌진흥청 농사로 현장기술지원 (가뭄 뒤 많은 비에 열매 터짐), 나가노현 시비기준 (흙 속 공기 20% 이상 필요). pF 숫자 없음 ⚠",
+          "수확: 농촌진흥청 농사로 - 자두 재배기술 영상"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "겨울잠",
+        "phase": "dormant",
+        "when_start": "잎이 떨어진 뒤 (11월)",
+        "expected_days": "130일",
+        "day_temp_c": {
+          "target": 5,
+          "min": 0,
+          "max": 10,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": null,
+          "min": -28,
+          "max": null
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": "off",
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 마르지도 질지도 않게 고르게 물을 줍니다. 물이 고이면 뿌리가 숨을 못 쉬니 배수로를 냅니다. 열매가 클 때 가물었다가 한꺼번에 비를 맞으면 껍질이 터집니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.25,
+            "min": 2.0,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "3월 하순 눈이 부풀 때",
+        "how_change": "1~2월에 가지치기를 하고 밑거름을 줍니다.",
+        "src": [
+          "밤 온도: 농촌진흥청 농사로 - 자두 텃밭가꾸기 (겨울 언 피해 온도 -28℃, 검색 발췌로 확인)",
+          "낮 온도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 잎이 없어 필요 없음",
+          "물: 농촌진흥청 농사로 현장기술지원 (가뭄 뒤 많은 비에 열매 터짐), 나가노현 시비기준 (흙 속 공기 20% 이상 필요). pF 숫자 없음 ⚠",
+          "밑거름·가지치기: 농촌진흥청 - 품목별 농업소득 향상 운영 매뉴얼 「자두」 (2011) p.11"
+        ]
+      }
+    ],
+    "water": {
+      "text": "흙이 마르지도 질지도 않게 고르게 물을 줍니다. 물이 고이면 뿌리가 숨을 못 쉬니 배수로를 냅니다. 열매가 클 때 가물었다가 한꺼번에 비를 맞으면 껍질이 터집니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+      "start_pf": {
+        "target": 2.25,
+        "min": 2.0,
+        "max": 2.5,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "꽃이 활짝 필 때 기온이 -2℃ 아래로 내려감",
+        "rule": "temp_c <= -2",
+        "do": "방상팬을 돌리거나 물을 뿌려 꽃이 어는 것을 막습니다.",
+        "src": "미국 오하이오·미시간 주립대 과수 꽃눈 저온 피해표 (유럽자두 만개기 10% 죽는 온도 28℉)"
+      },
+      {
+        "if": "겨울 기온이 -28℃ 아래로 내려감",
+        "rule": "temp_c <= -28",
+        "do": "줄기를 감싸고 밑동을 덮습니다.",
+        "src": "농촌진흥청 농사로 - 자두 텃밭가꾸기 (검색 발췌로 확인)"
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "농촌진흥청 - 품목별 농업소득 향상 운영 매뉴얼 「자두」 (2011) p.1~5 - 재배지대, 개화기, 품종별 익는 때·무게·당도, 수분수",
+      "url": "https://www.nongsaro.go.kr/cms_contents/937/100199_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농촌진흥청 - 품목별 농업소득 향상 운영 매뉴얼 「자두」 (2011) p.6~12 - 착과·배수·병해충 방제력, 월별 작업",
+      "url": "https://www.nongsaro.go.kr/cms_contents/937/100199_MF_ATTACH_01.pdf"
+    },
+    {
+      "title": "농촌진흥청 농사로 - 자두 농작업일정 - 표준 비료량 (질소 15·인산 7.5·칼리 12kg/10a, 퇴비 2,000kg), 열매솎기, 겨울 약제, 생리적 낙과",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psbl/workScheduleDtl.ps?menuId=PS00087&cntntsNo=30667&sKidofcomdtySeCode=FT"
+    },
+    {
+      "title": "농촌진흥청 농사로 - 자두 재배기술 영상 (심는 거리, 인공수분, 품종별 수확 기준)",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=1852"
+    },
+    {
+      "title": "농촌진흥청 농사로 - 자두 병해충 영상 (주머니병·검은점무늬병·유리나방·순나방)",
+      "url": "http://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=598"
+    },
+    {
+      "title": "농촌진흥청 농사로 - 자두 교본 (수령별 시비량, 뿌리 분포 0~60cm)",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psbk/kidoContentsFileDownload.ps?kidofcomdtyNo=31153"
+    },
+    {
+      "title": "농촌진흥청 농사로 현장기술지원 - 자두 열과 (가뭄 뒤 많은 비, 검색 발췌로 확인)",
+      "url": "https://nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=207710&menuId=PS00077"
+    },
+    {
+      "title": "농촌진흥청 농사로 - 자두 텃밭가꾸기 (겨울 언 피해 온도, 검색 발췌로 확인)",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?menuId=PS03173&sSeCode=335002&cntntsNo=101651&totalSearchYn=Y"
+    },
+    {
+      "title": "군산시 농업기술센터 - 자두나무 연중 약제 살포방법 (세균구멍병, 검색 발췌로 확인)",
+      "url": "https://www.gunsan.go.kr/_cms/board/eFileDownload/453/965131/5732040780449b01842889d53bdb4928"
+    },
+    {
+      "title": "FAO EcoCrop - Prunus salicina (알맞은 온도 18~34℃, 한계 38℃, pH 5.5~6.5)",
+      "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=8992"
+    },
+    {
+      "title": "Photosynthetica 45(1):59~64 2007 표2 - 살구(같은 속) 잎이 받아쓰는 빛의 최대 550~823µmol",
+      "url": "https://www.ps.ueb.cas.cz/pdfs/phs/2007/01/09.pdf"
+    },
+    {
+      "title": "오하이오 주립대 - 과수 꽃눈 단계별 저온 피해 온도 (유럽자두)",
+      "url": "https://athens.osu.edu/sites/athens/files/imce/Ag_Docs/Critical%20bud%20stages.pdf"
+    },
+    {
+      "title": "일본 나가노현 - 시비기준 「일본자두·프룬」 (흙 속 공기 20% 이상, 질소 과다 주의)",
+      "url": "https://www.pref.nagano.lg.jp/nogi/documents/08sumomo.pdf"
+    },
+    {
+      "title": "중국 정저우시 농업농촌국 - 하우스 자두 재배 (단계별 온도, 검색 발췌로 확인)",
+      "url": "https://zzny.zhengzhou.gov.cn/nysc/3239463.jhtml"
+    },
+    {
+      "title": "중국 식품동반자망 - 홍미려 자두 하우스 재배 (눈 틀 때 온도·습도, 검색 발췌로 확인)",
+      "url": "https://www.foodmate.net/tech/zhongzhi/1/5461.html"
+    }
+  ],
+  "plan": {
+    "region": "경북 김천시 자두 과수원",
+    "facility": "노지 재배",
+    "croppingType": "노지 재배 (포모사, 7월 중순 수확)",
+    "startDate": "2027-02-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밑거름·가지치기·겨울 약제 (2~3월, 50일)",
+        "startMonth": 2,
+        "durationMonths": 2,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "눈 트기·꽃·인공수분 (4월, 30일)",
+        "startMonth": 4,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "열매솎기·웃거름·비대 (5~6월, 60일)",
+        "startMonth": 5,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "수확 (7월 중순, 10일)",
+        "startMonth": 7,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "가을거름·수세 회복 (8월 하순~9월, 30일)",
+        "startMonth": 8,
+        "durationMonths": 1.5,
+        "color": "amber",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 10.5,
+        "P": 7.5,
+        "K": 7.2
+      },
+      "top": {
+        "N": 4.5,
+        "P": 0,
+        "K": 4.8
+      },
+      "compost": 2000,
+      "note": "다 자란 나무 15-7.5-12. 웃거름(5월 하순~6월) 질소 1.5·칼리 4.8, 가을거름(8월 하순~9월 상순) 질소 3. 석회 200kg은 2~3년마다"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

@@ -1,0 +1,746 @@
+{
+  "id": "유자_일반",
+  "status": "draft",
+  "name": "유자 (일반)",
+  "aliases": [
+    "유자",
+    "유자나무",
+    "참유자",
+    "고흥유자",
+    "대청유자",
+    "yuzu",
+    "Citrus junos"
+  ],
+  "categories": [
+    "과수"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "향신·약용"
+  ],
+  "purposeEtc": "",
+  "description": "5월 중하순에 꽃이 피고 11월에 노랗게 익는 향이 강한 감귤류로 유자청·차에 쓴다. 감귤류 중 추위에 강한 편이지만 -9°C 아래로 내려가면 언 피해가 있어 남해안에서 재배한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -9,
+    "max": 38
+  },
+  "germination": {
+    "propagation": "접목묘",
+    "rate": "접목묘 활착률 90% 이상 (일반)",
+    "method": "탱자 대목 접목묘를 3월 하순~4월 상순에 심기",
+    "media": "토양 (식양토·사양토, pH 6.0~6.5)",
+    "depth": "접목 부위가 땅 위 5cm에 오게 심기",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4월 새잎 나기",
+    "moisture": "60cm 이상 구덩이에 퇴비·석회를 넣고 심는다. 접목 부위가 묻히거나 물이 고이면 역병이 온다"
+  },
+  "durations": {
+    "germination": "45일",
+    "seedling": "0일",
+    "transplant": "45일",
+    "growth": "105일",
+    "harvest": "30일",
+    "total": "약 225일",
+    "note": "4월 봄순→5월 중하순 꽃→6~10월 비대→11월 수확"
+  },
+  "spacing": {
+    "plant": "300~500",
+    "row": "500"
+  },
+  "harvestInfo": {
+    "criteria": "10월 중순 색이 들기 시작해 노랗게 익으면 11월 상순~하순 수확"
+  },
+  "region": "전남 고흥·완도·진도, 경남 거제·통영·남해 (연평균 13.6°C 이상, 최저 -9°C 이상)",
+  "writtenDate": "2026-12-23",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        6.5
+      ],
+      "grow": [
+        6.0,
+        6.5
+      ],
+      "harvest": [
+        6.0,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        67,
+        77
+      ],
+      "grow": [
+        67,
+        77
+      ],
+      "harvest": [
+        67,
+        77
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        18,
+        25
+      ],
+      "grow": [
+        25,
+        30
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        15
+      ],
+      "grow": [
+        15,
+        22
+      ],
+      "harvest": [
+        5,
+        10
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        32400,
+        37800
+      ],
+      "grow": [
+        32400,
+        37800
+      ],
+      "harvest": [
+        32400,
+        37800
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "더뎅이병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "4월 하순~6월, 비가 많거나 질소 과다",
+      "symptom": "껍질이 울퉁불퉁하고 색이 나쁨",
+      "prevention": "병든 잎·가지 제거, 질소 줄이기",
+      "control": "4월 하순~6월 중순 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "검은점무늬병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "15년 이상 큰 나무, 장마철",
+      "symptom": "열매·잎에 검은 점",
+      "prevention": "마른 가지·전정 가지 치우기",
+      "control": "6월 중순·7월 상순 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "역병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "물 빠짐 나쁜 곳, 흙탕물 튐",
+      "symptom": "접목 부위 위 껍질이 썩고 나무가 죽음",
+      "prevention": "탱자 대목, 배수, 접목 부위 노출",
+      "control": "심한 나무는 뽑아 태우기, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "궤양병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "비바람·태풍, 귤굴나방 상처",
+      "symptom": "잎·가지·열매에 코르크 같은 반점",
+      "prevention": "방풍, 귤굴나방 방제",
+      "control": "비·태풍 전 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "귤응애",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "7~8월·10월 많음, 고온 건조",
+      "symptom": "잎이 하얗게 바래고 겨울에 잎이 떨어짐",
+      "prevention": "장마 뒤 예찰",
+      "control": "잎당 2~3마리 때 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "귤녹응애",
+      "stages": [
+        "grow"
+      ],
+      "condition": "7~9월, 연 약 10회",
+      "symptom": "열매 껍질이 갈색으로 거칠어짐",
+      "prevention": "장마 뒤 잎 뒷면·열매 살피기",
+      "control": "발생 즉시 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물류",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "봄순 때, 가물 때 많음",
+      "symptom": "새순 즙을 빨아 잎이 말림",
+      "prevention": "질소 과다 피하기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "총채벌레",
+      "stages": [
+        "grow"
+      ],
+      "condition": "5월 중순 꽃 필 때",
+      "symptom": "꽃과 열매 꼭지 부분을 빨아 상처",
+      "prevention": "잡초 제거",
+      "control": "개화기 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "언 피해 (동해)",
+      "stages": [
+        "harvest",
+        "germ"
+      ],
+      "condition": "어린나무 -8°C, 큰 나무 -11°C",
+      "symptom": "껍질이 터지고 가지·나무가 죽음",
+      "prevention": "남향 경사지, 방풍, 짚 덮기, 물 주기",
+      "control": "봄에 짚 덮고 물 주기, 요소 잎 뿌리기"
+    },
+    {
+      "type": "생리장해",
+      "name": "겨울 낙엽",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "-9°C 이하·가뭄·북서풍",
+      "symptom": "잎이 떨어지고 이듬해 꽃이 안 핌",
+      "prevention": "방풍, 겨울 물 주기, 적기 수확",
+      "control": "봄 거름·물 관리로 세력 회복"
+    },
+    {
+      "type": "생리장해",
+      "name": "해거리",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "늦은 수확, 열매 과다",
+      "symptom": "한 해 많이 달리고 다음 해 적게 달림",
+      "prevention": "11월 안에 수확 끝내기",
+      "control": "열매솎기"
+    }
+  ],
+  "manual": {
+    "basis": "유자 (고흥 등 남해안, 탱자 대목 다 자란 나무), 노지 과수원, 4월 봄순부터 11월 수확까지",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "유자는 추위에 잘 견디는 감귤류이지만 한계가 있습니다.",
+        "text": "겨울 최저기온이 -9℃ 아래로 내려가지 않는 남해안 남향 땅이 알맞습니다. 어린 나무는 -8℃, 큰 나무는 -11℃쯤에서 업니다."
+      },
+      {
+        "title": "겨울에도 잎을 지켜야 합니다.",
+        "text": "겨울에 잎이 떨어지면 꽃눈이 잘 안 생겨 이듬해 거의 거두지 못합니다. 바람을 막고, 짚을 덮고, 가물면 물을 줍니다."
+      },
+      {
+        "title": "봄에 갑자기 추워지는 날이 위험합니다.",
+        "text": "3~4월에 따뜻하다가 갑자기 추워지면 나무가 추위에 견디는 힘이 풀린 상태라 크게 다칩니다."
+      },
+      {
+        "title": "11월 안에 따기를 끝냅니다.",
+        "text": "늦게 따면 다음 해 열매가 적게 달리는 해거리가 심해집니다."
+      },
+      {
+        "title": "거름은 서너 번에 나누어 줍니다.",
+        "text": "10년 넘은 나무는 1년에 3~4번 나누어 줍니다. 질소가 많으면 더뎅이병이 늘어납니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "봄순 자랄 때",
+        "phase": "germ",
+        "when_start": "4월 새잎이 날 때",
+        "expected_days": "45일",
+        "day_temp_c": {
+          "target": 21.5,
+          "min": 18,
+          "max": 25,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 13,
+          "min": 10,
+          "max": 15,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 72,
+          "min": 67,
+          "max": 77
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 650,
+          "min": 600,
+          "max": 700,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "유자는 다른 과일나무보다 물을 많이 씁니다. 봄·가을·겨울 가뭄에 꼭 물을 줍니다. 겨울에 흙이 마르면 언 피해가 커집니다. 물이 고이면 역병이 오니 배수로를 냅니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.05,
+            "min": 1.8,
+            "max": 2.3,
+            "uncertain": true
+          }
+        },
+        "next_when": "꽃이 피기 시작하면 (5월 중순)",
+        "how_change": "4월 하순 싹이 틀 때부터 더뎅이병을 막습니다.",
+        "src": [
+          "낮 온도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "밤 온도: 감귤류는 13℃ 아래에서 자람이 멈춤 (PFAF 식물 자료, 검색 발췌로 확인) ⚠",
+          "습도: 군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 (주산지 습도 67~77%)",
+          "빛: Tree Physiology 23(2):119 (해를 받는 감귤류 잎은 600~700µmol에서 광합성이 포화, 유자와 같은 속)",
+          "물: 군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 (다른 과수보다 많은 물 필요, 봄·가을·겨울 가뭄 피해, 관수시설 필요). pF 숫자 없음 ⚠"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "꽃 피고 열매 맺을 때",
+        "phase": "grow",
+        "when_start": "5월 중하순 꽃이 필 때",
+        "expected_days": "45일",
+        "day_temp_c": {
+          "target": 27.5,
+          "min": 25,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 17.5,
+          "min": 15,
+          "max": 20,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 72,
+          "min": 67,
+          "max": 77
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 650,
+          "min": 600,
+          "max": 700,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "유자는 다른 과일나무보다 물을 많이 씁니다. 봄·가을·겨울 가뭄에 꼭 물을 줍니다. 겨울에 흙이 마르면 언 피해가 커집니다. 물이 고이면 역병이 오니 배수로를 냅니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.05,
+            "min": 1.8,
+            "max": 2.3,
+            "uncertain": true
+          }
+        },
+        "next_when": "떨어질 열매가 다 떨어지고 나면 (7월 상순)",
+        "how_change": "6월 중순에 웃거름을 주고, 6월 중순과 7월 상순에 검은점무늬병을 막습니다.",
+        "src": [
+          "낮 온도: Pesquisa Agropecuária Brasileira 2005 (같은 속 오렌지·라임 잎 광합성에 알맞은 온도 25~30℃, 검색 발췌로 확인)",
+          "밤 온도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 (주산지 습도 67~77%)",
+          "빛: Tree Physiology 23(2):119 (해를 받는 감귤류 잎은 600~700µmol에서 광합성이 포화, 유자와 같은 속)",
+          "물: 군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 (다른 과수보다 많은 물 필요, 봄·가을·겨울 가뭄 피해, 관수시설 필요). pF 숫자 없음 ⚠",
+          "시기: 농촌진흥청 농사로 - 유자 재배기술 영상 (전남농업기술원 협조) (6월 상순~7월 상순 자연 낙과)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "열매가 커질 때",
+        "phase": "grow",
+        "when_start": "7월 상순부터",
+        "expected_days": "105일",
+        "day_temp_c": {
+          "target": 27.5,
+          "min": 25,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 20,
+          "min": 18,
+          "max": 22,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 72,
+          "min": 67,
+          "max": 77
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 650,
+          "min": 600,
+          "max": 700,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "유자는 다른 과일나무보다 물을 많이 씁니다. 봄·가을·겨울 가뭄에 꼭 물을 줍니다. 겨울에 흙이 마르면 언 피해가 커집니다. 물이 고이면 역병이 오니 배수로를 냅니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.05,
+            "min": 1.8,
+            "max": 2.3,
+            "uncertain": true
+          }
+        },
+        "next_when": "열매가 노래지기 시작하면 (10월 중순)",
+        "how_change": "장마가 끝나면 응애를 살피고, 가물면 물을 줍니다.",
+        "src": [
+          "낮 온도: Pesquisa Agropecuária Brasileira 2005 (같은 속 오렌지·라임 잎 광합성에 알맞은 온도 25~30℃, 검색 발췌로 확인)",
+          "밤 온도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 (주산지 습도 67~77%)",
+          "빛: Tree Physiology 23(2):119 (해를 받는 감귤류 잎은 600~700µmol에서 광합성이 포화, 유자와 같은 속)",
+          "물: 군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 (다른 과수보다 많은 물 필요, 봄·가을·겨울 가뭄 피해, 관수시설 필요). pF 숫자 없음 ⚠"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "색 들고 따는 때",
+        "phase": "harvest",
+        "when_start": "10월 중순 노래질 때",
+        "expected_days": "30일",
+        "day_temp_c": {
+          "target": 17.5,
+          "min": 15,
+          "max": 20,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 7.5,
+          "min": 5,
+          "max": 10,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 72,
+          "min": 67,
+          "max": 77
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 650,
+          "min": 600,
+          "max": 700,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "유자는 다른 과일나무보다 물을 많이 씁니다. 봄·가을·겨울 가뭄에 꼭 물을 줍니다. 겨울에 흙이 마르면 언 피해가 커집니다. 물이 고이면 역병이 오니 배수로를 냅니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.05,
+            "min": 1.8,
+            "max": 2.3,
+            "uncertain": true
+          }
+        },
+        "next_when": "노랗게 익으면 11월 상순부터 따서 11월 안에 끝냅니다",
+        "how_change": "따고 나면 바로 가을거름을 주어 나무 힘을 되살립니다.",
+        "src": [
+          "온도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 (주산지 습도 67~77%)",
+          "빛: Tree Physiology 23(2):119 (해를 받는 감귤류 잎은 600~700µmol에서 광합성이 포화, 유자와 같은 속)",
+          "물: 군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 (다른 과수보다 많은 물 필요, 봄·가을·겨울 가뭄 피해, 관수시설 필요). pF 숫자 없음 ⚠",
+          "수확: 농촌진흥청 농사로 - 유자 재배기술 영상 (전남농업기술원 협조)"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "겨울나기",
+        "phase": "dormant",
+        "when_start": "수확이 끝난 뒤 (12월)",
+        "expected_days": "120일",
+        "day_temp_c": {
+          "target": 7.5,
+          "min": 5,
+          "max": 10,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": null,
+          "min": -9,
+          "max": null
+        },
+        "humidity_pct": {
+          "target": 72,
+          "min": 67,
+          "max": 77
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 650,
+          "min": 600,
+          "max": 700,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "유자는 다른 과일나무보다 물을 많이 씁니다. 봄·가을·겨울 가뭄에 꼭 물을 줍니다. 겨울에 흙이 마르면 언 피해가 커집니다. 물이 고이면 역병이 오니 배수로를 냅니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.05,
+            "min": 1.8,
+            "max": 2.3,
+            "uncertain": true
+          }
+        },
+        "next_when": "4월 새잎이 날 때",
+        "how_change": "찬바람을 막고 밑동에 짚을 덮습니다. 1~2월에 석회를, 3월에 밑거름을 줍니다.",
+        "src": [
+          "밤 온도: 군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 (최저 -9℃ 아래로 내려가지 않는 곳, 언 피해 어린 나무 -8℃·큰 나무 -11℃)",
+          "낮 온도: 공공 자료·논문에서 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 (주산지 습도 67~77%)",
+          "빛: Tree Physiology 23(2):119 (해를 받는 감귤류 잎은 600~700µmol에서 광합성이 포화, 유자와 같은 속) — 겨울에도 잎이 있어 빛이 필요",
+          "물: 군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 (다른 과수보다 많은 물 필요, 봄·가을·겨울 가뭄 피해, 관수시설 필요). pF 숫자 없음 ⚠"
+        ]
+      }
+    ],
+    "water": {
+      "text": "유자는 다른 과일나무보다 물을 많이 씁니다. 봄·가을·겨울 가뭄에 꼭 물을 줍니다. 겨울에 흙이 마르면 언 피해가 커집니다. 물이 고이면 역병이 오니 배수로를 냅니다 (pF 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+      "start_pf": {
+        "target": 2.05,
+        "min": 1.8,
+        "max": 2.3,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "겨울 기온이 -8℃ 아래로 내려감",
+        "rule": "temp_c <= -8",
+        "do": "어린 나무는 감싸고 짚을 덮습니다. 흙이 말랐으면 추위가 오기 전에 물을 줍니다.",
+        "src": "군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량"
+      },
+      {
+        "if": "겨울 기온이 -10℃ 아래로 내려감",
+        "rule": "temp_c <= -10",
+        "do": "큰 나무도 가지가 죽을 수 있습니다. 바람막이와 짚 덮기를 확인합니다.",
+        "src": "식물병연구 25(2):71~78 2019"
+      },
+      {
+        "if": "3~4월에 따뜻하다가 갑자기 -2℃ 아래로 내려감",
+        "rule": "temp_c <= -2 && month in [3,4]",
+        "do": "밑동과 가지를 덮어 줍니다. 껍질이 터질 수 있습니다.",
+        "src": "군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량"
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 - 연평균 13.6℃ 이상, 언 피해 온도, 습도 67~77%, 표8 pH 6.0~6.5",
+      "url": "https://www.gunsan.go.kr/_cms/board/eFileDownload/453/964848/4ec9478be77922f070044f6aeb5d5c6a"
+    },
+    {
+      "title": "군산시 농업기술센터 게시 - 유자 재배적지 추천기준 및 토양개량 표13 - 수령별 3요소 시비량 (10년생 질소 18·인산 28·칼리 18kg/10a), 퇴비 2,000~3,000kg",
+      "url": "https://www.gunsan.go.kr/_cms/board/eFileDownload/453/964848/4ec9478be77922f070044f6aeb5d5c6a"
+    },
+    {
+      "title": "농촌진흥청 농사로 - 유자 재배기술 영상 (전남농업기술원 협조) - 심는 거리, 나누어 주기, 생육 달력",
+      "url": "http://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=447"
+    },
+    {
+      "title": "농촌진흥청 농사로 - 유자 병해충 영상 (전남농업기술원 협조) - 검은점무늬병·더뎅이병·역병·응애·총채벌레",
+      "url": "http://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=446"
+    },
+    {
+      "title": "농촌진흥청 농사로 현장기술지원 - 유자나무 껍질 파열·고사 (역병, 배수, 접목 부위 관리)",
+      "url": "https://nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?menuId=PS00077&cntntsNo=224405&totalSearchYn=Y"
+    },
+    {
+      "title": "식물병연구 25(2):71~78 2019 - 2018년 전남 고흥 유자 언 피해 (최저 -10℃ 아래, 3~4월 급변)",
+      "url": "https://koreascience.kr/article/JAKO201919263352760.pdf"
+    },
+    {
+      "title": "FAO AGRIS - 언 피해 유자나무 회복 시험 (덮기+물 주기, 요소 잎 뿌리기, 검색 발췌로 확인)",
+      "url": "https://agris.fao.org/search/es/records/67598031c7a957febdf95388"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 감귤 병해충 예찰·방제정보 (궤양병·귤응애, 검색 발췌로 확인)",
+      "url": "https://agri.jeju.go.kr/files/board/068e1679-5e82-4e4a-8343-1d58323ee868.pdf"
+    },
+    {
+      "title": "Tree Physiology 23(2):119 2003 - 감귤류 잎 광포화 600~700µmol",
+      "url": "https://academic.oup.com/treephys/article-pdf/23/2/119/4659762/23-2-119.pdf"
+    },
+    {
+      "title": "Pesquisa Agropecuária Brasileira 2005 - 감귤류 3종 광합성 알맞은 온도 25~30℃ (검색 발췌로 확인)",
+      "url": "https://doaj.org/article/5db3b4eb43e54443822d933baec53b38"
+    },
+    {
+      "title": "PFAF - Citrus junos (자람이 멈추는 온도 13℃ 아래·38℃ 위, 검색 발췌로 확인)",
+      "url": "https://pfaf.org/user/Plant.aspx?LatinName=Citrus+x+junos"
+    },
+    {
+      "title": "일본 사이타마현 - 과수 시비기준 「유자」 (밑거름 3월 50%, 웃거름 6월·11월)",
+      "url": "https://www.pref.saitama.lg.jp/documents/20041/r7sehikijun_kaju.pdf"
+    }
+  ],
+  "plan": {
+    "region": "전남 고흥군 유자 과수원",
+    "facility": "노지 재배",
+    "croppingType": "노지 재배 (11월 수확)",
+    "startDate": "2027-03-05",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "식양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "가지치기·밑거름 (3월, 30일)",
+        "startMonth": 3,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "봄순·더뎅이병 방제 (4월~5월 중순, 45일)",
+        "startMonth": 4,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "꽃·열매 맺기·웃거름 (5월 중순~6월, 45일)",
+        "startMonth": 5,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "열매 비대·응애 방제 (7~10월, 105일)",
+        "startMonth": 7,
+        "durationMonths": 4,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확·가을거름 (11월, 30일)",
+        "startMonth": 11,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 9,
+        "P": 17,
+        "K": 9
+      },
+      "top": {
+        "N": 9,
+        "P": 11,
+        "K": 9
+      },
+      "compost": 2500,
+      "note": "10년생 18-28-18 (표13). 밑거름 3월, 웃거름 6월 중순·11월 중순. 나누는 비율은 일본 사이타마현 기준 (일반)"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
