@@ -209,6 +209,25 @@
     writeChain = job.catch(() => {});
     return job.finally(() => syncFromLocalDirectory());
   }
+  // 공유: 고른 품종의 읽기 페이지(v/<품종>.html) 주소를 보낸다. 휴대폰은 공유 창, PC는 링크 복사.
+  window.shareCrop = async function () {
+    const c = getCurrentCrop();
+    if (!c) { showToast('먼저 품종을 골라 주세요.', 'error'); return; }
+    const url = WEB_LIBRARY.replace(/library\/$/, 'v/') + encodeURIComponent(c.id) + '.html';
+    try {
+      const r = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
+      if (!r.ok) { showToast(`'${c.name}'은(는) 웹에 없는 품종이라 공유할 수 없습니다.`, 'error'); return; }
+    } catch (e) { showToast('웹에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.', 'error'); return; }
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ title: c.name + ' 재배 정보', url }); return; }
+      catch (e) { if (e.name === 'AbortError') return; /* 공유 창이 안 열리면 링크 복사 */ }
+    }
+    const edited = localDirHandle && (await readChanges().catch(() => ({ edited: [] }))).edited.includes(c.id);
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(`'${c.name}' 링크를 복사했습니다. 카카오톡이나 문자에 붙여 넣으세요.` + (edited ? ' (내가 고친 내용은 빼고 웹에 올라간 내용이 보입니다)' : ''), 'success');
+    } catch (e) { window.prompt('아래 주소를 복사해 보내세요.', url); }
+  };
   window.updateLibrary = async function () {
     if (!localDirHandle) { showToast('먼저 폴더를 연결해 주세요.', 'error'); return; }
     const btn = $('update-btn');
