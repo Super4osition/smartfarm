@@ -10,6 +10,7 @@ tools/build_pages.py — 품종 JSON → 읽기용 HTML 페이지 (웹 공개판
 - 원본 JSON은 읽기만 한다 (고치지 않음).
 """
 import json, os, sys, html, shutil
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VDIR = os.path.join(ROOT, 'library', 'varieties')
@@ -55,6 +56,21 @@ def field(label, value):
     return f'<div class="field"><dt>{e(label)}</dt><dd>{e(value) if value not in (None, "") else "—"}</dd></div>'
 
 
+def share_card(title, desc, path):
+    """링크를 보냈을 때 나오는 카드 (카카오톡·문자 등)와 브라우저 탭 아이콘"""
+    return '\n'.join([
+        '<link rel="icon" type="image/png" href="../app/favicon.png">',
+        '<meta property="og:type" content="article">',
+        '<meta property="og:site_name" content="스마트팜 재배 라이브러리">',
+        f'<meta property="og:title" content="{e(title)}">',
+        f'<meta property="og:description" content="{e(desc)}">',
+        f'<meta property="og:url" content="{BASE}v/{quote(path)}">',
+        f'<meta property="og:image" content="{BASE}app/share.png">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta name="twitter:card" content="summary_large_image">'])
+
+
 def page(v):
     g, gu, p = v['germination'], v['guide'], v['plan']
     general = set(gu.get('general') or [])
@@ -68,6 +84,7 @@ def page(v):
     w('<meta name="viewport" content="width=device-width, initial-scale=1">')
     w(f'<title>{e(title)} 재배 정보 — 스마트팜 재배 라이브러리</title>')
     w(f'<meta name="description" content="{e(desc)}">')
+    w(share_card(title + ' 재배 정보', desc, v['id'] + '.html'))
     w(f'<link rel="alternate" type="application/json" href="../library/varieties/{e(v["id"])}.json">')
     w('<link rel="stylesheet" href="book.css">\n</head>\n<body>\n<article class="variety">')
 
@@ -226,6 +243,7 @@ def index_page(vs):
            '<meta name="viewport" content="width=device-width, initial-scale=1">',
            '<title>품종 목록 — 스마트팜 재배 라이브러리</title>',
            f'<meta name="description" content="{e(INTRO)}">',
+           share_card('스마트팜 재배 라이브러리 품종 목록', '작물·품종별 재배 기준 자료집', 'index.html'),
            '<link rel="stylesheet" href="book.css">\n</head>\n<body>\n<article class="variety">',
            '<header class="head"><p class="badge">스마트팜 재배 라이브러리</p><h1>품종 목록</h1>',
            f'<p class="lead">{e(INTRO)}</p></header>',
