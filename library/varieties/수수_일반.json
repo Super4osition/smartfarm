@@ -1,0 +1,680 @@
+{
+  "id": "수수_일반",
+  "status": "draft",
+  "name": "수수 (일반)",
+  "aliases": [
+    "수수",
+    "찰수수",
+    "메수수",
+    "고량",
+    "남풍찰",
+    "황금찰",
+    "sorghum",
+    "Sorghum bicolor"
+  ],
+  "categories": [
+    "곡류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "오곡밥·떡·술에 쓰는 여름 곡식으로 찰수수와 메수수가 있다. 더위와 가뭄에 강하고 메마른 땅에서도 자라지만 저온에 약하고, 질소가 많으면 잘 쓰러진다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "단일성 (짧은 낮에 개화)"
+  },
+  "tempLimit": {
+    "min": 16,
+    "max": 37
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "이랑 60cm·포기 20cm 점뿌림, 10a당 1~2kg",
+    "media": "노지 밭 토양 (사양토~식양토, 직파)",
+    "depth": "20 ~ 30mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7일 안팎 (일반)",
+    "moisture": "흙이 촉촉하면 2cm로 얕게, 마르면 뿌린 뒤 밟고 2~3cm 덮는다. 가물면 뿌리기 전에 물을 준다"
+  },
+  "durations": {
+    "germination": "7일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "88일",
+    "harvest": "10일",
+    "total": "약 105일",
+    "note": "6월 상순 직파→8월 상순 이삭→9월 하순 수확 (싹 트는 날은 일반값)"
+  },
+  "spacing": {
+    "plant": "15~20",
+    "row": "60"
+  },
+  "harvestInfo": {
+    "criteria": "알이 붉어지고 씨눈 뒤에 검은 점이 생길 때 (알 수분 18~20%)"
+  },
+  "region": "전국 (중부 5월 중순~6월 파종, 남부는 보리·마늘 뒤 재배 가능)",
+  "writtenDate": "2026-12-24",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.5,
+        7.8
+      ],
+      "grow": [
+        6.5,
+        7.8
+      ],
+      "harvest": [
+        6.5,
+        7.8
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        2.0,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        16,
+        35
+      ],
+      "grow": [
+        27,
+        30
+      ],
+      "harvest": [
+        27,
+        30
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        16,
+        20
+      ],
+      "grow": [
+        16,
+        20
+      ],
+      "harvest": [
+        16,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        78840,
+        78840
+      ],
+      "grow": [
+        78840,
+        78840
+      ],
+      "harvest": [
+        78840,
+        78840
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "이삭곰팡이병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "여물 때 비 잦음, 벌레·새 상처",
+      "symptom": "이삭에 흰색·분홍색 곰팡이",
+      "prevention": "왕담배나방 방제, 제때 수확",
+      "control": "종자 소독, 병든 이삭 제거"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "비 잦은 여름, 이어짓기",
+      "symptom": "잎에 붉은 갈색 무늬",
+      "prevention": "무병 종자, 돌려짓기",
+      "control": "종자 소독, 발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "줄무늬세균병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "질소 과다, 습한 여름",
+      "symptom": "잎맥을 따라 붉은 줄무늬",
+      "prevention": "균형 시비, 무병 종자",
+      "control": "병든 잎·포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "겉깜부기병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "소독 안 한 씨앗",
+      "symptom": "알 대신 검은 가루 주머니가 생김",
+      "prevention": "무병 종자, 종자 소독",
+      "control": "병든 이삭 태우기"
+    },
+    {
+      "type": "해충",
+      "name": "왕담배나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "이삭이 나올 때 이삭에 알을 낳음",
+      "symptom": "애벌레가 꽃과 여무는 알을 먹음",
+      "prevention": "이삭 나올 때 살피기",
+      "control": "꽃 끝~여물 초기 등록 약제 2회"
+    },
+    {
+      "type": "해충",
+      "name": "조명나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "여름, 옥수수·조와 함께 발생",
+      "symptom": "줄기 속을 파먹어 붉어지고 부러짐",
+      "prevention": "수확 뒤 줄기 치우기",
+      "control": "애벌레가 줄기에 들기 전 방제"
+    },
+    {
+      "type": "해충",
+      "name": "멸강나방",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "여름에 떼 지어 옴",
+      "symptom": "떼로 잎과 줄기를 먹어 치움",
+      "prevention": "발생 정보 살피기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "기장테두리진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "단맛 있는 품종, 빽빽한 밭",
+      "symptom": "잎 뒤와 이삭의 즙을 빨아 말라 감",
+      "prevention": "빽빽하지 않게 심기",
+      "control": "발생 초기 등록 약제 (약해 주의)"
+    },
+    {
+      "type": "해충",
+      "name": "노린재류",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "꽃 핀 뒤~여물 때",
+      "symptom": "알의 즙을 빨아 쭉정이가 됨",
+      "prevention": "밭 둘레 잡초 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "쓰러짐 (도복)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "태풍, 질소 과다, 빽빽한 밭",
+      "symptom": "줄기가 넘어져 수확 어려움",
+      "prevention": "균형 시비, 북주기",
+      "control": "몇 대씩 가운데를 묶기"
+    },
+    {
+      "type": "생리장해",
+      "name": "이삭 싹트기 (수발아)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "여물 때 잦은 비",
+      "symptom": "이삭에 달린 채 싹이 틈",
+      "prevention": "제때 수확",
+      "control": "비 그치면 바로 베어 말리기"
+    },
+    {
+      "type": "생리장해",
+      "name": "알 안 맺힘 (불임)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "꽃 필 때 긴 비, 저온 다습, 평균 25°C 초과",
+      "symptom": "이삭에 빈 알이 많음",
+      "prevention": "파종기 맞추기",
+      "control": "배수, 가뭄·더위 때 물주기"
+    }
+  ],
+  "manual": {
+    "basis": "수수 (남풍찰 등 키 작은 찰수수), 노지 여름 재배, 6월 상순 직파부터 9월 하순 수확까지",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "수수는 더위와 가뭄에 강한 여름 곡식입니다.",
+        "text": "6월 상순에 뿌리고 → 8월 상순에 이삭이 나오고 → 9월 하순에 거둡니다."
+      },
+      {
+        "title": "따뜻해야 자랍니다.",
+        "text": "27~30℃에서 가장 잘 자라고 16℃ 아래에서는 자람이 멈춥니다. 너무 일찍 뿌리면 싹이 잘 안 납니다."
+      },
+      {
+        "title": "꽃 필 때의 심한 더위는 피합니다.",
+        "text": "낮밤 평균이 25℃를 넘을수록 알이 덜 맺히고 37℃에서는 전혀 맺히지 않습니다."
+      },
+      {
+        "title": "질소를 너무 많이 주면 쓰러집니다.",
+        "text": "밑거름을 고르게 주고, 잎이 누럴 때만 웃거름을 줍니다."
+      },
+      {
+        "title": "이삭이 나오면 벌레·곰팡이·새를 막습니다.",
+        "text": "왕담배나방이 이삭을 먹으면 그 상처로 곰팡이가 들어갑니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "씨 뿌리고 싹 틀 때",
+        "phase": "germ",
+        "when_start": "6월 상순 씨를 뿌린 뒤",
+        "expected_days": "7일",
+        "day_temp_c": {
+          "target": 32,
+          "min": 16,
+          "max": 35
+        },
+        "night_temp_c": {
+          "target": 20,
+          "min": 16,
+          "max": null,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": "off",
+        "co2_ppm": null,
+        "water": {
+          "text": "가뭄에 강해 보통은 비로 충분합니다. 가뭄이 오래가면, 특히 이삭이 나올 무렵 물을 줍니다. 물이 고이지 않게 배수로를 냅니다.",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "싹이 고르게 올라오면",
+        "how_change": "싹 튼 뒤 15일 안에 한 자리에 1~2포기만 남깁니다.",
+        "src": [
+          "낮 온도: 제주특별자치도농업기술원 - 식량작물(수수) 재배기술 p.8 (싹트는 온도 최저 8~10℃, 최적 32~35℃, 최고 40~45℃. 16℃ 아래면 자람 정지)",
+          "밤 온도: 싹틀 때 밤 숫자가 없어 자랄 때 값을 씀 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 싹 트기 전 필요 없음",
+          "물: 제주특별자치도농업기술원 - 식량작물(수수) 재배기술 p.10 (물은 보통 필요 없으나 가뭄이 오래가면 줌), FAO 표 22 (뿌리 1~2m, 쓸 수 있는 물의 55%가 줄 때까지 견딤). 흙 수분: 수수의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "줄기와 잎이 자랄 때",
+        "phase": "grow",
+        "when_start": "싹이 올라온 뒤",
+        "expected_days": "50일",
+        "day_temp_c": {
+          "target": 28.5,
+          "min": 27,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 20,
+          "min": 16,
+          "max": null
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 1460,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "가뭄에 강해 보통은 비로 충분합니다. 가뭄이 오래가면, 특히 이삭이 나올 무렵 물을 줍니다. 물이 고이지 않게 배수로를 냅니다.",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "이삭이 나오면 (8월 상순)",
+        "how_change": "싹 튼 지 한 달쯤 잎이 누러면 질소 웃거름을 줍니다. 김매기와 북주기를 두 번 합니다.",
+        "src": [
+          "낮 온도: 농촌진흥청 농사로 - 밭농사 수수 농작업일정 (생육적온 27~30℃)",
+          "밤 온도: Prasad 외 (2015) Frontiers in Plant Science 6:820 - 수수 고온 시험 (알맞은 온도 낮 30·밤 20℃, 평균 25℃를 넘으면 꽃이 덜 맺힘), 최저는 제주특별자치도농업기술원 - 식량작물(수수) 재배기술 p.8 (16℃ 아래면 자람이 멈춤)",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: Yang 외 (2024) Frontiers in Plant Science 15:1291630 표 2 - 단수수 잎 광포화점 (30℃에서 약 1,461µmol) (단수수 자료, 같은 종)",
+          "물: 제주특별자치도농업기술원 - 식량작물(수수) 재배기술 p.10 (물은 보통 필요 없으나 가뭄이 오래가면 줌), FAO 표 22 (뿌리 1~2m, 쓸 수 있는 물의 55%가 줄 때까지 견딤). 흙 수분: 수수의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "기간: 윤성탁 외 (2015) 한국작물학회지 60(2):197~211 - 기온상승에 따른 조, 기장, 수수의 최적 파종기와 파종한계 (안성, 파종 시기별 이삭 패는 날·익는 날)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "이삭 나오고 여물 때",
+        "phase": "grow",
+        "when_start": "이삭이 나온 뒤",
+        "expected_days": "38일",
+        "day_temp_c": {
+          "target": 28.5,
+          "min": 27,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 20,
+          "min": 16,
+          "max": null
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 1460,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "가뭄에 강해 보통은 비로 충분합니다. 가뭄이 오래가면, 특히 이삭이 나올 무렵 물을 줍니다. 물이 고이지 않게 배수로를 냅니다.",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "알이 붉어지고 씨눈 뒤에 검은 점이 보이면",
+        "how_change": "새 피해를 막고, 태풍 전에 몇 대씩 묶어 줍니다.",
+        "src": [
+          "낮 온도: 농촌진흥청 농사로 - 밭농사 수수 농작업일정 (생육적온 27~30℃)",
+          "밤 온도: Prasad 외 (2015) Frontiers in Plant Science 6:820 - 수수 고온 시험 (알맞은 온도 낮 30·밤 20℃, 평균 25℃를 넘으면 꽃이 덜 맺힘), 최저는 제주특별자치도농업기술원 - 식량작물(수수) 재배기술 p.8 (16℃ 아래면 자람이 멈춤)",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: Yang 외 (2024) Frontiers in Plant Science 15:1291630 표 2 - 단수수 잎 광포화점 (30℃에서 약 1,461µmol) (단수수 자료, 같은 종)",
+          "물: 제주특별자치도농업기술원 - 식량작물(수수) 재배기술 p.10 (물은 보통 필요 없으나 가뭄이 오래가면 줌), FAO 표 22 (뿌리 1~2m, 쓸 수 있는 물의 55%가 줄 때까지 견딤). 흙 수분: 수수의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "기간: 윤성탁 외 (2015) 한국작물학회지 60(2):197~211 - 기온상승에 따른 조, 기장, 수수의 최적 파종기와 파종한계 (안성, 파종 시기별 이삭 패는 날·익는 날)"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "거두는 때",
+        "phase": "harvest",
+        "when_start": "씨눈 뒤에 검은 점이 보일 때",
+        "expected_days": "10일",
+        "day_temp_c": {
+          "target": 28.5,
+          "min": 27,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 20,
+          "min": 16,
+          "max": null
+        },
+        "humidity_pct": {
+          "target": 60,
+          "min": 50,
+          "max": 70,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 1460,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "물을 주지 않습니다. 비가 잦으면 이삭에서 싹이 트니 서둘러 거둡니다.",
+          "start_pf": {
+            "target": 2.25,
+            "min": 2.0,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "이삭을 거두면 끝 (알 수분 18~20%)",
+        "how_change": "이삭을 잘라 말린 뒤 턉니다. 콤바인은 알 수분이 13%까지 마르면 거둡니다.",
+        "src": [
+          "낮 온도: 농촌진흥청 농사로 - 밭농사 수수 농작업일정 (생육적온 27~30℃)",
+          "밤 온도: Prasad 외 (2015) Frontiers in Plant Science 6:820 - 수수 고온 시험 (알맞은 온도 낮 30·밤 20℃, 평균 25℃를 넘으면 꽃이 덜 맺힘), 최저는 제주특별자치도농업기술원 - 식량작물(수수) 재배기술 p.8 (16℃ 아래면 자람이 멈춤)",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: Yang 외 (2024) Frontiers in Plant Science 15:1291630 표 2 - 단수수 잎 광포화점 (30℃에서 약 1,461µmol) (단수수 자료, 같은 종)",
+          "물: 농촌진흥청 농사로 - 밭농사 수수 농작업일정 (여물 때 비가 오면 이삭에서 싹이 틈). 흙 수분: 수수의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "수확: 제주특별자치도농업기술원 - 식량작물(수수) 재배기술 p.11"
+        ]
+      }
+    ],
+    "water": {
+      "text": "가뭄에 강해 보통은 비로 충분합니다. 가뭄이 오래가면, 특히 이삭이 나올 무렵 물을 줍니다. 물이 고이지 않게 배수로를 냅니다.",
+      "start_pf": {
+        "target": 2.15,
+        "min": 1.8,
+        "max": 2.5,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "기온이 16℃ 아래로 내려감",
+        "rule": "temp_c < 16",
+        "do": "자람이 멈춥니다. 이른 봄에는 비닐을 덮거나 모종을 길러 심습니다.",
+        "src": "제주특별자치도농업기술원 - 식량작물(수수) 재배기술 p.8"
+      },
+      {
+        "if": "꽃 필 때 기온이 37℃를 넘음",
+        "rule": "temp_c > 37",
+        "do": "물을 줍니다. 알이 잘 맺히지 않습니다.",
+        "src": "Prasad 외 (2015) Frontiers in Plant Science 6:820 - 수수 고온 시험 (알맞은 온도 낮 30·밤 20℃, 평균 25℃를 넘으면 꽃이 덜 맺힘)"
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(수수) 재배기술 p.2~6 - 품종 (남풍찰·동안메), 수량, 병해충 저항성",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC%28%EC%88%98%EC%88%98%29.pdf"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(수수) 재배기술 p.8~11 - 싹트는 온도, 파종기, 심는 거리, 물, 병해충, 수확",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC%28%EC%88%98%EC%88%98%29.pdf"
+    },
+    {
+      "title": "농촌진흥청 농사로 - 밭농사 수수 농작업일정 - 생육적온 27~30℃, pH 6.5~7.8, 시비량 10-7-8, 심는 거리, 병해충",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psbl/workScheduleDtl.ps?menuId=PS00087&cntntsNo=30708&sKidofcomdtySeCode=FC"
+    },
+    {
+      "title": "윤성탁 외 (2015) 한국작물학회지 60(2):197~211 - 기온상승에 따른 조, 기장, 수수의 최적 파종기와 파종한계 (안성, 파종 시기별 이삭 패는 날·익는 날)",
+      "url": "https://koreascience.kr/article/JAKO201520448048716.pdf"
+    },
+    {
+      "title": "Prasad 외 (2015) Frontiers in Plant Science 6:820 - 수수 고온 시험 (알맞은 온도 낮 30·밤 20℃, 평균 25℃를 넘으면 꽃이 덜 맺힘)",
+      "url": "https://www.frontiersin.org/articles/10.3389/fpls.2015.00820/full"
+    },
+    {
+      "title": "Yang 외 (2024) Frontiers in Plant Science 15:1291630 표 2 - 단수수 잎 광포화점 (30℃에서 약 1,461µmol)",
+      "url": "https://www.frontiersin.org/articles/10.3389/fpls.2024.1291630/full"
+    },
+    {
+      "title": "FAO - Crop evapotranspiration (관개배수 56) 8장 표 22 - 작물별 뿌리 깊이와 물 주는 시점",
+      "url": "http://www.fao.org/4/x0490e/x0490e0e.htm"
+    },
+    {
+      "title": "영농자재신문 (2016) - 수수·조 수확기 병해충 방제",
+      "url": "https://www.newsfm.kr/news/article.html?no=1228"
+    }
+  ],
+  "plan": {
+    "region": "경기 안성시 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "노지 여름 재배 (6월 상순 직파)",
+    "startDate": "2027-06-10",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·밑거름 (5월 하순, 15일)",
+        "startMonth": 5,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "파종·싹 트기·솎기 (6월 상중순, 7일)",
+        "startMonth": 6,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "줄기 자람·북주기 (6월 중순~8월 상순, 50일)",
+        "startMonth": 6,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "이삭 나옴·여뭄 (8월 상순~9월 중순, 38일)",
+        "startMonth": 8,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확·말리기 (9월 중하순, 10일)",
+        "startMonth": 9,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 10,
+        "P": 7,
+        "K": 8
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1000,
+      "note": "전량 밑거름. 싹 튼 지 한 달쯤 잎이 누러면 질소 5~10kg 웃거름"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
