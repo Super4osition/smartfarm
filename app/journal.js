@@ -319,7 +319,8 @@
   window.openForm = async function (editId) {
     if (!await leaveForm()) return;
     if (cur && editId) await loadPhotos(cur, cur.posts.filter(p => p.id === editId));
-    if (!store) { askFolder(); return; }
+    if (!store) await connectLocalDirectory(); // 폴더를 아직 안 정했으면 폴더 고르는 창부터
+    if (!store) return;
     if (!cur) return;
     const stages = stageList(), recent = cur.posts.slice().sort((a, b) => (b.no || 0) - (a.no || 0));
     $('log-stage').innerHTML = stages.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');

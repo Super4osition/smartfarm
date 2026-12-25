@@ -309,7 +309,7 @@
         <!-- 작물 검색/선택 및 유틸리티 툴바 -->
         <div class="flex flex-wrap items-center gap-2">
           <!-- 로컬 폴더 직접 연동 버튼 (File System Access API) -->
-          <button id="local-folder-btn" onclick="folderButton()" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold border border-indigo-200 transition flex items-center gap-1.5" title="내 PC 폴더를 지정해 품종 라이브러리(JSON)와 사진 파일을 직접 저장/불러옵니다">
+          <button id="local-folder-btn" onclick="connectLocalDirectory()" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold border border-indigo-200 transition flex items-center gap-1.5" title="내 PC 폴더를 지정해 품종 라이브러리(JSON)와 사진 파일을 직접 저장/불러옵니다">
             <span class="text-indigo-600 not-italic leading-none" aria-hidden="true">📂</span>
             <span id="local-folder-status">로컬 폴더 연결</span>
           </button>
