@@ -51,18 +51,7 @@
   // 웹 주소로 열면 압축을 푼 폴더가 없어도 됨: 품종은 웹에서 읽고, 일지·사진·고친 품종만 고른 폴더에 저장 (webBase)
   const ON_WEB = /^https?:$/.test(location.protocol);
   let webBase = null;          // 웹에서 읽은 품종들 (작은 폴더를 쓸 때만). 품종 id → 품종
-  const START_MSG = `일지를 쓰거나 품종을 고치려면
-    <span class="block mt-1 mb-2 font-bold text-slate-800">저장할 폴더를 한 번 정해 주세요</span>
-    <span class="block text-left rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 space-y-1.5">${[
-      '아래 <b>폴더 선택</b>을 누릅니다', '새 폴더를 만들어 고릅니다 <span class="text-slate-500 whitespace-nowrap">(예: smartfarm)</span>', '물어보면 <b>허용</b>을 누릅니다'
-    ].map((t, i) => `<span class="flex gap-2.5"><b class="text-emerald-700">${i + 1}</b><span>${t}</span></span>`).join('')}</span>
-    <span class="block mt-2 text-xs text-slate-500">전에 쓰던 폴더가 있으면 그 폴더를 고르세요</span>`;
-  window.askFolder = function () { // 폴더 없이 둘러보다가 글쓰기 등을 눌렀을 때
-    if (!S.isSupported()) { showToast('이 브라우저는 폴더 저장을 지원하지 않습니다. PC나 안드로이드 휴대폰의 Chrome으로 열어 주세요.', 'error'); return; }
-    showGate(START_MSG, { pick: true, look: appState.crops.length > 0 });
-  };
   window.closeGate = () => showGate(null);
-  window.folderButton = () => ON_WEB && !localDirHandle ? askFolder() : connectLocalDirectory();
 
   window.gateReconnect = async function () {
     try {
@@ -78,7 +67,7 @@
     catch (e) { showToast(e.message, 'error'); }
   };
   window.connectLocalDirectory = async function () {
-    if (!S.isSupported()) { showToast('이 브라우저는 폴더 저장을 지원하지 않습니다. Chrome 또는 Edge로 열어 주세요.', 'error'); return; }
+    if (!S.isSupported()) { showToast('이 브라우저는 폴더 저장을 지원하지 않습니다. PC의 Chrome·Edge나 안드로이드 휴대폰의 Chrome으로 열어 주세요.', 'error'); return; }
     try { await useFolder(await S.pickFolder({ web: ON_WEB })); }
     catch (e) {
       if (e.name === 'AbortError') return;
@@ -351,7 +340,7 @@
       bar.id = 'readonly-banner';
       bar.className = 'no-print text-center text-[12px] py-1.5 px-3 bg-amber-50 text-amber-900 border-b border-amber-200';
       bar.innerHTML = '둘러보는 중입니다 (고쳐도 저장되지 않음). ' + (S.isSupported()
-        ? '<button onclick="askFolder()" class="mx-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-bold">📂 폴더를 정하고 일지 쓰기</button>'
+        ? '일지를 쓰려면 <b>로컬 폴더 연결</b>을 눌러 주세요.'
         : '일지는 PC나 안드로이드 휴대폰의 Chrome에서 쓸 수 있습니다.')
         + '<a href="../smartfarm.zip" download class="hidden sm:inline-block mx-1 underline">내 PC용 배포판 내려받기</a>';
       document.body.prepend(bar);
@@ -821,10 +810,14 @@
     // 표시 체계: 작물 (품종) [대분류] · 상태
     [...sel.options].forEach(o => {
       const c = appState.crops.find(x => x.id === o.value); if (!c) return;
-      if (myList.size && !myList.has(c.id) && c.id !== appState.selectedCropId) { o.remove(); return; }
+      const posts = Journal.count(c.id);
+      if (myList.size && !myList.has(c.id) && c.id !== appState.selectedCropId && !posts) { o.remove(); return; }
       const cats = (c.categories || []).join('·') || '미분류';
-      o.textContent = `${c.name} [${cats}]` + (c.status !== 'verified' ? '  · AI 초안' : '');
+      o.textContent = c.name + (posts ? ` · 일지 ${posts}` : '') + ` [${cats}]` + (c.status !== 'verified' ? '  · AI 초안' : '');
     });
+    // 일지가 있는 품종을 맨 위에 모음 (휴대폰에서 바로 찾게)
+    const mine = [...sel.options].filter(o => Journal.count(o.value));
+    if (mine.length) { const g = document.createElement('optgroup'), v = sel.value; g.label = '일지가 있는 품종'; g.append(...mine); sel.prepend(g); sel.value = v; }
   };
   window.approveCurrentCrop = function () {
     const c = getCurrentCrop(); if (!c) return;
