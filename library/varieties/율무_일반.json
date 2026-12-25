@@ -1,0 +1,639 @@
+{
+  "id": "율무_일반",
+  "status": "draft",
+  "name": "율무 (일반)",
+  "aliases": [
+    "율무",
+    "의이인",
+    "율무쌀",
+    "상강율무",
+    "조현율무",
+    "Job's tears",
+    "adlay",
+    "Coix lacryma-jobi"
+  ],
+  "categories": [
+    "곡류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "향신·약용"
+  ],
+  "purposeEtc": "",
+  "description": "율무쌀과 차, 한약재(의이인)로 쓰는 키 2m 안팎의 볏과 곡식이다. 경기 연천이 주산지다. 메마른 땅에서도 자라지만 잎마름병·조명나방·쓰러짐을 막아야 한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "단일성 (짧은 낮에 개화)"
+  },
+  "tempLimit": {
+    "min": 15,
+    "max": 37
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "90% (29°C, 물에 불린 씨)",
+    "method": "이랑 60cm·포기 30cm, 한 자리 3~4알 점뿌림",
+    "media": "노지 밭 토양 (양토·사양토, 직파)",
+    "depth": "30 ~ 50mm (일반)",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "11~20일",
+    "moisture": "씨를 소독하고 3일쯤 물에 불려 뿌린다. 물에 잠겨 공기가 모자라면 싹이 거의 안 나므로 물 빠짐을 살핀다"
+  },
+  "durations": {
+    "germination": "11일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "127일",
+    "harvest": "7일",
+    "total": "약 145일",
+    "note": "4월 30일 직파→5월 11일 싹→7월 11일 이삭→9월 중순 여뭄 (연천)"
+  },
+  "spacing": {
+    "plant": "20~30",
+    "row": "60"
+  },
+  "harvestInfo": {
+    "criteria": "꽃 핀 뒤 60일 무렵, 알의 70~80%가 갈색으로 변했을 때 수확"
+  },
+  "region": "경기 연천(주산지)·전북·충북·강원·전남 (4월 하순~5월 상순 파종)",
+  "writtenDate": "2026-12-25",
+  "guide": {
+    "ph": {
+      "germ": [
+        6,
+        6.2
+      ],
+      "grow": [
+        6,
+        6.2
+      ],
+      "harvest": [
+        6,
+        6.2
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        2,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        29
+      ],
+      "grow": [
+        20,
+        35
+      ],
+      "harvest": [
+        20,
+        30
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        15,
+        25
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        108000,
+        108000
+      ],
+      "grow": [
+        108000,
+        108000
+      ],
+      "harvest": [
+        108000,
+        108000
+      ]
+    },
+    "general": [
+      "ph",
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잎마름병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "7월 중하순부터, 28°C 안팎. 씨앗 전염",
+      "symptom": "잎·잎집·열매가 갈색으로 마름",
+      "prevention": "종자 소독, 배게 심지 않기",
+      "control": "발병 초기(7월 하순) 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "깜부기병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "소독 안 한 씨앗",
+      "symptom": "알이 검은 가루로 변함",
+      "prevention": "종자 소독",
+      "control": "병든 이삭 일찍 제거"
+    },
+    {
+      "type": "해충",
+      "name": "조명나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5월~10월 하순 3세대, 7~8월 피해 큼",
+      "symptom": "애벌레가 줄기 속을 파먹어 꺾임",
+      "prevention": "수확 뒤 줄기·그루터기 치우기",
+      "control": "7월 하순·8월 상순 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "쓰러짐 (도복)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "포기 사이 15cm로 배게 심음, 질소 20kg 이상",
+      "symptom": "키만 크고 줄기가 가늘어 넘어짐",
+      "prevention": "60×30cm 심기, 웃거름 나눠 주기",
+      "control": "쓰러진 것부터 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "알 떨어짐 (탈립)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "꽃 핀 뒤 60일이 지나면 급증 (11→13%)",
+      "symptom": "먼저 익은 윗부분 알이 떨어짐",
+      "prevention": "70~80% 익었을 때 수확",
+      "control": "늦추지 말고 바로 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "알 안 참 (등숙 불량)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "6월 이후 늦뿌림, 여물 때 저온",
+      "symptom": "여문 알 비율이 46%까지 떨어짐",
+      "prevention": "4월 하순~5월 상순 파종",
+      "control": "늦은 밭은 포기 사이 좁혀 심기"
+    },
+    {
+      "type": "생리장해",
+      "name": "싹 안 틈",
+      "stages": [
+        "germ"
+      ],
+      "condition": "씨 뿌린 뒤 물 고임, 15°C 아래",
+      "symptom": "싹이 드문드문 남",
+      "prevention": "15°C 넘으면 파종, 배수로",
+      "control": "빈자리 덧뿌림"
+    }
+  ],
+  "manual": {
+    "basis": "율무 (상강율무), 노지 밭재배, 4월 30일 직파부터 9월 하순 수확까지",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "율무는 봄에 뿌려 가을에 거두는 키 큰 곡식입니다.",
+        "text": "4월 하순~5월 상순에 뿌리고 → 7월 중순에 이삭이 나오고 → 9월 하순에 거둡니다."
+      },
+      {
+        "title": "따뜻하고 햇볕이 강할수록 잘 자랍니다.",
+        "text": "30~35℃에서 양분을 가장 많이 만들고, 한여름 햇빛도 남김없이 씁니다."
+      },
+      {
+        "title": "너무 배게 심지 않습니다.",
+        "text": "이랑 60cm, 포기 30cm에서 수량이 가장 많았습니다. 좁히면 쓰러짐과 잎마름병이 늘어납니다."
+      },
+      {
+        "title": "7월 하순부터 병과 벌레를 살핍니다.",
+        "text": "잎마름병과 조명나방이 수량을 가장 많이 깎습니다."
+      },
+      {
+        "title": "다 익기를 기다리지 않습니다.",
+        "text": "알의 70~80%가 갈색이 되면 거둡니다. 늦으면 알이 떨어집니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "씨 뿌리고 싹 틀 때",
+        "phase": "germ",
+        "when_start": "4월 하순~5월 상순 씨를 뿌린 뒤",
+        "expected_days": "11일",
+        "day_temp_c": {
+          "target": 29,
+          "min": 15,
+          "max": null
+        },
+        "night_temp_c": {
+          "target": 17.5,
+          "min": 15,
+          "max": 20,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": "off",
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 촉촉하면 됩니다. 물이 고이면 싹이 거의 나지 않습니다.",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "싹이 고르게 올라오면",
+        "how_change": "잎이 2~3장일 때 솎아 한 자리에 두 포기를 남깁니다.",
+        "src": [
+          "낮 온도: Food Chemistry: X 22:101332 (2024) 초록 - 율무 씨 싹 틔우기 조건 (36℃ 물에 10시간 불린 뒤 29℃, 발아율 90%), 최저는 농촌진흥청 농사로 - 율무의 재배와 이용 (국립원예특작과학원 협조 영상) (15℃ 이상에서 싹이 틈)",
+          "밤 온도: 밤만의 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 싹 트기 전 필요 없음",
+          "물: 경기도농업기술원 (2004) 시험연구보고서 - 율무 논재배시 파종기와 재식밀도 차이에 따른 생장 해석 연구 p.2 (공기가 모자라면 발아가 극히 나쁨). 흙 수분: 율무의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "기간: 경기도농업기술원 (2004) 시험연구보고서 - 율무 GAP 설정을 위한 적정 재식환경 구명 시험 표 4 (4월 30일 파종, 5월 11일 싹)"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "줄기와 잎이 자랄 때",
+        "phase": "grow",
+        "when_start": "싹이 올라온 뒤",
+        "expected_days": "61일",
+        "day_temp_c": {
+          "target": 32.5,
+          "min": 30,
+          "max": 35
+        },
+        "night_temp_c": {
+          "target": 21.5,
+          "min": 18,
+          "max": 25,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 2000,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "뿌리가 물을 잘 빨아들여 가뭄을 견디지만, 여름 가뭄이 길면 잎마름병과 쓰러짐이 늘어납니다. 비가 없으면 물을 줍니다. 논에서 키울 때는 키가 20~30cm가 되면 2~5cm 깊이로 물을 대고, 이삭이 나온 뒤 30일쯤 뺍니다.",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "이삭이 나오면 (7월 중순)",
+        "how_change": "꽃 필 때 질소 웃거름을 줍니다. 잎마름병과 조명나방을 살피기 시작합니다.",
+        "src": [
+          "낮 온도: Mjwara & Botha (1993) South African Journal of Botany 59(4):377~384 초록 - 빛·온도와 율무 광합성 (20~35℃에서 약 2,000µmol까지 포화 없음, 30~35℃에서 가장 활발)",
+          "밤 온도: 밤만의 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: Mjwara & Botha (1993) South African Journal of Botany 59(4):377~384 초록 - 빛·온도와 율무 광합성 (20~35℃에서 약 2,000µmol까지 포화 없음, 30~35℃에서 가장 활발)",
+          "물: 경기도농업기술원 (2004) 시험연구보고서 - 율무 논재배시 파종기와 재식밀도 차이에 따른 생장 해석 연구 p.2 (여름 가뭄 피해, 논 물관리 2~5cm, 이삭 뒤 30일 물 빼기). 흙 수분: 율무의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "기간: 경기도농업기술원 (2004) 시험연구보고서 - 율무 GAP 설정을 위한 적정 재식환경 구명 시험 표 4 (7월 11일 이삭 나옴)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "이삭 나오고 여물 때",
+        "phase": "grow",
+        "when_start": "이삭이 나온 뒤",
+        "expected_days": "66일",
+        "day_temp_c": {
+          "target": 25,
+          "min": 20,
+          "max": 30,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 18,
+          "min": 15,
+          "max": 21,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 2000,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "뿌리가 물을 잘 빨아들여 가뭄을 견디지만, 여름 가뭄이 길면 잎마름병과 쓰러짐이 늘어납니다. 비가 없으면 물을 줍니다. 논에서 키울 때는 키가 20~30cm가 되면 2~5cm 깊이로 물을 대고, 이삭이 나온 뒤 30일쯤 뺍니다.",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "알의 70~80%가 갈색이 되면 (9월 중순)",
+        "how_change": "이삭이 나온 뒤 30일이 지나면 물을 줄입니다.",
+        "src": [
+          "낮 온도: 여물 때만의 알맞은 숫자가 없음. 수량이 가장 많았던 4월 30일 파종의 꽃~여뭄 평균기온 약 21℃(1,263℃÷61일, 경기도농업기술원 (2004) 시험연구보고서 - 율무 논재배시 파종기와 재식밀도 차이에 따른 생장 해석 연구 표 1)에 맞춰 잡은 값 ⚠ 부정확",
+          "밤 온도: 밤만의 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: Mjwara & Botha (1993) South African Journal of Botany 59(4):377~384 초록 - 빛·온도와 율무 광합성 (20~35℃에서 약 2,000µmol까지 포화 없음, 30~35℃에서 가장 활발)",
+          "물: 경기도농업기술원 (2004) 시험연구보고서 - 율무 논재배시 파종기와 재식밀도 차이에 따른 생장 해석 연구 p.2 (여름 가뭄 피해, 논 물관리 2~5cm, 이삭 뒤 30일 물 빼기). 흙 수분: 율무의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "기간: 경기도농업기술원 (2004) 시험연구보고서 - 율무 GAP 설정을 위한 적정 재식환경 구명 시험 표 4 (9월 중순 여뭄)"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "거두는 때",
+        "phase": "harvest",
+        "when_start": "알의 70~80%가 갈색이 되었을 때",
+        "expected_days": "7일",
+        "day_temp_c": {
+          "target": 25,
+          "min": 20,
+          "max": 30,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 17.5,
+          "min": 15,
+          "max": 20,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 60,
+          "min": 50,
+          "max": 70,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 2000,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "물을 주지 않습니다. 배수로를 살펴 밭을 말립니다.",
+          "start_pf": {
+            "target": 2.25,
+            "min": 2,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "이삭을 거두면 끝 (9월 하순)",
+        "how_change": "벤 뒤 2~3일 햇볕이나 건조기로 말립니다.",
+        "src": [
+          "낮 온도: 거둘 때만의 숫자가 없어 앞 단계 값을 씀 ⚠ 부정확",
+          "밤 온도: 밤만의 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: Mjwara & Botha (1993) South African Journal of Botany 59(4):377~384 초록 - 빛·온도와 율무 광합성 (20~35℃에서 약 2,000µmol까지 포화 없음, 30~35℃에서 가장 활발)",
+          "물: 거둘 때는 주지 않음. 흙 수분: 율무의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "수확: 경기도농업기술원 (2004) 시험연구보고서 - 율무 논재배시 GAP 설정을 위한 수확기 구명시험 p.5 (꽃 핀 뒤 60일, 알 70% 갈변), 농촌진흥청 농사로 - 율무의 재배와 이용 (국립원예특작과학원 협조 영상) (70~80% 익었을 때, 2~3일 말리기)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "뿌리가 물을 잘 빨아들여 가뭄을 견디지만, 여름 가뭄이 길면 잎마름병과 쓰러짐이 늘어납니다. 비가 없으면 물을 줍니다. 논에서 키울 때는 키가 20~30cm가 되면 2~5cm 깊이로 물을 대고, 이삭이 나온 뒤 30일쯤 뺍니다.",
+      "start_pf": {
+        "target": 2.15,
+        "min": 1.8,
+        "max": 2.5,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "기온이 15℃ 아래로 내려감",
+        "rule": "temp_c < 15",
+        "do": "싹이 트지 않습니다. 씨 뿌리기를 미룹니다.",
+        "src": "농촌진흥청 농사로 - 율무의 재배와 이용 (국립원예특작과학원 협조 영상)"
+      },
+      {
+        "if": "7월 중순 이후 평균기온이 28℃ 안팎",
+        "rule": "temp_c >= 28",
+        "do": "잎마름병이 가장 잘 생기는 온도입니다. 잎을 살피고 초기에 방제합니다.",
+        "src": "경기도농업기술원 (2004) 시험연구보고서 - 율무 논재배시 파종기와 재식밀도 차이에 따른 생장 해석 연구 p.3"
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "경기도농업기술원 (2004) 시험연구보고서 - 율무 GAP 설정을 위한 적정 재식환경 구명 시험 - 파종기·심는 간격(60×30cm)·시비 15-9-5·생육 날짜",
+      "url": "https://nongup.gg.go.kr/wp-content/uploads/sites/2/2013/08/율무-GAP-설정을-위한-적정-재식환경-구명-시험.pdf"
+    },
+    {
+      "title": "경기도농업기술원 (2004) 시험연구보고서 - 율무 논재배시 파종기와 재식밀도 차이에 따른 생장 해석 연구 - 싹·꽃·여뭄 날짜, 적산온도, 잎마름병 온도, 퇴비 1,000kg",
+      "url": "https://nongup.gg.go.kr/wp-content/uploads/sites/2/2013/08/율무-논재배시-파종기와-재식밀도-차이에-따른-생장-해석-연구.pdf"
+    },
+    {
+      "title": "경기도농업기술원 (2004) 시험연구보고서 - 율무 논재배시 GAP 설정을 위한 수확기 구명시험 - 수확 적기, 알 떨어짐, 논흙 pH 6.0",
+      "url": "https://nongup.gg.go.kr/wp-content/uploads/sites/2/2013/08/율무-논재배시-GAP-설정을-위한-수확기-구명시험.pdf"
+    },
+    {
+      "title": "경기도농업기술원 - 율무 논재배 시비반응 연구 (질소 20kg 이상에서 쓰러짐)",
+      "url": "https://nongup.gg.go.kr/wp-content/uploads/sites/2/2013/08/율무-논재배-시비반응-연구.pdf"
+    },
+    {
+      "title": "농촌진흥청 농사로 - 율무의 재배와 이용 (국립원예특작과학원 협조 영상) - 토양, 종자 소독, 발아 온도, 수확",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=246"
+    },
+    {
+      "title": "이영수 외 - 한국응용곤충학회지, 율무에서 조명나방에 대한 몇 가지 살충제의 포장 방제효과 (연천, 5월~10월 하순 3세대)",
+      "url": "http://entomology2.or.kr/journal/article.php?code=82261"
+    },
+    {
+      "title": "Mjwara & Botha (1993) South African Journal of Botany 59(4):377~384 초록 - 빛·온도와 율무 광합성 (20~35℃에서 약 2,000µmol까지 포화 없음, 30~35℃에서 가장 활발)",
+      "url": "https://researchrepository.ru.ac.za/handle/123456789/6657"
+    },
+    {
+      "title": "Food Chemistry: X 22:101332 (2024) 초록 - 율무 씨 싹 틔우기 조건 (36℃ 물에 10시간 불린 뒤 29℃, 발아율 90%)",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10997825/"
+    },
+    {
+      "title": "Duke (1983) Handbook of Energy Crops - Coix lacryma-jobi (견디는 pH 4.5~8.4, 평균 6.2)",
+      "url": "https://webarchive.library.unt.edu/eot2008/20090115180009/http://www.hort.purdue.edu/newcrop/duke_energy/Coix_lacryma-jobi.html"
+    },
+    {
+      "title": "Useful Tropical Plants - Coix lacryma-jobi (심는 깊이 5cm)",
+      "url": "https://tropical.theferns.info/viewtropical.php?id=Coix+lacryma-jobi"
+    }
+  ],
+  "plan": {
+    "region": "경기 연천군 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "노지 봄 파종 재배 (4월 하순~5월 상순 직파)",
+    "startDate": "2027-04-30",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·밑거름 (4월 중하순, 15일)",
+        "startMonth": 4,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "파종·싹 트기·솎기 (4월 말~5월 중순, 11일)",
+        "startMonth": 5,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "줄기 자람 (5월 중순~7월 중순, 61일)",
+        "startMonth": 5,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "이삭 나옴·여뭄 (7월 중순~9월 중순, 66일)",
+        "startMonth": 7,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확·말리기 (9월 하순, 7일)",
+        "startMonth": 9,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 9,
+        "P": 9,
+        "K": 5
+      },
+      "top": {
+        "N": 6,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1000,
+      "note": "웃거름은 꽃 필 때(7월) 질소만 1회. 퇴비량은 논재배 시험 기준"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

@@ -1,0 +1,676 @@
+{
+  "id": "기장_일반",
+  "status": "draft",
+  "name": "기장 (일반)",
+  "aliases": [
+    "기장",
+    "찰기장",
+    "메기장",
+    "기장쌀",
+    "이백찰",
+    "만홍찰",
+    "황실찰",
+    "황금기장",
+    "올레찰",
+    "proso millet",
+    "Panicum miliaceum"
+  ],
+  "categories": [
+    "곡류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "오곡밥에 넣는 작은 알 곡식으로 우리나라는 주로 찰기장을 기른다. 약 90일이면 거두고 가뭄에 아주 강해 다른 작물 사이작으로 좋다. 고인 물과 서리에 약하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "단일성 (짧은 낮에 개화)"
+  },
+  "tempLimit": {
+    "min": 15,
+    "max": 45
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "이랑 40~50cm 줄뿌림, 10a당 1~2kg",
+    "media": "노지 밭 토양 (양토·사양토, 직파)",
+    "depth": "10 ~ 25mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7일 안팎 (일반), 10°C에서는 13일",
+    "moisture": "싹틀 때와 어린 모일 때 너무 마르면 싹이 고르지 않으므로 물을 준다. 소금물(비중 1.04)로 좋은 씨를 고른다"
+  },
+  "durations": {
+    "germination": "7일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "77일",
+    "harvest": "7일",
+    "total": "약 91일",
+    "note": "6월 26일 직파→8월 15일 이삭→9월 18일 여뭄 (안성, 이백찰)"
+  },
+  "spacing": {
+    "plant": "3~10",
+    "row": "40~50"
+  },
+  "harvestInfo": {
+    "criteria": "이삭의 절반 넘게 익고 줄기·잎이 아직 푸른빛일 때 (이삭 뒤 30~40일)"
+  },
+  "region": "전국 (중부 6월 하순, 제주 4월 상순~5월 하순 파종)",
+  "writtenDate": "2026-12-25",
+  "guide": {
+    "ph": {
+      "germ": [
+        6,
+        6.5
+      ],
+      "grow": [
+        6,
+        6.5
+      ],
+      "harvest": [
+        6,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        2,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        31
+      ],
+      "grow": [
+        20,
+        30
+      ],
+      "harvest": [
+        20,
+        30
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        18,
+        24
+      ],
+      "grow": [
+        15,
+        24
+      ],
+      "harvest": [
+        15,
+        21
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        108000,
+        108000
+      ],
+      "grow": [
+        108000,
+        108000
+      ],
+      "harvest": [
+        108000,
+        108000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "깜부기병 (실깜부기병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "습도와 온도가 높을 때, 병든 씨앗",
+      "symptom": "이삭이 못 나오고 검은 실 덩어리가 됨",
+      "prevention": "종자 소독",
+      "control": "발생 초기 등록 약제, 병든 이삭 제거"
+    },
+    {
+      "type": "병해",
+      "name": "세균줄무늬병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "생육기, 병든 씨앗·포기",
+      "symptom": "잎에 갈색 줄무늬가 생겨 마름",
+      "prevention": "종자 소독, 튼튼한 씨 쓰기",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "줄무늬잎마름병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "벼 바이러스를 애멸구가 옮김",
+      "symptom": "잎에 노란 줄무늬",
+      "prevention": "애멸구 방제, 잡초 제거",
+      "control": "병든 포기 뽑기"
+    },
+    {
+      "type": "해충",
+      "name": "조명나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "이삭이 나올 무렵 (7~8월)",
+      "symptom": "줄기 속을 파먹어 꺾이고 이삭이 마름",
+      "prevention": "수확 뒤 그루터기 치우기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "멸강나방",
+      "stages": [
+        "grow"
+      ],
+      "condition": "여름철 갑자기 많아짐",
+      "symptom": "떼로 잎을 갉아 먹음",
+      "prevention": "밭 자주 살피기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "왕담배나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "이삭이 나온 뒤",
+      "symptom": "알을 갉아 먹고 이삭곰팡이를 부름",
+      "prevention": "이삭 나올 때 살피기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "쓰러짐 (도복)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "비바람, 질소 과다, 배게 심음",
+      "symptom": "줄기가 넘어져 알이 상함",
+      "prevention": "잎 2~3장 때 솎고 북주기",
+      "control": "쓰러진 것부터 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "물 고이는 낮은 밭, 장마",
+      "symptom": "싹이 고르지 않고 자람이 나쁨",
+      "prevention": "두둑 세우기, 배수로",
+      "control": "고인 물 빼기"
+    },
+    {
+      "type": "생리장해",
+      "name": "알 떨어짐 (탈립)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "다 익은 뒤 수확이 늦을 때",
+      "symptom": "알이 쏟아져 수량이 줆",
+      "prevention": "절반 넘게 익으면 수확",
+      "control": "말리며 마저 익히기"
+    },
+    {
+      "type": "생리장해",
+      "name": "늦뿌림 저온 피해",
+      "stages": [
+        "grow"
+      ],
+      "condition": "7월 중순 이후 파종 (중부)",
+      "symptom": "알이 여물지 못함",
+      "prevention": "중부는 6월 하순까지 파종",
+      "control": "조생 품종 쓰기"
+    }
+  ],
+  "manual": {
+    "basis": "기장 (이백찰 등 찰기장), 노지 여름 재배, 6월 하순 직파부터 9월 하순 수확까지",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "기장은 석 달이면 거두는 작은 알 곡식입니다.",
+        "text": "중부는 6월 하순에 뿌리고 → 8월 중순에 이삭이 나오고 → 9월 중하순에 거둡니다."
+      },
+      {
+        "title": "따뜻하고 햇볕이 많은 날씨를 좋아합니다.",
+        "text": "낮 30℃·밤 24℃에서 잘 자랍니다. 30℃를 훌쩍 넘으면 자람과 꽃이 멈춥니다."
+      },
+      {
+        "title": "가뭄에는 아주 강하고 고인 물에는 약합니다.",
+        "text": "싹틀 때와 어릴 때만 물을 챙기고, 낮은 밭은 두둑을 세웁니다."
+      },
+      {
+        "title": "조금 덜 익었을 때 거둡니다.",
+        "text": "이삭의 절반이 넘게 익으면 벱니다. 다 익으면 알이 쏟아집니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "씨 뿌리고 싹 틀 때",
+        "phase": "germ",
+        "when_start": "6월 하순 씨를 뿌린 뒤",
+        "expected_days": "7일",
+        "day_temp_c": {
+          "target": 30,
+          "min": 20,
+          "max": 31
+        },
+        "night_temp_c": {
+          "target": 20,
+          "min": 18,
+          "max": 24,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": "off",
+        "co2_ppm": null,
+        "water": {
+          "text": "곡식 가운데 물을 가장 적게 쓰는 편입니다. 싹이 틀 때와 어릴 때 흙이 바싹 마르면 물을 주고, 그 뒤에는 가뭄이 길 때만 줍니다. 물이 고이는 밭은 맞지 않습니다.",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "싹이 고르게 올라오면",
+        "how_change": "잎이 2~3장일 때 솎으면서 김을 맵니다.",
+        "src": [
+          "낮 온도: 제주특별자치도농업기술원 - 식량작물(기장) 재배기술 p.4 (싹트는 온도 최저 6~7℃, 최적 30~31℃, 최고 44~45℃), 아래 한계는 Habiyaremye 외 (2017) Frontiers in Plant Science 7:1961 - 기장 총설 (싹트는 땅 온도 20~30℃, 30℃를 넘으면 자람과 꽃이 멈춤)",
+          "밤 온도: 밤만의 숫자가 없어 파종 시작 땅 온도 18℃(미국 위스콘신대 - Alternative Field Crops Manual, Millets (땅 온도 18℃부터 파종, 깊이 1인치))와 자랄 때 24℃ 사이 값 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 싹 트기 전 필요 없음",
+          "물: 제주특별자치도농업기술원 - 식량작물(기장) 재배기술 p.4~5 (싹틀 때와 어릴 때 지나친 건조는 나쁨, 저습지 부적합), Feedipedia - Proso millet (비 200~450mm면 충분, 서리에 약함), FAO - Crop evapotranspiration (관개배수 56) 8장 표 22 - 작물별 뿌리 깊이와 물 주는 시점 (쓸 수 있는 물의 55%가 줄 때까지 견딤). 흙 수분: 기장의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "줄기와 잎이 자랄 때",
+        "phase": "grow",
+        "when_start": "싹이 올라온 뒤",
+        "expected_days": "43일",
+        "day_temp_c": {
+          "target": 30,
+          "min": 20,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 24,
+          "min": 18,
+          "max": 24
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 2000,
+          "min": null,
+          "max": null,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "곡식 가운데 물을 가장 적게 쓰는 편입니다. 싹이 틀 때와 어릴 때 흙이 바싹 마르면 물을 주고, 그 뒤에는 가뭄이 길 때만 줍니다. 물이 고이는 밭은 맞지 않습니다.",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "이삭이 나오면 (8월 중순)",
+        "how_change": "북을 주어 쓰러짐을 막습니다. 장마 전에 배수로를 냅니다.",
+        "src": [
+          "낮 온도: Weed Science - 온도·일장과 텍사스기장·야생 기장의 자람 초록 (30/24℃가 24/18℃보다 잘 자람), 위 한계 30℃는 Habiyaremye 외 (2017) Frontiers in Plant Science 7:1961 - 기장 총설 (싹트는 땅 온도 20~30℃, 30℃를 넘으면 자람과 꽃이 멈춤), 아래 한계 20℃는 FAO EcoCrop - Panicum miliaceum (알맞은 온도 20~32℃, 한계 15~45℃, pH 6~6.5)",
+          "밤 온도: Weed Science - 온도·일장과 텍사스기장·야생 기장의 자람 초록 (30/24℃가 24/18℃보다 잘 자람)",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 기장의 광포화 숫자가 없어 가까운 작물 조의 값을 씀 ⚠ 부정확. Feng 외 (2014) Research on Crops 15(2):461~466 표 1 - 조 단작 잎 광포화점 2,003.6µmol",
+          "물: 제주특별자치도농업기술원 - 식량작물(기장) 재배기술 p.4~5 (싹틀 때와 어릴 때 지나친 건조는 나쁨, 저습지 부적합), Feedipedia - Proso millet (비 200~450mm면 충분, 서리에 약함), FAO - Crop evapotranspiration (관개배수 56) 8장 표 22 - 작물별 뿌리 깊이와 물 주는 시점 (쓸 수 있는 물의 55%가 줄 때까지 견딤). 흙 수분: 기장의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "기간: 윤성탁 외 (2015) 한국작물학회지 60(2):197~211 - 중부지방에서 파종기에 따른 조, 기장, 수수의 생육 및 수량 특성 표 3 (6월 26일 파종, 이백찰 51일 만에 이삭)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "이삭 나오고 여물 때",
+        "phase": "grow",
+        "when_start": "이삭이 나온 뒤",
+        "expected_days": "34일",
+        "day_temp_c": {
+          "target": 25,
+          "min": 20,
+          "max": 30,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 18,
+          "min": 15,
+          "max": 21,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 2000,
+          "min": null,
+          "max": null,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "곡식 가운데 물을 가장 적게 쓰는 편입니다. 싹이 틀 때와 어릴 때 흙이 바싹 마르면 물을 주고, 그 뒤에는 가뭄이 길 때만 줍니다. 물이 고이는 밭은 맞지 않습니다.",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "이삭의 절반 넘게 익으면 (9월 중순)",
+        "how_change": "그물을 쳐 새를 막습니다.",
+        "src": [
+          "낮·밤 온도: 여물 때만의 숫자가 없어 알맞은 범위 안에서 한 단계 낮은 값을 씀 ⚠ 부정확. 제주특별자치도농업기술원 - 식량작물(기장) 재배기술 p.5 (여물 때는 약간 낮은 온도가 좋음)",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 기장의 광포화 숫자가 없어 가까운 작물 조의 값을 씀 ⚠ 부정확. Feng 외 (2014) Research on Crops 15(2):461~466 표 1 - 조 단작 잎 광포화점 2,003.6µmol",
+          "물: 제주특별자치도농업기술원 - 식량작물(기장) 재배기술 p.4~5 (싹틀 때와 어릴 때 지나친 건조는 나쁨, 저습지 부적합), Feedipedia - Proso millet (비 200~450mm면 충분, 서리에 약함), FAO - Crop evapotranspiration (관개배수 56) 8장 표 22 - 작물별 뿌리 깊이와 물 주는 시점 (쓸 수 있는 물의 55%가 줄 때까지 견딤). 흙 수분: 기장의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "기간: 윤성탁 외 (2015) 한국작물학회지 60(2):197~211 - 중부지방에서 파종기에 따른 조, 기장, 수수의 생육 및 수량 특성 표 3 (8월 15일 이삭, 9월 18일 여뭄), 제주특별자치도농업기술원 - 식량작물(기장) 재배기술 p.4 (30~40일)"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "거두는 때",
+        "phase": "harvest",
+        "when_start": "이삭의 절반 넘게 익었을 때",
+        "expected_days": "7일",
+        "day_temp_c": {
+          "target": 25,
+          "min": 20,
+          "max": 30,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 18,
+          "min": 15,
+          "max": 21,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 60,
+          "min": 50,
+          "max": 70,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 2000,
+          "min": null,
+          "max": null,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "물을 주지 않습니다. 배수로를 살펴 밭을 말립니다.",
+          "start_pf": {
+            "target": 2.25,
+            "min": 2,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "이삭을 거두면 끝 (9월 하순)",
+        "how_change": "벤 뒤 3~5일 햇볕에 말려 수분을 12% 안팎으로 맞춥니다. 건조기는 40℃를 넘기지 않습니다.",
+        "src": [
+          "낮·밤 온도: 거둘 때만의 숫자가 없어 앞 단계 값을 씀 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 기장의 광포화 숫자가 없어 가까운 작물 조의 값을 씀 ⚠ 부정확. Feng 외 (2014) Research on Crops 15(2):461~466 표 1 - 조 단작 잎 광포화점 2,003.6µmol",
+          "물: 거둘 때는 주지 않음. 흙 수분: 기장의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "수확·말리기: 제주특별자치도농업기술원 - 식량작물(기장) 재배기술 p.7"
+        ]
+      }
+    ],
+    "water": {
+      "text": "곡식 가운데 물을 가장 적게 쓰는 편입니다. 싹이 틀 때와 어릴 때 흙이 바싹 마르면 물을 주고, 그 뒤에는 가뭄이 길 때만 줍니다. 물이 고이는 밭은 맞지 않습니다.",
+      "start_pf": {
+        "target": 2.15,
+        "min": 1.8,
+        "max": 2.5,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "기온이 30℃를 크게 넘음",
+        "rule": "temp_c > 32",
+        "do": "자람과 꽃이 멈출 수 있습니다. 흙이 말랐으면 물을 줍니다.",
+        "src": "Habiyaremye 외 (2017) Frontiers in Plant Science 7:1961 - 기장 총설 (싹트는 땅 온도 20~30℃, 30℃를 넘으면 자람과 꽃이 멈춤), FAO EcoCrop - Panicum miliaceum (알맞은 온도 20~32℃, 한계 15~45℃, pH 6~6.5)"
+      },
+      {
+        "if": "기온이 15℃ 아래로 내려감",
+        "rule": "temp_c < 15",
+        "do": "자람이 멈춥니다. 익은 이삭부터 거둡니다.",
+        "src": "FAO EcoCrop - Panicum miliaceum (알맞은 온도 20~32℃, 한계 15~45℃, pH 6~6.5)"
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(기장) 재배기술 p.3~7 - 뿌리, 싹트는 온도, 기후·토양, 파종, 시비 9-7-8, 병해충, 수확",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC%28%EA%B8%B0%EC%9E%A5%29.pdf"
+    },
+    {
+      "title": "윤성탁 외 (2015) 한국작물학회지 60(2):197~211 - 중부지방에서 파종기에 따른 조, 기장, 수수의 생육 및 수량 특성 (안성, 6월 26일 파종 수량 최고, 이삭·여뭄 날짜)",
+      "url": "https://koreascience.kr/article/JAKO201520448048716.pdf"
+    },
+    {
+      "title": "정기열 외 (2019) 한국작물학회지 64(1):33~39 - 넓은이랑 줄뿌림 파종 시 재식밀도에 따른 기장의 생육 및 수량 (줄 간격 50cm, 포기 3~10cm에서 수량 최고)",
+      "url": "https://koreascience.kr/article/JAKO201913458199387.pdf"
+    },
+    {
+      "title": "Habiyaremye 외 (2017) Frontiers in Plant Science 7:1961 - 기장 총설 (싹트는 땅 온도 20~30℃, 30℃를 넘으면 자람과 꽃이 멈춤)",
+      "url": "https://www.frontiersin.org/articles/10.3389/fpls.2016.01961/full"
+    },
+    {
+      "title": "FAO EcoCrop - Panicum miliaceum (알맞은 온도 20~32℃, 한계 15~45℃, pH 6~6.5)",
+      "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=8280"
+    },
+    {
+      "title": "Weed Science - 온도·일장과 텍사스기장·야생 기장의 자람 초록 (30/24℃가 24/18℃보다 잘 자람)",
+      "url": "https://resolve-he.cambridge.org/core/journals/weed-science/article/abs/effects-of-temperature-and-photoperiod-on-texas-panicum-panicum-texanum-and-wild-proso-millet-panicum-miliaceum/3B58B2F1E4A838E5895234A14A17B4AD"
+    },
+    {
+      "title": "미국 위스콘신대 - Alternative Field Crops Manual, Millets (땅 온도 18℃부터 파종, 깊이 1인치)",
+      "url": "https://corn.agronomy.wisc.edu/Crops/Millets.aspx"
+    },
+    {
+      "title": "Feng 외 (2014) Research on Crops 15(2):461~466 표 1 - 조 단작 잎 광포화점 2,003.6µmol",
+      "url": "http://gauravpublications.s3.amazonaws.com/Articles/resOnCrop/vol_15-no_2/v15-s2-461-466.pdf"
+    },
+    {
+      "title": "Feedipedia - Proso millet (비 200~450mm면 충분, 서리에 약함)",
+      "url": "https://www.feedipedia.org/node/722"
+    },
+    {
+      "title": "FAO - Crop evapotranspiration (관개배수 56) 8장 표 22 - 작물별 뿌리 깊이와 물 주는 시점",
+      "url": "http://www.fao.org/4/x0490e/x0490e0e.htm"
+    },
+    {
+      "title": "농민신문 (2024.7.25) - 농촌진흥청 잡곡류 병해충 관리법",
+      "url": "https://www.nongmin.com/article/20240723500283"
+    },
+    {
+      "title": "농촌진흥청 국립식량과학원 (2011) 잡곡류 병해충 발생생태 및 방제기술 개발 보고서 초록",
+      "url": "https://scienceon.kisti.re.kr/srch/selectPORSrchReport.do?cn=TRKO201200009709"
+    }
+  ],
+  "plan": {
+    "region": "경기 안성시 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "노지 여름 재배 (6월 하순 직파)",
+    "startDate": "2027-06-26",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·밑거름 (6월 중순, 15일)",
+        "startMonth": 6,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "파종·싹 트기 (6월 하순~7월 초, 7일)",
+        "startMonth": 6,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "줄기 자람·북주기 (7월 초~8월 중순, 43일)",
+        "startMonth": 7,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "이삭 나옴·여뭄 (8월 중순~9월 중순, 34일)",
+        "startMonth": 8,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확·말리기 (9월 하순, 7일)",
+        "startMonth": 9,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 9,
+        "P": 7,
+        "K": 8
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1000,
+      "note": "전량 밑거름으로 준다 (웃거름 없음)"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

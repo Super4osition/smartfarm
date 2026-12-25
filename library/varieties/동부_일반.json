@@ -1,0 +1,685 @@
+{
+  "id": "동부_일반",
+  "status": "draft",
+  "name": "동부 (일반)",
+  "aliases": [
+    "동부",
+    "동부콩",
+    "동부팥",
+    "옥당",
+    "옥당동부",
+    "서원동부",
+    "cowpea",
+    "black-eyed pea",
+    "Vigna unguiculata"
+  ],
+  "categories": [
+    "두류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "떡고물·송편 소·혼반에 쓰는 콩으로 영광 모싯잎송편의 원료다. 더위와 가뭄, 메마른 땅에 강하고 여름에 뿌려 70일 남짓이면 거둔다. 저온과 고인 물에 약하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "단일성 (짧은 낮에 개화)"
+  },
+  "tempLimit": {
+    "min": 10,
+    "max": 40
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "이랑 50~60cm·포기 20cm, 한 자리 4~5알 점뿌림",
+    "media": "노지 밭 토양 (사양토, 직파·비닐 덮기)",
+    "depth": "25 ~ 38mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "5일 안팎 (일반)",
+    "moisture": "땅 온도 21°C가 넘을 때 뿌린다. 차고 젖은 흙에서는 씨가 썩으므로 물 빠짐을 살핀다"
+  },
+  "durations": {
+    "germination": "5일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "52일",
+    "harvest": "15일",
+    "total": "약 72일",
+    "note": "7월 15일 직파→8월 17일 꽃→9월 10일·25일 두 번 수확 (나주)"
+  },
+  "spacing": {
+    "plant": "20~27",
+    "row": "50~60"
+  },
+  "harvestInfo": {
+    "criteria": "꼬투리가 갈색으로 마르면 수확 (첫 꽃 뒤 24일쯤, 보름 뒤 한 번 더)"
+  },
+  "region": "전남 등 남부 (7월 상중순 파종), 중부는 저온으로 권하지 않음",
+  "writtenDate": "2026-12-25",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        6.5
+      ],
+      "grow": [
+        5.5,
+        6.5
+      ],
+      "harvest": [
+        5.5,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        2,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        50,
+        70
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        21,
+        35
+      ],
+      "grow": [
+        20,
+        35
+      ],
+      "harvest": [
+        20,
+        35
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        18,
+        25
+      ],
+      "grow": [
+        16.5,
+        25
+      ],
+      "harvest": [
+        16,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        86400,
+        86400
+      ],
+      "grow": [
+        86400,
+        86400
+      ],
+      "harvest": [
+        86400,
+        86400
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잘록병·뿌리썩음병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "본잎 나오기 전 습한 날씨, 배게 심음",
+      "symptom": "어린 모가 갑자기 죽고 뿌리가 변색",
+      "prevention": "종자 소독, 따뜻한 땅에 파종, 돌려짓기",
+      "control": "병든 포기 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "모자이크병 (바이러스)",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "진딧물이 옮김",
+      "symptom": "잎이 얼룩지고 오그라듦, 꼬투리 기형",
+      "prevention": "진딧물 방제, 잡초 제거",
+      "control": "병든 포기 뽑기"
+    },
+    {
+      "type": "병해",
+      "name": "시들음병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "뿌리혹선충이 많은 밭",
+      "symptom": "아랫잎 한쪽부터 노래지며 시듦",
+      "prevention": "저항성 품종, 선충 막기",
+      "control": "병든 포기 제거, 돌려짓기"
+    },
+    {
+      "type": "병해",
+      "name": "흰비단병",
+      "stages": [
+        "grow"
+      ],
+      "condition": "따뜻하고 습할 때",
+      "symptom": "아랫잎이 노래지고 밑동에 흰 곰팡이",
+      "prevention": "앞그루 잔재 15cm 깊이로 묻기",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "grow"
+      ],
+      "condition": "온화하고 습한 날씨",
+      "symptom": "잎·꽃대 즙을 빨고 그을음이 생김",
+      "prevention": "밭 살피기, 잡초 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "노린재류",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "꼬투리가 달린 뒤",
+      "symptom": "꼬투리를 찔러 알이 쭈그러짐",
+      "prevention": "꼬투리 달릴 때 살피기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "뿌리혹선충",
+      "stages": [
+        "grow"
+      ],
+      "condition": "이어짓기한 밭",
+      "symptom": "뿌리에 혹, 자람이 나쁘고 시듦",
+      "prevention": "돌려짓기, 저항성 품종",
+      "control": "발생 밭은 다른 작물 심기"
+    },
+    {
+      "type": "해충",
+      "name": "팥바구미",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수확 전 산란, 저장 중 번식",
+      "symptom": "저장 중 알에 구멍이 남",
+      "prevention": "제때 거두어 바짝 말리기",
+      "control": "저온 저장"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "물 빠짐 나쁜 밭, 장마",
+      "symptom": "자람이 나쁘고 뿌리가 썩음",
+      "prevention": "두둑 재배, 배수로",
+      "control": "고인 물 빼기"
+    },
+    {
+      "type": "생리장해",
+      "name": "꽃·꼬투리 떨어짐",
+      "stages": [
+        "grow"
+      ],
+      "condition": "밤 온도 20°C 초과, 꽃 필 때 가뭄",
+      "symptom": "꽃이 떨어지고 꼬투리가 적음",
+      "prevention": "7월 상중순 파종으로 더위 피하기",
+      "control": "꽃 필 때 물주기"
+    },
+    {
+      "type": "생리장해",
+      "name": "저온 장해",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "땅 온도 18°C 아래, 5~6월 이른 파종",
+      "symptom": "싹이 늦고 썩음, 초기 자람이 더딤",
+      "prevention": "땅 온도 21°C 넘은 뒤 파종",
+      "control": "덧뿌림"
+    },
+    {
+      "type": "생리장해",
+      "name": "웃자람",
+      "stages": [
+        "grow"
+      ],
+      "condition": "질소를 많이 줌",
+      "symptom": "잎만 무성하고 늦게 여묾",
+      "prevention": "질소 10a당 3kg만",
+      "control": "웃거름 주지 않기"
+    }
+  ],
+  "manual": {
+    "basis": "동부 (옥당·전남1호 등 곧게 서는 품종), 노지 여름 재배, 7월 중순 직파부터 9월 하순 수확까지",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "동부는 한여름에 뿌려 가을 초입에 거두는 콩입니다.",
+        "text": "7월 중순에 뿌리고 → 8월 중순에 꽃이 피고 → 9월 두 번에 나눠 거둡니다."
+      },
+      {
+        "title": "낮은 더워도 되지만 꽃 필 때 밤은 서늘해야 합니다.",
+        "text": "평균 28~29℃에서 꽃이 가장 빨리 핍니다. 밤이 20℃를 넘으면 꼬투리가 덜 달립니다."
+      },
+      {
+        "title": "찬 땅에 뿌리면 썩습니다.",
+        "text": "땅 온도가 21℃를 넘을 때 뿌립니다. 5~6월 이른 파종은 병이 많습니다."
+      },
+      {
+        "title": "꽃 필 때 물이 가장 중요합니다.",
+        "text": "평소에는 가뭄에 강합니다. 고인 물은 바로 빼 줍니다."
+      },
+      {
+        "title": "거름은 적게 줍니다.",
+        "text": "질소가 많으면 잎만 무성해지고 늦게 여뭅니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "씨 뿌리고 싹 틀 때",
+        "phase": "germ",
+        "when_start": "7월 상중순 씨를 뿌린 뒤",
+        "expected_days": "5일",
+        "day_temp_c": {
+          "target": 28,
+          "min": 21,
+          "max": 35
+        },
+        "night_temp_c": {
+          "target": 21.5,
+          "min": 18,
+          "max": 25,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": "off",
+        "co2_ppm": null,
+        "water": {
+          "text": "흙이 촉촉하면 됩니다. 물이 고이면 씨가 썩습니다.",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "싹이 고르게 올라오면",
+        "how_change": "본잎 1~2장일 때 솎아 한 자리에 두 포기를 남깁니다.",
+        "src": [
+          "낮 온도: 아래 한계 미국 미시시피주립대 - Cowpea (땅 온도 21℃ 이상, 깊이 1~1.5인치), 위 한계 FAO EcoCrop - Vigna unguiculata (알맞은 온도 20~35℃, 한계 10~40℃), 맞출 값은 두 한계의 가운데",
+          "밤 온도: 밤만의 숫자가 없어 싹트는 땅 온도 아래 한계 18℃(미국 위스콘신대·미네소타대 - Alternative Field Crops Manual, Cowpea)부터 잡은 값 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 싹 트기 전 필요 없음",
+          "물: 미국 위스콘신대·미네소타대 - Alternative Field Crops Manual, Cowpea (꽃 피기 직전과 꽃 필 때 가장 중요), 한국육종학회지 50(3):319 (2018) - 직립 초형 동부 품종 '옥당' (습해에 약함), FAO - Crop evapotranspiration (관개배수 56) 8장 표 22 - 작물별 뿌리 깊이와 물 주는 시점 (쓸 수 있는 물의 45%가 줄 때까지 견딤). 흙 수분: 동부의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "줄기와 잎이 자랄 때",
+        "phase": "grow",
+        "when_start": "싹이 올라온 뒤",
+        "expected_days": "28일",
+        "day_temp_c": {
+          "target": 28.5,
+          "min": 20,
+          "max": 35
+        },
+        "night_temp_c": {
+          "target": 21,
+          "min": 17,
+          "max": 25,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 1600,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "가뭄에 강하지만 꽃 피기 직전과 꽃 필 때는 물이 가장 필요합니다. 이때 비가 없으면 줍니다. 고인 물에는 약하므로 물 빠짐이 좋아야 합니다.",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "첫 꽃이 피면 (8월 중순)",
+        "how_change": "김을 매고, 꽃 피기 직전에 흙이 마르지 않게 합니다.",
+        "src": [
+          "낮 온도: 김동관 외 (2014) 한국작물학회지 59(3):325~331 - 반유한 직립형 동부의 생력재배에 적합한 파종기 및 재식밀도 표 3 (꽃이 가장 빨리 핀 파종기의 평균기온 28.4~28.6℃), 한계는 FAO EcoCrop - Vigna unguiculata (알맞은 온도 20~35℃, 한계 10~40℃)",
+          "밤 온도: 자랄 때 밤만의 알맞은 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 동부의 광포화 숫자가 없어 같은 속 녹두 값을 씀. Hamid, Agata & Kawamitsu (1989) - 녹두(같은 속) 잎 광합성 (광포화 약 1,600µmol)",
+          "물: 미국 위스콘신대·미네소타대 - Alternative Field Crops Manual, Cowpea (꽃 피기 직전과 꽃 필 때 가장 중요), 한국육종학회지 50(3):319 (2018) - 직립 초형 동부 품종 '옥당' (습해에 약함), FAO - Crop evapotranspiration (관개배수 56) 8장 표 22 - 작물별 뿌리 깊이와 물 주는 시점 (쓸 수 있는 물의 45%가 줄 때까지 견딤). 흙 수분: 동부의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "기간: 김동관 외 (2014) 한국작물학회지 59(3):325~331 - 반유한 직립형 동부의 생력재배에 적합한 파종기 및 재식밀도 표 2 (7월 15일 파종, 33일 만에 첫 꽃)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "꽃 피고 꼬투리 여물 때",
+        "phase": "grow",
+        "when_start": "첫 꽃이 핀 뒤",
+        "expected_days": "24일",
+        "day_temp_c": {
+          "target": 25,
+          "min": 20,
+          "max": 35
+        },
+        "night_temp_c": {
+          "target": 20,
+          "min": 16.5,
+          "max": 20
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 1600,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "가뭄에 강하지만 꽃 피기 직전과 꽃 필 때는 물이 가장 필요합니다. 이때 비가 없으면 줍니다. 고인 물에는 약하므로 물 빠짐이 좋아야 합니다.",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "꼬투리가 갈색으로 마르면 (9월 상순)",
+        "how_change": "노린재를 살핍니다. 여물기 시작하면 물을 줄입니다.",
+        "src": [
+          "낮 온도: 김동관 외 (2014) 한국작물학회지 59(3):325~331 - 반유한 직립형 동부의 생력재배에 적합한 파종기 및 재식밀도 표 3 (7월 15일 파종, 첫 꽃~첫 수확 평균기온 25.0℃), 한계는 FAO EcoCrop - Vigna unguiculata (알맞은 온도 20~35℃, 한계 10~40℃)",
+          "밤 온도: Encyclopedia (MDPI) - Heat Stress Tolerance in Cowpea 총설 (밤 16.5℃를 넘으면 1℃마다 수량 감소, 20℃를 넘으면 꼬투리 달림이 나빠짐)",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 동부의 광포화 숫자가 없어 같은 속 녹두 값을 씀. Hamid, Agata & Kawamitsu (1989) - 녹두(같은 속) 잎 광합성 (광포화 약 1,600µmol)",
+          "물: 미국 위스콘신대·미네소타대 - Alternative Field Crops Manual, Cowpea (꽃 피기 직전과 꽃 필 때 가장 중요), 한국육종학회지 50(3):319 (2018) - 직립 초형 동부 품종 '옥당' (습해에 약함), FAO - Crop evapotranspiration (관개배수 56) 8장 표 22 - 작물별 뿌리 깊이와 물 주는 시점 (쓸 수 있는 물의 45%가 줄 때까지 견딤). 흙 수분: 동부의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "기간: 김동관 외 (2014) 한국작물학회지 59(3):325~331 - 반유한 직립형 동부의 생력재배에 적합한 파종기 및 재식밀도 표 2 (첫 꽃 뒤 24일)"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "거두는 때",
+        "phase": "harvest",
+        "when_start": "꼬투리가 갈색으로 마르기 시작할 때",
+        "expected_days": "15일",
+        "day_temp_c": {
+          "target": 23,
+          "min": 20,
+          "max": 35,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 18,
+          "min": 16,
+          "max": 20,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 60,
+          "min": 50,
+          "max": 70,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 1600,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "물을 주지 않습니다. 배수로를 살펴 밭을 말립니다.",
+          "start_pf": {
+            "target": 2.25,
+            "min": 2,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "두 번째 수확을 마치면 끝 (9월 하순)",
+        "how_change": "첫 수확 뒤 보름쯤 지나 한 번 더 거둡니다. 바짝 말려 바구미를 막습니다.",
+        "src": [
+          "낮·밤 온도: 거둘 때만의 숫자가 없어 앞 단계보다 조금 낮은 값을 씀 ⚠ 부정확",
+          "습도: 공공 자료·논문에서 밭 습도 숫자를 찾지 못해 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 동부의 광포화 숫자가 없어 같은 속 녹두 값을 씀. Hamid, Agata & Kawamitsu (1989) - 녹두(같은 속) 잎 광합성 (광포화 약 1,600µmol)",
+          "물: 거둘 때는 주지 않음. 흙 수분: 동부의 pF 숫자가 없어 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "수확: 김동관 외 (2014) 한국작물학회지 59(3):325~331 - 반유한 직립형 동부의 생력재배에 적합한 파종기 및 재식밀도 표 2 (9월 10일 첫 수확, 9월 25일 두 번째)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "가뭄에 강하지만 꽃 피기 직전과 꽃 필 때는 물이 가장 필요합니다. 이때 비가 없으면 줍니다. 고인 물에는 약하므로 물 빠짐이 좋아야 합니다.",
+      "start_pf": {
+        "target": 2.15,
+        "min": 1.8,
+        "max": 2.5,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "꽃 필 때 밤 온도가 20℃를 넘음",
+        "rule": "night_temp_c > 20",
+        "do": "꼬투리가 덜 달릴 수 있습니다. 흙이 마르지 않게 하고, 다음 해에는 파종을 조금 늦춥니다.",
+        "src": "Encyclopedia (MDPI) - Heat Stress Tolerance in Cowpea 총설 (밤 16.5℃를 넘으면 1℃마다 수량 감소, 20℃를 넘으면 꼬투리 달림이 나빠짐)"
+      },
+      {
+        "if": "씨 뿌릴 때 땅 온도가 18℃ 아래",
+        "rule": "temp_c < 18",
+        "do": "씨가 썩을 수 있습니다. 파종을 미룹니다.",
+        "src": "미국 위스콘신대·미네소타대 - Alternative Field Crops Manual, Cowpea"
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "김동관 외 (2014) 한국작물학회지 59(3):325~331 - 반유한 직립형 동부의 생력재배에 적합한 파종기 및 재식밀도 (꽃·수확 날짜, 평균기온, 시비 3-3-3.4, 퇴비 1,000kg, 10a당 15,000포기)",
+      "url": "https://koreascience.kr/article/JAKO201431454588718.pdf"
+    },
+    {
+      "title": "한국육종학회지 50(3):319 (2018) - 직립 초형 동부 품종 '옥당' - 특성, 습해·저온에 약함, 7월 상중순 파종 권장",
+      "url": "https://www.koreabreedjournal.org/journal/view.php?doi=10.9787%2FKJBS.2018.50.3.319"
+    },
+    {
+      "title": "미국 위스콘신대·미네소타대 - Alternative Field Crops Manual, Cowpea - 뿌리, 싹트는 온도, pH 5.5~6.5, 물, 병해충",
+      "url": "https://corn.agronomy.wisc.edu/Crops/Cowpea.aspx"
+    },
+    {
+      "title": "미국 미시시피주립대 - Cowpea (땅 온도 21℃ 이상, 깊이 1~1.5인치)",
+      "url": "https://extension.msstate.edu/agriculture/forages/legumes/cowpea-vigna-unguiculata"
+    },
+    {
+      "title": "FAO EcoCrop - Vigna unguiculata (알맞은 온도 20~35℃, 한계 10~40℃)",
+      "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=10835"
+    },
+    {
+      "title": "Encyclopedia (MDPI) - Heat Stress Tolerance in Cowpea 총설 (밤 16.5℃를 넘으면 1℃마다 수량 감소, 20℃를 넘으면 꼬투리 달림이 나빠짐)",
+      "url": "https://encyclopedia.pub/entry/55871"
+    },
+    {
+      "title": "Hamid, Agata & Kawamitsu (1989) - 녹두(같은 속) 잎 광합성 (광포화 약 1,600µmol)",
+      "url": "https://agris.fao.org/search/zh/records/6471d1a269d6cbfdd4a2f8b0"
+    },
+    {
+      "title": "FAO - Crop evapotranspiration (관개배수 56) 8장 표 22 - 작물별 뿌리 깊이와 물 주는 시점",
+      "url": "http://www.fao.org/4/x0490e/x0490e0e.htm"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(녹두) 재배기술 (같은 속 작물의 팥바구미)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전남 나주시 노지 밭",
+    "facility": "노지 재배",
+    "croppingType": "노지 여름 재배 (7월 중순 직파)",
+    "startDate": "2027-07-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밭 준비·밑거름 (7월 상순, 15일)",
+        "startMonth": 7,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "파종·싹 트기·솎기 (7월 중순, 5일)",
+        "startMonth": 7,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "줄기 자람 (7월 하순~8월 중순, 28일)",
+        "startMonth": 7,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "꽃·꼬투리 여뭄 (8월 중순~9월 상순, 24일)",
+        "startMonth": 8,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "두 번 수확·말리기 (9월 중하순, 15일)",
+        "startMonth": 9,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 3,
+        "P": 3,
+        "K": 3.4
+      },
+      "top": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1000,
+      "note": "전량 밑거름. 질소가 많으면 웃자라므로 웃거름은 주지 않음"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
