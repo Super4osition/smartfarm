@@ -67,7 +67,7 @@ def share_card(title, desc, path):
         f'<meta property="og:url" content="{BASE}v/{quote(path)}">',
         f'<meta property="og:image" content="{BASE}app/share.png">',
         '<meta property="og:image:width" content="1200">',
-        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:height" content="600">',
         '<meta name="twitter:card" content="summary_large_image">'])
 
 
