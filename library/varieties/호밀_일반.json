@@ -1,0 +1,668 @@
+{
+  "id": "호밀_일반",
+  "status": "draft",
+  "name": "호밀 (일반)",
+  "aliases": [
+    "호밀",
+    "라이보리",
+    "rye",
+    "Secale cereale",
+    "곡우호밀"
+  ],
+  "categories": [
+    "곡류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "추위에 가장 강한 가을뿌림 곡식으로 호밀빵·잡곡에 쓰고, 풋거름·사료로도 많이 기른다. 키가 130~155cm로 커서 잘 쓰러지며, 10월 중하순에 뿌려 6월 상순에 거둔다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": -14,
+    "max": 25
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "76~80% (10월 중순 파종, 논 출현율)",
+    "method": "줄뿌림 5kg/10a (25×5cm)",
+    "media": "노지 논·밭 토양 (pH 5.6~6.5)",
+    "depth": "25 ~ 50mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "7~10일 (일반)",
+    "moisture": "물이 잘 빠지는 흙에 뿌린다. 뿌린 뒤 배수로를 내어 겨울 습해를 막고, 서릿발이 서면 밟아 준다"
+  },
+  "durations": {
+    "germination": "30일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "155일",
+    "harvest": "45일",
+    "total": "약 230일",
+    "note": "10월 중순 파종→월동→4월 하순 이삭 패기→45일 뒤 6월 상순 수확"
+  },
+  "spacing": {
+    "plant": "5",
+    "row": "25"
+  },
+  "harvestInfo": {
+    "criteria": "이삭 팬 뒤 45일(꽃 핀 뒤 38~40일), 낟알을 눌러 단단할 때, 저장 수분 13.5% 이하"
+  },
+  "region": "전국 (1월 최저기온 평균 -14°C 이상, 안전하게는 -10°C 이상)",
+  "writtenDate": "2026-12-25",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.6,
+        6.5
+      ],
+      "grow": [
+        5.6,
+        6.5
+      ],
+      "harvest": [
+        5.6,
+        6.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        1.8,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        55,
+        75
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        10,
+        20
+      ],
+      "grow": [
+        12,
+        20
+      ],
+      "harvest": [
+        15,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        4,
+        10
+      ],
+      "grow": [
+        0,
+        10
+      ],
+      "harvest": [
+        10,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "맥각병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "꽃 필 때 감염, 이어짓기·주변 벼과 잡초",
+      "symptom": "낟알 대신 검보라색 뿔 모양 덩이, 독성",
+      "prevention": "깨끗한 종자, 1~2년 돌려짓기, 주변 풀 베기",
+      "control": "덩이 섞인 낟알은 골라 버림 (먹지 않음)"
+    },
+    {
+      "type": "병해",
+      "name": "녹병 (잎녹병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "습하고 온난할 때",
+      "symptom": "잎에 주황색 가루 돌기, 이삭 줄기 줄어듦",
+      "prevention": "저항성 품종, 저절로 난 호밀 제거",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "질소 과다, 습하고 서늘할 때",
+      "symptom": "잎에 희고 솜 같은 가루, 나중에 회갈색",
+      "prevention": "질소 알맞게, 남은 그루 치우기",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "줄기깜부기병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "종자·흙으로 옮음",
+      "symptom": "줄기·잎집에 납회색 줄, 검게 터지고 키 작음",
+      "prevention": "종자 소독, 돌려짓기, 저항성 품종",
+      "control": "등록 약제 종자 처리"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물류",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "싹 튼 뒤~봄",
+      "symptom": "잎에 노랗거나 흰 줄, 말림, 바이러스 옮김",
+      "prevention": "예찰, 천적 보호",
+      "control": "밀도 높을 때 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "멸강나방류 (거염벌레)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "한 해 여러 번 발생",
+      "symptom": "애벌레가 잎을 갉아 먹음",
+      "prevention": "예찰",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "쓰러짐 (도복)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "키 큼, 질소 6kg/10a 넘을 때 심함",
+      "symptom": "줄기가 누워 수확·품질 저하",
+      "prevention": "질소 3~6kg/10a, 5kg/10a로 성글게 파종",
+      "control": "쓰러진 곳 먼저 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "배수 불량, 겨울 과습",
+      "symptom": "뿌리 기능이 떨어져 잎이 누렇게 됨",
+      "prevention": "배수로 30cm 이상",
+      "control": "요소 2%액 100L/10a 2~3회 엽면시비"
+    },
+    {
+      "type": "생리장해",
+      "name": "동해·서릿발",
+      "stages": [
+        "grow"
+      ],
+      "condition": "1월 최저기온 평균 -14°C 아래, 11월 파종",
+      "symptom": "뿌리가 솟아 끊기고 말라 죽음",
+      "prevention": "10월 중하순 파종, 깊이 5cm 안 넘기기",
+      "control": "서릿발 설 때 밟기 (흙이 질 때는 피함)"
+    }
+  ],
+  "manual": {
+    "basis": "호밀 (곡우 중심), 낟알용 가을뿌림 (10월 중하순 씨 뿌림, 겨울나기, 6월 상순 수확), 씨 뿌린 때부터",
+    "goal": "낟알 수량 최대",
+    "summary": [
+      {
+        "title": "호밀은 추위에 가장 강한 곡식입니다.",
+        "text": "10월 중하순에 씨를 뿌리면 → 겨울을 나고 → 4월 하순에 이삭이 나오고 → 45일쯤 여물면 6월 상순에 거둡니다."
+      },
+      {
+        "title": "10월 안에 뿌립니다.",
+        "text": "11월 중순에 뿌리면 이삭이 12일 늦게 나오고 수량도 줄어듭니다 (10월 중순 328kg, 11월 중순 269kg/10a)."
+      },
+      {
+        "title": "성글게, 거름은 적게.",
+        "text": "씨는 10a에 5kg이면 충분합니다. 질소가 6kg을 넘으면 키 큰 줄기가 잘 쓰러집니다."
+      },
+      {
+        "title": "맥각(검은 뿔 모양 덩이)을 조심합니다.",
+        "text": "사람과 가축에 독이 됩니다. 깨끗한 씨를 쓰고, 덩이가 섞인 낟알은 골라 버립니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "씨 뿌린 뒤 싹 트고 잎 날 때",
+        "phase": "germ",
+        "when_start": "10월 중하순 씨를 뿌렸을 때",
+        "expected_days": "30일",
+        "day_temp_c": {
+          "target": 20,
+          "min": 10,
+          "max": 20
+        },
+        "night_temp_c": {
+          "target": 6.5,
+          "min": 4,
+          "max": 10,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "물이 고이지 않게 배수로를 30cm 넘게 파 둡니다. 가뭄이 심하면 배수로에만 물을 대었다 바로 뺍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "잎이 여러 장 나고 추위가 오면",
+        "how_change": "그대로 둡니다. 서릿발이 서면 밟아 줍니다.",
+        "src": [
+          "온도: 한국작물학회지 1988 호밀 수확시기 (20℃에서 고르게 싹 틈, 10℃에서도 잘 여문 씨는 싹 틈), PlantVillage (싹 트는 최저 흙 온도 4~5℃)",
+          "밤 온도: 장수 채종 시험 2013~2015 (JAKO202013939681215) 10월 평균 최저 6.3℃ — 잘 자란 밭의 기온일 뿐 알맞은 온도 시험은 아님 ⚠ 부정확",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "물: 밀·벼 이모작 안정재배 기술 p.11~14 (맥류 공통: 물빠짐 골, 배수구 30cm 이상, 밟기)"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "겨울나기",
+        "phase": "dormant",
+        "when_start": "12월 추위가 올 때",
+        "expected_days": "90일",
+        "day_temp_c": {
+          "target": 5,
+          "min": 0,
+          "max": 10,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": null,
+          "min": -14,
+          "max": null
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "물이 고이지 않게 배수로를 30cm 넘게 파 둡니다. 가뭄이 심하면 배수로에만 물을 대었다 바로 뺍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "2월 하순~3월 다시 자라기 시작하면",
+        "how_change": "웃거름(질소 절반)을 주고, 솟은 뿌리는 밟아 줍니다.",
+        "src": [
+          "밤 온도: 국내 육성 호밀품종 재배적지 분석 2023 표1 (1월 최저기온 -14℃ 아래 부적합, -14~-10℃ 가능, -10℃ 위 적합)",
+          "낮 온도: 자료 없음 ⚠ 부정확",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "물: 밀·벼 이모작 안정재배 기술 p.11~14 (맥류 공통: 물빠짐 골, 배수구 30cm 이상, 밟기)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "봄에 다시 자라고 이삭 밸 때",
+        "phase": "grow",
+        "when_start": "2월 하순~3월 다시 자랄 때",
+        "expected_days": "65일",
+        "day_temp_c": {
+          "target": 16,
+          "min": 12,
+          "max": 20,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 5,
+          "min": 0,
+          "max": 10,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "물이 고이지 않게 배수로를 30cm 넘게 파 둡니다. 가뭄이 심하면 배수로에만 물을 대었다 바로 뺍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "이삭이 나오면 (4월 하순)",
+        "how_change": "거름을 더 주지 않습니다. 쓰러짐을 살핍니다.",
+        "src": [
+          "온도: 국내 육성 호밀품종 재배적지 분석 2023 (3~5월 평균기온 수원 11.9℃·대구 14.3℃), PlantVillage (하루 평균 20℃ 넘지 않게) — 낮 온도 시험은 아님 ⚠ 부정확",
+          "밤 온도: 자료 없음 ⚠ 부정확",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "물: 밀·벼 이모작 안정재배 기술 p.11~14 (맥류 공통: 물빠짐 골, 배수구 30cm 이상, 밟기)"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "꽃 피고 낟알 여물 때",
+        "phase": "harvest",
+        "when_start": "이삭이 나온 뒤",
+        "expected_days": "45일",
+        "day_temp_c": {
+          "target": 20,
+          "min": 15,
+          "max": 25,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 12.5,
+          "min": 10,
+          "max": 15,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 65,
+          "min": 55,
+          "max": 75,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "water": {
+          "text": "물이 고이지 않게 배수로를 30cm 넘게 파 둡니다. 가뭄이 심하면 배수로에만 물을 대었다 바로 뺍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "이삭 나온 뒤 45일쯤, 낟알을 눌러 단단하면",
+        "how_change": "비 오기 전에 베고 수분 13.5% 이하로 말립니다. 종자용은 45℃를 넘기지 않습니다.",
+        "src": [
+          "온도: PlantVillage (하루 평균 20℃ 넘지 않게), 장수 채종 시험 2013~2015 (JAKO202013939681215) 6월 평균 20.1℃·최고 25.5℃·최저 15.4℃ — 온도 시험은 아님 ⚠ 부정확",
+          "밤 온도: ⚠ 부정확",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "수확: 한국작물학회지 1988 호밀 수확시기 (출수 후 45일, 개화 후 38일)",
+          "물: 밀·벼 이모작 안정재배 기술 p.11~14 (맥류 공통: 물빠짐 골, 배수구 30cm 이상, 밟기)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "물이 고이지 않게 배수로를 30cm 넘게 파 둡니다. 가뭄이 심하면 배수로에만 물을 대었다 바로 뺍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+      "start_pf": {
+        "target": 2.15,
+        "min": 1.8,
+        "max": 2.5,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "겨울 기온이 -14℃ 아래로 내려감",
+        "rule": "temp_c <= -14",
+        "do": "언 피해가 날 수 있습니다. 뿌리가 솟았는지 보고 밟아 줍니다."
+      },
+      {
+        "if": "여물 때 기온이 25℃를 넘음",
+        "rule": "temp_c >= 25",
+        "do": "빨리 말라 낟알이 가벼워질 수 있습니다. 수확 때를 앞당겨 살핍니다."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "한국작물학회지 2020 (산청, 곡우호밀) - 파종량·질소 시험 (25×5cm, N-P-K 0~9·7.4·3.9kg/10a, 질소 밑:웃 5:5, 이삭 4월 19~22일, 성숙 6월 10일, 파종량 5kg에서 325kg/10a, 질소 6kg 넘으면 쓰러짐 증가)",
+      "url": "https://koreascience.kr/article/JAKO202013939663212.pdf"
+    },
+    {
+      "title": "장수 호밀 채종 시험 2013~2015 - 파종량 5kg·질소 6kg/10a 권장, 개화 후 약 40일 수확, 10월·1월·6월 기온",
+      "url": "https://koreascience.kr/article/JAKO202013939681215.pdf"
+    },
+    {
+      "title": "국내 육성 호밀품종의 재배적지와 기상요인과의 관계 분석 2023 - 1월 최저기온 기준(-14℃·-10℃), 파종~출수 185일, 키 133cm",
+      "url": "https://koreascience.kr/article/JAKO202322155776901.pdf"
+    },
+    {
+      "title": "한국작물학회 2019 추계 - 호밀 파종기·파종량별 종실 수량 (10/16 3kg 328kg, 10/31 6kg 301kg, 11/15 6kg 269kg/10a, 극만파 출수 12일 늦음)",
+      "url": "https://koreascience.kr/article/CFKO201932468200912.pdf"
+    },
+    {
+      "title": "한국작물학회지 1988 - 호밀 수확시기가 종실의 수량과 발아에 미치는 영향 (수확 적기 출수 후 45일, 10·20·30℃ 발아)",
+      "url": "https://koreascience.kr/article/JAKO198811922896647.page?lang=ko"
+    },
+    {
+      "title": "한국작물학회지 1994 (예산) - 호밀 파종기 시험 (11월 5일 이후 출현율·월동율 낮고 출수 늦음)",
+      "url": "https://koreascience.or.kr/article/JAKO199411922905948.page?lang=ko"
+    },
+    {
+      "title": "포천 논 풋거름 호밀 시험 2020~2021 - 10월 13일 파종 출현율 76.7~80.2%, 곡우 월동 생존율 84.2%",
+      "url": "https://koreascience.kr/article/JAKO202405062280302.pdf"
+    },
+    {
+      "title": "농촌진흥청 이달의 농업기술 - 트리티케일·귀리·호밀 종자 건조 (완숙기 송풍 뒤 45℃ 이하, 곡우 출수 4월 15~25일)",
+      "url": "https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1880"
+    },
+    {
+      "title": "농촌진흥청 국립식량과학원 - 밀·벼 이모작 안정재배 기술 p.6~8, 11~14 - 퇴비 1.2톤/10a, 맥류 물빠짐 골·밟기·재해별 대책",
+      "url": null
+    },
+    {
+      "title": "PennState PlantVillage - Rye (pH 5.6~6.5, 발아 최저 4~5℃, 하루 평균 20℃ 이하, 깊이 2.5~5cm, 병해충)",
+      "url": "https://plantvillage.psu.edu/topics/rye/infos"
+    },
+    {
+      "title": "University of Wisconsin - Winter Rye (맥각병·줄기깜부기병·녹병, 곡류 중 내한성 가장 강함)",
+      "url": "https://corn.agronomy.wisc.edu/Crops/Rye.aspx"
+    },
+    {
+      "title": "Manitoba Agriculture - Fall Rye (깊이 2.5~5cm, 저장 수분 13.5% 이하, 맥각 0.1% 넘으면 사료 독성)",
+      "url": "https://gov.mb.ca/agriculture/crops/crop-management/rye.html"
+    }
+  ],
+  "plan": {
+    "region": "경남 산청군 논 (벼 뒷그루)",
+    "facility": "노지 재배",
+    "croppingType": "낟알용 가을뿌림 (10월 중순 파종·6월 상순 수확)",
+    "startDate": "2027-10-18",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밑거름·파종·배수로 (10월 중하순, 15일)",
+        "startMonth": 10,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "싹 트기·겨울나기 (11~2월, 120일)",
+        "startMonth": 11,
+        "durationMonths": 4,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "웃거름·다시 자람 (3~4월, 50일)",
+        "startMonth": 3,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "이삭 패기·여묾 (4월 하순~6월, 45일)",
+        "startMonth": 4,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확·건조 (6월 상순, 15일)",
+        "startMonth": 6,
+        "durationMonths": 0.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 3,
+        "P": 7.4,
+        "K": 3.9
+      },
+      "top": {
+        "N": 3,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1200,
+      "note": "질소 6kg을 밑거름·웃거름 반씩, 웃거름은 이른 봄 다시 자랄 때 1회"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
