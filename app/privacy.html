@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <title>개인정보 안내 · 스마트팜 재배 라이브러리</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    body { margin: 0; background: #f8fafc; color: #1e293b; font: 16px/1.75 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+    main { max-width: 720px; margin: 24px auto; padding: 28px 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; }
+    @media (max-width: 760px) { main { margin: 12px; padding: 20px 18px; } }
+    .top { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid #2f4a3f; }
+    .top img { width: 40px; height: 40px; border-radius: 10px; }
+    h1 { margin: 0; font-size: 22px; line-height: 1.4; }
+    .top p { margin: 0; font-size: 13px; color: #64748b; }
+    .key { margin: 20px 0 0; padding: 12px 16px; background: #f3f6f4; border-left: 4px solid #2f4a3f; font-weight: 700; }
+    h2 { margin: 26px 0 4px; font-size: 17px; color: #2f4a3f; }
+    ul { margin: 0; padding-left: 20px; } li { margin: 4px 0; } p { margin: 4px 0; }
+    a { color: #6d28d9; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="favicon.svg" alt=""><div><h1>개인정보 안내</h1><p>스마트팜 재배 라이브러리 · 2026년 12월 25일부터 적용</p></div></div>
+
+  <p class="key">재배 라이브러리를 만든 사람은 사용자의 기록, 사진, 메일 주소를 앱을 통해 받거나 볼 수 없습니다. 기록을 모으는 서버가 없습니다.</p>
+
+  <h2>1. 기록은 어디에 저장되나요</h2>
+  <ul>
+    <li>Sync를 쓰지 않으면, 글과 사진, 고친 품종 정보는 사용자가 고른 폴더에만 저장됩니다.</li>
+    <li>쓰던 글, 작은 미리보기 사진, 마지막으로 본 품종 같은 설정도 브라우저 안에 저장됩니다.</li>
+    <li>사진은 저장할 때 크기를 줄이며, 이때 사진에 담긴 촬영 위치 정보는 빠집니다.</li>
+  </ul>
+
+  <h2>2. Sync를 누르면</h2>
+  <p>Sync는 원할 때만 쓰는 기능입니다. 누르지 않으면 구글에 연결하지 않습니다.</p>
+  <ul>
+    <li>구글 로그인과 허용을 거친 뒤, 기록과 사진을 <b>사용자 본인의 구글 드라이브</b> ‘smartfarm’ 폴더와 맞춥니다.</li>
+    <li>재배 라이브러리와 Grow Log는 같은 사람이 만들었고 구글에 <b>Grow Log라는 이름으로 함께 등록</b>되어 있습니다. 그래서 구글 로그인 창에는 Grow Log라고 나옵니다.</li>
+    <li><b>이 두 앱이 만든 파일만</b> 볼 수 있습니다. 드라이브의 다른 파일은 볼 수 없습니다. (구글 권한 이름: drive.file) Grow Log가 만든 파일은 ‘Grow Log 기록 가져오기’를 누를 때 읽기만 합니다.</li>
+    <li>어느 계정과 맞췄는지 화면에 보여 주려고 구글 메일 주소를 읽어 사용자의 브라우저에만 저장합니다.</li>
+    <li>비밀번호는 구글 화면에서만 입력하며 재배 라이브러리는 알 수 없습니다. 로그인 허가는 약 1시간 뒤 끝나고 따로 저장하지 않습니다.</li>
+  </ul>
+
+  <h2>3. 구글에서 받은 정보의 사용</h2>
+  <ul>
+    <li>Sync와 Grow Log 기록 가져오기에만 씁니다. 광고, 분석, 인공지능 학습에 쓰지 않습니다.</li>
+    <li>다른 사람이나 회사에 팔거나 넘기지 않습니다.</li>
+    <li>재배 라이브러리는 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API 서비스 사용자 데이터 정책</a>과 그 안의 ‘제한적 사용’ 요건을 지킵니다.</li>
+  </ul>
+
+  <h2>4. 지우거나 그만 쓰려면</h2>
+  <ul>
+    <li>앱에서 지운 글은 되찾을 수 있도록 backup/deleted 폴더로, Sync를 하면 드라이브의 deleted 폴더로 옮겨집니다. 완전히 지우려면 그 폴더의 파일을 직접 지우세요.</li>
+    <li>브라우저에 저장된 것은 브라우저 설정에서 이 사이트의 데이터를 지우면 없어집니다. 폴더에 저장된 일지는 그대로 남습니다.</li>
+    <li>구글 연결은 <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">구글 계정의 연결된 앱</a>에서 언제든 끊을 수 있습니다. 끊어도 드라이브의 파일은 남습니다.</li>
+  </ul>
+
+  <h2>5. 웹 주소를 여는 데 쓰이는 서비스</h2>
+  <p>재배 라이브러리 화면은 GitHub Pages에서 보내 줍니다. 다른 웹사이트처럼 접속할 때 IP 주소 같은 접속 기록이 GitHub에 남을 수 있습니다. 재배 라이브러리는 방문 분석 도구나 광고를 넣지 않았습니다.</p>
+
+  <h2>6. 문의와 변경</h2>
+  <p>문의: <a href="mailto:growlog.farm@gmail.com">growlog.farm@gmail.com</a><br>문의 메일을 보내면 답장하는 데 필요한 메일 주소와 내용을 받게 됩니다. 이 안내가 바뀌면 이 페이지에 바뀐 날짜와 함께 알립니다.</p>
+
+  <p style="margin-top:26px"><a href="index.html">← 재배 라이브러리로 돌아가기</a></p>
+</main>
+</body>
+</html>

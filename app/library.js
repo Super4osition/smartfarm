@@ -340,7 +340,7 @@
       bar.id = 'readonly-banner';
       bar.className = 'no-print text-center text-[12px] py-1.5 px-3 bg-amber-50 text-amber-900 border-b border-amber-200';
       bar.innerHTML = '둘러보는 중입니다 (고쳐도 저장되지 않음). ' + (S.isSupported()
-        ? '<button onclick="connectLocalDirectory()" class="mx-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-bold">📂 폴더를 정하고 일지 쓰기</button>'
+        ? '일지를 쓰려면 <b>로컬 폴더 연결</b>을 눌러 주세요.'
         : '일지는 PC나 안드로이드 휴대폰의 Chrome에서 쓸 수 있습니다.')
         + '<a href="../smartfarm.zip" download class="hidden sm:inline-block mx-1 underline">내 PC용 배포판 내려받기</a>';
       document.body.prepend(bar);
@@ -810,10 +810,14 @@
     // 표시 체계: 작물 (품종) [대분류] · 상태
     [...sel.options].forEach(o => {
       const c = appState.crops.find(x => x.id === o.value); if (!c) return;
-      if (myList.size && !myList.has(c.id) && c.id !== appState.selectedCropId) { o.remove(); return; }
+      const posts = Journal.count(c.id);
+      if (myList.size && !myList.has(c.id) && c.id !== appState.selectedCropId && !posts) { o.remove(); return; }
       const cats = (c.categories || []).join('·') || '미분류';
-      o.textContent = `${c.name} [${cats}]` + (c.status !== 'verified' ? '  · AI 초안' : '');
+      o.textContent = c.name + (posts ? ` · 일지 ${posts}` : '') + ` [${cats}]` + (c.status !== 'verified' ? '  · AI 초안' : '');
     });
+    // 일지가 있는 품종을 맨 위에 모음 (휴대폰에서 바로 찾게)
+    const mine = [...sel.options].filter(o => Journal.count(o.value));
+    if (mine.length) { const g = document.createElement('optgroup'), v = sel.value; g.label = '일지가 있는 품종'; g.append(...mine); sel.prepend(g); sel.value = v; }
   };
   window.approveCurrentCrop = function () {
     const c = getCurrentCrop(); if (!c) return;
