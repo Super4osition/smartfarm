@@ -9,7 +9,7 @@ tools/build_pages.py — 품종 JSON → 읽기용 HTML 페이지 (웹 공개판
 - 자바스크립트 없이 글자·표만으로 된 페이지 → AI 수집 로봇·전자책(EPUB) 단말기에서 그대로 읽힌다.
 - 원본 JSON은 읽기만 한다 (고치지 않음).
 """
-import json, os, sys, html, shutil
+import hashlib, json, os, re, sys, html, shutil
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -274,6 +274,22 @@ def llms_txt(vs):
     return '\n'.join(L)
 
 
+def app_files(site, vs):
+    """앱(app/index.html)이 쓰는 파일: 품종 전체를 한 파일로, 앱 파일 주소에 내용 지문, 오프라인용 sw.js"""
+    json.dump({'varieties': vs}, open(os.path.join(site, 'library', 'all.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, separators=(',', ':'))
+    shutil.copy(os.path.join(HERE, 'sw.js'), os.path.join(site, 'sw.js'))
+    path = os.path.join(site, 'app', 'index.html')
+
+    def stamp(m):
+        f = os.path.join(site, 'app', m[2])
+        return f'{m[1]}="{m[2]}?v={hashlib.sha256(open(f, "rb").read()).hexdigest()[:10]}"'
+    text = open(path, encoding='utf-8', newline='').read()
+    text, n = re.subn(r'\b(src|href)="((?:\.\./shared/|)[\w./-]+\.(?:js|svg|png))"', stamp, text)
+    assert n >= 4, '앱 파일 주소를 찾지 못함'
+    open(path, 'w', encoding='utf-8', newline='').write(text)
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__); sys.exit(1)
@@ -290,7 +306,8 @@ def main():
         open(os.path.join(dest, i + '.html'), 'w', encoding='utf-8').write(page(v))
         vs.append(v)
     shutil.copy(os.path.join(HERE, 'book.css'), os.path.join(dest, 'book.css'))
-    if not only:  # 전체 생성 때만 목록·안내 파일
+    if not only:  # 전체 생성 때만 목록·안내·앱 파일
+        app_files(site, vs)
         open(os.path.join(dest, 'index.html'), 'w', encoding='utf-8').write(index_page(vs))
         open(os.path.join(site, 'llms.txt'), 'w', encoding='utf-8').write(llms_txt(vs))
         urls = [BASE, BASE + 'v/index.html'] + [BASE + 'v/' + v['id'] + '.html' for v in vs]

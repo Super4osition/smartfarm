@@ -1,32 +1,25 @@
 /*
- * app/library.js — 대시보드(app/index.html)에 붙는 저장·사진 기능
+ * app/library.js — 대시보드(app/index.html)에 붙는 저장 기능
  *
  * 대시보드의 화면과 계산은 그대로 두고, 아래만 바꾼다.
  *   1. 품종 1개 = 파일 1개: library/varieties/<작물_품종>.json
- *   2. 일지(게시글): journal/portfolios/<작물_품종>.json
- *   3. 사진: journal/photos/<작물_품종>/<날짜>_<글번호>_<순번>.jpg  (긴 변 1920px JPG로 줄여 저장, 여러 장)
- *   4. 고치기 전 내용은 backup/에, 지운 것은 backup/deleted/로 (영구 삭제 없음)
- *   5. AI 초안 / 검증 완료 표시 (검증 완료 품종을 고치면 자동으로 AI 초안)
- * 의존: shared/storage.js (SF.storage)
+ *   2. 일지(재배 포트폴리오 탭)는 app/journal.js가 맡음. 여기서는 폴더와 고른 품종만 알려 줌
+ *   3. 고치기 전 내용은 backup/에, 지운 것은 backup/deleted/로 (영구 삭제 없음)
+ *   4. AI 초안 / 검증 완료 표시 (검증 완료 품종을 고치면 자동으로 AI 초안)
+ * 의존: shared/storage.js (SF.storage), app/journal.js (Journal)
  */
 (() => {
   'use strict';
   const S = SF.storage;
   const VAR_DIR = 'library/varieties';
-  const PF_DIR = 'journal/portfolios';
-  const PHOTO_DIR = 'journal/photos';
-  const MAX_PHOTOS = 10, MAX_EDGE = 1920, JPG_Q = 0.85;
 
   const written = new Map();   // 경로 → 마지막으로 쓴 내용 (바뀐 것만 저장)
   const backedUp = new Set();  // 이번 실행에서 이미 백업한 경로
   const content = new Map();   // 품종 id → 상태·이력 뺀 내용 (검증 완료 → 초안 판단용)
   let writeChain = Promise.resolve();
-  let pfPhotos = [];           // 작성 중인 글의 사진들 [{name?, blob?, url, legacy?}]
-  const photoUrl = {};         // "품종id/파일명" → 화면용 주소
 
   const $ = id => document.getElementById(id);
-  const pad3 = n => String(n).padStart(3, '0');
-  const today = () => S.localIso().slice(0, 10);
+  const pfEsc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // 파일 이름 규칙: 작물_품종 (띄어쓰기 붙임, 기호·밑줄 제거, 품종 없으면 '일반')
   function fileKey(crop, variety) {
@@ -51,13 +44,30 @@
     $('gate-reconnect').classList.toggle('hidden', !(opts && opts.reconnect));
     $('gate-pick').classList.toggle('hidden', !(opts && opts.pick));
     $('gate-add').classList.toggle('hidden', !(opts && opts.add));
+    $('gate-look').classList.toggle('hidden', !(opts && opts.look));
+    $('gate-foot').classList.toggle('hidden', ON_WEB);
   }
   let rememberedHandle = null;
+  // 웹 주소로 열면 압축을 푼 폴더가 없어도 됨: 품종은 웹에서 읽고, 일지·사진·고친 품종만 고른 폴더에 저장 (webBase)
+  const ON_WEB = /^https?:$/.test(location.protocol);
+  let webBase = null;          // 웹에서 읽은 품종들 (작은 폴더를 쓸 때만). 품종 id → 품종
+  const START_MSG = `일지를 쓰거나 품종을 고치려면
+    <span class="block mt-1 mb-2 font-bold text-slate-800">저장할 폴더를 한 번 정해 주세요</span>
+    <span class="block text-left rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 space-y-1.5">${[
+      '아래 <b>폴더 선택</b>을 누릅니다', '새 폴더를 만들어 고릅니다 <span class="text-slate-500 whitespace-nowrap">(예: smartfarm)</span>', '물어보면 <b>허용</b>을 누릅니다'
+    ].map((t, i) => `<span class="flex gap-2.5"><b class="text-emerald-700">${i + 1}</b><span>${t}</span></span>`).join('')}</span>
+    <span class="block mt-2 text-xs text-slate-500">전에 쓰던 폴더가 있으면 그 폴더를 고르세요</span>`;
+  window.askFolder = function () { // 폴더 없이 둘러보다가 글쓰기 등을 눌렀을 때
+    if (!S.isSupported()) { showToast('이 브라우저는 폴더 저장을 지원하지 않습니다. PC나 안드로이드 휴대폰의 Chrome으로 열어 주세요.', 'error'); return; }
+    showGate(START_MSG, { pick: true, look: appState.crops.length > 0 });
+  };
+  window.closeGate = () => showGate(null);
+  window.folderButton = () => ON_WEB && !localDirHandle ? askFolder() : connectLocalDirectory();
 
   window.gateReconnect = async function () {
     try {
       await S.reconnect(rememberedHandle);
-      if (!(await S.isProjectRoot(rememberedHandle))) {
+      if (!ON_WEB && !(await S.isProjectRoot(rememberedHandle))) {
         const where = S.openedFrom();
         showGate(`기억된 “<b>${rememberedHandle.name}</b>” 폴더에는 앱 파일(app, library)이 없습니다.<br>“폴더 선택”으로 다시 골라 주세요.`
           + (where ? `<br><br><b class="text-emerald-700 break-all">${where.replace(/[&<>"]/g, '')}</b>` : ''), { pick: true });
@@ -69,22 +79,27 @@
   };
   window.connectLocalDirectory = async function () {
     if (!S.isSupported()) { showToast('이 브라우저는 폴더 저장을 지원하지 않습니다. Chrome 또는 Edge로 열어 주세요.', 'error'); return; }
-    try { await useFolder(await S.pickFolder()); }
+    try { await useFolder(await S.pickFolder({ web: ON_WEB })); }
     catch (e) {
       if (e.name === 'AbortError') return;
-      if (e.code === 'not_project') { showGate(e.message, { pick: true }); showToast('다른 폴더를 골랐습니다. 안내를 확인해 주세요.', 'error'); return; }
+      if (e.code === 'not_project') { showGate(e.message, { pick: true, look: ON_WEB && appState.crops.length > 0 }); showToast('다른 폴더를 골랐습니다. 안내를 확인해 주세요.', 'error'); return; }
       showToast(e.message, 'error');
     }
   };
-  window.disconnectLocalDirectory = function () {
+  window.disconnectLocalDirectory = async function () {
+    await Journal.connect(null);
     localDirHandle = null;
     $('local-folder-status').textContent = '로컬 폴더 연결';
     $('local-sync-bar').classList.add('hidden');
-    appState.crops = [];
+    appState.crops = []; webBase = null;
+    if (await loadPublished()) return; // 웹에서는 둘러보기로 돌아감
     showGate('폴더 연결을 해제했습니다. 다시 쓰려면 폴더를 연결해 주세요.', { pick: true });
   };
   async function useFolder(handle) {
+    await Journal.connect(handle);
     localDirHandle = handle;
+    written.clear(); content.clear(); backedUp.clear();
+    webBase = await S.isProjectRoot(handle) ? null : {};
     const rb = $('readonly-banner'); if (rb) rb.remove();
     $('local-folder-status').textContent = `연결됨 (${handle.name})`;
     $('local-dir-name').textContent = handle.name;
@@ -98,6 +113,17 @@
   window.syncFromLocalDirectory = async function () {
     if (!localDirHandle) return;
     const crops = [], bad = [];
+    if (webBase) { // 웹의 품종을 깔고, 폴더에 있는 품종(고친 것·직접 만든 것)으로 바꿈
+      try { webBase = await fetchPublished(); }
+      catch (e) { showToast('품종 자료를 받지 못했습니다. 인터넷을 확인하고 “다시 읽기”를 눌러 주세요.', 'error'); }
+      const mine = new Set((await S.listNames(localDirHandle, VAR_DIR, '.json')).map(f => f.replace(/\.json$/i, ''))), { removed } = await readChanges();
+      for (const [id, base] of Object.entries(webBase)) {
+        if (mine.has(id) || removed.includes(id)) continue;
+        const c = JSON.parse(JSON.stringify(base));
+        written.set(VAR_DIR + '/' + id + '.json', JSON.stringify(stripPf(c), null, 2)); content.set(id, contentOf(c));
+        crops.push(c);
+      }
+    }
     for (const f of await S.listNames(localDirHandle, VAR_DIR, '.json')) {
       const id = f.replace(/\.json$/i, '');
       const path = VAR_DIR + '/' + f;
@@ -108,13 +134,6 @@
         if (c.status !== 'verified') c.status = 'draft';
         written.set(path, JSON.stringify(stripPf(c), null, 2));
         content.set(id, contentOf(c));
-        // 일지
-        const pfPath = PF_DIR + '/' + id + '.json';
-        c.portfolios = [];
-        if (await S.exists(localDirHandle, pfPath)) {
-          try { const p = await S.readJSON(localDirHandle, pfPath); c.portfolios = Array.isArray(p.posts) ? p.posts : []; written.set(pfPath, pfJson(c)); }
-          catch (e) { bad.push(pfPath); }
-        }
         crops.push(c);
       } catch (e) { bad.push(f); }
     }
@@ -123,18 +142,19 @@
     appState.crops = crops;
     if (!crops.some(c => c.id === appState.selectedCropId)) appState.selectedCropId = crops.length ? crops[0].id : null;
     if (bad.length) showToast('읽지 못한 파일 ' + bad.length + '개는 건너뛰었습니다: ' + bad.join(', '), 'error');
-    if (!crops.length) {
+    if (!crops.length && webBase) {
+      showGate('품종 자료를 아직 받지 못했습니다.<br>인터넷에 연결한 뒤 이 화면을 다시 열어 주세요.', {});
+    } else if (!crops.length) {
       showGate('라이브러리가 비어 있습니다.<br>Claude 창에서 <b>/품종 작물 품종</b>으로 만든 뒤 “폴더에서 다시 읽기”를 눌러 주세요.', {});
     } else showGate(null);
-    await loadPhotos(getCurrentCrop());
-    renderAll();
+    await renderAll();
   };
   const stripPf = c => { const x = Object.assign({}, c); delete x.portfolios; return x; };
-  const pfJson = c => JSON.stringify({ cropId: c.id, name: c.name, posts: c.portfolios || [] }, null, 2);
 
   function renderAll() {
     renderCropSelector();
-    if (getCurrentCrop()) { renderVarietyView(); renderPlanView(); renderPortfolioView(); }
+    if (getCurrentCrop()) { renderVarietyView(); renderPlanView(); }
+    return Journal.open(getCurrentCrop());
   }
 
   // ------------------------------------------------------------------
@@ -159,7 +179,6 @@
       }
       content.set(c.id, now);
       if (await writeIfChanged(VAR_DIR + '/' + c.id + '.json', JSON.stringify(stripPf(c), null, 2))) await noteChange('edited', c.id);
-      if ((c.portfolios || []).length || written.has(PF_DIR + '/' + c.id + '.json')) await writeIfChanged(PF_DIR + '/' + c.id + '.json', pfJson(c));
     }
   };
   async function writeIfChanged(path, text) {
@@ -192,6 +211,32 @@
     const get = async () => { const r = await fetch(WEB_LIBRARY + path, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.text(); };
     return get().catch(get);   // 한 번 실패하면 다시 한 번
   }
+  // 웹의 품종 전체 (library/all.json — GitHub에 올릴 때 자동으로 만들어짐). 인터넷이 없으면 sw.js가 보관해 둔 것을 줌
+  async function fetchPublished() {
+    const r = await fetch('../library/all.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status);
+    const out = {};
+    for (const c of (await r.json()).varieties) if (c && c.id && typeof c.name === 'string' && c.plan && typeof c.plan === 'object') { if (c.status !== 'verified') c.status = 'draft'; out[c.id] = c; }
+    return out;
+  }
+  // 작은 폴더의 Update: 품종은 열 때마다 웹에서 새로 읽으므로 다시 읽기만 하고, 내가 고친 품종이 웹과 다르면 물어봄
+  async function updateWebBase() {
+    const before = Object.assign({}, webBase);
+    await writeChain; await syncFromLocalDirectory();
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const fresh = Object.keys(webBase).filter(id => !before[id]).length, changed = Object.keys(webBase).filter(id => before[id] && !same(before[id], webBase[id])).length;
+    const mine = (await S.listNames(localDirHandle, VAR_DIR, '.json')).map(f => f.replace(/\.json$/i, ''));
+    const edited = appState.crops.filter(c => mine.includes(c.id) && webBase[c.id] && contentOf(c) !== contentOf(webBase[c.id]));
+    const got = [fresh && `새 품종 ${fresh}개`, changed && `바뀐 품종 ${changed}개`].filter(Boolean).join(', ');
+    if (got) showToast(got + '를 받았습니다.', 'success'); else if (!edited.length) showToast('이미 최신입니다.', 'success');
+    if (edited.length) askReplace(edited, async () => {
+      for (const c of edited) await moveToDeleted(`${VAR_DIR}/${c.id}.json`);
+      const m = await readChanges(); m.edited = m.edited.filter(id => !edited.some(c => c.id === id)); await S.writeJSON(localDirHandle, MY_CHANGES, m);
+      await syncFromLocalDirectory();
+    });
+  }
+  const askReplace = (list, replace) => openConfirmModal('내가 고친 품종',
+    `직접 고친 품종 ${list.length}개가 웹 내용과 다릅니다: ${list.map(x => x.name).join(', ')}. 웹 내용으로 바꿀까요? (취소하면 내 내용을 그대로 두고, 바꾸면 지금 내용은 backup 폴더에 남습니다)`,
+    () => replace().then(() => showToast(`${list.length}개를 웹 내용으로 바꿨습니다.`, 'success'), e => showToast('저장하지 못했습니다: ' + e.message, 'error')));
   // 저장 순서(writeChain)에 넣어 화면의 자동 저장과 겹치지 않게 한다
   function saveWeb(items, replaceEdited) {
     const job = writeChain.then(async () => {
@@ -233,6 +278,7 @@
     const btn = $('update-btn');
     btn.disabled = true; btn.textContent = '받는 중…';
     try {
+      if (webBase) { await updateWebBase(); return; }
       // 품종을 만드는 원본 폴더(.git 있음)는 웹보다 새것일 수 있어 덮어쓰지 않는다
       if (await S.dirAt(localDirHandle, '.git').then(() => true, () => false)) {
         showToast('이 폴더는 품종을 만드는 원본 폴더라 Update가 필요 없습니다.', 'info'); return;
@@ -261,9 +307,7 @@
       if (got) showToast(got + '를 받았습니다.', 'success');
       if (failed) showToast(`${failed}개는 받지 못했습니다. Update를 다시 눌러 주세요.`, 'error');
       if (!got && !failed && !edited.length) showToast('이미 최신입니다.', 'success');
-      if (edited.length) openConfirmModal('내가 고친 품종',
-        `직접 고친 품종 ${edited.length}개가 웹 내용과 다릅니다: ${edited.map(x => x.name).join(', ')}. 웹 내용으로 바꿀까요? (취소하면 내 내용을 그대로 두고, 바꾸면 지금 내용은 backup 폴더에 남습니다)`,
-        () => saveWeb(edited, true).then(() => showToast(`${edited.length}개를 웹 내용으로 바꿨습니다.`, 'success'), e => showToast('저장하지 못했습니다: ' + e.message, 'error')));
+      if (edited.length) askReplace(edited, () => saveWeb(edited, true));
     } catch (e) { console.error(e); showToast('Update하지 못했습니다: ' + e.message, 'error'); }
     finally { btn.disabled = false; btn.textContent = 'Update'; }
   };
@@ -274,7 +318,6 @@
   window.initApp = async function () {
     try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); appState.selectedCropId = s.selectedCropId || null; appState.activeTab = s.activeTab || 'tab-variety'; } catch (e) { /* 무시 */ }
     appState.crops = [];
-    const logDateEl = $('log-date'); if (logDateEl && !logDateEl.value) logDateEl.value = today();
     switchTab(appState.activeTab || 'tab-variety');
     renderCropSelector();
     const c = await S.connect();
@@ -294,24 +337,12 @@
       : '처음 사용합니다. <b>smartfarm 폴더</b>를 골라 주세요.', { pick: true });
   };
 
-  // 웹 공개판(읽기 전용): 폴더 연결 없이 library/index.json 목록의 품종을 읽어 보여 준다.
-  //   index.json 은 GitHub에 올릴 때만 자동으로 만들어진다(.github/workflows/pages.yml). 내 PC에는 없어서 PC에서는 기존처럼 폴더 연결.
-  //   방문자가 화면에서 고쳐도 어디에도 저장되지 않는다. 폴더를 연결하면 그때부터 편집·저장(내 PC 폴더).
+  // 웹 공개판: 폴더를 정하기 전에는 읽기 전용. 방문자가 화면에서 고쳐도 어디에도 저장되지 않음.
+  //   폴더를 고르면 그때부터 편집·저장. 내 PC에서 파일로 열면 all.json을 읽을 수 없어 기존처럼 폴더 연결.
   async function loadPublished() {
+    if (!ON_WEB) return false;
     try {
-      const r = await fetch('../library/index.json', { cache: 'no-cache' });
-      if (!r.ok) return false;
-      const ids = ((await r.json()).ids || []);
-      const getJSON = async url => { const x = await fetch(url, { cache: 'no-cache' }); if (!x.ok) throw new Error(x.status); return x.json(); };
-      const crops = (await Promise.all(ids.map(async id => {
-        try {
-          const url = '../library/varieties/' + encodeURIComponent(id) + '.json';
-          const c = await getJSON(url).catch(() => getJSON(url));   // 한 번 실패하면 다시 한 번
-          if (!c || typeof c.name !== 'string' || typeof c.plan !== 'object') return null;
-          c.id = id; if (c.status !== 'verified') c.status = 'draft'; c.portfolios = [];
-          return c;
-        } catch (e) { return null; }
-      }))).filter(Boolean);
+      const crops = Object.values(await fetchPublished());
       if (!crops.length) return false;
       crops.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
       appState.crops = crops;
@@ -319,9 +350,10 @@
       const bar = document.createElement('div');
       bar.id = 'readonly-banner';
       bar.className = 'no-print text-center text-[12px] py-1.5 px-3 bg-amber-50 text-amber-900 border-b border-amber-200';
-      bar.innerHTML = '읽기 전용 공개판입니다 (고쳐도 저장되지 않음). 재배 포트폴리오를 쓰려면 '
-        + '<a href="../smartfarm.zip" download class="inline-block mx-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-bold no-underline">📦 내 PC용 배포판 내려받기</a>'
-        + ' · 이미 내려받았다면 <button onclick="connectLocalDirectory()" class="underline font-bold">smartfarm 폴더 연결</button>';
+      bar.innerHTML = '둘러보는 중입니다 (고쳐도 저장되지 않음). ' + (S.isSupported()
+        ? '<button onclick="askFolder()" class="mx-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-bold">📂 폴더를 정하고 일지 쓰기</button>'
+        : '일지는 PC나 안드로이드 휴대폰의 Chrome에서 쓸 수 있습니다.')
+        + '<a href="../smartfarm.zip" download class="hidden sm:inline-block mx-1 underline">내 PC용 배포판 내려받기</a>';
       document.body.prepend(bar);
       showGate(null);
       renderAll();
@@ -329,12 +361,19 @@
     } catch (e) { return false; }
   }
 
-  // 품종 고르기: 사진 먼저 읽고 그리기
+  // 품종 고르기: 쓰던 글이 있으면 원래 품종에 먼저 저장. 저장하지 못하면 품종을 바꾸지 않음
   window.selectCrop = async function (cropId) {
+    if (cropId !== appState.selectedCropId && !await Journal.leave()) { renderCropSelector(); switchTab('tab-portfolio'); return; }
     appState.selectedCropId = cropId;
     saveState(false);
-    await loadPhotos(getCurrentCrop());
-    renderCropSelector(); renderVarietyView(); renderPlanView(); renderPortfolioView();
+    await renderAll();
+  };
+
+  const origSwitchTab = window.switchTab;
+  window.switchTab = function (tabId) {
+    origSwitchTab(tabId);
+    const b = $('btn-' + tabId), nav = b && b.parentElement; if (nav) nav.scrollLeft = b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2; // 휴대폰에서 고른 탭이 보이게
+    Journal.show();
   };
 
   // ------------------------------------------------------------------
@@ -359,8 +398,9 @@
   }
   for (const fn of ['registerFromCatalog', 'createCustomCrop']) {
     const orig = window[fn];
-    window[fn] = function (...args) {
+    window[fn] = async function (...args) {
       if (!localDirHandle) { showToast('먼저 폴더를 연결해 주세요.', 'error'); return; }
+      if (!await Journal.leave()) return;
       const before = new Set(appState.crops);
       orig.apply(this, args);
       adoptNewCrop(before);
@@ -438,6 +478,7 @@
     if (!localDirHandle) { showToast('먼저 폴더를 연결해 주세요.', 'error'); return; }
     const c = appState.crops.find(x => x.id === id); if (!c) return;
     openConfirmModal('품종을 보관함으로', `'${c.name}'을(를) 라이브러리에서 빼서 backup/deleted/로 옮길까요? (영구 삭제 아님, 일지·사진은 그대로 둠)`, async () => {
+      if (appState.selectedCropId === id && !await Journal.leave()) return;
       try {
         await writeChain;
         await moveToDeleted(`${VAR_DIR}/${id}.json`);
@@ -806,85 +847,7 @@
   window.closeConfirmModal = function () { origClose(); const ok = $('confirm-ok'); ok.textContent = '확인'; ok.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition'; };
 
   // ------------------------------------------------------------------
-  // 사진: 고르기·끌어놓기·붙여넣기 → 줄이기 → 미리보기
-  // ------------------------------------------------------------------
-  window.handlePhotoUpload = function (event) { handlePhotoFiles([...event.target.files]); event.target.value = ''; };
-  window.processPhotoFile = function (file) { if (file) handlePhotoFiles([file]); };
-  window.handlePhotoFiles = async function (files) {
-    files = [...files].filter(Boolean);
-    for (const f of files) {
-      if (pfPhotos.length >= MAX_PHOTOS) { showToast(`사진은 글 하나에 ${MAX_PHOTOS}장까지입니다.`, 'info'); break; }
-      if (!/^image\//.test(f.type || '') && !/\.(heic|heif)$/i.test(f.name || '')) { showToast(`'${f.name}'은(는) 사진 파일이 아닙니다.`, 'error'); continue; }
-      try {
-        const blob = await shrinkImage(f);
-        pfPhotos.push({ blob, url: URL.createObjectURL(blob) });
-      } catch (e) {
-        showToast(/\.(heic|heif)$/i.test(f.name || '') || /heic|heif/i.test(f.type || '')
-          ? '아이폰 HEIC 사진은 브라우저가 열 수 없습니다. 아이폰 설정 → 카메라 → 포맷 → “높은 호환성”으로 찍거나 JPG로 바꿔 올려 주세요.'
-          : `'${f.name}' 사진을 읽지 못했습니다.`, 'error');
-      }
-    }
-    renderPhotoGrid();
-  };
-  async function shrinkImage(file) {
-    let src, w, h, close = () => {};
-    try {
-      src = await createImageBitmap(file, { imageOrientation: 'from-image' }); // 휴대폰 사진 방향 바로잡기
-      w = src.width; h = src.height; close = () => src.close();
-    } catch (e) {
-      src = await new Promise((res, rej) => { const img = new Image(); const u = URL.createObjectURL(file); img.onload = () => { URL.revokeObjectURL(u); res(img); }; img.onerror = () => rej(new Error('decode')); img.src = u; });
-      w = src.naturalWidth; h = src.naturalHeight;
-    }
-    const k = Math.min(1, MAX_EDGE / Math.max(w, h));
-    const cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
-    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(src, 0, 0, cv.width, cv.height); close();
-    return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('encode')), 'image/jpeg', JPG_Q)); // 위치정보 등은 이 과정에서 빠짐
-  }
-  function renderPhotoGrid() {
-    const g = $('pf-photo-grid'); if (!g) return;
-    g.innerHTML = pfPhotos.map((p, i) => `
-      <div class="relative group rounded-lg overflow-hidden border ${i === 0 ? 'border-purple-400 ring-2 ring-purple-200' : 'border-slate-200'} bg-white">
-        <img src="${p.url}" class="w-full h-20 object-contain bg-slate-100" alt="">
-        ${i === 0 ? '<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-purple-600 text-white text-[10px] font-bold">대표</span>' : ''}
-        <div class="absolute bottom-0 inset-x-0 flex justify-between bg-slate-900/60 text-white text-[11px]">
-          <button type="button" onclick="movePfPhoto(${i},-1)" class="px-1.5" title="앞으로">◀</button>
-          <button type="button" onclick="removePfPhoto(${i})" class="px-1.5" title="빼기">✕</button>
-          <button type="button" onclick="movePfPhoto(${i},1)" class="px-1.5" title="뒤로">▶</button>
-        </div>
-      </div>`).join('');
-    $('log-photo-placeholder').querySelector('p').textContent = pfPhotos.length ? `사진 ${pfPhotos.length}장 · 더 끌어다 놓거나 클릭해서 추가` : '사진을 끌어다 놓거나 클릭해서 고르기 (여러 장 가능)';
-  }
-  window.movePfPhoto = (i, d) => { const j = i + d; if (j < 0 || j >= pfPhotos.length) return; [pfPhotos[i], pfPhotos[j]] = [pfPhotos[j], pfPhotos[i]]; renderPhotoGrid(); };
-  window.removePfPhoto = i => { pfPhotos.splice(i, 1); renderPhotoGrid(); };
-  window.clearUploadedPhoto = function () { pfPhotos = []; renderPhotoGrid(); };
-  // Ctrl+V 붙여넣기 (글쓰기 창이 열려 있을 때)
-  document.addEventListener('paste', e => {
-    const card = $('pf-form-card'); if (!card || card.classList.contains('hidden')) return;
-    const files = [...(e.clipboardData && e.clipboardData.files || [])].filter(f => /^image\//.test(f.type));
-    if (files.length) { e.preventDefault(); handlePhotoFiles(files); }
-  });
-
-  // 사진 파일 → 화면 주소
-  async function loadPhotos(crop) {
-    if (!crop || !localDirHandle) return;
-    for (const e of crop.portfolios || []) for (const n of e.photos || []) {
-      const k = crop.id + '/' + n;
-      if (photoUrl[k]) continue;
-      try { photoUrl[k] = URL.createObjectURL(await (await S.fileAt(localDirHandle, PHOTO_DIR + '/' + crop.id + '/' + n, false)).getFile()); }
-      catch (err) { photoUrl[k] = ''; }
-    }
-  }
-  function photoSrcs(crop, e) {
-    const list = (e.photos || []).map(n => photoUrl[crop.id + '/' + n]).filter(Boolean);
-    if (!list.length && e.photo) list.push(e.photo); // 예전 형식(사진이 글 안에 들어 있던 것)
-    return list;
-  }
-
-  // ------------------------------------------------------------------
-  // 글쓰기 열기·저장
-  // ------------------------------------------------------------------
-  // ------------------------------------------------------------------
-  // 포트폴리오 생육 단계 목록: 품종의 번식 방식(대분류)에 맞게. 예전 글에 쓴 단계도 목록에 남김
+  // 포트폴리오 생육 단계 목록: 품종의 번식 방식(대분류)에 맞게
   // ------------------------------------------------------------------
   const PF_STAGES = {
     '종자': ['파종·발아기', '육묘기', '정식·활착기', '생육기', '수확기'],
@@ -897,81 +860,15 @@
   function pfStageList(c) {
     const prop = (c.germination && c.germination.propagation) || guessPropagation(c);
     const list = [...(PF_STAGES[prop] || PF_STAGES['종자']), PF_COMMON];
-    (c.portfolios || []).forEach(p => { if (p.stage && !list.includes(p.stage)) list.push(p.stage); });
     return list;
   }
-  function fillStageSelects(c) {
-    if (!c) return;
-    const list = pfStageList(c), opt = v => `<option value="${pfEsc(v)}">${pfEsc(v)}</option>`;
-    const f = $('portfolio-stage-filter'), fv = f.value;
-    f.innerHTML = '<option value="ALL">전체 생육 단계</option>' + list.map(opt).join('');
-    f.value = list.includes(fv) ? fv : 'ALL';
-    const s = $('log-stage'), sv = s.value;
-    s.innerHTML = list.map(opt).join('');
-    if (list.includes(sv)) s.value = sv;
+  // 게시글의 생육 단계 이름 → 품종 지표 단계(germ·grow·harvest). 공통 점검 글·수확 후 관리는 범위 없음
+  function phaseOfStage(st) {
+    if (!st || st === PF_COMMON || /수확 후/.test(st)) return null;
+    if (/수확/.test(st)) return 'harvest';
+    if (/발아|육묘|번식|접종|균사|포자|자리 잡기|휴면|눈 트기/.test(st)) return 'germ';
+    return 'grow';
   }
-
-  const origOpen = window.pfOpenForm;
-  window.pfOpenForm = function (editId) {
-    fillStageSelects(getCurrentCrop());
-    origOpen(editId);
-    const crop = getCurrentCrop();
-    pfPhotos = [];
-    // 일장·수온: 수정이면 그 글 값, 새 글이면 일장은 가장 최근 글 값을 이어받음 (자주 바뀌지 않는 값)
-    const em = editId ? (((crop.portfolios || []).find(p => p.id === editId) || {}).metrics || {}) : null;
-    const lastDay = (crop.portfolios || []).filter(p => p.metrics && p.metrics.dayStart && p.metrics.dayEnd).sort((a, b) => (b.no || 0) - (a.no || 0))[0];
-    const dm = em || (lastDay ? lastDay.metrics : {});
-    $('log-day-start').value = dm.dayStart || ''; $('log-day-end').value = dm.dayEnd || '';
-    $('log-wtemp').value = em ? (em.waterTemp || '') : '';
-    updateDayHours();
-    if (editId) {
-      const e = (crop.portfolios || []).find(p => p.id === editId);
-      if (e) {
-        (e.photos || []).forEach(n => pfPhotos.push({ name: n, url: photoUrl[crop.id + '/' + n] || '' }));
-        if (!(e.photos || []).length && e.photo) pfPhotos.push({ legacy: true, url: e.photo });
-      }
-    }
-    renderPhotoGrid();
-  };
-
-  window.generateAIPortfolioEntry = async function () {
-    const crop = getCurrentCrop(); if (!crop) return;
-    if (!localDirHandle) { showToast('먼저 폴더를 연결해 주세요. 글과 사진은 폴더에 저장됩니다.', 'error'); return; }
-    const v = id => $(id).value.trim();
-    const date = v('log-date') || today(), stage = $('log-stage').value, task = v('log-task'), memo = v('log-memo'), issue = v('log-issue');
-    if (!task || !memo) { showToast('주요 작업명과 생육 관찰 메모를 입력해 주세요.', 'error'); return; }
-    const dayStart = v('log-day-start'), dayEnd = v('log-day-end');
-    const metrics = { dayStart, dayEnd, dayHours: dayHours(dayStart, dayEnd), temp: v('log-temp'), waterTemp: v('log-wtemp'), humidity: v('log-humidity'), ec: v('log-ec'), ph: v('log-ph'), co2: v('log-co2') };
-    crop.portfolios = crop.portfolios || [];
-    const old = pfEditId ? crop.portfolios.find(p => p.id === pfEditId) : null;
-    const no = old ? (old.no || 0) : crop.portfolios.reduce((m, p) => Math.max(m, p.no || 0), 0) + 1;
-    try {
-      // 새 사진 저장
-      const names = [];
-      for (let i = 0; i < pfPhotos.length; i++) {
-        const p = pfPhotos[i];
-        if (p.name) { names.push(p.name); continue; }
-        let blob = p.blob;
-        if (p.legacy) blob = await (await fetch(p.url)).blob();
-        let name = `${date}_${pad3(no)}_${i + 1}.jpg`, n = 2;
-        while (await S.exists(localDirHandle, `${PHOTO_DIR}/${crop.id}/${name}`)) name = `${date}_${pad3(no)}_${i + 1}-${n++}.jpg`;
-        await S.writeData(localDirHandle, `${PHOTO_DIR}/${crop.id}/${name}`, blob);
-        photoUrl[crop.id + '/' + name] = URL.createObjectURL(blob);
-        names.push(name);
-      }
-      // 수정하면서 뺀 사진은 보관함으로
-      if (old) for (const n of old.photos || []) if (!names.includes(n)) await moveToDeleted(`${PHOTO_DIR}/${crop.id}/${n}`);
-      const entry = { id: old ? old.id : `pf-${Date.now()}`, no, date, stage, task, metrics, memo, issue, photos: names };
-      if (old) crop.portfolios[crop.portfolios.indexOf(old)] = entry; else crop.portfolios.unshift(entry);
-      ['log-task', 'log-memo', 'log-issue', 'log-temp', 'log-wtemp', 'log-humidity', 'log-ec', 'log-ph', 'log-co2'].forEach(id => { $(id).value = ''; });
-      pfPhotos = []; renderPhotoGrid();
-      saveState(false); await writeChain;
-      pfEditId = null; pfViewId = entry.id;
-      $('pf-form-card').classList.add('hidden');
-      renderPortfolioView();
-      showToast(old ? '게시글을 수정했습니다.' : `게시글 No.${pad3(no)}을(를) 저장했습니다.`, 'success');
-    } catch (e) { console.error(e); showToast('저장하지 못했습니다: ' + e.message, 'error'); }
-  };
 
   async function moveToDeleted(path) {
     try {
@@ -981,162 +878,6 @@
     } catch (e) { console.error('보관함 이동 실패', path, e); }
   }
 
-  window.deletePortfolioEntry = function (entryId) {
-    openConfirmModal('게시글 삭제', '이 게시글을 삭제할까요? 글과 사진은 영구 삭제되지 않고 backup/deleted/ 폴더로 옮겨집니다.', async () => {
-      const crop = getCurrentCrop(); if (!crop || !crop.portfolios) return;
-      const e = crop.portfolios.find(p => p.id === entryId); if (!e) return;
-      try {
-        await S.writeJSON(localDirHandle, `backup/deleted/${PF_DIR}/${crop.id}__${e.id}.json`, e);
-        for (const n of e.photos || []) await moveToDeleted(`${PHOTO_DIR}/${crop.id}/${n}`);
-      } catch (err) { console.error(err); }
-      crop.portfolios = crop.portfolios.filter(p => p.id !== entryId);
-      pfViewId = null;
-      saveState(false); renderPortfolioView();
-      showToast('게시글을 삭제했습니다 (backup/deleted로 이동).', 'info');
-    });
-  };
-
-  // ------------------------------------------------------------------
-  // 게시판 목록·글 보기 (사진 여러 장, 자동 정리 리포트 없음)
-  // ------------------------------------------------------------------
-  window.pfDetail = function (entry) {
-    const crop = getCurrentCrop();
-    const srcs = photoSrcs(crop, entry);
-    const m = entry.metrics || {};
-    const chip = (k, val, u) => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">${k}: ${pfEsc(val) || '-'}${val ? u : ''}</span>`;
-    const photos = srcs.length ? `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${srcs.map((s, i) => `<button type="button" onclick="openPhotoViewer('${entry.id}',${i})" class="block rounded-xl overflow-hidden border border-slate-200 hover:ring-2 hover:ring-purple-300"><img src="${s}" alt="" class="w-full h-48 object-contain bg-slate-50"></button>`).join('')}</div>` : '';
-    return `<article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 no-print">
-        <button type="button" onclick="pfBack()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">← 목록으로</button>
-        <div class="flex gap-2">
-          <button type="button" onclick="pfOpenForm('${entry.id}')" class="px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-xs font-semibold text-purple-700 hover:bg-purple-100">✏️ 수정</button>
-          <button type="button" onclick="deletePortfolioEntry('${entry.id}')" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-500 hover:text-rose-600 hover:bg-rose-50">🗑 삭제</button>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3">
-        ${entry.no ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">No.${pad3(entry.no)}</span>` : ''}
-        <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white">${pfEsc(entry.date)}</span>
-        <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-100 text-purple-800">${pfEsc(entry.stage)}</span>
-        <h4 class="text-lg font-bold text-slate-900">${pfEsc(entry.task)}</h4>
-      </div>
-      <div class="flex flex-wrap gap-2 text-xs">${m.dayStart && m.dayEnd ? chip('일장', dayText(m), '') : ''}${chip('온도', m.temp, '°C')}${m.waterTemp ? chip('수온', m.waterTemp, '°C') : ''}${chip('습도', m.humidity, '%')}${chip('EC', m.ec, ' dS/m')}${chip('pH', m.ph, '')}${chip('CO₂', m.co2, ' ppm')}</div>
-      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-        <p class="text-xs font-bold text-slate-700">생육 관찰 메모 (사실 기록)</p>
-        <p class="text-sm text-slate-800 whitespace-pre-wrap">${pfEsc(entry.memo)}</p>
-        ${entry.issue ? `<p class="text-xs font-bold text-slate-700 pt-1">특이사항 / 문제 및 조치</p><p class="text-sm text-slate-800 whitespace-pre-wrap">${pfEsc(entry.issue)}</p>` : ''}
-      </div>
-      ${photos}
-    </article>`;
-  };
-
-  const origRenderPf = window.renderPortfolioView;
-  window.renderPortfolioView = function () {
-    fillStageSelects(getCurrentCrop());
-    origRenderPf();
-    renderPfChart();
-    // 목록에 대표 사진·글번호 넣기
-    const crop = getCurrentCrop(); if (!crop || pfViewId) return;
-    const container = $('portfolio-list-container');
-    container.querySelectorAll('tbody tr').forEach(tr => {
-      const m = (tr.getAttribute('onclick') || '').match(/pfView\('([^']+)'\)/); if (!m) return;
-      const e = (crop.portfolios || []).find(p => p.id === m[1]); if (!e) return;
-      const cells = tr.querySelectorAll('td');
-      if (e.no && cells[0]) cells[0].textContent = pad3(e.no);
-      const src = photoSrcs(crop, e)[0];
-      if (src && cells[3]) {
-        cells[3].innerHTML = `<div class="flex items-center gap-2.5"><img src="${src}" alt="" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0"><div class="min-w-0">${cells[3].innerHTML.replace(/ <span aria-hidden="true">📷<\/span>/, '')}${(e.photos || []).length > 1 ? ` <span class="text-[11px] text-slate-400">📷 ${e.photos.length}</span>` : ''}</div></div>`;
-      }
-    });
-  };
-
-  // ------------------------------------------------------------------
-  // 일장 (시작~끝 [총 시간]) — 끝이 시작보다 이르면 다음 날로 계산
-  // ------------------------------------------------------------------
-  function dayHours(a, b) {
-    if (!a || !b) return '';
-    const t = x => { const [h, m] = x.split(':').map(Number); return h * 60 + m; };
-    let d = t(b) - t(a); if (d <= 0) d += 1440;
-    return String(Math.round(d / 6) / 10);
-  }
-  const hoursText = h => h ? `${h}시간` : '-';
-  function dayText(m) { return `${m.dayStart}~${m.dayEnd} [${hoursText(m.dayHours || dayHours(m.dayStart, m.dayEnd))}]`; }
-  window.updateDayHours = function () { $('log-day-hours').textContent = hoursText(dayHours($('log-day-start').value, $('log-day-end').value)); };
-
-  // ------------------------------------------------------------------
-  // 현장 실측 누적 그래프 + 품종 목표 범위 띠 (각 글의 생육 단계에 맞춘 guide 값)
-  // ------------------------------------------------------------------
-  // 표시 순서: 변동성이 크고 중요한 값부터, 일장은 거의 안 바뀌므로 맨 아래
-  const PF_METRICS = [
-    ['temp', '온도', '°C', '#e11d48', 'tempDay'], ['humidity', '습도', '%', '#0d9488', 'humidity'], ['ec', 'EC', 'dS/m', '#7c3aed', 'ec'], ['ph', 'pH', '', '#4f46e5', 'ph'],
-    ['co2', 'CO₂', 'ppm', '#475569', 'co2'], ['waterTemp', '수온', '°C', '#0284c7', 'waterTemp'], ['dayHours', '일장', '시간', '#d97706', null]
-  ];
-  // 게시글의 생육 단계 이름 → 품종 지표 단계(germ·grow·harvest). 공통 점검 글·수확 후 관리는 범위 없음
-  function phaseOfStage(st) {
-    if (!st || st === PF_COMMON || /수확 후/.test(st)) return null;
-    if (/수확/.test(st)) return 'harvest';
-    if (/발아|육묘|번식|접종|균사|포자|자리 잡기|휴면|눈 트기/.test(st)) return 'germ';
-    return 'grow';
-  }
-  window.renderPfChart = function () {
-    const box = $('pf-chart'), sel = $('chart-metric'); if (!box || !sel) return;
-    const crop = getCurrentCrop(); if (!crop) { box.innerHTML = ''; return; }
-    if (!sel.options.length) sel.innerHTML = PF_METRICS.map(([k, n, u]) => `<option value="${k}">${n}${u ? ` (${u})` : ''}</option>`).join('');
-    const [key, name, unit, color, gk] = PF_METRICS.find(x => x[0] === sel.value) || PF_METRICS[0];
-    const type = $('chart-type').value;
-    const g = (crop.guide || {})[gk];
-    const val = e => { const m = e.metrics || {}; const x = key === 'dayHours' ? (m.dayHours || dayHours(m.dayStart, m.dayEnd)) : m[key]; const n = parseFloat(x); return isFinite(n) ? n : null; };
-    const pts = (crop.portfolios || []).filter(e => val(e) !== null).slice()
-      .sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.no || 0) - (b.no || 0))
-      .map(e => { const ph = phaseOfStage(e.stage), r = g && ph && Array.isArray(g[ph]) ? g[ph] : null; return { e, v: val(e), r }; });
-    if (!pts.length) { box.innerHTML = `<p class="text-sm text-slate-500 py-8 text-center">${name} 값이 입력된 게시글이 아직 없습니다.</p>`; return; }
-    const W = 800, H = 260, L = 48, Rt = 16, T = 16, B = 40;
-    const all = pts.flatMap(p => p.r ? [p.v, p.r[0], p.r[1]] : [p.v]);
-    let lo = Math.min(...all), hi = Math.max(...all);
-    if (type === 'bar') lo = Math.min(0, lo);
-    if (lo === hi) { lo -= 1; hi += 1; }
-    const pad = (hi - lo) * 0.1; lo -= type === 'bar' && lo === 0 ? 0 : pad; hi += pad;
-    const step = (W - L - Rt) / pts.length, X = i => L + step * (i + 0.5), Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
-    const fmt = v => Math.abs(v) >= 100 ? Math.round(v) : Math.round(v * 10) / 10;
-    let svg = '';
-    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); svg += `<line x1="${L}" x2="${W - Rt}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${fmt(v)}</text>`; }
-    // 목표 범위 띠 (그 글의 단계 기준)
-    pts.forEach((p, i) => { if (p.r) svg += `<rect x="${X(i) - step / 2}" y="${Y(p.r[1])}" width="${step}" height="${Math.max(1, Y(p.r[0]) - Y(p.r[1]))}" fill="#10b981" fill-opacity="0.13"/>`; });
-    const out = p => p.r && (p.v < p.r[0] || p.v > p.r[1]);
-    if (type === 'line') svg += `<polyline fill="none" stroke="${color}" stroke-width="2" points="${pts.map((p, i) => `${X(i)},${Y(p.v)}`).join(' ')}"/>`;
-    pts.forEach((p, i) => {
-      const tip = `<title>${pfEsc(p.e.date)} · ${pfEsc(p.e.stage)} · ${fmt(p.v)}${unit}${p.r ? ` (목표 ${p.r[0]}~${p.r[1]})` : ''}</title>`;
-      if (type === 'bar') { const y0 = Y(Math.max(lo, 0)), y = Y(p.v); svg += `<rect x="${X(i) - step * 0.3}" y="${Math.min(y, y0)}" width="${step * 0.6}" height="${Math.max(1, Math.abs(y0 - y))}" fill="${out(p) ? '#f43f5e' : color}" fill-opacity="0.85">${tip}</rect>`; }
-      else svg += `<circle cx="${X(i)}" cy="${Y(p.v)}" r="${type === 'dot' ? 5 : 4}" fill="${out(p) ? '#f43f5e' : color}" stroke="#fff" stroke-width="1.5">${tip}</circle>`;
-    });
-    const every = Math.ceil(pts.length / 10);
-    pts.forEach((p, i) => { if (i % every === 0) svg += `<text x="${X(i)}" y="${H - B + 16}" text-anchor="middle" font-size="11" fill="#64748b">${pfEsc((p.e.date || '').slice(5))}</text>`; });
-    const vs = pts.map(p => p.v), withR = pts.filter(p => p.r), outN = withR.filter(out).length;
-    const avg = vs.reduce((a, b) => a + b, 0) / vs.length;
-    const band = withR.length ? ` · <span class="inline-block w-3 h-3 align-middle rounded-sm bg-emerald-500/20 border border-emerald-300"></span> 품종 목표 범위${gk === 'tempDay' ? '(주간)' : ''} — 범위 밖 <b class="${outN ? 'text-rose-600' : 'text-emerald-700'}">${outN}건</b>/${withR.length}건`
-      : gk ? ' · 이 품종에 목표 범위 자료 없음' : '';
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="${name} 누적 그래프">${svg}</svg>
-      <p class="text-xs text-slate-500 mt-1">${pts.length}건 · 최저 ${fmt(Math.min(...vs))} · 평균 ${fmt(avg)} · 최고 ${fmt(Math.max(...vs))}${unit ? ' ' + unit : ''}${band}</p>`;
-  };
-
-  // 사진 크게 보기
-  let viewer = { list: [], i: 0 };
-  window.openPhotoViewer = function (entryId, i) {
-    const crop = getCurrentCrop(); const e = (crop.portfolios || []).find(p => p.id === entryId); if (!e) return;
-    viewer = { list: photoSrcs(crop, e), i };
-    const v = $('photo-viewer'); v.classList.remove('hidden'); v.classList.add('flex');
-    stepPhotoViewer(0);
-  };
-  window.stepPhotoViewer = function (d) {
-    if (!viewer.list.length) return;
-    viewer.i = (viewer.i + d + viewer.list.length) % viewer.list.length;
-    $('photo-viewer-img').src = viewer.list[viewer.i];
-    $('photo-viewer-count').textContent = `${viewer.i + 1} / ${viewer.list.length}`;
-  };
-  window.closePhotoViewer = function () { const v = $('photo-viewer'); v.classList.add('hidden'); v.classList.remove('flex'); };
-  document.addEventListener('keydown', e => {
-    if ($('photo-viewer').classList.contains('hidden')) return;
-    if (e.key === 'Escape') closePhotoViewer(); else if (e.key === 'ArrowLeft') stepPhotoViewer(-1); else if (e.key === 'ArrowRight') stepPhotoViewer(1);
-  });
 
   // ------------------------------------------------------------------
   // 배양액: 품종 파일 안의 레시피(plan.nutrient)를 읽어 용량·배율 변화만 계산
@@ -1252,44 +993,30 @@
       span.textContent = v ? (el.closest('#guide-cards') ? v.replace('~', '~​') : v) : '—';
       el.classList.add('pv-src'); el.after(span);
     });
-    const c = getCurrentCrop(); const box = $('pf-print-all');
-    if (c && box) {
-      // 게시판 조회 결과대로: 글을 열어 보고 있으면 그 글 1건, 목록이면 단계 필터·검색에 맞는 글 전체(모든 쪽)
-      const all = c.portfolios || [];
-      const stage = ($('portfolio-stage-filter') || {}).value || 'ALL';
-      const q = (($('portfolio-search-input') || {}).value || '').trim().toLowerCase();
-      const opened = pfViewId ? all.filter(e => e.id === pfViewId) : [];
-      const posts = (opened.length ? opened : all.filter(e => (stage === 'ALL' || e.stage === stage) &&
-        (!q || [e.task, e.memo, e.issue, e.date].some(v => (v || '').toLowerCase().includes(q)))))
-        .slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-      box.innerHTML = posts.length ? posts.map(e => {
-        const m = e.metrics || {};
-        const meas = [['일장', m.dayStart && m.dayEnd ? dayText(m) : '', ''], ['온도', m.temp, '°C'], ['수온', m.waterTemp, '°C'], ['습도', m.humidity, '%'], ['EC', m.ec, ' dS/m'], ['pH', m.ph, ''], ['CO₂', m.co2, ' ppm']].filter(x => x[1]).map(x => `${x[0]} ${pfEsc(x[1])}${x[2]}`).join(' · ');
-        const imgs = photoSrcs(c, e);
-        return `<article class="rounded-xl border border-slate-300 p-3">
-          <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-1.5 mb-1.5">
-            ${e.no ? `<b class="text-xs text-slate-500">No.${pad3(e.no)}</b>` : ''}<b class="text-sm">${pfEsc(e.date)}</b>
-            <span class="text-xs font-bold text-purple-800">${pfEsc(e.stage)}</span><b class="text-sm">${pfEsc(e.task)}</b>
-            ${meas ? `<span class="text-xs text-slate-600 ml-auto">${meas}</span>` : ''}
-          </div>
-          <p class="text-sm whitespace-pre-wrap"><b class="text-xs text-slate-500">관찰</b> ${pfEsc(e.memo)}</p>
-          ${e.issue ? `<p class="text-sm whitespace-pre-wrap mt-1"><b class="text-xs text-slate-500">조치</b> ${pfEsc(e.issue)}</p>` : ''}
-          ${imgs.length ? `<div class="grid grid-cols-2 gap-2 mt-2">${imgs.map(s => `<img src="${s}" class="block mx-auto w-auto h-auto max-w-full max-h-[72mm] rounded border border-slate-200">`).join('')}</div>` : ''}
-          ${opened.length && e.aiSummary ? [['작업·관찰 요약', 'workSummary'], ['생육·환경 비교 분석', 'growthAnalysis'], ['문제 조치 및 차기 계획', 'actionAndNext']]
-            .filter(([, k]) => e.aiSummary[k]).map(([t, k]) => `<p class="text-sm whitespace-pre-wrap mt-1.5"><b class="text-xs text-slate-500">${t}</b> ${pfEsc(e.aiSummary[k])}</p>`).join('') : ''}
-        </article>`;
-      }).join('') : '<p class="text-sm text-slate-500">조회된 게시글이 없습니다.</p>';
-    }
+    if (pfMode && !printReady) Journal.buildPrint(); // Ctrl+P로 바로 연 경우
+    printReady = false;
   }
-  let printTitleBackup = null;
+  let printTitleBackup = null, printReady = false;
+  window.prepareAndPrint = async function () {
+    if (appState.activeTab === 'tab-portfolio') { if (!await Journal.preparePrint()) return; printReady = true; }
+    window.print();
+  };
   function cleanupPrint() {
     if (printTitleBackup !== null) { document.title = printTitleBackup; printTitleBackup = null; }
     document.body.classList.remove('print-pf', 'print-docs');
     document.querySelectorAll('.print-value').forEach(s => s.remove());
     document.querySelectorAll('.pv-src').forEach(el => el.classList.remove('pv-src'));
   }
+  // 좁은 화면: 위쪽 메뉴에서 탭 줄만 남기고 나머지는 함께 올라가게 함 (메뉴가 화면을 많이 가리지 않게)
+  const header = document.querySelector('header'), nav = header.querySelector('nav');
+  const stick = () => { header.style.top = innerWidth < 640 ? `${nav.offsetHeight - header.offsetHeight}px` : ''; };
+  new ResizeObserver(stick).observe(header); window.addEventListener('resize', stick);
+
+  // 한 번 연 뒤에는 인터넷 없이도 열리게 함 (웹 공개판에만 있는 sw.js)
+  if (ON_WEB && 'serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(e => console.warn('sw', e));
+
   window.addEventListener('beforeprint', preparePrint);
   window.addEventListener('afterprint', cleanupPrint);
 
-  window.SFLibrary = { fileKey, keyFromName }; // 시험용
+  window.SFLibrary = { fileKey, keyFromName, stagesFor: pfStageList, phaseOf: phaseOfStage }; // 시험, journal.js에서 씀
 })();

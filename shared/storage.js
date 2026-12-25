@@ -387,12 +387,27 @@
     } catch (e) { /* 못 찾음 */ }
     return null;
   }
+  // 웹에서 쓸 때의 작은 폴더: 품종은 웹에서 읽고, 일지·사진·고친 품종만 이 폴더에 둠 (안에 app이 없음)
+  const DATA_DIR = 'smartfarm';
+  async function dataFolder(picked) {
+    const has = n => picked.getDirectoryHandle(n).then(() => true, () => false);
+    const h = picked.name === DATA_DIR || await has('journal') ? picked : await picked.getDirectoryHandle(DATA_DIR, { create: true });
+    await h.getDirectoryHandle('journal', { create: true });
+    return h;
+  }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  async function pickFolder() {
+  // opts.web: 앱 폴더가 아니면 그 안에 작은 폴더를 새로 만들어 시작
+  async function pickFolder(opts) {
     const picked = await window.showDirectoryPicker({ id: 'smartfarm', mode: 'readwrite' });
-    const handle = await findProject(picked);
+    const inner = ['app', 'library', 'shared', 'journal', 'backup', 'varieties', 'portfolios', 'photos'].includes(picked.name);
+    let handle = await findProject(picked);
+    if (!handle && opts && opts.web) {
+      if (inner) throw storageError('not_project', `“<b>${esc(picked.name)}</b>”는 앱이 쓰는 안쪽 폴더 이름입니다.<br>그 폴더의 <b>한 단계 위</b> 폴더를 고르거나, 새 폴더를 만들어 골라 주세요.`);
+      const ok = await picked.requestPermission({ mode: 'readwrite' });
+      if (ok !== 'granted') throw storageError('permission', '폴더 사용을 허용하지 않았습니다.');
+      handle = await dataFolder(picked);
+    }
     if (!handle) {
-      const inner = ['app', 'library', 'shared', 'journal', 'backup', 'varieties', 'portfolios', 'photos'].includes(picked.name);
       const where = openedFrom();
       throw storageError('not_project',
         `고른 “<b>${esc(picked.name)}</b>” 폴더에는 앱 파일(app, library)이 없습니다.`

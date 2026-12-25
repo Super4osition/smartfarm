@@ -109,7 +109,7 @@
       .print-value.inline { display: inline !important; }
       input[type="range"] { display: none !important; }
       /* 글자 겹침 방지: 인쇄 시 브라우저가 작은 글자를 최소 크기로 키워도 줄 간격이 함께 늘도록 (글자 크기 비례) */
-      body, body * { line-height: 1.4 !important; }
+      body.print-docs, body.print-docs * { line-height: 1.4 !important; }
       /* 잘림 방지: 계기판 카드 값은 칸 안에서 줄바꿈, 긴 숫자(광 lux)는 조금 작게 */
       #guide-cards .print-value { display: block !important; flex: 1 1 0%; min-width: 0; text-align: right; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; font-size: 0.95rem; }
       /* 월 머리글(10월·11월·12월)이 두 줄로 깨지지 않게 */
@@ -119,20 +119,99 @@
       #p-soil-types button.bg-white { display: none !important; }
       /* 인쇄 범위: 서식(품종 정보서+재배계획서) 또는 포트폴리오(조회한 글) 중 하나. 참고 자료는 인쇄 안 함 */
       #tab-refs, #tab-manual, body.print-docs #tab-portfolio, body.print-pf #tab-variety, body.print-pf #tab-plan { display: none !important; }
-      body.print-pf #tab-portfolio { page-break-before: auto !important; }
       /* 포트폴리오: 게시판 대신 조회된 게시글 */
-      #portfolio-list-container { display: none !important; }
+      #pf-list, .pf-screen-only { display: none !important; }
       #pf-print-all { display: block !important; }
-      /* 포트폴리오 인쇄: 화면 안내 카드·여백을 빼고 게시글만 촘촘하게 (가능하면 한 장) */
-      body.print-pf .pf-screen-only { display: none !important; }
-      body.print-pf #print-doc-header { margin-bottom: 6px !important; padding-bottom: 4px !important; }
-      body.print-pf #tab-portfolio { margin: 0 !important; }
+      body.print-pf { page: portfolio; }
+      body.print-pf #print-doc-header { display: none !important; }
+      body.print-pf #pf-print-head { display: flex !important; }
+      body.print-pf #tab-portfolio { page-break-before: auto !important; margin: 0 !important; }
       body.print-pf #tab-portfolio > *, body.print-pf #tab-portfolio .space-y-4 > * { margin-top: 0 !important; }
-      body.print-pf #pf-print-all > * + * { margin-top: 6px !important; }
-      body.print-pf #pf-print-all article { break-inside: auto !important; page-break-inside: auto !important; padding: 6px 8px !important; }
-      body.print-pf #pf-print-all img { break-inside: avoid; page-break-inside: avoid; }
+      body.print-pf #pf-print-all article { break-inside: auto; page-break-inside: auto; }
       /* 참고 자료: 주소도 함께 */
       #refs-list a::after { content: "  " attr(href); display: block; font-size: 8px; font-weight: 400; color: #64748b; word-break: break-all; }
+    }
+  </style>
+  <style>
+    /* ===== 재배 포트폴리오 (Grow Log와 같은 모양, 색만 이 앱에 맞춤) ===== */
+    #pf-form-card input.carried { color: #64748b; background-color: #e9edf2; } /* 이전 글에서 이어받은 측정값: 회색. 직접 입력하면 원래 색 */
+    html.typing header { position: static; } /* 휴대폰에서 글 쓰는 동안 위쪽 메뉴가 화면을 가리지 않게 */
+    /* 휴대폰: 글쓰기 버튼을 화면 아래에 크게 늘 보이게 (글 쓰는 동안은 숨김) */
+    @media screen and (max-width: 639px) {
+      #write-btn { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20; justify-content: center; padding: 14px; font-size: 17px; border-radius: 16px; box-shadow: 0 6px 20px rgba(88, 28, 135, .35); }
+      #pf-form-card:not(.hidden) ~ div #write-btn, html.typing #write-btn { display: none; }
+      body:has(#tab-portfolio:not(.hidden) #pf-form-card:not(.hidden)) header { position: static; }
+      body:has(#tab-portfolio:not(.hidden)) footer { margin-bottom: 84px; }
+    }
+    /* 인쇄·PDF: 화면 크기와 상관없이 같은 모양이 되게 pt·mm로만 꾸밈 */
+    @page portfolio {
+      size: A4; margin: 13mm 12mm 15mm;
+      @bottom-left { content: '재배 포트폴리오'; font: 700 8pt sans-serif; color: #065f46; }
+      @bottom-right { content: counter(page) ' / ' counter(pages); font: 8pt sans-serif; color: #64748b; }
+    }
+    #pf-print-head { align-items: center; gap: 4mm; padding: 4.5mm 5mm; margin-bottom: 7mm; background: #065f46; color: #fff; border-radius: 3mm; }
+    #pf-print-head img { width: 13mm; height: 13mm; border: .3mm solid #d1fae5; border-radius: 3mm; }
+    #pf-print-head small { display: block; font-size: 8pt; line-height: 1.3; letter-spacing: .08em; color: #d1fae5; }
+    #pf-print-head h1 { font-size: 18pt; line-height: 1.25; font-weight: 700; }
+    #pf-print-head .side { margin-left: auto; text-align: right; font-size: 8.5pt; line-height: 1.5; color: #e2e8e5; white-space: nowrap; }
+    #pf-print-head .side b { font-size: 10.5pt; color: #fff; }
+    .pr-post { font-size: 10pt; line-height: 1.55; }
+    .pr-post + .pr-post { margin-top: 9mm; }
+    .pr-head { display: flex; align-items: center; gap: 3mm; padding-bottom: 2mm; border-bottom: .6mm solid #065f46; break-inside: avoid; break-after: avoid; }
+    .pr-no { flex: none; padding: .6mm 2.2mm; border-radius: 1.5mm; background: #065f46; color: #fff; font-size: 8.5pt; font-weight: 700; }
+    .pr-head h2 { flex: 1; min-width: 0; font-size: 13pt; line-height: 1.35; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
+    .pr-stage { flex: none; max-width: 45mm; padding: .6mm 2.8mm; border-radius: 5mm; background: #d1fae5; color: #065f46; font-size: 8.5pt; font-weight: 700; }
+    .pr-date { flex: none; font-size: 10pt; font-weight: 700; color: #065f46; }
+    .pr-meas { margin-top: 2.5mm; border: .3mm solid #cbd5d1; border-radius: 2mm; background: #f3f6f5; break-inside: avoid; }
+    .pr-meas div { flex: 1; padding: 1.6mm 1mm; text-align: center; white-space: nowrap; }
+    .pr-meas section { display: flex; }
+    .pr-meas section + section { border-top: .3mm solid #cbd5d1; }
+    .pr-meas div + div { border-left: .3mm solid #cbd5d1; }
+    .pr-meas small { display: block; font-size: 7.5pt; line-height: 1.4; color: #64748b; }
+    .pr-meas b { font-size: 11pt; line-height: 1.35; color: #0f172a; }
+    .pr-meas i { margin-left: .5mm; font-size: 7pt; font-style: normal; color: #64748b; }
+    .pr-text { margin-top: 3mm; padding-left: 3mm; border-left: .9mm solid #065f46; }
+    .pr-text.issue { border-color: #d98d80; }
+    .pr-text b { display: block; font-size: 8pt; color: #065f46; break-after: avoid; }
+    .pr-text.issue b { color: #a8503f; }
+    .pr-text p { white-space: pre-wrap; overflow-wrap: anywhere; orphans: 2; widows: 2; }
+    .pr-photos { display: grid; gap: 2.5mm; margin-top: 3.5mm; }
+    .pr-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #f3f6f5; border: .3mm solid #dbe3df; border-radius: 1.5mm; break-inside: avoid; }
+    .pr-photos.c1 img { width: auto; max-width: 100%; max-height: 120mm; margin: 0 auto; aspect-ratio: auto; }
+    .pr-photos.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pr-photos.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pr-photos.c3 img { aspect-ratio: 10 / 7; } /* A4 한 쪽에 6줄(18장) */
+    /* 화면의 글 보기: 출력과 같은 모양(pr-…)을 화면 크기에 맞게 키움 */
+    .pr-view { font-size: 15px; line-height: 1.65; }
+    .pr-view .pr-head { gap: 12px; padding-bottom: 10px; border-bottom-width: 2px; }
+    .pr-view .pr-no { padding: 3px 10px; border-radius: 7px; font-size: 13px; }
+    .pr-view .pr-head h2 { font-size: 20px; }
+    .pr-view .pr-stage { max-width: 240px; padding: 3px 13px; border-radius: 99px; font-size: 13px; }
+    .pr-view .pr-date { font-size: 15px; }
+    .pr-view .pr-meas { margin-top: 14px; border-width: 1px; border-radius: 10px; }
+    .pr-view .pr-meas section + section { border-top-width: 1px; }
+    .pr-view .pr-meas div + div { border-left-width: 1px; }
+    .pr-view .pr-meas div { padding: 9px 4px; }
+    .pr-view .pr-meas small { font-size: 12px; }
+    .pr-view .pr-meas b { font-size: 18px; }
+    .pr-view .pr-meas i { margin-left: 2px; font-size: 12px; }
+    .pr-view .pr-text { margin-top: 16px; padding-left: 13px; border-left-width: 4px; }
+    .pr-view .pr-text b { font-size: 13px; }
+    .pr-view .pr-photos { gap: 10px; margin-top: 18px; }
+    .pr-view .pr-photos button { display: block; width: 100%; }
+    .pr-view .pr-photos img { border: 1px solid #dbe3df; border-radius: 8px; }
+    .pr-view .pr-photos button:hover img { border-color: #065f46; }
+    .pr-view .pr-photos.c1 img { max-height: 70vh; }
+    @media (max-width: 639px) {
+      .pr-view .pr-head { flex-wrap: wrap; gap: 8px; }
+      .pr-view .pr-head h2 { order: 1; flex: 1 0 100%; }
+      .pr-view .pr-stage { max-width: 50vw; }
+      .pr-view .pr-date { margin-left: auto; }
+      .pr-view .pr-meas div { padding: 8px 2px; }
+      .pr-view .pr-meas b { font-size: 16px; }
+      .pr-view .pr-meas i { display: block; margin: 0; font-size: 11px; line-height: 1.3; }
+      .pr-view .pr-meas small { white-space: normal; }
+      .pr-view .pr-photos.c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -230,7 +309,7 @@
         <!-- 작물 검색/선택 및 유틸리티 툴바 -->
         <div class="flex flex-wrap items-center gap-2">
           <!-- 로컬 폴더 직접 연동 버튼 (File System Access API) -->
-          <button id="local-folder-btn" onclick="connectLocalDirectory()" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold border border-indigo-200 transition flex items-center gap-1.5" title="내 PC 폴더를 지정해 품종 라이브러리(JSON)와 사진 파일을 직접 저장/불러옵니다">
+          <button id="local-folder-btn" onclick="folderButton()" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold border border-indigo-200 transition flex items-center gap-1.5" title="내 PC 폴더를 지정해 품종 라이브러리(JSON)와 사진 파일을 직접 저장/불러옵니다">
             <span class="text-indigo-600 not-italic leading-none" aria-hidden="true">📂</span>
             <span id="local-folder-status">로컬 폴더 연결</span>
           </button>
@@ -862,33 +941,26 @@
 
 
     <!-- ===================================================================== -->
-    <!-- [탭 3] 재배 포트폴리오 (일지 기록 & AI 리포트 자동 정리)                -->
+    <!-- [탭 3] 재배 매뉴얼 (단계별 맞출 값)                                   -->
     <!-- ===================================================================== -->
     <section id="tab-manual" class="tab-panel hidden space-y-6 print-page-break">
       <div id="manual-root" class="space-y-6"></div>
     </section>
 
+    <!-- [탭 4] 재배 포트폴리오 (일지 게시판) — 동작은 app/journal.js, 화면은 Grow Log와 같음 -->
+    <div id="pf-print-head" class="hidden">
+      <img src="favicon.svg" alt="">
+      <div><small>스마트팜 재배 라이브러리 · 재배 포트폴리오</small><h1 id="pf-print-title"></h1></div>
+      <div class="side"><b id="print-range"></b><br><span id="pf-print-date"></span></div>
+    </div>
     <section id="tab-portfolio" class="tab-panel hidden space-y-6 print-page-break">
-      <!-- 상단 배너 -->
-      <div class="pf-screen-only bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800">서식 03 · 반복 활용형 재배 포트폴리오</span>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">재배 포트폴리오 게시판 (작성 · 저장 · 열람)</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">글쓰기로 사진·측정값·관찰 메모를 저장하면 게시글로 쌓이고, 제목을 눌러 열람·수정·삭제할 수 있습니다. 글과 사진은 연결한 폴더에 저장됩니다.</p>
-        </div>
-        <div class="text-right shrink-0">
-          <span class="text-xs text-slate-500">누적 포트폴리오 일지</span>
-          <p id="portfolio-count-badge" class="text-2xl font-bold text-emerald-700">0건</p>
-        </div>
-      </div>
-
-      <!-- 현장 실측 환경 데이터 누적 그래프 (품종 목표 범위 띠 포함, 인쇄 시 숨김) -->
+      <!-- 현장 실측 환경 데이터 누적 그래프 -->
       <div id="pf-chart-card" class="pf-screen-only no-print bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><span class="text-emerald-600" aria-hidden="true">📈</span>현장 실측 환경 데이터 누적 그래프</h3>
           <div class="flex flex-wrap gap-2">
-            <select id="chart-metric" onchange="renderPfChart()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-purple-500"></select>
-            <select id="chart-type" onchange="renderPfChart()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-purple-500">
+            <select id="chart-metric" onchange="renderChart()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-purple-500"></select>
+            <select id="chart-type" onchange="renderChart()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-purple-500">
               <option value="line">꺾은선 그래프</option><option value="bar">막대 그래프</option><option value="dot">점 그래프</option>
             </select>
           </div>
@@ -896,14 +968,12 @@
         <div id="pf-chart"></div>
       </div>
 
-      <!-- 오늘의 재배 일지 입력 폼 (인쇄 시 숨김) -->
+      <!-- 글쓰기 -->
       <div id="pf-form-card" class="hidden bg-white rounded-2xl p-5 sm:p-6 border-2 border-purple-100 card-shadow no-print">
         <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-          <span class="text-purple-600 not-italic leading-none" aria-hidden="true">✏️</span><span id="pf-form-title">새 재배 활동 일지 작성</span>
+          <span class="text-purple-600 leading-none" aria-hidden="true">✏️</span><span id="pf-form-title">새 재배 활동 일지 작성</span>
         </h3>
-
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- 좌측: 기본 정보 및 측정값 -->
           <div class="lg:col-span-2 space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
@@ -912,63 +982,35 @@
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">현재 생육 단계 *</label>
-                <select id="log-stage" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-purple-500">
-                  <option value="파종 및 발아기">파종 및 발아기</option>
-                  <option value="육묘기">육묘기</option>
-                  <option value="본포 정식 및 활착기">본포 정식 및 활착기</option>
-                  <option value="영양생장기">영양생장기</option>
-                  <option value="개화 및 착과기 (1~2화방)">개화 및 착과기 (1~2화방)</option>
-                  <option value="수확기 (후기 화방)">수확기 (후기 화방)</option>
-                  <option value="병해충 방제 및 환경 점검">병해충 방제 및 환경 점검</option>
-                </select>
+                <select id="log-stage" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-purple-500"></select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">주요 작업명 *</label>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">주요 작업명 <span class="font-normal text-slate-400">(비우면 자동 이름)</span></label>
                 <input type="text" id="log-task" placeholder="예: 본포 정식 및 1차 양액 공급" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-purple-500">
               </div>
             </div>
-
-            <!-- 환경 측정값 입력 -->
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span class="block text-xs font-bold text-slate-700 mb-2"><span class="text-emerald-600 mr-1.5 not-italic leading-none" aria-hidden="true">📊</span>현장 실측 환경 데이터 (선택 입력)</span>
-              <div class="flex flex-wrap items-end gap-2.5 mb-2.5">
-                <div><label class="block text-[11px] text-slate-500">일장 시작</label><input type="time" id="log-day-start" oninput="updateDayHours()" class="px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"></div>
-                <span class="pb-1.5 text-slate-400 text-xs">~</span>
-                <div><label class="block text-[11px] text-slate-500">일장 끝</label><input type="time" id="log-day-end" oninput="updateDayHours()" class="px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"></div>
-                <div><label class="block text-[11px] text-slate-500">총 시간</label><span id="log-day-hours" class="inline-block px-2.5 py-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg min-w-[5rem] text-center">-</span></div>
+              <span class="block text-xs font-bold text-slate-700 mb-2"><span class="text-emerald-600 mr-1.5" aria-hidden="true">📊</span>현장 실측 환경 데이터 (선택 입력)</span>
+              <div class="grid grid-cols-5 gap-1.5 sm:gap-2.5 mb-2.5 items-end">
+                <div><label class="block text-[11px] text-slate-500">온도 (°C)</label><input type="number" step="0.1" id="log-temp" placeholder="23.5" class="w-full px-1.5 sm:px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"></div>
+                <div><label class="block text-[11px] text-slate-500">수온 (°C)</label><input type="number" step="0.1" id="log-wtemp" placeholder="20.0" class="w-full px-1.5 sm:px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"></div>
+                <div><label class="block text-[11px] text-slate-500">습도 (%)</label><input type="number" step="1" id="log-humidity" placeholder="65" class="w-full px-1.5 sm:px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"></div>
+                <div><label class="block text-[11px] text-slate-500">EC (dS/m)</label><input type="number" step="0.05" id="log-ec" placeholder="1.4" class="w-full px-1.5 sm:px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"></div>
+                <div><label class="block text-[11px] text-slate-500">pH</label><input type="number" step="0.1" id="log-ph" placeholder="5.8" class="w-full px-1.5 sm:px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"></div>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
-                <div>
-                  <label class="block text-[11px] text-slate-500">온도 (°C)</label>
-                  <input type="number" step="0.1" id="log-temp" placeholder="23.5" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-500">수온 (°C)</label>
-                  <input type="number" step="0.1" id="log-wtemp" placeholder="20.0" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-500">습도 (%)</label>
-                  <input type="number" step="1" id="log-humidity" placeholder="65" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-500">EC (dS/m)</label>
-                  <input type="number" step="0.05" id="log-ec" placeholder="1.4" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-500">pH</label>
-                  <input type="number" step="0.1" id="log-ph" placeholder="5.8" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-500">CO₂ (ppm)</label>
-                  <input type="number" step="10" id="log-co2" placeholder="800" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
-                </div>
+              <div class="flex flex-wrap gap-2.5">
+                <div class="w-full sm:w-auto"><label class="block text-[11px] text-slate-500">일장 <span id="log-day-hours" class="font-bold text-emerald-700"></span></label>
+                  <div class="flex items-center gap-1"><input type="time" id="log-day-start" aria-label="일장 시작" oninput="updateDayHours()" class="flex-1 min-w-0 px-1.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"><span class="text-slate-400 text-xs">~</span><input type="time" id="log-day-end" aria-label="일장 끝" oninput="updateDayHours()" class="flex-1 min-w-0 px-1.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"></div></div>
+                <div class="flex-[2] min-w-0"><label class="block text-[11px] text-slate-500">광량</label>
+                  <div class="flex gap-1"><input type="number" step="10" id="log-light" class="flex-1 min-w-0 px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"><select id="log-light-unit" aria-label="광량 단위" class="px-1 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"><option value="lux">lux</option><option value="ppfd">PPFD</option></select></div></div>
+                <div class="flex-1 min-w-0"><label class="block text-[11px] text-slate-500">CO₂ (ppm)</label><input type="number" step="10" id="log-co2" placeholder="800" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"></div>
               </div>
+              <details id="harvest-box" class="mt-2"><summary class="inline-block cursor-pointer select-none py-1 text-[11px] font-semibold text-emerald-700" onclick="if(!this.parentNode.open)setTimeout(()=>document.getElementById('log-harvest').focus())">🧺 수확량 적기</summary>
+                <div class="flex gap-1 mt-1 sm:w-60"><input type="number" step="1" min="0" id="log-harvest" aria-label="수확량" class="flex-1 min-w-0 px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"><select id="log-harvest-unit" aria-label="수확량 단위" class="px-1 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg"><option>g</option><option>kg</option><option>개</option></select></div></details>
             </div>
-
-            <!-- 관찰 메모 및 문제/조치 사항 -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">생육 관찰 메모 (사실 기록) *</label>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">생육 관찰 메모 (사실 기록)</label>
                 <textarea id="log-memo" rows="3" placeholder="예: 본엽 4매 전개 확인, 뿌리 활착 양호하며 신초 생장 속도가 빠름." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-purple-500"></textarea>
               </div>
               <div>
@@ -977,69 +1019,64 @@
               </div>
             </div>
           </div>
-
-          <!-- 우측: 현장 사진 업로드 및 AI 생성 버튼 -->
           <div class="flex flex-col justify-between bg-slate-50 p-4 rounded-xl border border-slate-200">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-2"><span class="text-purple-600 mr-1.5 not-italic leading-none" aria-hidden="true">📷</span>현장 관찰 사진 업로드</label>
+              <label class="block text-xs font-bold text-slate-700 mb-2"><span class="text-purple-600 mr-1.5" aria-hidden="true">📷</span>현장 관찰 사진 업로드</label>
               <label id="photo-dropzone" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-300 rounded-xl bg-white hover:bg-purple-50/40 hover:border-purple-400 transition cursor-pointer overflow-hidden relative">
                 <div id="log-photo-placeholder" class="text-center p-4">
-                  <span class="text-2xl text-slate-400 mb-1 not-italic leading-none" aria-hidden="true">☁️</span>
+                  <span class="text-2xl text-slate-400 mb-1 leading-none" aria-hidden="true">☁️</span>
                   <p class="text-xs font-medium text-slate-600">사진을 끌어다 놓거나 클릭해서 고르기 (여러 장 가능)</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">복사한 사진은 Ctrl+V로 붙여넣기 · 최대 10장 · 자동으로 줄여 폴더에 저장</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">복사한 사진은 Ctrl+V로 붙여넣기 · 최대 30장 · 자동으로 줄여 저장</p>
                 </div>
-                <input type="file" id="log-photo-input" accept="image/*" multiple onchange="handlePhotoUpload(event)" class="hidden">
+                <input type="file" id="log-photo-input" accept="image/*" multiple onchange="handlePhotoFiles([...this.files]); this.value=''" class="hidden">
               </label>
               <div id="pf-photo-grid" class="grid grid-cols-3 gap-2 mt-2"></div>
-              <button id="clear-photo-btn" onclick="clearUploadedPhoto()" class="hidden mt-1.5 text-xs text-rose-600 hover:underline">사진 제거</button>
             </div>
-
-            <button onclick="generateAIPortfolioEntry()" class="mt-4 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-              <span class=" not-italic leading-none" aria-hidden="true">💾</span>
-              <span id="pf-submit-label">포트폴리오 저장</span>
+            <button onclick="savePost()" class="mt-4 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <span aria-hidden="true">💾</span><span>완료</span>
             </button>
-            <button id="pf-cancel-btn" type="button" onclick="pfCloseForm()" class="mt-2 w-full py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-medium hover:bg-slate-50 transition">취소</button>
+            <button type="button" onclick="cancelForm()" class="mt-2 w-full py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-medium hover:bg-slate-50 transition">취소 (저장 안 함)</button>
+            <p class="mt-2 text-[11px] text-slate-400 text-center">다른 글이나 품종으로 넘어가면 자동으로 저장됩니다.</p>
           </div>
         </div>
       </div>
 
-      <!-- 누적 AI 포트폴리오 타임라인 & 리포트 목록 -->
+      <!-- 게시판 -->
       <div class="space-y-4">
         <div class="pf-screen-only flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-slate-200 card-shadow">
           <div>
-            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <span class="text-emerald-600 not-italic leading-none" aria-hidden="true">🔖</span>재배 포트폴리오 게시판
-            </h3>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><span class="text-emerald-600" aria-hidden="true">🔖</span>재배 포트폴리오 게시판</h3>
             <p class="text-xs text-slate-500 mt-0.5">품종별로 <code>journal/portfolios/</code>에 글, <code>journal/photos/</code>에 사진이 저장됩니다.</p>
+            <p id="harvest-sum" class="hidden mt-1.5 text-sm font-bold text-emerald-700"></p>
           </div>
-          <!-- 포트폴리오 리스트 검색 및 단계 필터 -->
           <div class="flex flex-wrap items-center gap-2 no-print">
-            <button type="button" onclick="pfOpenForm()" class="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5"><span aria-hidden="true">✏️</span>글쓰기</button>
-            <select id="portfolio-stage-filter" onchange="pfPage=1;renderPortfolioView()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-purple-500">
-              <option value="ALL">전체 생육 단계</option>
-              <option value="파종 및 발아기">파종 및 발아기</option>
-              <option value="육묘기">육묘기</option>
-              <option value="본포 정식 및 활착기">본포 정식 및 활착기</option>
-              <option value="영양생장기">영양생장기</option>
-              <option value="개화 및 착과기 (1~2화방)">개화 및 착과기</option>
-              <option value="수확기 (후기 화방)">수확기</option>
-              <option value="병해충 방제 및 환경 점검">병해충/점검</option>
-            </select>
+            <button type="button" id="write-btn" onclick="openForm()" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-1.5"><span aria-hidden="true">✏️</span>글쓰기</button>
+            <select id="stage-filter" onchange="searchPosts()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-purple-500"></select>
             <div class="relative">
-              <span class="text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 not-italic leading-none" aria-hidden="true">🔍</span>
-              <input type="text" id="portfolio-search-input" oninput="pfPage=1;renderPortfolioView()" placeholder="작업명·메모·날짜 검색..." class="pl-8 pr-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-purple-500 w-44 sm:w-52">
+              <span class="text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 leading-none" aria-hidden="true">🔍</span>
+              <input type="text" id="search-input" oninput="searchPosts()" placeholder="작업명·메모·날짜 검색..." class="pl-8 pr-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-purple-500 w-44 sm:w-52">
             </div>
           </div>
         </div>
+        <div id="pf-print-all" class="hidden"></div>
+        <div id="pf-list" class="space-y-5" style="overflow-x:clip"></div>
+      </div>
 
-        <div id="pf-print-all" class="hidden space-y-3"></div>
-        <div id="portfolio-list-container" class="space-y-5">
-          <!-- JS로 게시판 목록/상세 렌더링 -->
+      <!-- 안내·누적 글 수 -->
+      <div class="pf-screen-only bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800">서식 03 · 반복 활용형 재배 포트폴리오</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">재배 포트폴리오 게시판 (작성 · 저장 · 열람)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">글쓰기로 사진·측정값·관찰 메모를 저장하면 게시글로 쌓이고, 제목을 눌러 열람·수정·삭제할 수 있습니다. 글과 사진은 연결한 폴더에 저장됩니다.</p>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="text-xs text-slate-500">누적 포트폴리오 일지</span>
+          <p id="count-badge" class="text-2xl font-bold text-emerald-700">0건</p>
         </div>
       </div>
     </section>
 
-    <!-- [탭 4] 참고 자료 (품종 데이터 출처) -->
+    <!-- [탭 5] 참고 자료 (품종 데이터 출처) -->
     <section id="tab-refs" class="tab-panel hidden space-y-6 print-page-break">
       <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
         <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">참고 자료</span>
@@ -1234,24 +1271,7 @@
             { name: '황산마그네슘 (7수염)', grams1000L: 123 },
             { name: '미량원소 복합제 (B·Mn·Zn·Cu·Mo)', grams1000L: 15 }
           ]
-        },
-        portfolios: [
-          {
-            id: 'pf-sample-1',
-            date: '2026-09-15',
-            stage: '본포 정식 및 활착기',
-            task: '고설 베드 정식 및 초기 저농도 양액 관주',
-            metrics: { temp: '24.2', humidity: '68', ec: '0.85', ph: '5.8', co2: '750' },
-            memo: '코코피트 배지 포수 후 설향 자묘 1,200주 정식 완료. 신엽 전개 양호하며 관부(크라운) 매몰 없이 적정 깊이 유지됨.',
-            issue: '정식 직후 주간 일사량이 강해 35% 차광망을 3일간 가동하여 위조 현상 예방.',
-            photo: '',
-            aiSummary: {
-              workSummary: '[딸기 (설향) · 본포 정식 및 활착기] 고설 베드 정식 및 초기 저농도 양액 관주 작업을 수행함. 현장 관찰 결과: 코코피트 배지 포수 후 설향 자묘 1,200주 정식 완료. 신엽 전개 양호하며 관부(크라운) 매몰 없이 적정 깊이 유지됨.',
-              growthAnalysis: '기록된 실측 환경은 온도 24.2°C, 습도 68%, EC 0.85 dS/m, pH 5.8, CO₂ 750 ppm입니다. 표준 목표치(주간 22~25°C / 야간 6~8°C, EC 0.8 ~ 1.3 dS/m · pH 5.6 ~ 6.0) 범위 내에서 안정적인 초기 활착 환경을 유지하고 있습니다.',
-              actionAndNext: '현장 특이사항 및 조치 내역: "정식 직후 주간 일사량이 강해 35% 차광망을 3일간 가동하여 위조 현상 예방." 차기 점검 시 새 뿌리(백근) 활착 상태 및 1화방 출뢰 시기를 연속 기록할 것을 권장합니다.'
-            }
-          }
-        ]
+        }
       },
       {
         id: 'basil-sweet',
@@ -1313,8 +1333,7 @@
           measuredEc: '1.55',
           measuredPh: '6.0'
         },
-        customRecipe: null,
-        portfolios: []
+        customRecipe: null
       },
       {
         id: 'lettuce-romaine',
@@ -1376,8 +1395,7 @@
           measuredEc: '1.30',
           measuredPh: '6.0'
         },
-        customRecipe: null,
-        portfolios: []
+        customRecipe: null
       },
       {
         id: 'tomato-cherry',
@@ -1439,8 +1457,7 @@
           measuredEc: '2.10',
           measuredPh: '5.7'
         },
-        customRecipe: null,
-        portfolios: []
+        customRecipe: null
       }
     ];
 
@@ -1910,11 +1927,8 @@
       crops: []
     };
 
-    let currentUploadedPhotoBase64 = '';
-    let currentUploadedPhotoFile = null; // 로컬 폴더 원본 파일 저장용 File 객체
     let selectedCatalogId = STANDARD_CROP_CATALOG[0].catalogId;
     let localDirHandle = null; // File System Access API 디렉터리 핸들
-    let localPhotoUrlCache = {}; // 로컬 photos/ 폴더에서 불러온 이미지 ObjectURL 캐시
 
     // =========================================================================
     // 2. 로컬 파일 시스템 API 연동 및 하이브리드 저장 엔진
@@ -1972,161 +1986,6 @@
       showToast('로컬 폴더 연결이 해제되었습니다.', 'info');
     }
 
-    async function writeAllToLocalDirectory() {
-      if (!localDirHandle) return;
-      try {
-        // 1. 품종 기준 라이브러리 객체 저장 (varieties_library.json)
-        const varietyLibraryPayload = {
-          schemaVersion: '1.0',
-          updatedAt: new Date().toISOString(),
-          varieties: appState.crops.map(({ portfolios, ...varietyAndPlan }) => varietyAndPlan)
-        };
-        const libHandle = await localDirHandle.getFileHandle('varieties_library.json', { create: true });
-        const libWriter = await libHandle.createWritable();
-        await libWriter.write(JSON.stringify(varietyLibraryPayload, null, 2));
-        await libWriter.close();
-
-        // 2. 재배 포트폴리오 일지 로그 저장 (portfolios_log.json)
-        const portfolioLogsPayload = {
-          schemaVersion: '1.0',
-          updatedAt: new Date().toISOString(),
-          logsByCropId: appState.crops.reduce((acc, c) => {
-            acc[c.id] = c.portfolios || [];
-            return acc;
-          }, {})
-        };
-        const logHandle = await localDirHandle.getFileHandle('portfolios_log.json', { create: true });
-        const logWriter = await logHandle.createWritable();
-        await logWriter.write(JSON.stringify(portfolioLogsPayload, null, 2));
-        await logWriter.close();
-      } catch (err) {
-        console.error('로컬 폴더 파일 쓰기 오류:', err);
-      }
-    }
-
-    async function syncFromLocalDirectory() {
-      if (!localDirHandle) return;
-      try {
-        const libHandle = await localDirHandle.getFileHandle('varieties_library.json');
-        const libFile = await libHandle.getFile();
-        const libData = JSON.parse(await libFile.text());
-
-        let logsByCropId = {};
-        try {
-          const logHandle = await localDirHandle.getFileHandle('portfolios_log.json');
-          const logFile = await logHandle.getFile();
-          const logData = JSON.parse(await logFile.text());
-          logsByCropId = logData.logsByCropId || {};
-        } catch (e) {
-          logsByCropId = {};
-        }
-
-        if (Array.isArray(libData.varieties) && libData.varieties.length > 0) {
-          appState.crops = libData.varieties.map(v => ({
-            ...v,
-            portfolios: logsByCropId[v.id] || v.portfolios || []
-          }));
-          if (!appState.crops.some(c => c.id === appState.selectedCropId)) {
-            appState.selectedCropId = appState.crops[0].id;
-          }
-        }
-
-        // photos/ 하위 폴더가 존재하면 원본 이미지 ObjectURL 캐싱
-        try {
-          const photosDir = await localDirHandle.getDirectoryHandle('photos');
-          for await (const [name, handle] of photosDir.entries()) {
-            if (handle.kind === 'file') {
-              const file = await handle.getFile();
-              localPhotoUrlCache[name] = URL.createObjectURL(file);
-            }
-          }
-        } catch (e) {
-          // photos 폴더가 아직 없는 경우 무시
-        }
-
-        saveState(false);
-        renderCropSelector();
-        renderVarietyView();
-        renderPlanView();
-        renderPortfolioView();
-      } catch (err) {
-        console.error('로컬 폴더 동기화 오류:', err);
-        showToast('로컬 폴더에서 데이터를 읽는 중 오류가 발생했습니다.', 'error');
-      }
-    }
-
-    function exportVarietyLibraryJSON() {
-      const payload = {
-        type: 'SMARTFARM_VARIETY_LIBRARY',
-        exportedAt: new Date().toISOString(),
-        selectedCropId: appState.selectedCropId,
-        crops: appState.crops
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const dateStr = new Date().toISOString().split('T')[0];
-      a.href = url;
-      a.download = `varieties_library_${dateStr}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('품종 객체 라이브러리 및 포트폴리오 JSON 파일이 저장되었습니다.', 'success');
-    }
-
-    function importBackupJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          const importedCrops = parsed.crops || parsed.varieties;
-          if (Array.isArray(importedCrops) && importedCrops.length > 0) {
-            appState.crops = importedCrops.map(c => ({
-              ...c,
-              portfolios: c.portfolios || []
-            }));
-            appState.selectedCropId = parsed.selectedCropId && appState.crops.some(c => c.id === parsed.selectedCropId)
-              ? parsed.selectedCropId
-              : appState.crops[0].id;
-            saveState(true);
-            renderCropSelector();
-            renderVarietyView();
-            renderPlanView();
-            renderPortfolioView();
-            showToast(`'${file.name}'에서 ${appState.crops.length}개 품종 라이브러리를 불러왔습니다.`, 'success');
-          } else {
-            showToast('올바른 스마트팜 품종 라이브러리 JSON 형식이 아닙니다.', 'error');
-          }
-        } catch (err) {
-          console.error('JSON 파싱 오류:', err);
-          showToast('JSON 파일을 읽는 중 오류가 발생했습니다.', 'error');
-        }
-        event.target.value = '';
-      };
-      reader.readAsText(file);
-    }
-
-    function resetAllData() {
-      openConfirmModal(
-        '초기 데이터로 리셋',
-        '현재 브라우저에 저장된 모든 품종 수정 내역과 재배 일지를 초기화하고 기본 4종 내장 데이터로 복원하시겠습니까?',
-        () => {
-          localStorage.removeItem(STORAGE_KEY);
-          appState.crops = JSON.parse(JSON.stringify(DEFAULT_CROPS));
-          appState.selectedCropId = appState.crops[0].id;
-          saveState(true);
-          renderCropSelector();
-          renderVarietyView();
-          renderPlanView();
-          renderPortfolioView();
-          showToast('기본 내장 데이터로 초기화되었습니다.', 'info');
-        }
-      );
-    }
-
     // =========================================================================
     // 3. 상태 관리, 탭 전환, 품종 선택 및 새 품종 추가 모달 로직
     // =========================================================================
@@ -2152,16 +2011,10 @@
         appState.selectedCropId = appState.crops[0].id;
       }
 
-      const logDateEl = document.getElementById('log-date');
-      if (logDateEl && !logDateEl.value) {
-        logDateEl.value = new Date().toISOString().split('T')[0];
-      }
-
       renderCropSelector();
       switchTab(appState.activeTab || 'tab-variety');
       renderVarietyView();
       renderPlanView();
-      renderPortfolioView();
     }
 
     function saveState(notify = false) {
@@ -2197,7 +2050,6 @@
       saveState(false);
       renderVarietyView();
       renderPlanView();
-      renderPortfolioView();
     }
 
     function switchTab(tabId) {
@@ -2383,8 +2235,7 @@
           measuredEc: '',
           measuredPh: ''
         },
-        customRecipe: item.customRecipe ? JSON.parse(JSON.stringify(item.customRecipe)) : null,
-        portfolios: []
+        customRecipe: item.customRecipe ? JSON.parse(JSON.stringify(item.customRecipe)) : null
       };
 
       appState.crops.push(newCrop);
@@ -2394,7 +2245,6 @@
       renderCropSelector();
       renderVarietyView();
       renderPlanView();
-      renderPortfolioView();
       showToast(`'${item.name}' 품종 정보가 자동 등록되었습니다.`, 'success');
     }
 
@@ -2479,8 +2329,7 @@
           measuredEc: '',
           measuredPh: ''
         },
-        customRecipe: null,
-        portfolios: []
+        customRecipe: null
       };
 
       appState.crops.push(newCrop);
@@ -2490,7 +2339,6 @@
       renderCropSelector();
       renderVarietyView();
       renderPlanView();
-      renderPortfolioView();
       showToast(`커스텀 품종 '${fullName}'이(가) 등록되었습니다.`, 'success');
     }
 
@@ -3057,299 +2905,6 @@
     }
 
     // =========================================================================
-    // 6. [탭 3] 재배 포트폴리오, 사진 로컬 저장 및 AI 리포트 자동 정리
-    // =========================================================================
-    function handlePhotoUpload(event) {
-      processPhotoFile(event.target.files[0]);
-    }
-
-    function processPhotoFile(file) {
-      if (!file) return;
-      if (!(file.type || '').startsWith('image/')) { showToast('이미지 파일만 올릴 수 있습니다.', 'error'); return; }
-      currentUploadedPhotoFile = file;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          // 캔버스로 최대 900px 너비 압축하여 로컬 저장 용량 최적화
-          const maxWidth = 900;
-          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          currentUploadedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.82);
-
-          const previewEl = document.getElementById('log-photo-preview');
-          previewEl.src = currentUploadedPhotoBase64;
-          previewEl.classList.remove('hidden');
-          document.getElementById('log-photo-placeholder').classList.add('hidden');
-          document.getElementById('clear-photo-btn').classList.remove('hidden');
-        };
-        img.onerror = () => showToast("이 사진 형식은 읽을 수 없습니다. JPG 또는 PNG로 올려 주세요.", "error");
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearUploadedPhoto() {
-      currentUploadedPhotoBase64 = '';
-      currentUploadedPhotoFile = null;
-      const input = document.getElementById('log-photo-input');
-      if (input) input.value = '';
-      const previewEl = document.getElementById('log-photo-preview');
-      previewEl.src = '';
-      previewEl.classList.add('hidden');
-      document.getElementById('log-photo-placeholder').classList.remove('hidden');
-      document.getElementById('clear-photo-btn').classList.add('hidden');
-    }
-
-    async function generateAIPortfolioEntry() {
-      const crop = getCurrentCrop();
-      if (!crop) return;
-
-      const date = document.getElementById('log-date').value || new Date().toISOString().split('T')[0];
-      const stage = document.getElementById('log-stage').value;
-      const task = document.getElementById('log-task').value.trim();
-      const memo = document.getElementById('log-memo').value.trim();
-      const issue = document.getElementById('log-issue').value.trim();
-
-      if (!task || !memo) {
-        showToast('주요 작업명과 생육 관찰 메모를 입력해 주세요.', 'error');
-        return;
-      }
-
-      const metrics = {
-        temp: document.getElementById('log-temp').value.trim(),
-        humidity: document.getElementById('log-humidity').value.trim(),
-        ec: document.getElementById('log-ec').value.trim(),
-        ph: document.getElementById('log-ph').value.trim(),
-        co2: document.getElementById('log-co2').value.trim()
-      };
-
-      let savedPhotoFileName = '';
-      if (localDirHandle && currentUploadedPhotoFile) {
-        try {
-          const photosDir = await localDirHandle.getDirectoryHandle('photos', { create: true });
-          const ext = (currentUploadedPhotoFile.name.split('.').pop() || 'jpg').toLowerCase();
-          savedPhotoFileName = `${crop.id}_${date}_${Date.now()}.${ext}`;
-          const fileHandle = await photosDir.getFileHandle(savedPhotoFileName, { create: true });
-          const writable = await fileHandle.createWritable();
-          await writable.write(currentUploadedPhotoFile);
-          await writable.close();
-          localPhotoUrlCache[savedPhotoFileName] = URL.createObjectURL(currentUploadedPhotoFile);
-        } catch (err) {
-          console.error('로컬 photos 폴더 저장 오류:', err);
-        }
-      }
-
-      const metricSummaryParts = [];
-      if (metrics.temp) metricSummaryParts.push(`온도 ${metrics.temp}°C`);
-      if (metrics.humidity) metricSummaryParts.push(`습도 ${metrics.humidity}%`);
-      if (metrics.ec) metricSummaryParts.push(`EC ${metrics.ec} dS/m`);
-      if (metrics.ph) metricSummaryParts.push(`pH ${metrics.ph}`);
-      if (metrics.co2) metricSummaryParts.push(`CO₂ ${metrics.co2} ppm`);
-
-      const targetEcPh = crop.plan?.env?.ecPh || '표준 범위';
-      const targetTemp = crop.plan?.env?.temp || '표준 온도';
-
-      const aiSummary = {
-        workSummary: `[${crop.name} · ${stage}] "${task}" 작업을 진행했습니다. 현장 관찰 기록: ${memo}`,
-        growthAnalysis: metricSummaryParts.length > 0
-          ? `실측 환경(${metricSummaryParts.join(', ')})을 계획 기준(온도 ${targetTemp}, 양액 ${targetEcPh})과 대조한 결과, 입력된 수치 기준으로 생육 환경을 점검할 수 있습니다.`
-          : `별도 환경 센서 수치가 입력되지 않았으며, 기준 목표(온도 ${targetTemp}, 양액 ${targetEcPh})를 참고하여 다음 측정 시 환경 데이터를 함께 기록해 주세요.`,
-        actionAndNext: issue
-          ? `특이사항 및 조치: ${issue} / 다음 단계에서는 조치 후 생육 반응과 환경 안정성을 재확인하시기 바랍니다.`
-          : `특이사항 없이 안정적으로 관리되었습니다. ${stage}의 핵심 관리 포인트를 유지하며 차기 관찰 일지를 이어가세요.`
-      };
-
-      const entry = {
-        id: `pf-${Date.now()}`,
-        date,
-        stage,
-        task,
-        metrics,
-        memo,
-        issue,
-        photo: currentUploadedPhotoBase64,
-        photoFileName: savedPhotoFileName,
-        aiSummary
-      };
-
-      crop.portfolios = crop.portfolios || [];
-      const editIdx = pfEditId ? crop.portfolios.findIndex(p => p.id === pfEditId) : -1;
-      if (editIdx >= 0) {
-        const old = crop.portfolios[editIdx];
-        entry.id = old.id;
-        if (!entry.photoFileName && entry.photo && entry.photo === old.photo) entry.photoFileName = old.photoFileName || '';
-        crop.portfolios[editIdx] = entry;
-      } else {
-        crop.portfolios.unshift(entry);
-      }
-
-      // 입력 폼 초기화
-      document.getElementById('log-task').value = '';
-      document.getElementById('log-memo').value = '';
-      document.getElementById('log-issue').value = '';
-      document.getElementById('log-temp').value = '';
-      document.getElementById('log-humidity').value = '';
-      document.getElementById('log-ec').value = '';
-      document.getElementById('log-ph').value = '';
-      document.getElementById('log-co2').value = '';
-      clearUploadedPhoto();
-
-      saveState(true);
-      const wasEdit = editIdx >= 0;
-      pfEditId = null; pfViewId = entry.id;
-      document.getElementById('pf-form-card').classList.add('hidden');
-      renderPortfolioView();
-      showToast(wasEdit ? '게시글이 수정되었습니다.' : '게시글이 저장되었습니다.', 'success');
-    }
-
-    let pfViewId = null, pfEditId = null, pfPage = 1;
-    const PF_PER = 10;
-    const pfEsc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-
-    function pfOpenForm(editId) {
-      const crop = getCurrentCrop(); if (!crop) return;
-      const set = (id, v) => { document.getElementById(id).value = v ?? ''; };
-      clearUploadedPhoto();
-      pfEditId = editId || null;
-      if (pfEditId) {
-        const e = (crop.portfolios || []).find(p => p.id === pfEditId);
-        if (!e) { pfEditId = null; return; }
-        const m = e.metrics || {};
-        set('log-date', e.date); set('log-stage', e.stage); set('log-task', e.task); set('log-memo', e.memo); set('log-issue', e.issue);
-        set('log-temp', m.temp); set('log-humidity', m.humidity); set('log-ec', m.ec); set('log-ph', m.ph); set('log-co2', m.co2);
-        if (e.photo) {
-          currentUploadedPhotoBase64 = e.photo;
-          const pv = document.getElementById('log-photo-preview'); pv.src = e.photo; pv.classList.remove('hidden');
-          document.getElementById('log-photo-placeholder').classList.add('hidden');
-          document.getElementById('clear-photo-btn').classList.remove('hidden');
-        }
-      } else if (!document.getElementById('log-date').value) {
-        set('log-date', new Date().toISOString().split('T')[0]);
-      }
-      document.getElementById('pf-form-title').textContent = pfEditId ? '게시글 수정' : '새 재배 활동 일지 작성';
-      document.getElementById('pf-submit-label').textContent = pfEditId ? '수정 내용 저장' : '포트폴리오 저장';
-      const card = document.getElementById('pf-form-card');
-      card.classList.remove('hidden');
-      card.scrollIntoView({behavior: 'smooth', block: 'start'});
-    }
-
-    function pfCloseForm() {
-      pfEditId = null;
-      ['log-task', 'log-memo', 'log-issue', 'log-temp', 'log-humidity', 'log-ec', 'log-ph', 'log-co2'].forEach(id => { document.getElementById(id).value = ''; });
-      clearUploadedPhoto();
-      document.getElementById('pf-form-card').classList.add('hidden');
-    }
-
-    function pfView(id) { pfViewId = id; renderPortfolioView(); const el = document.getElementById('portfolio-list-container'); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }
-    function pfBack() { pfViewId = null; renderPortfolioView(); }
-    function pfGo(n) { pfPage = n; renderPortfolioView(); }
-
-    function pfDetail(entry) {
-      const photoSrc = (entry.photoFileName && localPhotoUrlCache[entry.photoFileName]) ? localPhotoUrlCache[entry.photoFileName] : entry.photo;
-      const m = entry.metrics || {};
-      const ai = entry.aiSummary || {};
-      const chip = (k, v, u) => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">${k}: ${pfEsc(v) || '-'}${u}</span>`;
-      const ta = (label, field) => `<div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">${label}</label><textarea rows="3" onchange="updateAISummaryField('${entry.id}', '${field}', this.value)" class="w-full text-xs text-slate-800 bg-white px-3 py-1.5 rounded-lg border border-indigo-200/70 focus:outline-none focus:border-indigo-500">${pfEsc(ai[field])}</textarea></div>`;
-      return `<article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 no-print">
-          <button type="button" onclick="pfBack()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">← 목록으로</button>
-          <div class="flex gap-2">
-            <button type="button" onclick="pfOpenForm('${entry.id}')" class="px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-xs font-semibold text-purple-700 hover:bg-purple-100">✏️ 수정</button>
-            <button type="button" onclick="deletePortfolioEntry('${entry.id}')" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-500 hover:text-rose-600 hover:bg-rose-50">🗑 삭제</button>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3">
-          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white">${pfEsc(entry.date)}</span>
-          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-100 text-purple-800">${pfEsc(entry.stage)}</span>
-          <h4 class="text-lg font-bold text-slate-900">${pfEsc(entry.task)}</h4>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          ${photoSrc ? `<div class="lg:col-span-4"><img src="${photoSrc}" alt="${pfEsc(entry.task)}" class="w-full max-h-72 object-contain bg-slate-50 rounded-xl border border-slate-200"></div>` : ''}
-          <div class="${photoSrc ? 'lg:col-span-8' : 'lg:col-span-12'} space-y-3">
-            <div class="flex flex-wrap gap-2 text-xs">${chip('온도', m.temp, '°C')}${chip('습도', m.humidity, '%')}${chip('EC', m.ec, ' dS/m')}${chip('pH', m.ph, '')}${chip('CO₂', m.co2, ' ppm')}</div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-              <p class="text-xs font-bold text-slate-700">관찰 기록 (사실)</p>
-              <p class="text-sm text-slate-800 whitespace-pre-wrap">${pfEsc(entry.memo)}</p>
-              ${entry.issue ? `<p class="text-xs font-bold text-slate-700 pt-1">문제 및 조치</p><p class="text-sm text-slate-800 whitespace-pre-wrap">${pfEsc(entry.issue)}</p>` : ''}
-            </div>
-            <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100 space-y-2.5">
-              <span class="text-xs font-bold text-indigo-900">✨ 자동 정리 리포트 (직접 수정 가능)</span>
-              ${ta('1) 작업 및 현장 관찰 요약', 'workSummary')}${ta('2) 생육·환경 비교 분석', 'growthAnalysis')}${ta('3) 문제 조치 및 차기 계획', 'actionAndNext')}
-            </div>
-          </div>
-        </div>
-      </article>`;
-    }
-
-    function renderPortfolioView() {
-      const crop = getCurrentCrop();
-      const container = document.getElementById('portfolio-list-container');
-      const countBadge = document.getElementById('portfolio-count-badge');
-      if (!crop || !container) return;
-      const all = crop.portfolios || [];
-      countBadge.textContent = `${all.length}건`;
-      if (pfViewId) {
-        const e = all.find(p => p.id === pfViewId);
-        if (e) { container.innerHTML = pfDetail(e); return; }
-        pfViewId = null;
-      }
-      const stageFilter = document.getElementById('portfolio-stage-filter')?.value || 'ALL';
-      const q = (document.getElementById('portfolio-search-input')?.value || '').trim().toLowerCase();
-      const filtered = all.filter(e => (stageFilter === 'ALL' || e.stage === stageFilter) &&
-        (!q || [e.task, e.memo, e.issue, e.date].some(v => (v || '').toLowerCase().includes(q))))
-        .sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id)));
-      if (!filtered.length) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-10 border border-slate-200 text-center text-slate-500"><span class="text-3xl" aria-hidden="true">🌱</span><p class="text-sm font-semibold text-slate-700 mt-2">${all.length ? '검색 결과가 없습니다.' : '등록된 게시글이 없습니다.'}</p><p class="text-xs text-slate-400 mt-1">오른쪽 위 [글쓰기]로 첫 재배 포트폴리오를 작성해 보세요.</p></div>`;
-        return;
-      }
-      const pages = Math.ceil(filtered.length / PF_PER);
-      pfPage = Math.min(Math.max(pfPage, 1), pages);
-      const start = (pfPage - 1) * PF_PER;
-      const rows = filtered.slice(start, start + PF_PER).map((e, i) => `
-        <tr onclick="pfView('${e.id}')" class="border-t border-slate-100 hover:bg-emerald-50/50 cursor-pointer">
-          <td class="py-3 px-3 text-center text-xs text-slate-400">${filtered.length - start - i}</td>
-          <td class="py-3 px-3 text-xs text-slate-600 whitespace-nowrap">${pfEsc(e.date)}</td>
-          <td class="py-3 px-3 hidden sm:table-cell"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-100 text-purple-800 whitespace-nowrap">${pfEsc(e.stage)}</span></td>
-          <td class="py-3 px-3"><span class="font-semibold text-slate-900">${pfEsc(e.task)}</span>${e.photo || e.photoFileName ? ' <span aria-hidden="true">📷</span>' : ''}<span class="block text-xs text-slate-400 truncate max-w-[26rem] md:hidden">${pfEsc((e.memo || '').slice(0, 40))}</span></td>
-          <td class="py-3 px-3 hidden md:table-cell text-xs text-slate-500 truncate max-w-[22rem]">${pfEsc((e.memo || '').slice(0, 60))}</td>
-        </tr>`).join('');
-      const pager = pages > 1 ? `<div class="flex justify-center gap-1.5 p-3 border-t border-slate-100 no-print">${Array.from({length: pages}, (_, k) => `<button type="button" onclick="pfGo(${k + 1})" class="w-8 h-8 rounded-lg text-xs font-semibold ${k + 1 === pfPage ? 'bg-emerald-600 text-white' : 'border border-slate-200 text-slate-600 hover:bg-slate-50'}">${k + 1}</button>`).join('')}</div>` : '';
-      container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 card-shadow overflow-hidden"><table class="w-full text-sm"><thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="py-2.5 px-3 w-14">번호</th><th class="py-2.5 px-3 text-left w-28">날짜</th><th class="py-2.5 px-3 text-left hidden sm:table-cell w-40">생육 단계</th><th class="py-2.5 px-3 text-left">제목</th><th class="py-2.5 px-3 text-left hidden md:table-cell">관찰 요약</th></tr></thead><tbody>${rows}</tbody></table>${pager}</div>`;
-    }
-
-    function updateAISummaryField(entryId, field, value) {
-      const crop = getCurrentCrop();
-      if (!crop || !crop.portfolios) return;
-      const entry = crop.portfolios.find(p => p.id === entryId);
-      if (entry) {
-        entry.aiSummary = entry.aiSummary || {};
-        entry.aiSummary[field] = value;
-        saveState(true);
-      }
-    }
-
-    function deletePortfolioEntry(entryId) {
-      openConfirmModal(
-        '일지 삭제',
-        '선택한 재배 포트폴리오 일지를 삭제하시겠습니까?',
-        () => {
-          const crop = getCurrentCrop();
-          if (!crop || !crop.portfolios) return;
-          crop.portfolios = crop.portfolios.filter(p => p.id !== entryId);
-          saveState(true);
-          renderPortfolioView();
-          showToast('일지가 삭제되었습니다.', 'info');
-        }
-      );
-    }
-
-    // =========================================================================
     // 7. 인쇄 준비, 커스텀 확인 모달 및 토스트 알림 유틸리티
     // =========================================================================
     function prepareAndPrint() {
@@ -3419,25 +2974,6 @@
 
     window.addEventListener('DOMContentLoaded', () => initApp());
   
-    // 사진 드래그 앤 드롭
-    (function initPhotoDropzone() {
-      const zone = document.getElementById('photo-dropzone');
-      if (!zone) return;
-      const on = e => { e.preventDefault(); e.stopPropagation(); zone.classList.add('drag-over'); };
-      const off = e => { e.preventDefault(); zone.classList.remove('drag-over'); };
-      ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, on));
-      ['dragleave', 'dragend'].forEach(ev => zone.addEventListener(ev, off));
-      zone.addEventListener('drop', e => {
-        e.preventDefault(); e.stopPropagation(); zone.classList.remove('drag-over');
-        const files = [...((e.dataTransfer && e.dataTransfer.files) || [])].filter(f => (f.type || '').startsWith('image/'));
-        if (!files.length) { showToast('이미지 파일을 끌어다 놓아 주세요.', 'error'); return; }
-        handlePhotoFiles(files);
-      });
-      // 영역 밖에 놓아도 브라우저가 사진 파일로 이동하지 않게 차단
-      ['dragover', 'drop'].forEach(ev => window.addEventListener(ev, e => {
-        if (!(e.target.closest && e.target.closest('#photo-dropzone'))) e.preventDefault();
-      }));
-    })();
   </script>
 
   <!-- 폴더 연결 안내 (연결 전·라이브러리가 비었을 때) -->
@@ -3450,21 +2986,23 @@
         <button id="gate-reconnect" onclick="gateReconnect()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">다시 연결</button>
         <button id="gate-pick" onclick="connectLocalDirectory()" class="hidden px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-sm font-semibold text-slate-700">📂 폴더 선택</button>
         <button id="gate-add" onclick="openLibraryManager()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">📚 라이브러리 열기</button>
+        <button id="gate-look" onclick="closeGate()" class="hidden px-5 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-100">그냥 둘러보기</button>
       </div>
-      <p class="text-[11px] text-slate-400 mt-4">smartfarm 폴더(안에 app, library 폴더가 있는 폴더)를 고르고 “파일 편집 허용”을 눌러 주세요.</p>
+      <p id="gate-foot" class="text-[11px] text-slate-400 mt-4">smartfarm 폴더(안에 app, library 폴더가 있는 폴더)를 고르고 “파일 편집 허용”을 눌러 주세요.</p>
     </div>
   </div>
 
   <!-- 사진 크게 보기 -->
   <div id="photo-viewer" class="fixed inset-0 z-50 bg-slate-950/90 hidden items-center justify-center no-print" onclick="if(event.target===this)closePhotoViewer()">
     <button onclick="closePhotoViewer()" class="absolute top-4 right-5 text-white text-2xl" aria-label="닫기">✕</button>
-    <button onclick="stepPhotoViewer(-1)" class="absolute left-3 sm:left-6 text-white text-4xl px-3" aria-label="이전 사진">‹</button>
+    <button id="photo-prev" onclick="stepPhotoViewer(-1)" class="absolute left-3 sm:left-6 text-white text-4xl px-3" aria-label="이전 사진">‹</button>
     <img id="photo-viewer-img" src="" alt="" class="max-w-[92vw] max-h-[86vh] object-contain rounded-lg shadow-2xl">
-    <button onclick="stepPhotoViewer(1)" class="absolute right-3 sm:right-6 text-white text-4xl px-3" aria-label="다음 사진">›</button>
+    <button id="photo-next" onclick="stepPhotoViewer(1)" class="absolute right-3 sm:right-6 text-white text-4xl px-3" aria-label="다음 사진">›</button>
     <span id="photo-viewer-count" class="absolute bottom-5 text-white/80 text-sm"></span>
   </div>
 
   <script src="../shared/storage.js"></script>
+  <script src="journal.js"></script>
   <script src="library.js"></script>
 </body>
 </html>
