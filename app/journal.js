@@ -181,9 +181,9 @@
   }
   function renderPhotoGrid() {
     $('pf-photo-grid').innerHTML = pfPhotos.map((p, i) => `
-      <div class="relative rounded-lg overflow-hidden border ${i === 0 ? 'border-purple-400 ring-2 ring-purple-200' : 'border-slate-200'} bg-white">
+      <div class="relative rounded-lg overflow-hidden border ${i === 0 ? 'border-emerald-400 ring-2 ring-emerald-200' : 'border-slate-200'} bg-white">
         <img src="${p.url}" class="w-full h-20 object-contain bg-slate-100" alt="">
-        ${i === 0 ? '<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-purple-600 text-white text-[10px] font-bold">대표</span>' : ''}
+        ${i === 0 ? '<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">대표</span>' : ''}
         <div class="absolute bottom-0 inset-x-0 flex justify-between bg-slate-900/60 text-white text-[11px]">
           <button type="button" onclick="movePhoto(${i},-1)" class="px-1.5" title="앞으로">◀</button>
           <button type="button" onclick="removePhoto(${i})" class="px-1.5" title="빼기">✕</button>
@@ -250,7 +250,7 @@
   // g: 품종 자료(guide)의 목표 범위 이름 → 그래프 뒤의 초록 띠
   // 그래프·표시용 측정 항목 (순서 = 화면 순서: 변동성이 크고 중요한 값부터, 일장은 거의 안 바뀌므로 맨 아래)
   const METRICS = [
-    { k: 'temp', n: '온도', u: '°C', c: '#b45309', g: 'tempDay' }, { k: 'humidity', n: '습도', u: '%', c: '#3b82f6', g: 'humidity' }, { k: 'ec', n: 'EC', u: 'dS/m', c: '#8b5cf6', g: 'ec' }, { k: 'ph', n: 'pH', u: '', c: '#10b981', g: 'ph' },
+    { k: 'temp', n: '온도', u: '°C', c: '#b45309', g: 'tempDay' }, { k: 'humidity', n: '습도', u: '%', c: '#3b82f6', g: 'humidity' }, { k: 'ec', n: 'EC', u: 'dS/m', c: '#8b5cf6', g: 'ec' }, { k: 'ph', n: 'pH', u: '', c: '#4C7264', g: 'ph' },
     { k: 'co2', n: 'CO₂', u: 'ppm', c: '#64748b', g: 'co2' }, { k: 'lux', n: '광량', u: 'lux', c: '#eab308', g: 'lux' }, { k: 'ppfd', n: '광량', u: 'PPFD', c: '#db2777' }, { k: 'waterTemp', n: '수온', u: '°C', c: '#0ea5e9', g: 'waterTemp' }, { k: 'dayHours', n: '일장', u: '시간', c: '#f59e0b' },
     { k: 'cutG', n: '수확량 (하루)', u: 'g', c: '#ea580c' }, { k: 'cutGsum', n: '수확량 (누적)', u: 'g', c: '#c2410c' }, { k: 'cutN', n: '수확 개수 (하루)', u: '개', c: '#ea580c' }, { k: 'cutNsum', n: '수확 개수 (누적)', u: '개', c: '#c2410c' }]; // 수확량은 가끔 적으므로 맨 아래. 적은 작물에서만 보임. g·kg은 합치고 개수는 따로
   const GROUPS = [['temp', 'waterTemp', 'humidity', 'ec', 'ph'], ['dayHours', 'lux', 'ppfd', 'co2'], ['harvest']]; // 글 보기·출력의 줄 (입력 양식과 같음). 수확량은 적은 글에만 나옴
@@ -500,7 +500,7 @@
           ${step(-1, '‹ 이전 글')}${step(1, '다음 글 ›')}
         </div>
         <div class="flex gap-2">
-          <button type="button" onclick="openForm('${e.id}')" class="px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-xs font-semibold text-purple-700 hover:bg-purple-100">✏️ 수정</button>
+          <button type="button" onclick="openForm('${e.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-100">✏️ 수정</button>
           <button type="button" onclick="deletePost('${e.id}')" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-500 hover:text-rose-600 hover:bg-rose-50">🗑 삭제</button>
         </div>
       </div>
@@ -530,7 +530,7 @@
       return `<tr onclick="viewPost('${e.id}')" class="border-t border-slate-100 hover:bg-emerald-50/50 cursor-pointer">
         <td class="py-3 px-3 text-center text-xs text-slate-400">${e.no ? pad(e.no, 3) : list.length - start - i}</td>
         <td class="py-3 px-3 text-xs text-slate-600 whitespace-nowrap">${esc(e.date)}</td>
-        <td class="py-3 px-3 hidden sm:table-cell"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-100 text-purple-800 whitespace-nowrap">${esc(e.stage)}</span></td>
+        <td class="py-3 px-3 hidden sm:table-cell"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 whitespace-nowrap">${esc(e.stage)}</span></td>
         <td class="py-3 px-3">${src ? `<div class="flex items-center gap-2.5"><img src="${srcOf(src)}" data-k="${esc(src)}" alt="" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0"><div class="min-w-0">${title}</div></div>` : title}</td>
         <td class="py-3 px-3 hidden md:table-cell text-xs text-slate-500 truncate max-w-[22rem]">${esc((e.memo || '').slice(0, 60))}</td>
       </tr>`;
@@ -580,7 +580,7 @@
     let g = '';
     for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); g += `<line x1="${L}" x2="${W - Rm}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${fmt(v)}</text>`; }
     // 목표 범위 띠 (그 글의 생육 단계 기준)
-    pts.forEach((p, i) => { if (one(p)) g += `<line class="band" x1="${X(i) - step / 2}" x2="${X(i) + step / 2}" y1="${Y(p.r[0])}" y2="${Y(p.r[0])}" stroke="#10b981" stroke-width="2" stroke-dasharray="6 4"/>`; else if (p.r) g += `<rect class="band" x="${X(i) - step / 2}" y="${Y(p.r[1])}" width="${step}" height="${Math.max(1, Y(p.r[0]) - Y(p.r[1]))}" fill="#10b981" fill-opacity=".13"/>`; });
+    pts.forEach((p, i) => { if (one(p)) g += `<line class="band" x1="${X(i) - step / 2}" x2="${X(i) + step / 2}" y1="${Y(p.r[0])}" y2="${Y(p.r[0])}" stroke="#4C7264" stroke-width="2" stroke-dasharray="6 4"/>`; else if (p.r) g += `<rect class="band" x="${X(i) - step / 2}" y="${Y(p.r[1])}" width="${step}" height="${Math.max(1, Y(p.r[0]) - Y(p.r[1]))}" fill="#4C7264" fill-opacity=".13"/>`; });
     const every = Math.max(1, Math.ceil(n / Math.min(8, Math.floor((W - L - Rm) / 48))));
     pts.forEach((p, i) => { if (i === n - 1 || (i % every === 0 && n - 1 - i >= every)) g += `<text x="${X(i)}" y="${H - B + 19}" text-anchor="middle" font-size="11" fill="#64748b">${p.d.slice(5)}</text>`; });
     const tip = p => `<title>${esc(p.d)}${p.st ? ' · ' + esc(p.st) : ''} · ${mt.n} ${p.v}${mt.u ? ' ' + mt.u : ''}${p.r ? ` (목표 ${one(p) ? p.r[0] : p.r.join('~')})` : ''}</title>`;

@@ -19,6 +19,14 @@
   <meta property="og:image:height" content="600">
   <meta name="twitter:card" content="summary_large_image">
   <script src="../shared/vendor/tailwind-3.4.17.js"></script>
+  <script>
+    // 앱의 기본 색: 로고의 짙은 초록(#1C312A)과 연분홍(#EECDC8). emerald를 이 초록 계열로 바꿔 씀
+    // 뜻이 있는 색(AI 초안·경고의 amber, 오류·수확의 rose, B 탱크의 blue 등)은 그대로 둠
+    tailwind.config = { theme: { extend: { colors: {
+      emerald: { 50: '#F2F5F3', 100: '#E1E9E5', 200: '#C6D3CC', 300: '#9DB3A9', 400: '#6F8F82', 500: '#4C7264', 600: '#1C312A', 700: '#2B473D', 800: '#1C312A', 900: '#14241F' },
+      blush: { DEFAULT: '#EECDC8', light: '#F6E3E0' }
+    } } } };
+  </script>
   <style>
     :root{color-scheme:light;}
     html{background:#f8fafc;color-scheme:light;}
@@ -27,7 +35,10 @@
     html body option{background-color:#fff;color:#0f172a;}
     html body input[type="range"]{background-color:transparent;}
     html body table{color:#1e293b;}
-    #photo-dropzone.drag-over{background-color:#f3e8ff;border-color:#9333ea;box-shadow:0 0 0 3px rgba(147,51,234,.2);}
+    /* 위쪽 메뉴의 탭 번호 */
+    .tab-btn > span:first-child{background-color:#2B473D;color:#E1E9E5;}
+    .tab-btn.active > span:first-child{background-color:#EECDC8;color:#1C312A;}
+    #photo-dropzone.drag-over{background-color:#F2F5F3;border-color:#1C312A;box-shadow:0 0 0 3px rgba(28,49,42,.2);}
     body {
       font-family: 'Malgun Gothic', '맑은 고딕', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
       background-color: #f8fafc;
@@ -138,7 +149,7 @@
     html.typing header { position: static; } /* 휴대폰에서 글 쓰는 동안 위쪽 메뉴가 화면을 가리지 않게 */
     /* 휴대폰: 글쓰기 버튼을 화면 아래에 크게 늘 보이게 (글 쓰는 동안은 숨김) */
     @media screen and (max-width: 639px) {
-      #write-btn { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20; justify-content: center; padding: 14px; font-size: 17px; border-radius: 16px; box-shadow: 0 6px 20px rgba(88, 28, 135, .35); }
+      #write-btn { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20; justify-content: center; padding: 14px; font-size: 17px; border-radius: 16px; box-shadow: 0 6px 20px rgba(28, 49, 42, .35); }
       #pf-form-card:not(.hidden) ~ div #write-btn, html.typing #write-btn { display: none; }
       body:has(#tab-portfolio:not(.hidden) #pf-form-card:not(.hidden)) header { position: static; }
       body:has(#tab-portfolio:not(.hidden)) footer { margin-bottom: 84px; }
@@ -146,22 +157,22 @@
     /* 인쇄·PDF: 화면 크기와 상관없이 같은 모양이 되게 pt·mm로만 꾸밈 */
     @page portfolio {
       size: A4; margin: 13mm 12mm 15mm;
-      @bottom-left { content: '재배 포트폴리오'; font: 700 8pt sans-serif; color: #065f46; }
+      @bottom-left { content: '재배 포트폴리오'; font: 700 8pt sans-serif; color: #1C312A; }
       @bottom-right { content: counter(page) ' / ' counter(pages); font: 8pt sans-serif; color: #64748b; }
     }
-    #pf-print-head { align-items: center; gap: 4mm; padding: 4.5mm 5mm; margin-bottom: 7mm; background: #065f46; color: #fff; border-radius: 3mm; }
-    #pf-print-head img { width: 13mm; height: 13mm; border: .3mm solid #d1fae5; border-radius: 3mm; }
-    #pf-print-head small { display: block; font-size: 8pt; line-height: 1.3; letter-spacing: .08em; color: #d1fae5; }
+    #pf-print-head { align-items: center; gap: 4mm; padding: 4.5mm 5mm; margin-bottom: 7mm; background: #1C312A; color: #fff; border-radius: 3mm; }
+    #pf-print-head img { width: 13mm; height: 13mm; border: .3mm solid #E1E9E5; border-radius: 3mm; }
+    #pf-print-head small { display: block; font-size: 8pt; line-height: 1.3; letter-spacing: .08em; color: #EECDC8; }
     #pf-print-head h1 { font-size: 18pt; line-height: 1.25; font-weight: 700; }
-    #pf-print-head .side { margin-left: auto; text-align: right; font-size: 8.5pt; line-height: 1.5; color: #e2e8e5; white-space: nowrap; }
+    #pf-print-head .side { margin-left: auto; text-align: right; font-size: 8.5pt; line-height: 1.5; color: #E1E9E5; white-space: nowrap; }
     #pf-print-head .side b { font-size: 10.5pt; color: #fff; }
     .pr-post { font-size: 10pt; line-height: 1.55; }
     .pr-post + .pr-post { margin-top: 9mm; }
-    .pr-head { display: flex; align-items: center; gap: 3mm; padding-bottom: 2mm; border-bottom: .6mm solid #065f46; break-inside: avoid; break-after: avoid; }
-    .pr-no { flex: none; padding: .6mm 2.2mm; border-radius: 1.5mm; background: #065f46; color: #fff; font-size: 8.5pt; font-weight: 700; }
+    .pr-head { display: flex; align-items: center; gap: 3mm; padding-bottom: 2mm; border-bottom: .6mm solid #1C312A; break-inside: avoid; break-after: avoid; }
+    .pr-no { flex: none; padding: .6mm 2.2mm; border-radius: 1.5mm; background: #1C312A; color: #fff; font-size: 8.5pt; font-weight: 700; }
     .pr-head h2 { flex: 1; min-width: 0; font-size: 13pt; line-height: 1.35; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
-    .pr-stage { flex: none; max-width: 45mm; padding: .6mm 2.8mm; border-radius: 5mm; background: #d1fae5; color: #065f46; font-size: 8.5pt; font-weight: 700; }
-    .pr-date { flex: none; font-size: 10pt; font-weight: 700; color: #065f46; }
+    .pr-stage { flex: none; max-width: 45mm; padding: .6mm 2.8mm; border-radius: 5mm; background: #E1E9E5; color: #1C312A; font-size: 8.5pt; font-weight: 700; }
+    .pr-date { flex: none; font-size: 10pt; font-weight: 700; color: #1C312A; }
     .pr-meas { margin-top: 2.5mm; border: .3mm solid #cbd5d1; border-radius: 2mm; background: #f3f6f5; break-inside: avoid; }
     .pr-meas div { flex: 1; padding: 1.6mm 1mm; text-align: center; white-space: nowrap; }
     .pr-meas section { display: flex; }
@@ -170,9 +181,9 @@
     .pr-meas small { display: block; font-size: 7.5pt; line-height: 1.4; color: #64748b; }
     .pr-meas b { font-size: 11pt; line-height: 1.35; color: #0f172a; }
     .pr-meas i { margin-left: .5mm; font-size: 7pt; font-style: normal; color: #64748b; }
-    .pr-text { margin-top: 3mm; padding-left: 3mm; border-left: .9mm solid #065f46; }
+    .pr-text { margin-top: 3mm; padding-left: 3mm; border-left: .9mm solid #1C312A; }
     .pr-text.issue { border-color: #d98d80; }
-    .pr-text b { display: block; font-size: 8pt; color: #065f46; break-after: avoid; }
+    .pr-text b { display: block; font-size: 8pt; color: #1C312A; break-after: avoid; }
     .pr-text.issue b { color: #a8503f; }
     .pr-text p { white-space: pre-wrap; overflow-wrap: anywhere; orphans: 2; widows: 2; }
     .pr-photos { display: grid; gap: 2.5mm; margin-top: 3.5mm; }
@@ -200,7 +211,7 @@
     .pr-view .pr-photos { gap: 10px; margin-top: 18px; }
     .pr-view .pr-photos button { display: block; width: 100%; }
     .pr-view .pr-photos img { border: 1px solid #dbe3df; border-radius: 8px; }
-    .pr-view .pr-photos button:hover img { border-color: #065f46; }
+    .pr-view .pr-photos button:hover img { border-color: #1C312A; }
     .pr-view .pr-photos.c1 img { max-height: 70vh; }
     @media (max-width: 639px) {
       .pr-view .pr-head { flex-wrap: wrap; gap: 8px; }
@@ -308,7 +319,7 @@
   </div>
 
   <!-- 상단 고정 헤더 (내비게이션 & 컨트롤) -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+  <header class="bg-emerald-600 border-b border-emerald-600 sticky top-0 z-30 shadow-sm no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
         <!-- 브랜드 & 타이틀 -->
@@ -317,12 +328,12 @@
             <!-- 제목 옆 작은 로고: 정사각 바탕 없이 책만, 작은 크기에서 보이게 원본 새싹 연필을 크게 넣음 (아이콘은 favicon.svg) -->
             <img src="logo-book.svg" alt="" class="h-11 w-auto shrink-0">
             <div>
-              <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">스마트팜 재배 라이브러리</h1>
-              <p class="text-xs text-slate-500 hidden sm:block">품종 정보서 · 재배계획서 · 재배 포트폴리오</p>
+              <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">스마트팜 재배 라이브러리</h1>
+              <p class="text-xs text-blush hidden sm:block">품종 정보서 · 재배계획서 · 재배 포트폴리오</p>
             </div>
           </div>
           <!-- 모바일 인쇄 버튼 -->
-          <button onclick="prepareAndPrint()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200" title="인쇄하기">
+          <button onclick="prepareAndPrint()" class="lg:hidden p-2.5 rounded-xl bg-emerald-700 text-white border border-emerald-500 hover:bg-emerald-500" title="인쇄하기">
             <span class=" not-italic leading-none" aria-hidden="true">🖨</span>
           </button>
         </div>
@@ -330,11 +341,11 @@
         <!-- 작물 검색/선택 및 유틸리티 툴바 -->
         <div class="flex flex-wrap xl:flex-nowrap items-center gap-2 xl:min-w-0 whitespace-nowrap">
           <!-- 로컬 폴더 직접 연동 버튼 (File System Access API) -->
-          <button id="local-folder-btn" onclick="connectLocalDirectory()" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold border border-indigo-200 transition flex items-center gap-1.5" title="내 PC 폴더를 지정해 품종 라이브러리(JSON)와 사진 파일을 직접 저장/불러옵니다">
-            <span class="text-indigo-600 not-italic leading-none" aria-hidden="true">📂</span>
+          <button id="local-folder-btn" onclick="connectLocalDirectory()" class="px-3 py-2 rounded-xl bg-emerald-700 text-white hover:bg-emerald-500 text-xs font-bold border border-emerald-500 transition flex items-center gap-1.5" title="내 PC 폴더를 지정해 품종 라이브러리(JSON)와 사진 파일을 직접 저장/불러옵니다">
+            <span class="not-italic leading-none" aria-hidden="true">📂</span>
             <span id="local-folder-status">로컬 폴더 연결</span>
           </button>
-          <button id="sync-btn" onclick="syncDrive()" class="relative px-3 py-2 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 text-xs font-bold border border-sky-200 transition flex items-center gap-1.5" title="구글 드라이브와 일지·사진을 맞춥니다. 다른 PC·휴대폰의 일지와 합쳐집니다">
+          <button id="sync-btn" onclick="syncDrive()" class="relative px-3 py-2 rounded-xl bg-emerald-700 text-white hover:bg-emerald-500 text-xs font-bold border border-emerald-500 transition flex items-center gap-1.5" title="구글 드라이브와 일지·사진을 맞춥니다. 다른 PC·휴대폰의 일지와 합쳐집니다">
             <span aria-hidden="true">☁️</span><span>Sync</span><span id="sync-ok" class="hidden" aria-hidden="true">✓</span><span id="sync-n" class="hidden absolute -top-2 -right-2 min-w-[20px] px-1.5 rounded-full bg-rose-600 text-white text-[11px] leading-5 text-center"></span>
           </button>
 
@@ -348,60 +359,60 @@
             </div>
           </div>
 
-          <button onclick="openLibraryManager()" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold border border-emerald-200 transition flex items-center gap-1.5">
+          <button onclick="openLibraryManager()" class="px-3 py-2 rounded-xl bg-emerald-700 text-white hover:bg-emerald-500 text-xs font-semibold border border-emerald-500 transition flex items-center gap-1.5">
             <span class=" not-italic leading-none" aria-hidden="true">📚</span><span>라이브러리</span>
           </button>
 
-          <button onclick="shareCrop()" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold border border-emerald-200 transition flex items-center gap-1.5" title="지금 고른 품종의 웹 페이지 주소를 보냅니다">
+          <button onclick="shareCrop()" class="px-3 py-2 rounded-xl bg-emerald-700 text-white hover:bg-emerald-500 text-xs font-semibold border border-emerald-500 transition flex items-center gap-1.5" title="지금 고른 품종의 웹 페이지 주소를 보냅니다">
             <span class=" not-italic leading-none" aria-hidden="true">🔗</span><span>공유</span>
           </button>
 
-          <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+          <div class="h-5 w-px bg-emerald-500 hidden sm:block"></div>
 
-          <button onclick="prepareAndPrint()" class="hidden lg:flex px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition items-center gap-1.5 shadow-sm">
+          <button onclick="prepareAndPrint()" class="hidden lg:flex px-3.5 py-2 rounded-xl bg-blush hover:bg-blush-light text-emerald-600 text-xs font-semibold transition items-center gap-1.5 shadow-sm">
             <span class=" not-italic leading-none" aria-hidden="true">🖨</span><span>인쇄 / PDF 출력</span>
           </button>
         </div>
       </div>
 
-      <p id="sync-info" class="hidden mb-2 px-3 text-[11px] text-sky-800"></p>
+      <p id="sync-info" class="hidden mb-2 px-3 text-[11px] text-emerald-100"></p>
       <!-- 로컬 폴더 연동 상태 안내 배너 (연결 시 표시) -->
-      <div id="local-sync-bar" class="hidden py-1.5 px-3 mb-2 rounded-xl bg-indigo-50/80 border border-indigo-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-indigo-900">
+      <div id="local-sync-bar" class="hidden py-1.5 px-3 mb-2 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-900">
         <div class="flex items-center gap-2">
           <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span><strong>폴더에 자동 저장 중:</strong> <code id="local-dir-name" class="bg-white px-1.5 py-0.5 rounded border border-indigo-200 font-bold"></code></span>
-          <span class="text-indigo-600 hidden md:inline">(품종: <code>library/varieties/작물_품종.json</code> · 일지: <code>journal/portfolios/</code> · 사진: <code>journal/photos/</code>)</span>
+          <span><strong>폴더에 자동 저장 중:</strong> <code id="local-dir-name" class="bg-white px-1.5 py-0.5 rounded border border-emerald-200 font-bold"></code></span>
+          <span class="text-emerald-600 hidden md:inline">(품종: <code>library/varieties/작물_품종.json</code> · 일지: <code>journal/portfolios/</code> · 사진: <code>journal/photos/</code>)</span>
         </div>
         <div class="flex items-center gap-2">
           <button id="update-btn" onclick="updateLibrary()" title="웹에서 새 품종과 바뀐 품종을 받습니다 (일지·사진은 그대로)" class="px-2.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 font-bold text-white">Update</button>
-          <button onclick="syncFromLocalDirectory()" class="px-2 py-0.5 rounded bg-white border border-indigo-300 hover:bg-indigo-100 font-semibold text-indigo-800">
+          <button onclick="syncFromLocalDirectory()" class="px-2 py-0.5 rounded bg-white border border-emerald-300 hover:bg-emerald-100 font-semibold text-emerald-800">
             <span class="mr-1 not-italic leading-none" aria-hidden="true">🔄</span>폴더에서 다시 읽기
           </button>
-          <button onclick="disconnectLocalDirectory()" class="text-indigo-500 hover:text-rose-600 underline">연결 해제</button>
+          <button onclick="disconnectLocalDirectory()" class="text-emerald-500 hover:text-rose-600 underline">연결 해제</button>
         </div>
       </div>
 
       <!-- 3대 핵심 서식 탭 내비게이션 -->
       <nav class="flex gap-1 sm:gap-2 overflow-x-auto pt-1 -mb-px">
-        <button onclick="switchTab('tab-variety')" id="btn-tab-variety" class="tab-btn active px-4 py-2.5 text-sm font-bold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap flex items-center gap-2 transition">
-          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 text-xs flex items-center justify-center font-bold">1</span>
-          품종 정보서 <span class="text-xs font-normal text-slate-400 hidden md:inline">(기준 데이터)</span>
+        <button onclick="switchTab('tab-variety')" id="btn-tab-variety" class="tab-btn active px-4 py-2.5 text-sm font-bold border-b-2 border-blush text-blush whitespace-nowrap flex items-center gap-2 transition">
+          <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">1</span>
+          품종 정보서 <span class="text-xs font-normal text-emerald-300 hidden md:inline">(기준 데이터)</span>
         </button>
-        <button onclick="switchTab('tab-plan')" id="btn-tab-plan" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center gap-2 transition">
-          <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">2</span>
-          재배계획서 <span class="text-xs font-normal text-slate-400 hidden md:inline">(연간 일정 & 환경·배양액)</span>
+        <button onclick="switchTab('tab-plan')" id="btn-tab-plan" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-emerald-200 hover:text-white whitespace-nowrap flex items-center gap-2 transition">
+          <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">2</span>
+          재배계획서 <span class="text-xs font-normal text-emerald-300 hidden md:inline">(연간 일정 & 환경·배양액)</span>
         </button>
-        <button onclick="switchTab('tab-manual')" id="btn-tab-manual" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center gap-2 transition">
-          <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">3</span>
-          재배 매뉴얼 <span class="text-xs font-normal text-slate-400 hidden md:inline">(단계별 맞출 값)</span>
+        <button onclick="switchTab('tab-manual')" id="btn-tab-manual" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-emerald-200 hover:text-white whitespace-nowrap flex items-center gap-2 transition">
+          <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">3</span>
+          재배 매뉴얼 <span class="text-xs font-normal text-emerald-300 hidden md:inline">(단계별 맞출 값)</span>
         </button>
-        <button onclick="switchTab('tab-portfolio')" id="btn-tab-portfolio" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center gap-2 transition">
-          <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">4</span>
-          재배 포트폴리오 <span class="text-xs font-normal text-slate-400 hidden md:inline">(일지 게시판)</span>
+        <button onclick="switchTab('tab-portfolio')" id="btn-tab-portfolio" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-emerald-200 hover:text-white whitespace-nowrap flex items-center gap-2 transition">
+          <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">4</span>
+          재배 포트폴리오 <span class="text-xs font-normal text-emerald-300 hidden md:inline">(일지 게시판)</span>
         </button>
-        <button onclick="switchTab('tab-refs')" id="btn-tab-refs" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center gap-2 transition">
-          <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">5</span>
-          참고 자료 <span class="text-xs font-normal text-slate-400 hidden md:inline">(출처)</span>
+        <button onclick="switchTab('tab-refs')" id="btn-tab-refs" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-emerald-200 hover:text-white whitespace-nowrap flex items-center gap-2 transition">
+          <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">5</span>
+          참고 자료 <span class="text-xs font-normal text-emerald-300 hidden md:inline">(출처)</span>
         </button>
       </nav>
     </div>
@@ -512,8 +523,8 @@
             </div>
           </div>
           <!-- 일장 반응 -->
-          <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100">
-            <label class="block text-xs font-bold text-indigo-900 mb-2"><span class="mr-1.5 not-italic leading-none" aria-hidden="true">🌗</span>일장 반응</label>
+          <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-100">
+            <label class="block text-xs font-bold text-emerald-900 mb-2"><span class="mr-1.5 not-italic leading-none" aria-hidden="true">🌗</span>일장 반응</label>
             <div class="flex flex-col gap-2" id="v-trait-photo">
               <!-- JS 렌더링 -->
             </div>
@@ -528,15 +539,15 @@
       </div>
 
       <!-- 3. 발아 정보 (생육 정보와 완전 분리된 전용 카드) -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border-2 border-teal-100 card-shadow">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border-2 border-emerald-100 card-shadow">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 mb-4 gap-2">
           <div>
-            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-teal-800">번식 방식
-              <select id="g-propagation" onchange="updateGermField('propagation', this.value)" class="px-2 py-0.5 rounded bg-teal-100 text-teal-900 text-[11px] font-bold border border-teal-200">
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-800">번식 방식
+              <select id="g-propagation" onchange="updateGermField('propagation', this.value)" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[11px] font-bold border border-emerald-200">
                 <option value="종자">종자</option><option value="영양번식">영양번식 (자묘·삽목·포기나누기)</option><option value="접목묘">접목묘</option><option value="포자">포자 (이끼: 포자·조각 뿌리기)</option><option value="종균">종균 (버섯)</option>
               </select></label>
             <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1 flex items-center gap-2">
-              <span class="text-teal-600 not-italic leading-none" aria-hidden="true">🌱</span><span id="g-title">3. 번식·육묘 기준</span>
+              <span class="text-emerald-600 not-italic leading-none" aria-hidden="true">🌱</span><span id="g-title">3. 번식·육묘 기준</span>
             </h2>
           </div>
           <span id="g-sub" class="text-xs text-slate-500 no-print">번식 방식에 따라 칸 이름이 바뀝니다.</span>
@@ -580,9 +591,9 @@
             <input type="text" id="g-ec-ph" onchange="updateGermField('ecPh', this.value)" class="w-full font-semibold text-slate-900 text-sm bg-white px-3 py-1.5 rounded-lg border border-slate-200">
           </div>
         </div>
-        <div class="mt-4 p-3.5 rounded-xl bg-teal-50/60 border border-teal-100">
-          <label class="block text-xs font-bold text-teal-900 mb-1"><span class="text-teal-600 mr-1.5 not-italic leading-none" aria-hidden="true">💧</span><span id="g-l7">7) 발아기 수분 관리 핵심 지침</span></label>
-          <input type="text" id="g-moisture" onchange="updateGermField('moisture', this.value)" class="w-full text-sm text-slate-800 bg-white px-3 py-2 rounded-lg border border-teal-200/70">
+        <div class="mt-4 p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100">
+          <label class="block text-xs font-bold text-emerald-900 mb-1"><span class="text-emerald-600 mr-1.5 not-italic leading-none" aria-hidden="true">💧</span><span id="g-l7">7) 발아기 수분 관리 핵심 지침</span></label>
+          <input type="text" id="g-moisture" onchange="updateGermField('moisture', this.value)" class="w-full text-sm text-slate-800 bg-white px-3 py-2 rounded-lg border border-emerald-200/70">
         </div>
       </div>
 
@@ -685,7 +696,7 @@
       <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">서식 02 · 맞춤형 재배계획서</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">서식 02 · 맞춤형 재배계획서</span>
             <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">재배 작형 및 현장 조건 설정</h2>
           </div>
           <span class="text-xs text-slate-500">실제 재배 지역과 시설 유형에 맞춰 계획 값을 조정하세요.</span>
@@ -775,7 +786,7 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200 card-shadow space-y-4">
           <div>
             <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <span class="text-blue-600 not-italic leading-none" aria-hidden="true">🌊</span>2. 재배 방식 <span class="text-xs font-normal text-slate-400">(복수 선택)</span>
+              <span class="text-emerald-600 not-italic leading-none" aria-hidden="true">🌊</span>2. 재배 방식 <span class="text-xs font-normal text-slate-400">(복수 선택)</span>
             </h3>
             <p class="text-xs text-slate-500 mt-0.5">토양 재배 또는 아쿠아포닉스 체크 시 전용 관리 패널이 하단에 활성화됩니다.</p>
           </div>
@@ -785,8 +796,8 @@
           </div>
 
           <!-- 수경재배 세부 방식 -->
-          <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
-            <span class="block text-xs font-bold text-blue-900 mb-2">수경 재배 세부 방식 (해당 시 체크)</span>
+          <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100">
+            <span class="block text-xs font-bold text-emerald-900 mb-2">수경 재배 세부 방식 (해당 시 체크)</span>
             <div id="p-hydro-sub-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
               <!-- JS 렌더링 -->
             </div>
@@ -817,26 +828,26 @@
           </div>
 
           <!-- [조건부 패널 B] 아쿠아포닉스 선택 시 활성화 -->
-          <div id="aquaponics-dynamic-panel" class="hidden p-4 rounded-xl bg-cyan-50 border border-cyan-200 space-y-3">
-            <h4 class="text-xs font-bold text-cyan-900 flex items-center gap-1.5">
-              <span class="text-cyan-700 not-italic leading-none" aria-hidden="true">🐟</span>아쿠아포닉스 수조·순환 수질 관리 기준
+          <div id="aquaponics-dynamic-panel" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+            <h4 class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+              <span class="text-emerald-700 not-italic leading-none" aria-hidden="true">🐟</span>아쿠아포닉스 수조·순환 수질 관리 기준
             </h4>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               <div class="hidden">
-                <label class="block text-[11px] font-semibold text-cyan-800 mb-1">수온 (°C)</label>
-                <input type="text" id="p-aqua-temp" onchange="updatePlanAquaField('waterTemp', this.value)" placeholder="22~26°C" class="w-full px-2.5 py-1.5 text-xs bg-white border border-cyan-300 rounded-lg">
+                <label class="block text-[11px] font-semibold text-emerald-800 mb-1">수온 (°C)</label>
+                <input type="text" id="p-aqua-temp" onchange="updatePlanAquaField('waterTemp', this.value)" placeholder="22~26°C" class="w-full px-2.5 py-1.5 text-xs bg-white border border-emerald-300 rounded-lg">
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-cyan-800 mb-1">용존산소 DO (mg/L)</label>
-                <input type="text" id="p-aqua-do" onchange="updatePlanAquaField('do', this.value)" placeholder="6.0 이상" class="w-full px-2.5 py-1.5 text-xs bg-white border border-cyan-300 rounded-lg">
+                <label class="block text-[11px] font-semibold text-emerald-800 mb-1">용존산소 DO (mg/L)</label>
+                <input type="text" id="p-aqua-do" onchange="updatePlanAquaField('do', this.value)" placeholder="6.0 이상" class="w-full px-2.5 py-1.5 text-xs bg-white border border-emerald-300 rounded-lg">
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-cyan-800 mb-1">암모니아 NH₃ (ppm)</label>
-                <input type="text" id="p-aqua-nh3" onchange="updatePlanAquaField('ammonia', this.value)" placeholder="0.5 미만" class="w-full px-2.5 py-1.5 text-xs bg-white border border-cyan-300 rounded-lg">
+                <label class="block text-[11px] font-semibold text-emerald-800 mb-1">암모니아 NH₃ (ppm)</label>
+                <input type="text" id="p-aqua-nh3" onchange="updatePlanAquaField('ammonia', this.value)" placeholder="0.5 미만" class="w-full px-2.5 py-1.5 text-xs bg-white border border-emerald-300 rounded-lg">
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-cyan-800 mb-1">아질산염 NO₂ (ppm)</label>
-                <input type="text" id="p-aqua-no2" onchange="updatePlanAquaField('nitrite', this.value)" placeholder="0.5 미만" class="w-full px-2.5 py-1.5 text-xs bg-white border border-cyan-300 rounded-lg">
+                <label class="block text-[11px] font-semibold text-emerald-800 mb-1">아질산염 NO₂ (ppm)</label>
+                <input type="text" id="p-aqua-no2" onchange="updatePlanAquaField('nitrite', this.value)" placeholder="0.5 미만" class="w-full px-2.5 py-1.5 text-xs bg-white border border-emerald-300 rounded-lg">
               </div>
             </div>
           </div>
@@ -953,8 +964,8 @@
           <div class="rounded-xl border border-amber-200 overflow-hidden"><div class="px-3 py-2 bg-amber-50 text-xs font-bold text-amber-800">C 탱크 (산·알칼리)</div>
             <table class="w-full text-sm"><tbody id="tank-c-tbody"></tbody></table></div>
         </div>
-        <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-100">
-          <p class="text-xs text-indigo-900 mb-3">원수 성분은 반영하지 않는 계산입니다. 조제 후 EC·pH는 단순 비례하지 않으므로 직접 측정해 기록하세요.</p>
+        <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-100">
+          <p class="text-xs text-emerald-900 mb-3">원수 성분은 반영하지 않는 계산입니다. 조제 후 EC·pH는 단순 비례하지 않으므로 직접 측정해 기록하세요.</p>
           <div class="grid grid-cols-2 gap-3 max-w-md">
             <label class="block"><span class="block text-[11px] font-semibold text-slate-600 mb-1">실측 EC (dS/m)</span><input type="text" id="measured-ec" onchange="updatePlanNutrientMeasure('measuredEc', this.value)" placeholder="예: 1.45" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white"></label>
             <label class="block"><span class="block text-[11px] font-semibold text-slate-600 mb-1">실측 pH</span><input type="text" id="measured-ph" onchange="updatePlanNutrientMeasure('measuredPh', this.value)" placeholder="예: 5.8" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white"></label>
@@ -984,8 +995,8 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><span class="text-emerald-600" aria-hidden="true">📈</span>현장 실측 환경 데이터 누적 그래프</h3>
           <div class="flex flex-wrap gap-2">
-            <select id="chart-metric" onchange="renderChart()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-purple-500"></select>
-            <select id="chart-type" onchange="renderChart()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-purple-500">
+            <select id="chart-metric" onchange="renderChart()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-emerald-500"></select>
+            <select id="chart-type" onchange="renderChart()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-emerald-500">
               <option value="line">꺾은선 그래프</option><option value="bar">막대 그래프</option><option value="dot">점 그래프</option>
             </select>
           </div>
@@ -994,24 +1005,24 @@
       </div>
 
       <!-- 글쓰기 -->
-      <div id="pf-form-card" class="hidden bg-white rounded-2xl p-5 sm:p-6 border-2 border-purple-100 card-shadow no-print">
+      <div id="pf-form-card" class="hidden bg-white rounded-2xl p-5 sm:p-6 border-2 border-emerald-100 card-shadow no-print">
         <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-          <span class="text-purple-600 leading-none" aria-hidden="true">✏️</span><span id="pf-form-title">새 재배 활동 일지 작성</span>
+          <span class="text-emerald-600 leading-none" aria-hidden="true">✏️</span><span id="pf-form-title">새 재배 활동 일지 작성</span>
         </h3>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">기록 날짜 *</label>
-                <input type="date" id="log-date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-purple-500">
+                <input type="date" id="log-date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">현재 생육 단계 *</label>
-                <select id="log-stage" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-purple-500"></select>
+                <select id="log-stage" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500"></select>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">주요 작업명 <span class="font-normal text-slate-400">(비우면 자동 이름)</span></label>
-                <input type="text" id="log-task" placeholder="예: 본포 정식 및 1차 양액 공급" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-purple-500">
+                <input type="text" id="log-task" placeholder="예: 본포 정식 및 1차 양액 공급" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
               </div>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
@@ -1036,18 +1047,18 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">생육 관찰 메모 (사실 기록)</label>
-                <textarea id="log-memo" rows="3" placeholder="예: 본엽 4매 전개 확인, 뿌리 활착 양호하며 신초 생장 속도가 빠름." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-purple-500"></textarea>
+                <textarea id="log-memo" rows="3" placeholder="예: 본엽 4매 전개 확인, 뿌리 활착 양호하며 신초 생장 속도가 빠름." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-emerald-500"></textarea>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">특이사항 / 문제 및 조치 내역</label>
-                <textarea id="log-issue" rows="3" placeholder="예: 하엽 일부 팁번 징후 관찰되어 야간 습도 상향 및 칼슘 엽면시비 실시." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-purple-500"></textarea>
+                <textarea id="log-issue" rows="3" placeholder="예: 하엽 일부 팁번 징후 관찰되어 야간 습도 상향 및 칼슘 엽면시비 실시." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-emerald-500"></textarea>
               </div>
             </div>
           </div>
           <div class="flex flex-col justify-between bg-slate-50 p-4 rounded-xl border border-slate-200">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-2"><span class="text-purple-600 mr-1.5" aria-hidden="true">📷</span>현장 관찰 사진 업로드</label>
-              <label id="photo-dropzone" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-300 rounded-xl bg-white hover:bg-purple-50/40 hover:border-purple-400 transition cursor-pointer overflow-hidden relative">
+              <label class="block text-xs font-bold text-slate-700 mb-2"><span class="text-emerald-600 mr-1.5" aria-hidden="true">📷</span>현장 관찰 사진 업로드</label>
+              <label id="photo-dropzone" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-300 rounded-xl bg-white hover:bg-emerald-50/40 hover:border-emerald-400 transition cursor-pointer overflow-hidden relative">
                 <div id="log-photo-placeholder" class="text-center p-4">
                   <span class="text-2xl text-slate-400 mb-1 leading-none" aria-hidden="true">☁️</span>
                   <p class="text-xs font-medium text-slate-600">사진을 끌어다 놓거나 클릭해서 고르기 (여러 장 가능)</p>
@@ -1057,7 +1068,7 @@
               </label>
               <div id="pf-photo-grid" class="grid grid-cols-3 gap-2 mt-2"></div>
             </div>
-            <button onclick="savePost()" class="mt-4 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+            <button onclick="savePost()" class="mt-4 w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
               <span aria-hidden="true">💾</span><span>완료</span>
             </button>
             <button type="button" onclick="cancelForm()" class="mt-2 w-full py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-medium hover:bg-slate-50 transition">취소 (저장 안 함)</button>
@@ -1072,15 +1083,15 @@
           <div>
             <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><span class="text-emerald-600" aria-hidden="true">🔖</span>재배 포트폴리오 게시판</h3>
             <p class="text-xs text-slate-500 mt-0.5">품종별로 <code>journal/portfolios/</code>에 글, <code>journal/photos/</code>에 사진이 저장됩니다.</p>
-            <button type="button" onclick="importGrowLog()" class="mt-1 text-xs font-semibold text-sky-700 underline no-print">Grow Log 기록 가져오기</button>
+            <button type="button" onclick="importGrowLog()" class="mt-1 text-xs font-semibold text-emerald-700 underline no-print">Grow Log 기록 가져오기</button>
             <p id="harvest-sum" class="hidden mt-1.5 text-sm font-bold text-emerald-700"></p>
           </div>
           <div class="flex flex-wrap items-center gap-2 no-print">
-            <button type="button" id="write-btn" onclick="openForm()" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-1.5"><span aria-hidden="true">✏️</span>글쓰기</button>
-            <select id="stage-filter" onchange="searchPosts()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-purple-500"></select>
+            <button type="button" id="write-btn" onclick="openForm()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-1.5"><span aria-hidden="true">✏️</span>글쓰기</button>
+            <select id="stage-filter" onchange="searchPosts()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-slate-50 focus:outline-none focus:border-emerald-500"></select>
             <div class="relative">
               <span class="text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 leading-none" aria-hidden="true">🔍</span>
-              <input type="text" id="search-input" oninput="searchPosts()" placeholder="작업명·메모·날짜 검색..." class="pl-8 pr-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-purple-500 w-44 sm:w-52">
+              <input type="text" id="search-input" oninput="searchPosts()" placeholder="작업명·메모·날짜 검색..." class="pl-8 pr-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-emerald-500 w-44 sm:w-52">
             </div>
           </div>
         </div>
@@ -1091,7 +1102,7 @@
       <!-- 안내·누적 글 수 -->
       <div class="pf-screen-only bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800">서식 03 · 반복 활용형 재배 포트폴리오</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">서식 03 · 반복 활용형 재배 포트폴리오</span>
           <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">재배 포트폴리오 게시판 (작성 · 저장 · 열람)</h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">글쓰기로 사진·측정값·관찰 메모를 저장하면 게시글로 쌓이고, 제목을 눌러 열람·수정·삭제할 수 있습니다. 글과 사진은 연결한 폴더에 저장됩니다.</p>
         </div>
@@ -1116,7 +1127,7 @@
   <!-- 푸터 -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-12 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p><span class="text-indigo-600 mr-1.5 not-italic leading-none" aria-hidden="true">💾</span>모든 내용은 연결한 <strong>smartfarm 폴더</strong>에 자동 저장되며, 이전 내용은 <code>backup/</code>에 보관됩니다.</p>
+      <p><span class="text-emerald-600 mr-1.5 not-italic leading-none" aria-hidden="true">💾</span>모든 내용은 연결한 <strong>smartfarm 폴더</strong>에 자동 저장되며, 이전 내용은 <code>backup/</code>에 보관됩니다.</p>
       <p><a href="privacy.html" class="underline">개인정보 안내</a></p>
       <p class="font-medium text-slate-600">스마트팜 개발자 과정 통합 재배 서식 시스템</p>
     </div>
@@ -2088,11 +2099,11 @@
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const isActive = btn.id === 'btn-' + tabId;
         if (isActive) {
-          btn.classList.add('active', 'border-emerald-600', 'text-emerald-700', 'font-bold');
-          btn.classList.remove('border-transparent', 'text-slate-500', 'font-semibold');
+          btn.classList.add('active', 'border-blush', 'text-blush', 'font-bold');
+          btn.classList.remove('border-transparent', 'text-emerald-200', 'hover:text-white', 'font-semibold');
         } else {
-          btn.classList.remove('active', 'border-emerald-600', 'text-emerald-700', 'font-bold');
-          btn.classList.add('border-transparent', 'text-slate-500', 'font-semibold');
+          btn.classList.remove('active', 'border-blush', 'text-blush', 'font-bold');
+          btn.classList.add('border-transparent', 'text-emerald-200', 'hover:text-white', 'font-semibold');
         }
       });
       saveState(false);
@@ -2555,8 +2566,8 @@
       document.getElementById('p-systems-grid').innerHTML = CULTIVATION_SYSTEMS.map(sys => {
         const checked = systems.includes(sys);
         return `
-          <label class="flex items-center gap-2 p-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition ${checked ? 'bg-blue-50 border-blue-400 text-blue-900' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
-            <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePlanArray('systems', '${sys}', this.checked)" class="rounded text-blue-600 focus:ring-blue-500">
+          <label class="flex items-center gap-2 p-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition ${checked ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePlanArray('systems', '${sys}', this.checked)" class="rounded text-emerald-600 focus:ring-emerald-500">
             <span>${sys}</span>
           </label>
         `;
@@ -2567,8 +2578,8 @@
       document.getElementById('p-hydro-sub-grid').innerHTML = HYDRO_SUBTYPES.map(sub => {
         const checked = hydroSubs.includes(sub);
         return `
-          <label class="flex items-center gap-1.5 p-2 rounded-lg border text-xs cursor-pointer transition ${checked ? 'bg-white border-blue-400 text-blue-900 font-semibold shadow-2xs' : 'bg-white/60 border-blue-100 text-slate-600 hover:bg-white'}">
-            <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePlanArray('hydroSubtypes', '${sub}', this.checked)" class="rounded text-blue-600">
+          <label class="flex items-center gap-1.5 p-2 rounded-lg border text-xs cursor-pointer transition ${checked ? 'bg-white border-emerald-400 text-emerald-900 font-semibold shadow-2xs' : 'bg-white/60 border-emerald-100 text-slate-600 hover:bg-white'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePlanArray('hydroSubtypes', '${sub}', this.checked)" class="rounded text-emerald-600">
             <span>${sub}</span>
           </label>
         `;

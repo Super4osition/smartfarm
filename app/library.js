@@ -514,7 +514,7 @@
     $('v-description').value = c.description || '';
     const tr = c.traits || {};
     $('v-trait-photo').innerHTML = PHOTO_TRAITS.map(x => `<label class="flex items-center gap-2 text-xs text-slate-800 cursor-pointer">
-        <input type="radio" name="trait-photo-radio" ${tr.photoperiod === x ? 'checked' : ''} onchange="updateTraitField('photoperiod', '${x}')" class="text-indigo-600 focus:ring-indigo-500"><span>${x}</span></label>`).join('');
+        <input type="radio" name="trait-photo-radio" ${tr.photoperiod === x ? 'checked' : ''} onchange="updateTraitField('photoperiod', '${x}')" class="text-emerald-600 focus:ring-emerald-500"><span>${x}</span></label>`).join('');
     const lim = c.tempLimit || {};
     $('v-limit-min').value = lim.min ?? ''; $('v-limit-max').value = lim.max ?? '';
     $('v-spacing-plant').value = (c.spacing || {}).plant || ''; $('v-spacing-row').value = (c.spacing || {}).row || '';
@@ -926,7 +926,7 @@
     const ecHint = nutriEcGap(crop);
     $('nutri-warn').innerHTML = (ecHint ? `<div class="text-xs p-2.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 flex flex-wrap items-center gap-2">
         <span>💧 이 레시피는 기본 농도(EC ${nutriFmt(ecHint.ec, 2)})입니다. 재배 핵심 지표의 생육기 목표는 EC ${ecHint.lo}~${ecHint.hi} dS/m이므로, 그대로 타면 ${ecHint.ec < ecHint.lo ? '묽습니다' : '진합니다'}.</span>
-        <button onclick="nutriMatchGuideEc()" class="no-print px-2.5 py-1 rounded-lg bg-sky-600 text-white font-semibold hover:bg-sky-700">목표 EC ${ecHint.mid}에 맞추기 (모든 성분 ×${nutriFmt(ecHint.k, 2)})</button></div>` : '')
+        <button onclick="nutriMatchGuideEc()" class="no-print px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700">목표 EC ${ecHint.mid}에 맞추기 (모든 성분 ×${nutriFmt(ecHint.k, 2)})</button></div>` : '')
       + R.warns.map(w => `<p class="text-xs p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">⚠️ ${w}</p>`).join('');
   };
   // 레시피 EC와 재배 핵심 지표(guide.ec.grow)의 차이: 0.2 넘게 벗어나면 안내
