@@ -309,7 +309,7 @@
         <!-- 작물 검색/선택 및 유틸리티 툴바 -->
         <div class="flex flex-wrap items-center gap-2">
           <!-- 로컬 폴더 직접 연동 버튼 (File System Access API) -->
-          <button id="local-folder-btn" onclick="connectLocalDirectory()" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold border border-indigo-200 transition flex items-center gap-1.5" title="내 PC 폴더를 지정해 품종 라이브러리(JSON)와 사진 파일을 직접 저장/불러옵니다">
+          <button id="local-folder-btn" onclick="folderButton()" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold border border-indigo-200 transition flex items-center gap-1.5" title="내 PC 폴더를 지정해 품종 라이브러리(JSON)와 사진 파일을 직접 저장/불러옵니다">
             <span class="text-indigo-600 not-italic leading-none" aria-hidden="true">📂</span>
             <span id="local-folder-status">로컬 폴더 연결</span>
           </button>
@@ -2986,8 +2986,9 @@
         <button id="gate-reconnect" onclick="gateReconnect()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">다시 연결</button>
         <button id="gate-pick" onclick="connectLocalDirectory()" class="hidden px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-sm font-semibold text-slate-700">📂 폴더 선택</button>
         <button id="gate-add" onclick="openLibraryManager()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">📚 라이브러리 열기</button>
+        <button id="gate-look" onclick="closeGate()" class="hidden px-5 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-100">그냥 둘러보기</button>
       </div>
-      <p class="text-[11px] text-slate-400 mt-4">smartfarm 폴더(안에 app, library 폴더가 있는 폴더)를 고르고 “파일 편집 허용”을 눌러 주세요.</p>
+      <p id="gate-foot" class="text-[11px] text-slate-400 mt-4">smartfarm 폴더(안에 app, library 폴더가 있는 폴더)를 고르고 “파일 편집 허용”을 눌러 주세요.</p>
     </div>
   </div>
 

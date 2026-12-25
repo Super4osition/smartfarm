@@ -44,13 +44,30 @@
     $('gate-reconnect').classList.toggle('hidden', !(opts && opts.reconnect));
     $('gate-pick').classList.toggle('hidden', !(opts && opts.pick));
     $('gate-add').classList.toggle('hidden', !(opts && opts.add));
+    $('gate-look').classList.toggle('hidden', !(opts && opts.look));
+    $('gate-foot').classList.toggle('hidden', ON_WEB);
   }
   let rememberedHandle = null;
+  // 웹 주소로 열면 압축을 푼 폴더가 없어도 됨: 품종은 웹에서 읽고, 일지·사진·고친 품종만 고른 폴더에 저장 (webBase)
+  const ON_WEB = /^https?:$/.test(location.protocol);
+  let webBase = null;          // 웹에서 읽은 품종들 (작은 폴더를 쓸 때만). 품종 id → 품종
+  const START_MSG = `일지를 쓰거나 품종을 고치려면
+    <span class="block mt-1 mb-2 font-bold text-slate-800">저장할 폴더를 한 번 정해 주세요</span>
+    <span class="block text-left rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 space-y-1.5">${[
+      '아래 <b>폴더 선택</b>을 누릅니다', '새 폴더를 만들어 고릅니다 <span class="text-slate-500 whitespace-nowrap">(예: smartfarm)</span>', '물어보면 <b>허용</b>을 누릅니다'
+    ].map((t, i) => `<span class="flex gap-2.5"><b class="text-emerald-700">${i + 1}</b><span>${t}</span></span>`).join('')}</span>
+    <span class="block mt-2 text-xs text-slate-500">전에 쓰던 폴더가 있으면 그 폴더를 고르세요</span>`;
+  window.askFolder = function () { // 폴더 없이 둘러보다가 글쓰기 등을 눌렀을 때
+    if (!S.isSupported()) { showToast('이 브라우저는 폴더 저장을 지원하지 않습니다. PC나 안드로이드 휴대폰의 Chrome으로 열어 주세요.', 'error'); return; }
+    showGate(START_MSG, { pick: true, look: appState.crops.length > 0 });
+  };
+  window.closeGate = () => showGate(null);
+  window.folderButton = () => ON_WEB && !localDirHandle ? askFolder() : connectLocalDirectory();
 
   window.gateReconnect = async function () {
     try {
       await S.reconnect(rememberedHandle);
-      if (!(await S.isProjectRoot(rememberedHandle))) {
+      if (!ON_WEB && !(await S.isProjectRoot(rememberedHandle))) {
         const where = S.openedFrom();
         showGate(`기억된 “<b>${rememberedHandle.name}</b>” 폴더에는 앱 파일(app, library)이 없습니다.<br>“폴더 선택”으로 다시 골라 주세요.`
           + (where ? `<br><br><b class="text-emerald-700 break-all">${where.replace(/[&<>"]/g, '')}</b>` : ''), { pick: true });
@@ -62,10 +79,10 @@
   };
   window.connectLocalDirectory = async function () {
     if (!S.isSupported()) { showToast('이 브라우저는 폴더 저장을 지원하지 않습니다. Chrome 또는 Edge로 열어 주세요.', 'error'); return; }
-    try { await useFolder(await S.pickFolder()); }
+    try { await useFolder(await S.pickFolder({ web: ON_WEB })); }
     catch (e) {
       if (e.name === 'AbortError') return;
-      if (e.code === 'not_project') { showGate(e.message, { pick: true }); showToast('다른 폴더를 골랐습니다. 안내를 확인해 주세요.', 'error'); return; }
+      if (e.code === 'not_project') { showGate(e.message, { pick: true, look: ON_WEB && appState.crops.length > 0 }); showToast('다른 폴더를 골랐습니다. 안내를 확인해 주세요.', 'error'); return; }
       showToast(e.message, 'error');
     }
   };
@@ -74,12 +91,15 @@
     localDirHandle = null;
     $('local-folder-status').textContent = '로컬 폴더 연결';
     $('local-sync-bar').classList.add('hidden');
-    appState.crops = [];
+    appState.crops = []; webBase = null;
+    if (await loadPublished()) return; // 웹에서는 둘러보기로 돌아감
     showGate('폴더 연결을 해제했습니다. 다시 쓰려면 폴더를 연결해 주세요.', { pick: true });
   };
   async function useFolder(handle) {
     await Journal.connect(handle);
     localDirHandle = handle;
+    written.clear(); content.clear(); backedUp.clear();
+    webBase = await S.isProjectRoot(handle) ? null : {};
     const rb = $('readonly-banner'); if (rb) rb.remove();
     $('local-folder-status').textContent = `연결됨 (${handle.name})`;
     $('local-dir-name').textContent = handle.name;
@@ -93,6 +113,17 @@
   window.syncFromLocalDirectory = async function () {
     if (!localDirHandle) return;
     const crops = [], bad = [];
+    if (webBase) { // 웹의 품종을 깔고, 폴더에 있는 품종(고친 것·직접 만든 것)으로 바꿈
+      try { webBase = await fetchPublished(); }
+      catch (e) { showToast('품종 자료를 받지 못했습니다. 인터넷을 확인하고 “다시 읽기”를 눌러 주세요.', 'error'); }
+      const mine = new Set((await S.listNames(localDirHandle, VAR_DIR, '.json')).map(f => f.replace(/\.json$/i, ''))), { removed } = await readChanges();
+      for (const [id, base] of Object.entries(webBase)) {
+        if (mine.has(id) || removed.includes(id)) continue;
+        const c = JSON.parse(JSON.stringify(base));
+        written.set(VAR_DIR + '/' + id + '.json', JSON.stringify(stripPf(c), null, 2)); content.set(id, contentOf(c));
+        crops.push(c);
+      }
+    }
     for (const f of await S.listNames(localDirHandle, VAR_DIR, '.json')) {
       const id = f.replace(/\.json$/i, '');
       const path = VAR_DIR + '/' + f;
@@ -111,7 +142,9 @@
     appState.crops = crops;
     if (!crops.some(c => c.id === appState.selectedCropId)) appState.selectedCropId = crops.length ? crops[0].id : null;
     if (bad.length) showToast('읽지 못한 파일 ' + bad.length + '개는 건너뛰었습니다: ' + bad.join(', '), 'error');
-    if (!crops.length) {
+    if (!crops.length && webBase) {
+      showGate('품종 자료를 아직 받지 못했습니다.<br>인터넷에 연결한 뒤 이 화면을 다시 열어 주세요.', {});
+    } else if (!crops.length) {
       showGate('라이브러리가 비어 있습니다.<br>Claude 창에서 <b>/품종 작물 품종</b>으로 만든 뒤 “폴더에서 다시 읽기”를 눌러 주세요.', {});
     } else showGate(null);
     await renderAll();
@@ -178,6 +211,32 @@
     const get = async () => { const r = await fetch(WEB_LIBRARY + path, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.text(); };
     return get().catch(get);   // 한 번 실패하면 다시 한 번
   }
+  // 웹의 품종 전체 (library/all.json — GitHub에 올릴 때 자동으로 만들어짐). 인터넷이 없으면 sw.js가 보관해 둔 것을 줌
+  async function fetchPublished() {
+    const r = await fetch('../library/all.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status);
+    const out = {};
+    for (const c of (await r.json()).varieties) if (c && c.id && typeof c.name === 'string' && c.plan && typeof c.plan === 'object') { if (c.status !== 'verified') c.status = 'draft'; out[c.id] = c; }
+    return out;
+  }
+  // 작은 폴더의 Update: 품종은 열 때마다 웹에서 새로 읽으므로 다시 읽기만 하고, 내가 고친 품종이 웹과 다르면 물어봄
+  async function updateWebBase() {
+    const before = Object.assign({}, webBase);
+    await writeChain; await syncFromLocalDirectory();
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const fresh = Object.keys(webBase).filter(id => !before[id]).length, changed = Object.keys(webBase).filter(id => before[id] && !same(before[id], webBase[id])).length;
+    const mine = (await S.listNames(localDirHandle, VAR_DIR, '.json')).map(f => f.replace(/\.json$/i, ''));
+    const edited = appState.crops.filter(c => mine.includes(c.id) && webBase[c.id] && contentOf(c) !== contentOf(webBase[c.id]));
+    const got = [fresh && `새 품종 ${fresh}개`, changed && `바뀐 품종 ${changed}개`].filter(Boolean).join(', ');
+    if (got) showToast(got + '를 받았습니다.', 'success'); else if (!edited.length) showToast('이미 최신입니다.', 'success');
+    if (edited.length) askReplace(edited, async () => {
+      for (const c of edited) await moveToDeleted(`${VAR_DIR}/${c.id}.json`);
+      const m = await readChanges(); m.edited = m.edited.filter(id => !edited.some(c => c.id === id)); await S.writeJSON(localDirHandle, MY_CHANGES, m);
+      await syncFromLocalDirectory();
+    });
+  }
+  const askReplace = (list, replace) => openConfirmModal('내가 고친 품종',
+    `직접 고친 품종 ${list.length}개가 웹 내용과 다릅니다: ${list.map(x => x.name).join(', ')}. 웹 내용으로 바꿀까요? (취소하면 내 내용을 그대로 두고, 바꾸면 지금 내용은 backup 폴더에 남습니다)`,
+    () => replace().then(() => showToast(`${list.length}개를 웹 내용으로 바꿨습니다.`, 'success'), e => showToast('저장하지 못했습니다: ' + e.message, 'error')));
   // 저장 순서(writeChain)에 넣어 화면의 자동 저장과 겹치지 않게 한다
   function saveWeb(items, replaceEdited) {
     const job = writeChain.then(async () => {
@@ -219,6 +278,7 @@
     const btn = $('update-btn');
     btn.disabled = true; btn.textContent = '받는 중…';
     try {
+      if (webBase) { await updateWebBase(); return; }
       // 품종을 만드는 원본 폴더(.git 있음)는 웹보다 새것일 수 있어 덮어쓰지 않는다
       if (await S.dirAt(localDirHandle, '.git').then(() => true, () => false)) {
         showToast('이 폴더는 품종을 만드는 원본 폴더라 Update가 필요 없습니다.', 'info'); return;
@@ -247,9 +307,7 @@
       if (got) showToast(got + '를 받았습니다.', 'success');
       if (failed) showToast(`${failed}개는 받지 못했습니다. Update를 다시 눌러 주세요.`, 'error');
       if (!got && !failed && !edited.length) showToast('이미 최신입니다.', 'success');
-      if (edited.length) openConfirmModal('내가 고친 품종',
-        `직접 고친 품종 ${edited.length}개가 웹 내용과 다릅니다: ${edited.map(x => x.name).join(', ')}. 웹 내용으로 바꿀까요? (취소하면 내 내용을 그대로 두고, 바꾸면 지금 내용은 backup 폴더에 남습니다)`,
-        () => saveWeb(edited, true).then(() => showToast(`${edited.length}개를 웹 내용으로 바꿨습니다.`, 'success'), e => showToast('저장하지 못했습니다: ' + e.message, 'error')));
+      if (edited.length) askReplace(edited, () => saveWeb(edited, true));
     } catch (e) { console.error(e); showToast('Update하지 못했습니다: ' + e.message, 'error'); }
     finally { btn.disabled = false; btn.textContent = 'Update'; }
   };
@@ -279,24 +337,12 @@
       : '처음 사용합니다. <b>smartfarm 폴더</b>를 골라 주세요.', { pick: true });
   };
 
-  // 웹 공개판(읽기 전용): 폴더 연결 없이 library/index.json 목록의 품종을 읽어 보여 준다.
-  //   index.json 은 GitHub에 올릴 때만 자동으로 만들어진다(.github/workflows/pages.yml). 내 PC에는 없어서 PC에서는 기존처럼 폴더 연결.
-  //   방문자가 화면에서 고쳐도 어디에도 저장되지 않는다. 폴더를 연결하면 그때부터 편집·저장(내 PC 폴더).
+  // 웹 공개판: 폴더를 정하기 전에는 읽기 전용. 방문자가 화면에서 고쳐도 어디에도 저장되지 않음.
+  //   폴더를 고르면 그때부터 편집·저장. 내 PC에서 파일로 열면 all.json을 읽을 수 없어 기존처럼 폴더 연결.
   async function loadPublished() {
+    if (!ON_WEB) return false;
     try {
-      const r = await fetch('../library/index.json', { cache: 'no-cache' });
-      if (!r.ok) return false;
-      const ids = ((await r.json()).ids || []);
-      const getJSON = async url => { const x = await fetch(url, { cache: 'no-cache' }); if (!x.ok) throw new Error(x.status); return x.json(); };
-      const crops = (await Promise.all(ids.map(async id => {
-        try {
-          const url = '../library/varieties/' + encodeURIComponent(id) + '.json';
-          const c = await getJSON(url).catch(() => getJSON(url));   // 한 번 실패하면 다시 한 번
-          if (!c || typeof c.name !== 'string' || typeof c.plan !== 'object') return null;
-          c.id = id; if (c.status !== 'verified') c.status = 'draft';
-          return c;
-        } catch (e) { return null; }
-      }))).filter(Boolean);
+      const crops = Object.values(await fetchPublished());
       if (!crops.length) return false;
       crops.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
       appState.crops = crops;
@@ -304,9 +350,10 @@
       const bar = document.createElement('div');
       bar.id = 'readonly-banner';
       bar.className = 'no-print text-center text-[12px] py-1.5 px-3 bg-amber-50 text-amber-900 border-b border-amber-200';
-      bar.innerHTML = '읽기 전용 공개판입니다 (고쳐도 저장되지 않음). 재배 포트폴리오를 쓰려면 '
-        + '<a href="../smartfarm.zip" download class="inline-block mx-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-bold no-underline">📦 내 PC용 배포판 내려받기</a>'
-        + ' · 이미 내려받았다면 <button onclick="connectLocalDirectory()" class="underline font-bold">smartfarm 폴더 연결</button>';
+      bar.innerHTML = '둘러보는 중입니다 (고쳐도 저장되지 않음). ' + (S.isSupported()
+        ? '<button onclick="askFolder()" class="mx-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-bold">📂 폴더를 정하고 일지 쓰기</button>'
+        : '일지는 PC나 안드로이드 휴대폰의 Chrome에서 쓸 수 있습니다.')
+        + '<a href="../smartfarm.zip" download class="hidden sm:inline-block mx-1 underline">내 PC용 배포판 내려받기</a>';
       document.body.prepend(bar);
       showGate(null);
       renderAll();
@@ -323,7 +370,11 @@
   };
 
   const origSwitchTab = window.switchTab;
-  window.switchTab = function (tabId) { origSwitchTab(tabId); Journal.show(); };
+  window.switchTab = function (tabId) {
+    origSwitchTab(tabId);
+    const b = $('btn-' + tabId), nav = b && b.parentElement; if (nav) nav.scrollLeft = b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2; // 휴대폰에서 고른 탭이 보이게
+    Journal.show();
+  };
 
   // ------------------------------------------------------------------
   // 새 품종 등록: id = 작물_품종, 같은 이름이 있으면 그 품종으로 이동
@@ -956,6 +1007,14 @@
     document.querySelectorAll('.print-value').forEach(s => s.remove());
     document.querySelectorAll('.pv-src').forEach(el => el.classList.remove('pv-src'));
   }
+  // 좁은 화면: 위쪽 메뉴에서 탭 줄만 남기고 나머지는 함께 올라가게 함 (메뉴가 화면을 많이 가리지 않게)
+  const header = document.querySelector('header'), nav = header.querySelector('nav');
+  const stick = () => { header.style.top = innerWidth < 640 ? `${nav.offsetHeight - header.offsetHeight}px` : ''; };
+  new ResizeObserver(stick).observe(header); window.addEventListener('resize', stick);
+
+  // 한 번 연 뒤에는 인터넷 없이도 열리게 함 (웹 공개판에만 있는 sw.js)
+  if (ON_WEB && 'serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(e => console.warn('sw', e));
+
   window.addEventListener('beforeprint', preparePrint);
   window.addEventListener('afterprint', cleanupPrint);
 

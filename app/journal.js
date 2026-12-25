@@ -319,7 +319,7 @@
   window.openForm = async function (editId) {
     if (!await leaveForm()) return;
     if (cur && editId) await loadPhotos(cur, cur.posts.filter(p => p.id === editId));
-    if (!store) { toast('먼저 폴더를 연결해 주세요. 글과 사진은 폴더에 저장됩니다.', 'error'); return; }
+    if (!store) { askFolder(); return; }
     if (!cur) return;
     const stages = stageList(), recent = cur.posts.slice().sort((a, b) => (b.no || 0) - (a.no || 0));
     $('log-stage').innerHTML = stages.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
