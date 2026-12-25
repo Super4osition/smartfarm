@@ -20,11 +20,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <script src="../shared/vendor/tailwind-3.4.17.js"></script>
   <script>
-    // 앱의 기본 색: 로고의 짙은 초록(#1C312A)과 연분홍(#EECDC8). emerald를 이 초록 계열로 바꿔 씀
+    // 앱의 기본 색: 로고의 짙은 초록(#1C312A)과 아이보리(#F3EBDA). emerald를 이 초록 계열로 바꿔 씀
     // 뜻이 있는 색(AI 초안·경고의 amber, 오류·수확의 rose, B 탱크의 blue 등)은 그대로 둠
     tailwind.config = { theme: { extend: { colors: {
       emerald: { 50: '#F2F5F3', 100: '#E1E9E5', 200: '#C6D3CC', 300: '#9DB3A9', 400: '#6F8F82', 500: '#4C7264', 600: '#1C312A', 700: '#2B473D', 800: '#1C312A', 900: '#14241F' },
-      blush: { DEFAULT: '#EECDC8', light: '#F6E3E0' }
+      ivory: { DEFAULT: '#F3EBDA', light: '#FBF7EE' }
     } } } };
   </script>
   <style>
@@ -37,7 +37,7 @@
     html body table{color:#1e293b;}
     /* 위쪽 메뉴의 탭 번호 */
     .tab-btn > span:first-child{background-color:#2B473D;color:#E1E9E5;}
-    .tab-btn.active > span:first-child{background-color:#EECDC8;color:#1C312A;}
+    .tab-btn.active > span:first-child{background-color:#F3EBDA;color:#1C312A;}
     #photo-dropzone.drag-over{background-color:#F2F5F3;border-color:#1C312A;box-shadow:0 0 0 3px rgba(28,49,42,.2);}
     body {
       font-family: 'Malgun Gothic', '맑은 고딕', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
@@ -162,7 +162,7 @@
     }
     #pf-print-head { align-items: center; gap: 4mm; padding: 4.5mm 5mm; margin-bottom: 7mm; background: #1C312A; color: #fff; border-radius: 3mm; }
     #pf-print-head img { width: 13mm; height: 13mm; border: .3mm solid #E1E9E5; border-radius: 3mm; }
-    #pf-print-head small { display: block; font-size: 8pt; line-height: 1.3; letter-spacing: .08em; color: #EECDC8; }
+    #pf-print-head small { display: block; font-size: 8pt; line-height: 1.3; letter-spacing: .08em; color: #F3EBDA; }
     #pf-print-head h1 { font-size: 18pt; line-height: 1.25; font-weight: 700; }
     #pf-print-head .side { margin-left: auto; text-align: right; font-size: 8.5pt; line-height: 1.5; color: #E1E9E5; white-space: nowrap; }
     #pf-print-head .side b { font-size: 10.5pt; color: #fff; }
@@ -329,7 +329,7 @@
             <img src="logo-book.svg" alt="" class="h-11 w-auto shrink-0">
             <div>
               <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">스마트팜 재배 라이브러리</h1>
-              <p class="text-xs text-blush hidden sm:block">품종 정보서 · 재배계획서 · 재배 포트폴리오</p>
+              <p class="text-xs text-ivory hidden sm:block">품종 정보서 · 재배계획서 · 재배 포트폴리오</p>
             </div>
           </div>
           <!-- 모바일 인쇄 버튼 -->
@@ -369,7 +369,7 @@
 
           <div class="h-5 w-px bg-emerald-500 hidden sm:block"></div>
 
-          <button onclick="prepareAndPrint()" class="hidden lg:flex px-3.5 py-2 rounded-xl bg-blush hover:bg-blush-light text-emerald-600 text-xs font-semibold transition items-center gap-1.5 shadow-sm">
+          <button onclick="prepareAndPrint()" class="hidden lg:flex px-3.5 py-2 rounded-xl bg-ivory hover:bg-ivory-light text-emerald-600 text-xs font-semibold transition items-center gap-1.5 shadow-sm">
             <span class=" not-italic leading-none" aria-hidden="true">🖨</span><span>인쇄 / PDF 출력</span>
           </button>
         </div>
@@ -394,7 +394,7 @@
 
       <!-- 3대 핵심 서식 탭 내비게이션 -->
       <nav class="flex gap-1 sm:gap-2 overflow-x-auto pt-1 -mb-px">
-        <button onclick="switchTab('tab-variety')" id="btn-tab-variety" class="tab-btn active px-4 py-2.5 text-sm font-bold border-b-2 border-blush text-blush whitespace-nowrap flex items-center gap-2 transition">
+        <button onclick="switchTab('tab-variety')" id="btn-tab-variety" class="tab-btn active px-4 py-2.5 text-sm font-bold border-b-2 border-ivory text-ivory whitespace-nowrap flex items-center gap-2 transition">
           <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">1</span>
           품종 정보서 <span class="text-xs font-normal text-emerald-300 hidden md:inline">(기준 데이터)</span>
         </button>
@@ -2099,10 +2099,10 @@
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const isActive = btn.id === 'btn-' + tabId;
         if (isActive) {
-          btn.classList.add('active', 'border-blush', 'text-blush', 'font-bold');
+          btn.classList.add('active', 'border-ivory', 'text-ivory', 'font-bold');
           btn.classList.remove('border-transparent', 'text-emerald-200', 'hover:text-white', 'font-semibold');
         } else {
-          btn.classList.remove('active', 'border-blush', 'text-blush', 'font-bold');
+          btn.classList.remove('active', 'border-ivory', 'text-ivory', 'font-bold');
           btn.classList.add('border-transparent', 'text-emerald-200', 'hover:text-white', 'font-semibold');
         }
       });

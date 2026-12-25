@@ -1,8 +1,8 @@
 /* book.css — 품종 읽기 페이지 + 전자책(EPUB/PDF) 공용 디자인
-   기준: reference/forms_3page.pdf (연분홍 배지 · 짙은 초록 머리글 · 둥근 회색 테두리 칸 · 색 상자)
+   기준: reference/forms_3page.pdf (아이보리 배지 · 짙은 초록 머리글 · 둥근 회색 테두리 칸 · 색 상자)
    외부 폰트·CDN 없음. 흐름형(글자 크기를 바꾸면 다시 배치) */
 :root {
-  --ink: #111827; --sub: #6b7280; --line: #e5e7eb; --card: #f9fafb; --accent: #1C312A; --blush: #EECDC8; /* 로고의 짙은 초록과 연분홍 (앱과 같은 색) */
+  --ink: #111827; --sub: #6b7280; --line: #e5e7eb; --card: #f9fafb; --accent: #1C312A; --ivory: #F3EBDA; /* 로고의 짙은 초록과 아이보리 (앱과 같은 색) */
   --amber-bg: #fffbeb; --amber-bd: #fcd34d; --amber-tx: #92400e; --amber: #fcd34d;
   --rose-bg: #fff1f2;  --rose-bd: #fda4af;  --rose-tx: #9f1239;  --rose: #fda4af;
   --em-bg: #E1E9E5;    --em-bd: #9DB3A9;    --em-tx: #1C312A;    --emerald: #9DB3A9;
@@ -20,7 +20,7 @@ body {
 /* 머리 */
 .head { margin-bottom: 1.25rem; padding: 1.1rem 1.2rem 1.2rem; border-radius: .9rem; background: var(--accent); color: #fff; }
 .badge { display: inline-block; margin: 0 0 .5rem; padding: .15rem .7rem; border-radius: 999px;
-  background: var(--blush); color: var(--accent); font-size: .8rem; font-weight: 700; }
+  background: var(--ivory); color: var(--accent); font-size: .8rem; font-weight: 700; }
 h1 { margin: 0; font-size: 2rem; line-height: 1.25; letter-spacing: -.02em; }
 .aliases { margin: .3rem 0 0; color: #C6D3CC; font-size: .875rem; }
 .lead { margin: .75rem 0 0; font-size: 1.05rem; }
