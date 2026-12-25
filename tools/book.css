@@ -1,11 +1,11 @@
 /* book.css — 품종 읽기 페이지 + 전자책(EPUB/PDF) 공용 디자인
-   기준: reference/forms_3page.pdf (초록 배지 · 굵은 제목 + 검은 줄 · 둥근 회색 테두리 칸 · 색 상자)
+   기준: reference/forms_3page.pdf (아이보리 배지 · 짙은 초록 머리글 · 둥근 회색 테두리 칸 · 색 상자)
    외부 폰트·CDN 없음. 흐름형(글자 크기를 바꾸면 다시 배치) */
 :root {
-  --ink: #111827; --sub: #6b7280; --line: #e5e7eb; --card: #f9fafb; --accent: #059669;
+  --ink: #111827; --sub: #6b7280; --line: #e5e7eb; --card: #f9fafb; --accent: #1C312A; --ivory: #F3EBDA; /* 로고의 짙은 초록과 아이보리 (앱과 같은 색) */
   --amber-bg: #fffbeb; --amber-bd: #fcd34d; --amber-tx: #92400e; --amber: #fcd34d;
   --rose-bg: #fff1f2;  --rose-bd: #fda4af;  --rose-tx: #9f1239;  --rose: #fda4af;
-  --em-bg: #ecfdf5;    --em-bd: #6ee7b7;    --em-tx: #065f46;    --emerald: #6ee7b7;
+  --em-bg: #E1E9E5;    --em-bd: #9DB3A9;    --em-tx: #1C312A;    --emerald: #9DB3A9;
   --sky-bg: #f0f9ff;   --sky-bd: #7dd3fc;   --sky-tx: #075985;
 }
 * { box-sizing: border-box; }
@@ -18,11 +18,11 @@ body {
 .variety { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
 
 /* 머리 */
-.head { border-bottom: 2px solid var(--ink); padding-bottom: 1rem; margin-bottom: 1.25rem; }
+.head { margin-bottom: 1.25rem; padding: 1.1rem 1.2rem 1.2rem; border-radius: .9rem; background: var(--accent); color: #fff; }
 .badge { display: inline-block; margin: 0 0 .5rem; padding: .15rem .7rem; border-radius: 999px;
-  background: #d1fae5; color: var(--em-tx); font-size: .8rem; font-weight: 700; }
+  background: var(--ivory); color: var(--accent); font-size: .8rem; font-weight: 700; }
 h1 { margin: 0; font-size: 2rem; line-height: 1.25; letter-spacing: -.02em; }
-.aliases { margin: .3rem 0 0; color: var(--sub); font-size: .875rem; }
+.aliases { margin: .3rem 0 0; color: #C6D3CC; font-size: .875rem; }
 .lead { margin: .75rem 0 0; font-size: 1.05rem; }
 
 .notice { margin: 0 0 1.25rem; padding: .7rem .9rem; border: 1px dashed #f59e0b; border-radius: .6rem;
@@ -105,7 +105,7 @@ i.gen { font-style: normal; font-size: .68rem; font-weight: 700; color: var(--am
 .vlist span { color: var(--sub); font-size: .85rem; }
 .refs { margin: 0; padding-left: 1.3rem; font-size: .88rem; }
 .refs li { margin: .2rem 0; }
-a { color: #047857; }
+a { color: var(--accent); }
 
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: 1.5rem;
   padding-top: .7rem; border-top: 1px solid var(--line); color: var(--sub); font-size: .8rem; }
