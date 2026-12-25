@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50">
   <path d="M4.5 0H37A3 3 0 0 1 40 3V47A3 3 0 0 1 37 50H4.5A4.5 4.5 0 0 1 0 45.5V4.5A4.5 4.5 0 0 1 4.5 0Z" fill="#EECDC8"/>
   <path d="M5.6 44.2H40V46.2H5.6A1 1 0 0 1 5.6 44.2Z" fill="#1C312A"/>
-  <g transform="translate(0 -2.6)">
-  <path d="M20 21.5C17 13.5 11 9 3 9.5C5 17.5 11.5 22.5 20 21.5Z" fill="#1C312A"/>
-  <path d="M20 26C21.5 17 28 11 37 11C36 20 29.5 26.5 20 26Z" fill="#1C312A"/>
-  <path d="M18.4 20H21.6V34L20 41L18.4 34Z" fill="#1C312A"/>
-  <path d="M17.5 34.4H22.5V35.6H17.5Z" fill="#EECDC8"/>
+  <g transform="translate(-8.16 -8.4) scale(.88)">
+    <path d="M29.4 31H34.6V44.5L32 55L29.4 44.5Z" fill="#1C312A"/>
+    <path d="M29.4 44.5L30.7 46.2L32 44.5L33.3 46.2L34.6 44.5" stroke="#EECDC8" stroke-width="1" stroke-linejoin="round" fill="none"/>
+    <path d="M30.9 50.8H33.1" stroke="#EECDC8" stroke-width="1" stroke-linecap="round"/>
+    <path d="M32 33C23 33 15 26 14 15C25 15 32 22 32 33Z" fill="#1C312A"/>
+    <path d="M32 38C32 27 39 19 50 18C50 29 43 37 32 38Z" fill="#1C312A"/>
   </g>
 </svg>
