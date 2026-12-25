@@ -312,7 +312,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
         <!-- 브랜드 & 타이틀 -->
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between shrink-0">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-sm">
               <span class="text-lg not-italic leading-none" aria-hidden="true">🌿</span>
@@ -329,7 +329,7 @@
         </div>
 
         <!-- 작물 검색/선택 및 유틸리티 툴바 -->
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap xl:flex-nowrap items-center gap-2 xl:min-w-0 whitespace-nowrap">
           <!-- 로컬 폴더 직접 연동 버튼 (File System Access API) -->
           <button id="local-folder-btn" onclick="connectLocalDirectory()" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold border border-indigo-200 transition flex items-center gap-1.5" title="내 PC 폴더를 지정해 품종 라이브러리(JSON)와 사진 파일을 직접 저장/불러옵니다">
             <span class="text-indigo-600 not-italic leading-none" aria-hidden="true">📂</span>
@@ -340,7 +340,7 @@
           </button>
 
           <!-- 작물 검색 및 선택기 -->
-          <div class="relative flex-1 sm:flex-initial min-w-[200px]">
+          <div class="relative flex-1 sm:flex-initial min-w-[200px] xl:shrink">
             <div class="flex items-center bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100">
               <span class="text-slate-400 text-xs mr-2 not-italic leading-none" aria-hidden="true">🔍</span>
               <select id="crop-selector" onchange="selectCrop(this.value)" class="bg-transparent text-sm font-semibold text-slate-800 w-full focus:outline-none cursor-pointer">
@@ -349,12 +349,12 @@
             </div>
           </div>
 
-          <button onclick="shareCrop()" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold border border-emerald-200 transition flex items-center gap-1.5" title="지금 고른 품종의 웹 페이지 주소를 보냅니다">
-            <span class=" not-italic leading-none" aria-hidden="true">🔗</span><span>공유</span>
-          </button>
-
           <button onclick="openLibraryManager()" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold border border-emerald-200 transition flex items-center gap-1.5">
             <span class=" not-italic leading-none" aria-hidden="true">📚</span><span>라이브러리</span>
+          </button>
+
+          <button onclick="shareCrop()" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold border border-emerald-200 transition flex items-center gap-1.5" title="지금 고른 품종의 웹 페이지 주소를 보냅니다">
+            <span class=" not-italic leading-none" aria-hidden="true">🔗</span><span>공유</span>
           </button>
 
           <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
