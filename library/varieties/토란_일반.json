@@ -1,0 +1,686 @@
+{
+  "id": "토란_일반",
+  "status": "draft",
+  "name": "토란 (일반)",
+  "aliases": [
+    "토란",
+    "알토란",
+    "taro",
+    "Colocasia esculenta"
+  ],
+  "categories": [
+    "근채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "땅속 알줄기와 줄기(토란대)를 먹는 더운 지방 채소로 국·찜에 쓴다. 덥고 습한 곳을 좋아하고 가뭄에 약하며 서리를 맞으면 잎이 죽는다. 봄에 심어 서리 전에 캔다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호온성 (22~30°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": 15,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "영양번식",
+    "rate": "90% 이상 (일반)",
+    "method": "30~40g 씨토란을 골에 심고 흙 덮기",
+    "media": "노지 밭 흙 (갈이흙이 깊은 양토·점질토)",
+    "depth": "50 ~ 100mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "약 30일 (일반), 싹 틔워 심으면 빨라짐",
+    "moisture": "심은 뒤 흙이 마르지 않게 한다. 25~30°C 묘상에서 미리 싹을 틔우면 고르게 난다"
+  },
+  "durations": {
+    "germination": "30일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "105일",
+    "harvest": "40일",
+    "total": "약 175일",
+    "note": "5월 상순 심기→6월 상순 싹→9월 중순~10월 하순 수확"
+  },
+  "spacing": {
+    "plant": "30~45",
+    "row": "70~90"
+  },
+  "harvestInfo": {
+    "criteria": "잎이 누렇게 되기 시작할 때부터 서리 오기 직전까지 (9월 중순~10월 하순)"
+  },
+  "region": "전국 (서리 없는 날 160일 이하인 고랭지 제외)",
+  "writtenDate": "2026-12-26",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.7,
+        7.4
+      ],
+      "grow": [
+        5.7,
+        7.4
+      ],
+      "harvest": [
+        5.7,
+        7.4
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.7,
+        2.5
+      ],
+      "grow": [
+        1.7,
+        2.5
+      ],
+      "harvest": [
+        1.7,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        75,
+        85
+      ],
+      "grow": [
+        75,
+        85
+      ],
+      "harvest": [
+        75,
+        85
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        25,
+        30
+      ],
+      "grow": [
+        25,
+        30
+      ],
+      "harvest": [
+        20,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        20,
+        25
+      ],
+      "grow": [
+        20,
+        25
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        4000,
+        80000
+      ],
+      "grow": [
+        80000,
+        80000
+      ],
+      "harvest": [
+        80000,
+        80000
+      ]
+    },
+    "general": [
+      "co2",
+      "humidity",
+      "tempNight"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "돌림병 (역병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "여름 장마철, 고온에 비가 많을 때",
+      "symptom": "황갈색 둥근 겹무늬, 습하면 흰 곰팡이",
+      "prevention": "건전 씨토란, 배수, 이어짓기 피하기",
+      "control": "병든 포기 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "갈색무늬병 (오점병)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "7~8월, 칼리 부족·바람 안 통할 때",
+      "symptom": "담갈색 병반에 그을음 같은 곰팡이",
+      "prevention": "칼리 충분히, 바람길 확보",
+      "control": "병든 잎 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "썩음병 (무름병)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "수확 무렵 비가 많을 때, 이어짓기",
+      "symptom": "잎자루가 물러지고 속이 검붉게 썩음",
+      "prevention": "벼과 작물 3~4년 돌려짓기, 배수",
+      "control": "병든 포기를 밭 밖으로, 씨토란 소독"
+    },
+    {
+      "type": "병해",
+      "name": "마른썩음병 (건부병)",
+      "stages": [
+        "germ",
+        "harvest"
+      ],
+      "condition": "병든 씨토란으로 옮음",
+      "symptom": "씨토란에 적갈색 줄·반점, 껍질이 뜸",
+      "prevention": "반점 있는 씨토란 골라내기",
+      "control": "씨토란 소독"
+    },
+    {
+      "type": "해충",
+      "name": "세줄박각시",
+      "stages": [
+        "grow"
+      ],
+      "condition": "6~8월 잎 뒤에 알을 낳음",
+      "symptom": "애벌레가 잎 가장자리부터 먹음",
+      "prevention": "예찰",
+      "control": "잡아 죽이거나 어릴 때 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "담배거세미나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "8~10월, 한 해 5~6번 발생",
+      "symptom": "애벌레가 떼로 잎을 갉아 먹음",
+      "prevention": "알 덩이·어린 애벌레 잎 제거",
+      "control": "어린 애벌레 때 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물류",
+      "stages": [
+        "grow"
+      ],
+      "condition": "7월 하순~8월 중순 크게 늘어남",
+      "symptom": "잎 뒤에서 즙을 빨아 자람이 나빠짐",
+      "prevention": "예찰",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "응애류",
+      "stages": [
+        "grow"
+      ],
+      "condition": "8월 중하순, 덥고 마를 때",
+      "symptom": "잎이 누렇게 바래고 마름",
+      "prevention": "마르지 않게 물 주기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "순멎이 (싹 없음)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "칼슘·붕소 부족, 칼리 과잉, 고온건조",
+      "symptom": "알토란 눈이 죽어 순이 안 자람",
+      "prevention": "가물 때 물 주기, 석회 주기",
+      "control": "염화칼슘·붕산 0.5% 잎에 뿌리기"
+    },
+    {
+      "type": "생리장해",
+      "name": "갈라진 토란·잘록 토란",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "가물다가 갑자기 물이 많을 때",
+      "symptom": "알이 갈라지거나 허리가 잘록해짐",
+      "prevention": "장마 뒤 3일 간격으로 고르게 물 주기",
+      "control": "골라내기"
+    },
+    {
+      "type": "생리장해",
+      "name": "저온 장해",
+      "stages": [
+        "germ",
+        "harvest"
+      ],
+      "condition": "15°C 아래 생육 멈춤, 저장 5°C 이하",
+      "symptom": "눈이 썩고 저장 중 물러짐",
+      "prevention": "늦서리 뒤 심기, 서리 전 수확",
+      "control": "8~10°C에 저장"
+    }
+  ],
+  "manual": {
+    "basis": "알토란(새끼토란용), 노지 보통재배 (5월 상순 심기, 9월 중순~10월 하순 수확), 심은 때부터",
+    "goal": "알토란 수량 최대",
+    "summary": [
+      {
+        "title": "토란은 더위와 물을 좋아합니다.",
+        "text": "5월 상순에 씨토란을 심으면 → 한 달쯤 뒤 싹이 나고 → 여름에 잎이 크게 자라며 → 알토란이 굵어져 9월 중순부터 서리 전까지 캡니다."
+      },
+      {
+        "title": "가물면 바로 수량이 줄어듭니다.",
+        "text": "짚을 깔고 물을 4~5번 주면 수량이 절반 넘게 늘어난다는 자료가 있습니다. 장마가 끝난 뒤부터 9월까지가 가장 중요합니다."
+      },
+      {
+        "title": "흙을 세 번에 나눠 북돋웁니다.",
+        "text": "처음 5cm, 다음 10cm, 마지막 10cm로 줄기 밑에 흙을 모아 줍니다. 한꺼번에 많이 하면 알 수가 줄어듭니다."
+      },
+      {
+        "title": "서리 전에 캡니다.",
+        "text": "서리를 맞으면 잎이 죽고, 5℃ 아래에 두면 썩습니다. 저장은 8~10℃가 좋습니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "심은 뒤 싹 날 때",
+        "phase": "germ",
+        "when_start": "5월 상순 씨토란을 심었을 때",
+        "expected_days": "30일",
+        "day_temp_c": {
+          "target": 27.5,
+          "min": 25,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 20,
+          "min": 20,
+          "max": 25,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 80,
+          "min": 75,
+          "max": 85,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 80000,
+          "min": 4000,
+          "max": 80000,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 6.5,
+          "min": 5.7,
+          "max": 7.4
+        },
+        "water": {
+          "text": "흙이 마르지 않게 합니다. 흙 수분이 pF 2.5까지 마르면 물을 주고, 장마가 끝난 뒤부터 9월까지는 3일에 한 번쯤 줍니다. 물을 고랑에 대면 1~3시간 뒤 뺍니다.",
+          "start_pf": {
+            "target": 2.5,
+            "min": 1.7,
+            "max": 2.5
+          }
+        },
+        "next_when": "싹이 땅 위로 나와 잎이 펴지면",
+        "how_change": "비닐을 덮었으면 싹 자리를 뚫어 주고 35℃를 넘지 않게 합니다.",
+        "src": [
+          "온도: 농사로 토란 농작업일정 (발아 적온 25~30℃, 최저 15℃)",
+          "밤 온도: 도야마현 토란 매뉴얼 (싹 틔울 때 낮 30℃·밤 20℃) — 묘상 값이라 밭에서는 ⚠ 부정확",
+          "습도: ScienceAsia 2018 (28±2℃·습도 80±5% 온실에서 기름) — 습도를 비교한 시험은 아님 ⚠ 부정확",
+          "빛: 농업기술길잡이 시설원예 p.147 표 5-6 (토란은 80,000 lux까지 밝을수록 잘 자람, 4,000 lux 아래면 못 자람). 싹이 땅속에 있을 때는 빛이 필요 없음",
+          "pH: 농사로 토란 농작업일정 (5.7~7.4)",
+          "물: 도야마현 토란 매뉴얼 (pF 2.5에서 물 주기, 1.7 이하는 너무 습함, 장마 뒤~9월 3일 간격)"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "잎이 크게 자랄 때",
+        "phase": "grow",
+        "when_start": "잎이 펴지기 시작할 때",
+        "expected_days": "50일",
+        "day_temp_c": {
+          "target": 27.5,
+          "min": 25,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 22.5,
+          "min": 20,
+          "max": 25,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 80,
+          "min": 75,
+          "max": 85,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 80000,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 6.5,
+          "min": 5.7,
+          "max": 7.4
+        },
+        "water": {
+          "text": "흙이 마르지 않게 합니다. 흙 수분이 pF 2.5까지 마르면 물을 주고, 장마가 끝난 뒤부터 9월까지는 3일에 한 번쯤 줍니다. 물을 고랑에 대면 1~3시간 뒤 뺍니다.",
+          "start_pf": {
+            "target": 2.5,
+            "min": 1.7,
+            "max": 2.5
+          }
+        },
+        "next_when": "7월 하순, 잎이 밭을 덮으면",
+        "how_change": "북돋우기를 5cm, 10cm, 10cm로 세 번 하고 웃거름을 함께 줍니다.",
+        "src": [
+          "온도: 제주농업기술원 토란 p.1, 도야마현 토란 매뉴얼 (25~30℃). 농사로는 20~25℃로 적혀 있음",
+          "밤 온도: 밤만 따로 정한 자료 없음 ⚠ 부정확",
+          "습도: ScienceAsia 2018 (28±2℃·습도 80±5% 온실에서 기름) — 습도를 비교한 시험은 아님 ⚠ 부정확",
+          "빛: 농업기술길잡이 시설원예 p.147 표 5-6 (토란은 80,000 lux까지 밝을수록 잘 자람)",
+          "pH: 농사로 토란 농작업일정 (5.7~7.4)",
+          "물: 도야마현 토란 매뉴얼 (pF 2.5에서 물 주기, 1.7 이하는 너무 습함, 장마 뒤~9월 3일 간격)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "알토란이 굵어질 때",
+        "phase": "grow",
+        "when_start": "7월 하순, 땅속 알이 굵어질 때",
+        "expected_days": "55일",
+        "day_temp_c": {
+          "target": 27.5,
+          "min": 25,
+          "max": 30
+        },
+        "night_temp_c": {
+          "target": 22.5,
+          "min": 20,
+          "max": 25,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 80,
+          "min": 75,
+          "max": 85,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 80000,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 6.5,
+          "min": 5.7,
+          "max": 7.4
+        },
+        "water": {
+          "text": "흙이 마르지 않게 합니다. 흙 수분이 pF 2.5까지 마르면 물을 주고, 장마가 끝난 뒤부터 9월까지는 3일에 한 번쯤 줍니다. 물을 고랑에 대면 1~3시간 뒤 뺍니다.",
+          "start_pf": {
+            "target": 2.5,
+            "min": 1.7,
+            "max": 2.5
+          }
+        },
+        "next_when": "9월 중순, 시험 삼아 캐 보아 알이 찼으면",
+        "how_change": "물을 끊고 맑은 날 캘 준비를 합니다.",
+        "src": [
+          "온도: 도야마현 토란 매뉴얼 (생육 25~30℃, 알이 굵어지는 흙 온도 22~27℃, 35℃ 이상·15℃ 이하에서 멈춤)",
+          "밤 온도: 알맞은 흙 온도 22~27℃에서 짐작한 값 ⚠ 부정확",
+          "습도: ScienceAsia 2018 (28±2℃·습도 80±5% 온실에서 기름) — 습도를 비교한 시험은 아님 ⚠ 부정확",
+          "빛: 농업기술길잡이 시설원예 p.147 표 5-6 (토란은 80,000 lux까지 밝을수록 잘 자람)",
+          "pH: 농사로 토란 농작업일정 (5.7~7.4)",
+          "물: 도야마현 토란 매뉴얼 (pF 2.5에서 물 주기, 1.7 이하는 너무 습함, 장마 뒤~9월 3일 간격)"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "캐는 때",
+        "phase": "harvest",
+        "when_start": "9월 중순부터",
+        "expected_days": "40일",
+        "day_temp_c": {
+          "target": 22.5,
+          "min": 20,
+          "max": 25,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 17.5,
+          "min": 15,
+          "max": 20,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 80,
+          "min": 75,
+          "max": 85,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 80000,
+          "min": null,
+          "max": null,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 6.5,
+          "min": 5.7,
+          "max": 7.4
+        },
+        "water": {
+          "text": "캐기 전에는 물을 주지 않습니다. 맑은 날이 이어져 흙이 말랐을 때 캡니다 (흙 수분 숫자는 앞 단계와 같은 값, ⚠ 부정확).",
+          "start_pf": {
+            "target": 2.5,
+            "min": 1.7,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "서리가 오기 전에 모두 캐면 끝",
+        "how_change": "줄기를 자르고 캔 뒤 2~3일 바람에 말려 8~10℃에 둡니다.",
+        "src": [
+          "온도: 캐는 때의 알맞은 온도 자료 없음 — 15℃ 아래에서 생육이 멈추는 것만 근거 있음 ⚠ 부정확",
+          "밤 온도: ⚠ 부정확",
+          "습도: ScienceAsia 2018 (28±2℃·습도 80±5% 온실에서 기름) — 습도를 비교한 시험은 아님 ⚠ 부정확",
+          "빛: 농업기술길잡이 시설원예 p.147 표 5-6 (토란은 80,000 lux까지 밝을수록 잘 자람)",
+          "pH: 농사로 토란 농작업일정 (5.7~7.4)",
+          "물·수확: 도야마현 토란 매뉴얼 (흙이 말랐을 때 캐기, 2~3일 말리기, 저장 8~10℃), 농사로 토란 농작업일정 (9월 중순~10월 하순)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "흙이 마르지 않게 합니다. 흙 수분이 pF 2.5까지 마르면 물을 주고, 장마가 끝난 뒤부터 9월까지는 3일에 한 번쯤 줍니다. 물을 고랑에 대면 1~3시간 뒤 뺍니다.",
+      "start_pf": 2.5,
+      "src": "도야마현 토란 매뉴얼"
+    },
+    "alarms": [
+      {
+        "if": "기온이 15℃ 아래로 내려감",
+        "rule": "temp_c < 15",
+        "do": "자람이 멈춥니다. 가을이면 서리 오기 전에 캡니다."
+      },
+      {
+        "if": "비닐 속이나 흙 온도가 35℃를 넘음",
+        "rule": "temp_c >= 35",
+        "do": "알이 굵어지지 않습니다. 바람을 넣고 물을 줍니다."
+      },
+      {
+        "if": "흙이 pF 2.5보다 더 마름",
+        "rule": "pf > 2.5",
+        "do": "바로 물을 줍니다. 가물면 알이 갈라지고 작아집니다."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "농촌진흥청 농사로 - 토란 농작업일정 (심는 시기·거리, 온도, pH, 비료량 16-12-18kg/10a)",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psbl/workScheduleDtl.ps?menuId=PS00087&cntntsNo=30645&sKidofcomdtySeCode=VC"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 근채류(토란) 재배기술 p.1~9 (온도, 작형, 북주기, 병해충, 순멎이)",
+      "url": "https://agri.jeju.go.kr/files/board/%EA%B7%BC%EC%B1%84%EB%A5%98(%ED%86%A0%EB%9E%80).pdf"
+    },
+    {
+      "title": "도야마현(일본) - 토란 재배 매뉴얼 (생육 25~30℃, 흙 온도 22~27℃, pF 2.5 물 주기, 저장 온도)",
+      "url": "https://www.pref.toyama.jp/documents/36022/05marutimanyualsatoimo.pdf"
+    },
+    {
+      "title": "곡성 토란 3요소 시비 시험 2015 (JAKO201627037746069) - 3월 17일 심기·10월 6일 수확, 기준 18-10-15kg/10a",
+      "url": "https://koreascience.kr/article/JAKO201627037746069.pdf"
+    },
+    {
+      "title": "오사카부(일본) - 토란 병해충 방제 (역병·무름병·담배거세미나방)",
+      "url": "https://www.pref.osaka.lg.jp/documents/84837/2403_08_02_satoimo.pdf"
+    },
+    {
+      "title": "ScienceAsia 44 (2018) - 토란 등 6종 광합성 시험 (28±2℃, 습도 80±5%)",
+      "url": "https://www.scienceasia.org/2018.44.n3/scias44_135.pdf"
+    },
+    {
+      "title": "농업기술길잡이 004 시설원예 p.147 표 5-6 - 토란 광포화점 80klux·광보상점 4klux",
+      "url": null
+    },
+    {
+      "title": "채소 토양관리 교재 p.10·12 - 토란은 더위를 좋아하고 흙 수분이 많아야 함",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전남 곡성군",
+    "facility": "노지 재배",
+    "croppingType": "노지 보통재배 (5월 상순 심기·9월 중순~10월 하순 수확)",
+    "startDate": "2027-05-05",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "씨토란 싹 틔우기·밑거름 (4월, 30일)",
+        "startMonth": 4,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "심기·싹 나기 (5월, 30일)",
+        "startMonth": 5,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "웃거름·북돋우기 (6~7월, 60일)",
+        "startMonth": 6,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "물 주기·알 굵어짐 (8월~9월 중순, 45일)",
+        "startMonth": 8,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확 (9월 중순~10월 하순, 40일)",
+        "startMonth": 9,
+        "durationMonths": 1.5,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 4,
+        "P": 10,
+        "K": 9
+      },
+      "top": {
+        "N": 12,
+        "P": 2,
+        "K": 9
+      },
+      "compost": 2000,
+      "note": "웃거름 4회로 나눔 (질소 1·3·3·5, 인산 1·1, 칼리 2·3·4kg), 북돋울 때 함께"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

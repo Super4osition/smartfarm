@@ -1,0 +1,640 @@
+{
+  "id": "우엉_일반",
+  "status": "draft",
+  "name": "우엉 (일반)",
+  "aliases": [
+    "우엉",
+    "우방",
+    "burdock",
+    "gobo",
+    "Arctium lappa"
+  ],
+  "categories": [
+    "근채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용"
+  ],
+  "purposeEtc": "",
+  "description": "땅속으로 1m 가까이 곧게 뻗는 뿌리를 먹는 국화과 채소로 조림·차에 쓴다. 뿌리는 추위에 매우 강하지만 잎은 3°C에서 마른다. 흙이 깊고 물이 잘 빠져야 하며 이어짓기를 싫어한다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": 3,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "70% 이상 (일반)",
+    "method": "하룻밤 물에 담가 가라앉은 씨만 줄뿌림",
+    "media": "노지 밭 흙 (1m 깊이갈이, 물 잘 빠짐)",
+    "depth": "5 ~ 10mm",
+    "lightCondition": "광발아 (복토 얇게/무복토)",
+    "days": "8~14일",
+    "moisture": "씨를 하룻밤 물에 담갔다 뿌리고, 싹이 틀 때까지 겉흙이 마르지 않게 한다"
+  },
+  "durations": {
+    "germination": "10일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "140일",
+    "harvest": "30일",
+    "total": "약 180일",
+    "note": "4월 중순 파종→약 150일 뒤 9월 중순부터 10월 중순까지 수확"
+  },
+  "spacing": {
+    "plant": "10",
+    "row": "60"
+  },
+  "harvestInfo": {
+    "criteria": "뿌리 굵기 약 2cm, 파종 후 약 150일. 늦어지면 바람들이(속 빔)가 생김"
+  },
+  "region": "전국 (봄 파종), 가을 파종은 남부 따뜻한 곳",
+  "writtenDate": "2026-12-26",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.5,
+        7.5
+      ],
+      "grow": [
+        6.5,
+        7.5
+      ],
+      "harvest": [
+        6.5,
+        7.5
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        1.8,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        20,
+        25
+      ],
+      "grow": [
+        20,
+        25
+      ],
+      "harvest": [
+        20,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        15,
+        20
+      ],
+      "grow": [
+        15,
+        20
+      ],
+      "harvest": [
+        15,
+        20
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        30000,
+        60000
+      ],
+      "grow": [
+        30000,
+        60000
+      ],
+      "harvest": [
+        30000,
+        60000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "검은무늬세균병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "6월 중순부터, 이어짓기·질소 과다·배게 심기",
+      "symptom": "잎에 흑갈색 반점",
+      "prevention": "돌려짓기, 병든 잎 제거",
+      "control": "잎 뒷면까지 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "시들음병",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "흙 온도 25~30°C, 이어짓기",
+      "symptom": "잎이 누렇게 시들고 뿌리 속이 갈변",
+      "prevention": "종자·토양 소독, 4년 이상 돌려짓기",
+      "control": "병든 포기 제거"
+    },
+    {
+      "type": "병해",
+      "name": "뿌리썩음병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "5~6월 시작·8~9월 재발, 흙이 습할 때",
+      "symptom": "뿌리 겉이 검게 변함",
+      "prevention": "배수로 정비, 3~4년 쉬기",
+      "control": "토양·종자 소독"
+    },
+    {
+      "type": "병해",
+      "name": "점무늬병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "25~30°C 고온다습, 8월 하순 뒤 급증",
+      "symptom": "잎에 둥근 갈색 반점, 뿌리에 흑갈색 병반",
+      "prevention": "2~3년 쉬기, 벼과 앞그루, 배수",
+      "control": "등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "자주날개무늬병 (자문우병)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "9월 중순부터, 이어짓기",
+      "symptom": "자갈색 균사가 뿌리를 감싸고 썩음",
+      "prevention": "벼과 작물과 3~4년 돌려짓기",
+      "control": "병든 포기 바로 뽑아 태움"
+    },
+    {
+      "type": "해충",
+      "name": "뿌리혹선충·뿌리썩이선충",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "이어짓기 밭",
+      "symptom": "뿌리에 혹, 겉이 검게 변함",
+      "prevention": "4~5년 돌려짓기",
+      "control": "심기 전 등록 약제 토양 처리"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물류",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "생육 초기~중기",
+      "symptom": "즙을 빨고 모자이크병을 옮김",
+      "prevention": "예찰, 주변 풀 정리",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "풍뎅이 애벌레·방아벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "덜 썩은 퇴비를 준 밭",
+      "symptom": "뿌리를 갉아 상처를 냄",
+      "prevention": "완전히 썩은 퇴비 사용",
+      "control": "파종 전 등록 약제 토양 처리"
+    },
+    {
+      "type": "생리장해",
+      "name": "바람들이 (속 빔)",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "수확이 늦거나 고온에서 기를 때",
+      "symptom": "뿌리 속이 비고 푸석해짐",
+      "prevention": "알맞은 때 수확 (10월 중순 이전)",
+      "control": "굵은 것부터 먼저 수확"
+    },
+    {
+      "type": "생리장해",
+      "name": "가랑이뿌리 (기근)",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "점질토, 물에 잠긴 밭, 얕은 갈이",
+      "symptom": "뿌리가 갈라지고 휨",
+      "prevention": "1m 깊이갈이, 배수, 덩어리 거름 피하기",
+      "control": "수확 때 골라냄"
+    },
+    {
+      "type": "생리장해",
+      "name": "추대 (꽃대 올라옴)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "굵은 뿌리가 5°C 이하 1,400시간 뒤 긴 낮",
+      "symptom": "4월 하순~5월에 꽃대, 뿌리가 딱딱해짐",
+      "prevention": "추대 늦은 품종, 가을에 너무 일찍 안 뿌리기",
+      "control": "꽃대 오른 포기 제거"
+    }
+  ],
+  "manual": {
+    "basis": "우엉 긴 뿌리 품종, 노지 봄 파종 (4월 중순 씨 뿌림, 9월 중순부터 수확), 씨 뿌린 때부터",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "우엉은 밭에 바로 씨를 뿌려 5개월쯤 키웁니다.",
+        "text": "4월 중순에 뿌리면 → 열흘쯤 뒤 싹이 나고 → 두 달은 천천히 자라다가 → 여름부터 뿌리가 굵어져 9월 중순부터 캡니다."
+      },
+      {
+        "title": "씨는 얕게 덮습니다.",
+        "text": "우엉 씨는 빛을 봐야 싹이 틉니다. 흙을 1cm 넘게 덮으면 싹이 잘 나지 않습니다."
+      },
+      {
+        "title": "흙은 깊고 물이 잘 빠져야 합니다.",
+        "text": "뿌리가 90~120cm까지 내려갑니다. 이틀 넘게 물에 잠기면 썩거나 갈라집니다."
+      },
+      {
+        "title": "같은 밭에 이어 심지 않습니다.",
+        "text": "흙 속 병과 선충이 늘어나므로 4년 이상 다른 작물을 심은 뒤 다시 심습니다."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "씨 뿌린 뒤 싹 틀 때",
+        "phase": "germ",
+        "when_start": "4월 중순 씨를 뿌렸을 때",
+        "expected_days": "8~14일",
+        "day_temp_c": {
+          "target": 22.5,
+          "min": 20,
+          "max": 25
+        },
+        "night_temp_c": {
+          "target": 17.5,
+          "min": 15,
+          "max": 20,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 7,
+          "min": 6.5,
+          "max": 7.5
+        },
+        "water": {
+          "text": "싹이 틀 때까지 겉흙이 마르지 않게 합니다. 물이 고이지 않게 배수로를 깊게 냅니다. 이틀 넘게 물에 잠기면 뿌리가 썩습니다. 지하수는 땅속 50cm보다 아래에 있어야 합니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "떡잎이 땅 위로 나오면",
+        "how_change": "본잎 1장 때와 3~4장 때 솎아 한 자리에 1포기만 남깁니다.",
+        "src": [
+          "온도: 제주농업기술원 우엉 p.1302~1303 (발아 적온 20~25℃), BSI 생물과학연구소 (15℃ 이하·30℃ 이상이면 싹이 매우 적고 10℃ 이하·35℃ 넘으면 안 틈)",
+          "밤 온도: 밤만 따로 정한 자료 없음 — 싹이 잘 안 트는 15℃를 아래 한계로 잡음 ⚠ 부정확",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 빛을 봐야 싹 트는 씨 (제주농업기술원 우엉 p.1302), 밝기 숫자는 자료 없음 ⚠ 부정확",
+          "pH: 제주농업기술원 우엉 p.1303 (6.5~7.5, 산성에 약함), 원예재배기초 p.51 (산성에 약한 작물). 채소 토양관리 표 2-6은 5.5~6.5로 다르게 적혀 있음",
+          "물: 제주농업기술원 우엉 p.1303 (이틀 이상 침수되면 뿌리 썩음), BSI 생물과학연구소 (지하수위 50cm 이하)"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "잎이 자랄 때",
+        "phase": "grow",
+        "when_start": "본잎이 나오기 시작할 때",
+        "expected_days": "70일",
+        "day_temp_c": {
+          "target": 22.5,
+          "min": 20,
+          "max": 25
+        },
+        "night_temp_c": {
+          "target": 17.5,
+          "min": 15,
+          "max": 20,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 7,
+          "min": 6.5,
+          "max": 7.5
+        },
+        "water": {
+          "text": "물이 고이지 않게 배수로를 깊게 냅니다. 이틀 넘게 물에 잠기면 뿌리가 썩습니다. 지하수는 땅속 50cm보다 아래에 있어야 합니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "잎이 우거져 밭을 덮으면 (씨 뿌린 뒤 두 달 반쯤)",
+        "how_change": "웃거름을 솎은 뒤 한 번, 본잎 5~6장 때 한 번 줍니다. 잎이 덮이기 전까지 풀을 자주 뽑습니다.",
+        "src": [
+          "온도: 제주농업기술원 우엉 p.1303 (생육 적온 20~25℃), 시가현 우엉 자료 (30℃를 넘어도 자람)",
+          "밤 온도: 밤만 따로 정한 자료 없음 ⚠ 부정확",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "pH: 제주농업기술원 우엉 p.1303 (6.5~7.5, 산성에 약함), 원예재배기초 p.51 (산성에 약한 작물). 채소 토양관리 표 2-6은 5.5~6.5로 다르게 적혀 있음",
+          "물: 제주농업기술원 우엉 p.1303 (이틀 이상 침수되면 뿌리 썩음), BSI 생물과학연구소 (지하수위 50cm 이하)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "뿌리 굵어지고 캐는 때",
+        "phase": "harvest",
+        "when_start": "한여름부터 뿌리가 굵어질 때",
+        "expected_days": "100일",
+        "day_temp_c": {
+          "target": 22.5,
+          "min": 20,
+          "max": 25
+        },
+        "night_temp_c": {
+          "target": 17.5,
+          "min": 15,
+          "max": 20,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 45000,
+          "min": 30000,
+          "max": 60000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 7,
+          "min": 6.5,
+          "max": 7.5
+        },
+        "water": {
+          "text": "물이 고이지 않게 배수로를 깊게 냅니다. 이틀 넘게 물에 잠기면 뿌리가 썩습니다. 지하수는 땅속 50cm보다 아래에 있어야 합니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "뿌리 굵기가 2cm쯤 되면 (씨 뿌린 뒤 약 150일)",
+        "how_change": "10월 중순 전에 캡니다. 늦으면 속이 빕니다.",
+        "src": [
+          "온도: 제주농업기술원 우엉 p.1303 (생육 적온 20~25℃), BSI 생물과학연구소 (15℃ 아래면 뿌리가 잘 굵어지지 않음)",
+          "밤 온도: 15℃ 아래 한계만 근거 있음 ⚠ 부정확",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "수확: BSI 생물과학연구소 (약 150일, 굵기 2cm), 와카야마 우엉 자료 (10월 중순 이전이 알맞음)",
+          "pH: 제주농업기술원 우엉 p.1303 (6.5~7.5, 산성에 약함), 원예재배기초 p.51 (산성에 약한 작물). 채소 토양관리 표 2-6은 5.5~6.5로 다르게 적혀 있음",
+          "물: 제주농업기술원 우엉 p.1303 (이틀 이상 침수되면 뿌리 썩음), BSI 생물과학연구소 (지하수위 50cm 이하)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "물이 고이지 않게 배수로를 깊게 냅니다. 이틀 넘게 물에 잠기면 뿌리가 썩습니다. 지하수는 땅속 50cm보다 아래에 있어야 합니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값)."
+    },
+    "alarms": [
+      {
+        "if": "기온이 3℃ 아래로 내려감",
+        "rule": "temp_c <= 3",
+        "do": "잎이 마릅니다. 뿌리는 살아 있으니 캐거나 그대로 둡니다."
+      },
+      {
+        "if": "씨 뿌린 뒤 흙이 35℃를 넘음",
+        "rule": "temp_c >= 35",
+        "do": "싹이 트지 않습니다. 물을 뿌려 흙을 식힙니다."
+      },
+      {
+        "if": "밭에 물이 이틀 넘게 고임",
+        "rule": "flood_days >= 2",
+        "do": "뿌리가 썩습니다. 바로 물을 뺍니다."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "제주특별자치도농업기술원 - 근채류(우엉) 재배기술 p.1302~1310 (온도, pH, 작형, 60×10cm, 병해충)",
+      "url": "https://agri.jeju.go.kr/files/board/%EA%B7%BC%EC%B1%84%EB%A5%98(%EC%9A%B0%EC%97%89).pdf"
+    },
+    {
+      "title": "BSI 생물과학연구소(일본) - 실용작물재배학 우엉 (발아 온도 한계, 깊이 0.5~1cm, 시비량, 수확 일수)",
+      "url": "https://bsikagaku.jp/cultivation/burdock.pdf"
+    },
+    {
+      "title": "다키이종묘(일본) - 우엉 재배 매뉴얼 (발아·생육 온도, 잎 3℃ 고사, 추대 조건)",
+      "url": "https://www.takii.co.jp/tsk/manual/burdock.html"
+    },
+    {
+      "title": "시가현(일본) - 우엉 재배 자료 (생육 20~25℃, pH 6.5~7.5, 이어짓기 4~5년 피하기)",
+      "url": "https://www.pref.shiga.lg.jp/file/attachment/1049317.pdf"
+    },
+    {
+      "title": "와카야마 농업 자료(일본) - 우엉 재배 (빛 발아, 뿌리 굵기 2cm, 10월 중순 이전 수확)",
+      "url": "https://web01.agrin.jp/documents/1127/file1_file0116091220343916058.pdf"
+    },
+    {
+      "title": "대만 타이난구농업개량장 - 우엉 재배와 이용 (생육 20~25℃, 이틀 침수 때 뿌리 썩음)",
+      "url": "https://book.tndais.gov.tw/Brochure/tech100.htm"
+    },
+    {
+      "title": "원예재배기초 교재 p.51 - 산성 토양에 약한 작물 (우엉)",
+      "url": null
+    },
+    {
+      "title": "채소 토양관리 교재 p.37 표 2-6 - 채소별 적정 토양 pH",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "경남 진주시",
+    "facility": "노지 재배",
+    "croppingType": "노지 봄 파종 (4월 중순 파종·9월 중순~10월 중순 수확)",
+    "startDate": "2027-04-15",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "깊이갈이·밑거름 (3월 하순, 15일)",
+        "startMonth": 3,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "파종·솎음 (4월 중순~5월, 45일)",
+        "startMonth": 4,
+        "durationMonths": 1.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "웃거름·잎 자람 (6~7월, 60일)",
+        "startMonth": 6,
+        "durationMonths": 2,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "뿌리 굵어짐 (8월~9월 중순, 45일)",
+        "startMonth": 8,
+        "durationMonths": 1.5,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "수확 (9월 중순~10월 중순, 30일)",
+        "startMonth": 9,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 14,
+        "P": 14,
+        "K": 14
+      },
+      "top": {
+        "N": 8,
+        "P": 8,
+        "K": 8
+      },
+      "compost": 1000,
+      "note": "웃거름 2회(솎은 뒤, 본잎 5~6장 때)에 4kg씩. 퇴비 1,500kg 넘게 주면 성분 15kg 이하로"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
