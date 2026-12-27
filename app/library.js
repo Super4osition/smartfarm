@@ -136,7 +136,7 @@
     } else if (!crops.length) {
       showGate('라이브러리가 비어 있습니다.<br>Claude 창에서 <b>/품종 작물 품종</b>으로 만든 뒤 “폴더에서 다시 읽기”를 눌러 주세요.', {});
     } else showGate(null);
-    await renderAll();
+    await renderAll(); await countUnsynced();
   };
   const stripPf = c => { const x = Object.assign({}, c); delete x.portfolios; return x; };
 
@@ -157,6 +157,7 @@
   };
   window.writeAllToLocalDirectory = async function () {
     if (!localDirHandle) return;
+    let wrote = false;
     for (const c of appState.crops) {
       // 검증 완료 품종의 내용이 바뀌면 → AI 초안
       const approving = !!c._approving; delete c._approving;
@@ -167,8 +168,9 @@
         if (c.id === appState.selectedCropId) renderStatus();
       }
       content.set(c.id, now);
-      if (await writeIfChanged(VAR_DIR + '/' + c.id + '.json', JSON.stringify(stripPf(c), null, 2))) await noteChange('edited', c.id);
+      if (await writeIfChanged(VAR_DIR + '/' + c.id + '.json', JSON.stringify(stripPf(c), null, 2))) { await noteChange('edited', c.id); wrote = true; }
     }
+    if (wrote) await countUnsynced();
   };
   async function writeIfChanged(path, text) {
     if (written.get(path) === text) return false;
@@ -180,15 +182,15 @@
 
   // ------------------------------------------------------------------
   // Update: 웹 공개판에서 새 품종·바뀐 품종만 받아 폴더에 저장 (일지·사진은 건드리지 않음)
-  //   library/my_changes.json = 내가 앱에서 고친 품종(edited)·보관함으로 옮긴 품종(removed)
+  //   library/my_changes.json = 내가 앱에서 고친 품종(edited)·보관함으로 옮긴 품종(removed)·Sync로 맞춘 때(synced)
   //   고친 품종은 물어보고 바꾸고, 보관함으로 옮긴 품종은 다시 받지 않는다. 바꾸기 전 내용은 backup/에.
   // ------------------------------------------------------------------
   const WEB_LIBRARY = 'https://super4osition.github.io/smartfarm/library/';
   const MY_CHANGES = 'library/my_changes.json';
   async function readChanges() {
-    if (!(await S.exists(localDirHandle, MY_CHANGES))) return { edited: [], removed: [] };
+    if (!(await S.exists(localDirHandle, MY_CHANGES))) return { edited: [], removed: [], synced: {} };
     const m = await S.readJSON(localDirHandle, MY_CHANGES);
-    return { edited: m.edited || [], removed: m.removed || [] };
+    return { edited: m.edited || [], removed: m.removed || [], synced: m.synced || {} };
   }
   async function noteChange(kind, id) {
     const m = await readChanges();
@@ -242,6 +244,78 @@
     });
     writeChain = job.catch(() => {});
     return job.finally(() => syncFromLocalDirectory());
+  }
+  // ------------------------------------------------------------------
+  // Sync: 내가 고친 품종(edited)만 드라이브와 맞춤 (journal.js의 Sync가 부름). 웹과 내용이 같은 품종은 올리지 않음
+  //   synced[품종 id] = { u: 지난번 맞춘 때, h: 그때 내용 지문 } → 그 뒤 이 기기에서 고쳤는지, 드라이브에서 바뀌었는지 앎
+  //   한쪽만 고쳤으면 그쪽, 둘 다 고쳤으면 나중 것(파일을 고친 때). 되돌리거나 보관함으로 옮기면 다른 기기에서도 웹 내용으로 돌아감
+  // ------------------------------------------------------------------
+  const pathOf = id => `${VAR_DIR}/${id}.json`;
+  const textOf = (c, id) => { c.id = id; if (c.status !== 'verified') c.status = 'draft'; return JSON.stringify(stripPf(c), null, 2); };
+  const isSource = () => S.dirAt(localDirHandle, '.git').then(() => true, () => false); // 품종을 만드는 원본 폴더
+  async function myVarieties(pub) { // mine: 고친 품종, same: 고쳤지만 웹과 같아진 품종
+    const m = await readChanges(), mine = {}, same = [];
+    for (const id of m.edited) {
+      if (!(await S.exists(localDirHandle, pathOf(id)))) continue;
+      const text = textOf(await S.readJSON(localDirHandle, pathOf(id)), id);
+      if (pub && pub[id] && textOf(pub[id], id) === text) { same.push(id); continue; }
+      mine[id] = { text, h: await Journal.sha(text), at: (await (await S.fileAt(localDirHandle, pathOf(id))).getFile()).lastModified };
+    }
+    return { m, mine, same };
+  }
+  let unsynced = 0; // 아직 안 맞춘 품종 수 (Sync 버튼의 숫자에 더함)
+  async function countUnsynced() {
+    if (!ON_WEB) return;
+    try {
+      const { m, mine } = await myVarieties(webBase);
+      unsynced = await isSource() ? 0 : Object.keys(mine).filter(id => (m.synced[id] || {}).h !== mine[id].h).length + Object.keys(m.synced).filter(id => !mine[id]).length;
+    } catch (e) { console.error(e); }
+    Journal.showPending();
+  }
+  // D: 드라이브 { list: { 이름표: 파일 }, get, put, retire }. 이름표 = 품종 id의 지문 (드라이브 표시 칸은 짧아 긴 이름이 안 들어감)
+  async function syncVarieties(D) {
+    const cnt = { up: 0, down: 0, gone: 0 };
+    if (await isSource()) return cnt; // Update와 같은 규칙: 원본 폴더는 건드리지 않음
+    await writeChain;
+    const pub = await fetchPublished().catch(() => { throw new Error('품종 자료를 받지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.'); });
+    const { m, mine, same } = await myVarieties(pub), base = m.synced, before = JSON.stringify(m);
+    const drop = async id => { // 내 것은 보관하고 웹 내용으로
+      if (!webBase && pub[id]) { await S.backupFile(localDirHandle, pathOf(id)); await S.writeText(localDirHandle, pathOf(id), textOf(pub[id], id) + '\n'); }
+      else { await moveToDeleted(pathOf(id)); if (await S.exists(localDirHandle, pathOf(id))) throw new Error('품종 파일을 보관함으로 옮기지 못했습니다.'); }
+      m.edited = m.edited.filter(x => x !== id); written.delete(pathOf(id)); content.delete(id);
+    };
+    let changed = false;
+    try {
+      for (const id of same) { await drop(id); changed = true; }
+      const ids = {}; // 이름표 → 품종 id
+      for (const id of [...Object.keys(mine), ...Object.keys(base), ...m.removed]) ids[await Journal.sha(id)] = id;
+      for (const key of new Set([...Object.keys(ids), ...Object.keys(D.list)])) {
+        let id = ids[key]; const x = D.list[key], my = mine[id], b = base[id];
+        const put = async () => { const u = Math.max(my.at, x ? x.u + 1 : 0); await D.put(x && !x.del ? x : null, key, id, my.text, u, my.h); base[id] = { u, h: my.h }; cnt.up++; };
+        if (!x) { if (my) await put(); else delete base[id]; continue; }
+        const edited = my && (!b || b.h !== my.h); // 지난번 맞춘 뒤 이 기기에서 고침
+        if (x.del) {
+          if (edited) await put(); else { if (my) { await drop(id); changed = true; cnt.gone++; } delete base[id]; }
+          continue;
+        }
+        if (my && my.h === x.h) { base[id] = { u: x.u, h: my.h }; continue; }
+        if (!my && b && b.u === x.u) { await D.retire(x, Math.max(Date.now(), x.u + 1)); delete base[id]; cnt.gone++; continue; }
+        if (!my && m.removed.includes(id)) { delete base[id]; continue; } // 보관함으로 옮긴 품종은 다시 받지 않음
+        const moved = !b || b.u !== x.u; // 지난번 맞춘 뒤 드라이브에서 바뀜
+        if (my && !moved) { if (edited) await put(); continue; }
+        if (edited && my.at > x.u) { await put(); continue; }
+        const c = await D.get(x); id = String((c && c.id) || '');
+        if (!id || /[\\/:*?"<>|]|^\./.test(id) || await Journal.sha(id) !== key || typeof c.name !== 'string' || !c.plan || typeof c.plan !== 'object') throw new Error('드라이브에 읽을 수 없는 품종이 있어 멈췄습니다.');
+        const text = textOf(c, id);
+        await S.backupFile(localDirHandle, pathOf(id)); await S.writeText(localDirHandle, pathOf(id), text + '\n'); changed = true;
+        if (!m.edited.includes(id)) m.edited.push(id);
+        base[id] = { u: x.u, h: await Journal.sha(text) }; cnt.down++;
+      }
+    } finally { // 중간에 끊겨도 여기까지 맞춘 것은 적어 둠
+      if (JSON.stringify(m) !== before) await S.writeJSON(localDirHandle, MY_CHANGES, m);
+      if (changed) { backedUp.clear(); await syncFromLocalDirectory(); } else await countUnsynced();
+    }
+    return cnt;
   }
   // 공유: 고른 품종의 읽기 페이지(v/<품종>.html) 주소를 보낸다. 휴대폰은 공유 창, PC는 링크 복사.
   window.shareCrop = async function () {
@@ -470,7 +544,7 @@
       try {
         await writeChain;
         await moveToDeleted(`${VAR_DIR}/${id}.json`);
-        await noteChange('removed', id);
+        await noteChange('removed', id); await countUnsynced();
         appState.crops = appState.crops.filter(x => x.id !== id);
         written.delete(`${VAR_DIR}/${id}.json`); content.delete(id);
         if (myList.delete(id)) await saveMyList();
@@ -1010,5 +1084,5 @@
   window.addEventListener('beforeprint', preparePrint);
   window.addEventListener('afterprint', cleanupPrint);
 
-  window.SFLibrary = { fileKey, keyFromName, stagesFor: pfStageList, phaseOf: phaseOfStage }; // 시험, journal.js에서 씀
+  window.SFLibrary = { syncVarieties, unsynced: () => unsynced, fileKey, keyFromName, stagesFor: pfStageList, phaseOf: phaseOfStage }; // 시험, journal.js에서 씀
 })();
