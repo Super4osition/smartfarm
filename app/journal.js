@@ -7,7 +7,7 @@
  *   - 생육 단계는 품종의 번식 방식에 맞춘 목록에서 고름
  *   - 그래프 뒤에 품종 자료(guide)의 목표 범위 띠
  *   - 작물 만들기, 브라우저 안 저장은 없음
- *   - Sync는 드라이브의 다른 폴더(smartfarm)를 씀. Grow Log 기록은 '가져오기'로 복사만 함
+ *   - Sync는 드라이브의 다른 폴더(smartfarm)를 씀. 직접 고친 품종도 함께 맞춤(library.js의 syncVarieties). Grow Log 기록은 '가져오기'로 복사만 함
  * 고치기 전 내용은 backup/, 지운 것은 backup/deleted/ (영구 삭제 없음)
  * 일지 파일은 이 파일에서만 쓴다. library.js는 window.Journal 로만 부른다.
  */
@@ -686,11 +686,11 @@
 
   // ------------------------------------------------------------------
   // Sync: 구글 드라이브와 맞추기 (버튼을 누를 때만, 웹 주소로 열었을 때만)
-  //   내 드라이브/smartfarm/{portfolios, photos, deleted}  — 글 1건 = 파일 1개, 사진 1장 = 파일 1개
+  //   내 드라이브/smartfarm/{portfolios, photos, varieties, deleted}  — 글 1건, 사진 1장, 고친 품종 1개 = 파일 1개
   //   권한 drive.file: 이 앱이 만든 파일만 볼 수 있음. 로그인 열쇠는 저장하지 않음(창을 닫으면 사라짐)
   //   규칙: 양쪽을 합침 · 같은 글은 나중에 고친 것(u) · 고친 때가 같은데 내용이 다르면 둘 다 남김
   //         지운 글은 다른 쪽에서도 보관함으로 · 글 번호가 겹치면 뒤의 것을 새 번호로
-  //   appProperties: app=smartfarm, k=dir|post|photo, n=폴더 이름|글 id, u=고친 때, h=내용 지문, no=글 번호, del=1(지움)
+  //   appProperties: app=smartfarm, k=dir|post|photo|variety, n=폴더 이름|글 id|품종 id의 지문, u=고친 때, h=내용 지문, no=글 번호, del=1(지움)
   //   Grow Log와는 폴더도 표시(app)도 달라 서로 섞이지 않음. 구글 등록 번호는 Grow Log와 같은 것을 씀
   //         → 그래야 'Grow Log 기록 가져오기'가 Grow Log가 만든 파일(app=growlog)을 읽을 수 있음. 읽기만 하고 고치지 않음
   // ------------------------------------------------------------------
@@ -711,9 +711,9 @@
   const nowSeen = () => Object.assign({}, ...[...index.values()].map(x => x.posts));
   const pendingCount = m => { const now = nowSeen(), seen = m.seen || {}; return Object.keys(now).filter(k => now[k] !== seen[k]).length + [...index.values()].flatMap(x => Object.keys(x.dels)).filter(id => id in seen).length; };
   function showPending() {
-    const m = syncMemo(), on = !!(m.at && store), n = on ? pendingCount(m) : 0, b = $('sync-n');
+    const m = syncMemo(), on = !!(m.at && store), n = on ? pendingCount(m) + SFLibrary.unsynced() : 0, b = $('sync-n');
     b.textContent = n; b.classList.toggle('hidden', !n); $('sync-ok').classList.toggle('hidden', !on || !!n);
-    $('sync-btn').setAttribute('aria-label', n ? `Sync, 안 올린 글 ${n}건` : 'Sync');
+    $('sync-btn').setAttribute('aria-label', n ? `Sync, 안 맞춘 것 ${n}건` : 'Sync');
   }
   const ask = (title, msg) => new Promise(res => { confirmBox(title, msg, () => res(true)); $('confirm-cancel').onclick = () => { closeConfirmModal(); res(false); }; });
 
@@ -761,7 +761,7 @@
 
   // 드라이브에 있는 것 목록 (같은 것이 둘이면 지운 표시 → 나중에 고친 것 순으로 하나만)
   async function listDrive(app = APP) {
-    const R = { dir: {}, post: {}, photo: {} }; let page = '';
+    const R = { dir: {}, post: {}, photo: {}, variety: {} }; let page = '';
     do {
       const q = new URLSearchParams({ q: `trashed=false and appProperties has { key='app' and value='${app}' }`, pageSize: '1000', fields: 'nextPageToken,files(id,appProperties,parents)' });
       if (page) q.set('pageToken', page);
@@ -770,6 +770,7 @@
         const p = f.appProperties || {}, box = R[p.k]; if (!box) continue;
         const x = { id: f.id, n: p.n, h: p.h || '', u: Number(p.u || 0), no: Number(p.no || 0), del: p.del === '1', parents: f.parents || [] };
         const key = p.k === 'photo' ? `${p.n}/${p.h}` : p.n, y = box[key];
+        if (p.k === 'variety') { if (!y || x.u > y.u || (x.u === y.u && x.id < y.id)) box[key] = x; continue; } // 품종은 지운 표시도 때를 견줌
         if (!y || (p.k === 'photo' ? y.del && !x.del : !y.del && (x.del || x.u > y.u || (x.u === y.u && x.id < y.id)))) box[key] = x;
       }
       page = j.nextPageToken || '';
@@ -813,7 +814,7 @@
     const n = await syncOnce(step), d = new Date();
     try { localStorage.setItem(SYNC_KEY, JSON.stringify({ email, at: `${today()} ${pad(d.getHours())}:${pad(d.getMinutes())}`, seen: nowSeen() })); } catch (e) { /* 무시 */ }
     showSyncInfo(); showPending();
-    const msg = [n.down && `받은 글 ${n.down}건`, n.up && `올린 글 ${n.up}건`, n.gone && `지운 글 ${n.gone}건`, n.photo && `사진 ${n.photo}장`].filter(Boolean).join(' · ');
+    const msg = [n.down && `받은 글 ${n.down}건`, n.up && `올린 글 ${n.up}건`, n.gone && `지운 글 ${n.gone}건`, n.photo && `사진 ${n.photo}장`, n.v.down && `받은 품종 ${n.v.down}개`, n.v.up && `올린 품종 ${n.v.up}개`, n.v.gone && `되돌린 품종 ${n.v.gone}개`].filter(Boolean).join(' · ');
     toast(msg ? `Sync를 마쳤습니다: ${msg}` : '이미 최신입니다 👍', 'success');
     if (n.lost.length) toast(`이 기기에 없는 품종의 글도 받아 journal 폴더에 두었습니다: ${n.lost.join(', ')}`, 'info');
     if (n.down && cur && !cur.posts.length && n.last) await selectCrop(n.last); // 보던 품종에 글이 없으면 방금 받은 글이 있는 품종으로
@@ -850,7 +851,7 @@
   async function syncOnce(step) {
     const { list: crops, bad } = await loadAll();
     if (bad.length) throw new Error(`읽지 못한 기록 파일이 있어 Sync를 멈췄습니다: ${bad.join(', ')}`);
-    const cnt = { up: 0, down: 0, gone: 0, photo: 0, lost: [], last: '' }, dirty = new Set();
+    const cnt = { up: 0, down: 0, gone: 0, photo: 0, lost: [], last: '', v: {} }, dirty = new Set();
     const R = await listDrive(), photoPath = (c, n) => `${PHOTO_DIR}/${c.id}/${n}`;
     const find = id => { for (const c of crops) { const e = c.posts.find(p => p.id === id); if (e) return { c, e }; } return null; };
     const onDisk = {}, disk = async c => onDisk[c.id] || (onDisk[c.id] = new Set(await store.list(`${PHOTO_DIR}/${c.id}`)));
@@ -859,11 +860,20 @@
       return R.dir[n].id;
     };
     const root = await dir('root', 'smartfarm'), dPost = await dir('post', 'portfolios', root), dPhoto = await dir('photo', 'photos', root), dDel = await dir('del', 'deleted', root);
-    const retire = async x => { // 드라이브에서도 영구 삭제하지 않고 deleted 폴더로 옮김
-      await sendJson(`/drive/v3/files/${x.id}?fields=id&addParents=${dDel}${x.parents.length ? '&removeParents=' + x.parents.join(',') : ''}`, 'PATCH', { appProperties: { del: '1' } }); x.del = true;
+    const retire = async (x, more) => { // 드라이브에서도 영구 삭제하지 않고 deleted 폴더로 옮김
+      await sendJson(`/drive/v3/files/${x.id}?fields=id&addParents=${dDel}${x.parents.length ? '&removeParents=' + x.parents.join(',') : ''}`, 'PATCH', { appProperties: Object.assign({ del: '1' }, more) }); x.del = true;
     };
     const retirePhotos = async (id, keep) => { for (const x of Object.values(R.photo)) if (x.n === id && !x.del && !keep.includes(x.h)) await retire(x); };
     const dropLocal = async (c, e) => { await keepDeleted(c, e); c.posts = c.posts.filter(p => p !== e); delete onDisk[c.id]; dirty.add(c); };
+
+    // 직접 고친 품종 먼저 (받은 글의 품종이 이 기기에 있도록). 여기서 막혀도 일지는 맞춘 뒤 알림
+    step('품종을 맞추는 중…'); let stuck = null;
+    try {
+      cnt.v = await SFLibrary.syncVarieties({
+        list: R.variety, get: async x => (await gfetch(`/drive/v3/files/${x.id}?alt=media`)).json(), retire: (x, u) => retire(x, { u: String(u) }),
+        put: async (x, n, id, text, u, h) => putFile(x && x.id, Object.assign({ name: id + '.json', appProperties: { app: APP, k: 'variety', n, u: String(u), h } }, x ? {} : { parents: [await dir('variety', 'varieties', root)] }), new Blob([text], { type: 'application/json' }))
+      });
+    } catch (e) { stuck = e; }
 
     try {
       // 0) 글 번호표(id)가 없거나 다른 품종과 겹치는 예전 글 정리, 사진 지문 (한 번만 계산해 글에 적어 둠)
@@ -968,6 +978,7 @@
       // 5) 이 기기에서 지운 글을 드라이브에도 알림
       for (const id of Object.keys(dels)) { const x = R.post[id]; if (x && !x.del) { await retire(x); cnt.gone++; } await retirePhotos(id, []); }
     } finally { await settle(crops, dirty); } // 중간에 끊겨도 여기까지 받은 것은 저장
+    if (stuck) throw stuck;
     return cnt;
   }
 
@@ -1087,5 +1098,5 @@
 
   showSyncInfo();
 
-  window.Journal = { count, connect, open, show, leave: leaveForm, preparePrint, buildPrint };
+  window.Journal = { sha, showPending, count, connect, open, show, leave: leaveForm, preparePrint, buildPrint };
 })();

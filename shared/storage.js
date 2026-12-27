@@ -341,7 +341,7 @@
 
   async function isProjectRoot(handle) {
     try {
-      // 프로젝트 폴더와 배포판 폴더 모두: 안에 app 과 library 가 있으면 OK
+      // 프로젝트 폴더와 예전 배포판을 풀어 쓰던 폴더 모두: 안에 app 과 library 가 있으면 OK
       await handle.getDirectoryHandle('app');
       await handle.getDirectoryHandle('library');
       return true;
@@ -413,7 +413,7 @@
         `고른 “<b>${esc(picked.name)}</b>” 폴더에는 앱 파일(app, library)이 없습니다.`
         + (inner ? '<br>그 폴더의 <b>한 단계 위</b> 폴더를 골라 주세요.' : '')
         + (where ? `<br><br>골라야 할 폴더 (지금 이 화면을 연 폴더)<br><b class="text-emerald-700 break-all">${esc(where)}</b>`
-                 : '<br>압축을 푼 smartfarm 폴더(안에 app, library가 있는 폴더)를 골라 주세요.'));
+                 : '<br>smartfarm 폴더(안에 app, library가 있는 폴더)를 골라 주세요.'));
     }
     const p = await handle.requestPermission({ mode: 'readwrite' });
     if (p !== 'granted') throw storageError('permission', '폴더 사용을 허용하지 않았습니다.');
