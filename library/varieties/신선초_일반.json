@@ -1,0 +1,631 @@
+{
+  "id": "신선초_일반",
+  "status": "draft",
+  "name": "신선초 (일반)",
+  "aliases": [
+    "신선초",
+    "명일엽",
+    "신립초",
+    "ashitaba",
+    "Angelica keiskei"
+  ],
+  "categories": [
+    "엽채류"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "향신·약용"
+  ],
+  "purposeEtc": "",
+  "description": "잎과 줄기를 쌈·녹즙으로 먹는 미나리과 여러해살이 채소로, 자르면 노란 즙이 나온다. 따뜻한 섬이 고향이라 한여름 더위와 강한 볕에 약하고, 흙이 마르거나 질면 쉽게 죽는다.",
+  "traits": {
+    "light": "반음지성 (중광 적응)",
+    "temp": "중간성 (18~25°C 적응)",
+    "root": "심근성 (깊은 뿌리)",
+    "photoperiod": "중성 (일장 영향 적음)"
+  },
+  "tempLimit": {
+    "min": -5,
+    "max": 35
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "60~70%",
+    "method": "하루 물에 담갔다가 플러그·포트에 2알씩",
+    "media": "완숙 퇴비와 흙 1:1 상토",
+    "depth": "0 ~ 5mm",
+    "lightCondition": "광발아 (복토 얇게/무복토)",
+    "days": "약 21일",
+    "moisture": "씨를 24시간 물에 담갔다 뿌린다. 싹이 틀 때까지 겉흙이 마르지 않게 하고 환기를 자주 한다"
+  },
+  "durations": {
+    "germination": "21일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "35일",
+    "harvest": "55일",
+    "total": "약 111일",
+    "note": "3월 상순 파종→4월 하순부터 6월 하순까지 겉잎부터 수확"
+  },
+  "spacing": {
+    "plant": "25",
+    "row": "70"
+  },
+  "harvestInfo": {
+    "criteria": "겉의 다 자란 잎부터 따고, 늘 잎 3~4장 이상을 남긴다"
+  },
+  "region": "전국 (중부는 하우스, 남해안·제주는 노지도 가능)",
+  "writtenDate": "2026-12-27",
+  "guide": {
+    "ph": {
+      "germ": [
+        6.0,
+        7.0
+      ],
+      "grow": [
+        6.0,
+        7.0
+      ],
+      "harvest": [
+        6.0,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.3
+      ],
+      "grow": [
+        1.8,
+        2.3
+      ],
+      "harvest": [
+        1.8,
+        2.3
+      ]
+    },
+    "humidity": {
+      "germ": [
+        70,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        25
+      ],
+      "grow": [
+        20,
+        25
+      ],
+      "harvest": [
+        20,
+        25
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        10,
+        15
+      ],
+      "grow": [
+        10,
+        18
+      ],
+      "harvest": [
+        10,
+        18
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        20000,
+        40000
+      ],
+      "grow": [
+        43000,
+        54000
+      ],
+      "harvest": [
+        43000,
+        54000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempDay",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "잎마름병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "20~25°C, 습할 때, 가을",
+      "symptom": "잎맥 사이 암갈색 반점이 번져 잎이 마름",
+      "prevention": "병든 잎 제거, 환기",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "탄저병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "가을, 비가 잦고 습할 때",
+      "symptom": "잎·줄기에 움푹한 갈색 반점",
+      "prevention": "물빠짐·환기, 병든 잎 제거",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "반점병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "가을, 습할 때",
+      "symptom": "잎에 둥근 갈색 반점",
+      "prevention": "배게 심지 않기, 환기",
+      "control": "병든 잎 제거, 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "균핵병",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "이른 봄 하우스, 서늘하고 습할 때",
+      "symptom": "잎자루 밑동이 물러 썩고 포기가 죽음",
+      "prevention": "환기, 흙 겉을 마르게",
+      "control": "병든 포기 바로 제거"
+    },
+    {
+      "type": "병해",
+      "name": "잿빛곰팡이병",
+      "stages": [
+        "germ"
+      ],
+      "condition": "가을 하우스 모판, 습할 때",
+      "symptom": "잎이 물러 썩고 잿빛 곰팡이가 핌",
+      "prevention": "환기, 배게 기르지 않기",
+      "control": "병든 모 제거, 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "봄철, 주변에 무궁화·향나무가 있을 때",
+      "symptom": "새잎에 모여 즙을 빨아 잎이 오그라듦",
+      "prevention": "예찰, 주변 기주 나무 정리",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "점박이응애",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "25°C 안팎·습도 50~80%, 하우스",
+      "symptom": "잎 뒤에서 즙을 빨아 잎이 누레짐",
+      "prevention": "초기 예찰 (잎당 1~2마리면 방제)",
+      "control": "성분이 다른 등록 약제 번갈아"
+    },
+    {
+      "type": "해충",
+      "name": "산호랑나비 애벌레",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "따뜻한 철, 노지",
+      "symptom": "애벌레가 잎을 갉아 먹음",
+      "prevention": "자주 살피기, 방충망",
+      "control": "보이는 대로 잡기"
+    },
+    {
+      "type": "생리장해",
+      "name": "고온 피해",
+      "stages": [
+        "germ",
+        "grow",
+        "harvest"
+      ],
+      "condition": "35°C 이상, 한여름 강한 볕",
+      "symptom": "싹이 안 트고 잎이 시들며 자람이 멈춤",
+      "prevention": "여름에 30% 안팎 차광, 마른 풀 덮기",
+      "control": "환기, 물 주기"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해·가뭄 피해",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "물이 고이거나 흙이 바싹 마를 때",
+      "symptom": "뿌리가 상해 포기가 말라 죽음",
+      "prevention": "배수구 정비, 두둑 20cm",
+      "control": "물 빼기, 가물 때 물 주기"
+    }
+  ],
+  "manual": {
+    "basis": "신선초, 하우스 흙 재배 봄 파종 (3월 상순 씨 뿌림, 4월 하순~6월 하순 수확), 씨 뿌린 때부터",
+    "goal": "상품 수량 최대",
+    "summary": [
+      {
+        "title": "신선초는 겉잎을 계속 따 먹는 채소입니다.",
+        "text": "3월 상순에 씨를 뿌리면 → 3주쯤 뒤 싹이 나고 → 4월 하순부터 겉잎을 땁니다. 잎을 3~4장 남겨야 새잎이 이어서 나옵니다."
+      },
+      {
+        "title": "싹이 더디고 고르지 않습니다.",
+        "text": "씨를 하루 물에 담갔다가 얕게 덮습니다. 열 알에 예닐곱 알쯤 틉니다."
+      },
+      {
+        "title": "한여름에는 볕을 조금 가립니다.",
+        "text": "도쿄도 시험에서 29%쯤 가리면 수량이 1.3배였지만, 44%를 가리면 늘지 않았습니다."
+      },
+      {
+        "title": "흙이 마르지도 질지도 않게.",
+        "text": "두둑에 마른 풀을 덮은 밭이 1.4배 더 땄습니다. 낮·밤 온도와 습도, 흙 수분 숫자는 ⚠ 부정확."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "씨 뿌린 뒤 싹 틀 때",
+        "phase": "germ",
+        "when_start": "3월 상순 씨를 뿌렸을 때",
+        "expected_days": "21일",
+        "day_temp_c": {
+          "target": 20,
+          "min": 15,
+          "max": 25
+        },
+        "night_temp_c": {
+          "target": 12.5,
+          "min": 10,
+          "max": 15,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 75,
+          "min": 70,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "lux",
+          "target": 30000,
+          "min": 20000,
+          "max": 40000,
+          "hours": null,
+          "uncertain": true
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 6.5,
+          "min": 6.0,
+          "max": 7.0
+        },
+        "water": {
+          "text": "겉흙이 마르지 않게 자주 조금씩 줍니다. 덮개 안이 너무 습하면 싹이 물러 썩으니 환기합니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.05,
+            "min": 1.8,
+            "max": 2.3,
+            "uncertain": true
+          }
+        },
+        "next_when": "싹이 나고 본잎이 보이면",
+        "how_change": "배게 난 곳을 솎고 환기를 늘립니다.",
+        "src": [
+          "낮 온도: 농사로 신선초 농작업일정 (싹 트는 적온 15~21℃, 모 기르기 15~25℃)",
+          "밤 온도: 농산물 직거래 사이트 재배 글 (모 기를 때 밤 최저 10℃)뿐, 위 범위는 자료 없음 ⚠ 부정확",
+          "습도: 농산물 직거래 사이트 재배 글 (모판 70~80%) — 공공기관 숫자가 없어 ⚠ 부정확",
+          "빛: 모 기를 때 숫자는 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "pH: 농사로 신선초 농작업일정 (6.0~7.0)",
+          "물: 농사로 신선초 농작업일정 (과습·건조하면 말라 죽음, 가물 때 물 주기), 도쿄도 미야케섬 시험 (마른 풀 덮기 수량 1.4배)"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "잎이 자랄 때",
+        "phase": "grow",
+        "when_start": "본잎이 자라기 시작할 때",
+        "expected_days": "35일",
+        "day_temp_c": {
+          "target": 22.5,
+          "min": 20,
+          "max": 25,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 14,
+          "min": 10,
+          "max": 18,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 900,
+          "min": 800,
+          "max": 1000,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 6.5,
+          "min": 6.0,
+          "max": 7.0
+        },
+        "water": {
+          "text": "마르거나 너무 젖으면 말라 죽습니다. 짚이나 마른 풀을 두둑에 덮으면 흙이 덜 마르고 덜 뜨거워집니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.05,
+            "min": 1.8,
+            "max": 2.3,
+            "uncertain": true
+          }
+        },
+        "next_when": "다 자란 잎이 5장을 넘으면",
+        "how_change": "웃거름을 물에 타서 줍니다.",
+        "src": [
+          "낮 온도: 농산물 직거래 사이트 재배 글 (20~25℃) — 공공기관 숫자가 없어 ⚠ 부정확. 도쿄도 시험에서는 35℃에서 광합성이 떨어짐",
+          "밤 온도: 농산물 직거래 사이트 재배 글 (모 기를 때 밤 최저 10℃)뿐, 위 범위는 자료 없음 ⚠ 부정확",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 도쿄도 미야케섬 신선초 시험 (광합성은 800~1,000μmol 이상에서 더 늘지 않음)",
+          "pH: 농사로 신선초 농작업일정 (6.0~7.0)",
+          "물: 농사로 신선초 농작업일정 (과습·건조하면 말라 죽음, 가물 때 물 주기), 도쿄도 미야케섬 시험 (마른 풀 덮기 수량 1.4배)",
+          "웃거름: 농사로 신선초 농작업일정 (2회, 한 번에 질소 3~4kg·칼리 3kg/10a)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "잎을 따는 때",
+        "phase": "harvest",
+        "when_start": "4월 하순, 겉잎이 다 자랐을 때",
+        "expected_days": "55일",
+        "day_temp_c": {
+          "target": 22.5,
+          "min": 20,
+          "max": 25,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 14,
+          "min": 10,
+          "max": 18,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 900,
+          "min": 800,
+          "max": 1000,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 6.5,
+          "min": 6.0,
+          "max": 7.0
+        },
+        "water": {
+          "text": "마르거나 너무 젖으면 말라 죽습니다. 짚이나 마른 풀을 두둑에 덮으면 흙이 덜 마르고 덜 뜨거워집니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.05,
+            "min": 1.8,
+            "max": 2.3,
+            "uncertain": true
+          }
+        },
+        "next_when": "한여름이 오면 (6월 하순)",
+        "how_change": "볕을 30% 안팎 가리고 마른 풀을 덮어 여름을 넘기면 가을에 다시 땁니다.",
+        "src": [
+          "낮 온도: 농산물 직거래 사이트 재배 글 (20~25℃) — 공공기관 숫자가 없어 ⚠ 부정확. 도쿄도 시험에서는 35℃에서 광합성이 떨어짐",
+          "밤 온도: 농산물 직거래 사이트 재배 글 (모 기를 때 밤 최저 10℃)뿐, 위 범위는 자료 없음 ⚠ 부정확",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: 도쿄도 미야케섬 신선초 시험 (광합성은 800~1,000μmol 이상에서 더 늘지 않음)",
+          "pH: 농사로 신선초 농작업일정 (6.0~7.0)",
+          "물: 농사로 신선초 농작업일정 (과습·건조하면 말라 죽음, 가물 때 물 주기), 도쿄도 미야케섬 시험 (마른 풀 덮기 수량 1.4배)",
+          "수확: 농사로 신선초 농작업일정 (4월 하순~6월 하순, 잎 3~4장 이상 남김, 시들지 않게 저녁에 수확)",
+          "차광: 도쿄도 하치조섬 신선초 시험 (28.6% 차광 1,375kg, 무처리 1,062kg, 44.3% 차광 1,049kg/10a)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "마르거나 너무 젖으면 말라 죽습니다. 짚이나 마른 풀을 두둑에 덮으면 흙이 덜 마르고 덜 뜨거워집니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+      "start_pf": {
+        "target": 2.05,
+        "min": 1.8,
+        "max": 2.3,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "기온이 35℃를 넘음",
+        "rule": "temp_c >= 35",
+        "do": "볕을 가리고 환기합니다. 광합성이 떨어지고 포기가 죽을 수 있습니다."
+      },
+      {
+        "if": "기온이 영하 5℃ 아래로 내려감",
+        "rule": "temp_c <= -5",
+        "do": "덮개를 덮어 보온합니다."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "농사로 - 신선초 농작업일정 (발아 온도, 작형, 시비량, 재식거리, pH, 병해충, 기상재해)",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psbl/workScheduleDtl.ps?menuId=PS00087&cntntsNo=30629"
+    },
+    {
+      "title": "도쿄도 도서농림수산종합센터(일본) - 신선초 여름 차광·마른 풀 덮기 시험, 미야케섬 (광포화 800~1,000μmol, 35℃ 광합성 저하)",
+      "url": "https://www.tokyo-aff.or.jp/uploaded/attachment/6499.pdf"
+    },
+    {
+      "title": "도쿄도 도서농림수산종합센터(일본) - 신선초 여름 차광 재배 시험, 하치조섬 (28.6% 차광 수량 1.3배)",
+      "url": "https://www.tokyo-aff.or.jp/uploaded/attachment/6603.pdf"
+    },
+    {
+      "title": "도쿄도 농림종합연구센터(일본) - 원예작물 곰팡이병 연구보고 2007 (신선초 잎마름병·균핵병·잿빛곰팡이병)",
+      "url": "https://www.tokyo-aff.or.jp/uploaded/attachment/8435.pdf"
+    },
+    {
+      "title": "농산물 직거래 사이트 지식사전 - 신선초 재배 기술 (생육 온도, 파종 깊이, 발아율, 모판 습도, 한계 온도)",
+      "url": "https://www.esingsing.co.kr/bbs/board.php?bo_table=dic&wr_id=2715"
+    },
+    {
+      "title": "우치다와칸야쿠(일본) - 약초 재배 달력 신선초 (호랑나비 애벌레)",
+      "url": "https://www.uchidawakanyaku.co.jp/kampo/saibai/saibai.html?page=091"
+    },
+    {
+      "title": "한국약용작물학회지 1999 - 양액 종류에 따른 신선초 생육과 수량 (참고: 양액재배는 화란액이 수량 최대)",
+      "url": "https://koreascience.kr/article/JAKO199903042332281.page"
+    },
+    {
+      "title": "농업기술길잡이140 엽채류 p.084 (점박이응애)",
+      "url": null
+    },
+    {
+      "title": "채소 키우는 법(일본 재배 안내) - 신선초 (빛을 봐야 싹 트는 씨)",
+      "url": "https://yasainosodatekata.com/sodatekata/youyasai/ashitaba.html"
+    }
+  ],
+  "plan": {
+    "region": "경기 남양주시",
+    "facility": "단동 비닐하우스",
+    "croppingType": "하우스 봄재배 (3월 상순 파종·4월 하순~6월 하순 수확)",
+    "startDate": "2027-03-05",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "사양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "퇴비·석회·밑거름 (2월 하순, 15일)",
+        "startMonth": 2,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "파종·싹 트기 (3월, 21일)",
+        "startMonth": 3,
+        "durationMonths": 1,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "잎 자람·웃거름 (4월, 35일)",
+        "startMonth": 4,
+        "durationMonths": 1,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "겉잎 수확 (4월 하순~6월 하순, 55일)",
+        "startMonth": 5,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 8,
+        "P": 11,
+        "K": 5
+      },
+      "top": {
+        "N": 7,
+        "P": 0,
+        "K": 6
+      },
+      "compost": 3000,
+      "note": "웃거름 2회 (한 번에 질소 3~4·칼리 3kg)를 물에 타서. 석회 150kg 밑거름"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}

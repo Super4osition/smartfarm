@@ -1,0 +1,758 @@
+{
+  "id": "유채_일반",
+  "status": "draft",
+  "name": "유채 (일반)",
+  "aliases": [
+    "유채",
+    "유채꽃",
+    "평지",
+    "카놀라",
+    "rapeseed",
+    "canola",
+    "Brassica napus"
+  ],
+  "categories": [
+    "특용작물"
+  ],
+  "categoryEtc": "",
+  "purposes": [
+    "식용",
+    "관상용"
+  ],
+  "purposeEtc": "",
+  "description": "씨에서 기름(38~45%)을 짜고 봄꽃을 경관으로 즐기는 배추과 작물이다. 가을에 뿌려 겨울을 나고 봄에 노란 꽃이 핀다. 겨울 추위를 겪어야 꽃이 피며, 물이 고이는 밭과 늦은 파종에 약하다.",
+  "traits": {
+    "light": "호광성 (강광 선호)",
+    "temp": "호냉성 (15~20°C 선호)",
+    "root": "천근성 (표층 분포)",
+    "photoperiod": "장일성 (긴 낮에 개화·추대)"
+  },
+  "tempLimit": {
+    "min": -5,
+    "max": 30
+  },
+  "germination": {
+    "propagation": "종자",
+    "rate": "85% 이상 (일반)",
+    "method": "줄뿌림 0.6~0.8kg/10a (흩뿌림 1kg)",
+    "media": "노지 밭·논 흙 (배수로 25cm)",
+    "depth": "약 30mm",
+    "lightCondition": "광 영향 적음 (중간성)",
+    "days": "4~5일",
+    "moisture": "흙에 물기가 있을 때 뿌리면 4~5일에 싹이 튼다. 물이 고이지 않게 배수로를 먼저 낸다"
+  },
+  "durations": {
+    "germination": "45일",
+    "seedling": "0일",
+    "transplant": "0일",
+    "growth": "150일",
+    "harvest": "35일",
+    "total": "약 230일",
+    "note": "10월 중순 파종→겨울나기→3월 말 꽃→꽃 핀 뒤 60~65일 수확"
+  },
+  "spacing": {
+    "plant": "5 (일반)",
+    "row": "30 (일반)"
+  },
+  "harvestInfo": {
+    "criteria": "꽃 핀 뒤 60~65일, 꼬투리가 황갈색이고 씨가 검게 변해 흔들면 소리가 날 때"
+  },
+  "region": "남부·제주 (1월 평균 최저기온 -5°C 선 남쪽), 중부는 봄 파종",
+  "writtenDate": "2026-12-27",
+  "guide": {
+    "ph": {
+      "germ": [
+        5.5,
+        7.0
+      ],
+      "grow": [
+        5.5,
+        7.0
+      ],
+      "harvest": [
+        5.5,
+        7.0
+      ]
+    },
+    "ec": null,
+    "co2": {
+      "germ": [
+        400,
+        450
+      ],
+      "grow": [
+        400,
+        450
+      ],
+      "harvest": [
+        400,
+        450
+      ]
+    },
+    "pf": {
+      "germ": [
+        1.8,
+        2.5
+      ],
+      "grow": [
+        1.8,
+        2.5
+      ],
+      "harvest": [
+        1.8,
+        2.5
+      ]
+    },
+    "humidity": {
+      "germ": [
+        60,
+        80
+      ],
+      "grow": [
+        60,
+        80
+      ],
+      "harvest": [
+        60,
+        80
+      ]
+    },
+    "tempDay": {
+      "germ": [
+        15,
+        25
+      ],
+      "grow": [
+        10,
+        26
+      ],
+      "harvest": [
+        20,
+        26
+      ]
+    },
+    "tempNight": {
+      "germ": [
+        5,
+        12
+      ],
+      "grow": [
+        0,
+        15
+      ],
+      "harvest": [
+        12,
+        15
+      ]
+    },
+    "waterTemp": null,
+    "lux": {
+      "germ": [
+        65000,
+        81000
+      ],
+      "grow": [
+        65000,
+        81000
+      ],
+      "harvest": [
+        65000,
+        81000
+      ]
+    },
+    "general": [
+      "co2",
+      "pf",
+      "humidity",
+      "tempNight",
+      "lux"
+    ]
+  },
+  "pests": [
+    {
+      "type": "병해",
+      "name": "균핵병",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "꽃 필 때 비가 잦고 습할 때",
+      "symptom": "줄기에 갈색 병반 뒤 희게 마르고 속에 균핵",
+      "prevention": "이어짓기 피하기, 배수, 병든 줄기 태우기",
+      "control": "꽃 50% 필 때와 10일 뒤 등록 약제"
+    },
+    {
+      "type": "병해",
+      "name": "흰가루병",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "씨 여물 때, 질소가 많을 때",
+      "symptom": "줄기·꼬투리에 흰 가루, 모양이 뒤틀림",
+      "prevention": "늦은 질소 웃거름 피하기",
+      "control": "발병 초기 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "양배추가루진딧물·무테두리진딧물",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "꽃 필 때와 꼬투리 맺힐 때",
+      "symptom": "즙을 빨아 꼬투리가 덜 맺힘, 바이러스 매개",
+      "prevention": "예찰, 주변 배추과 풀 정리",
+      "control": "발생 초기 잎 뒷면까지 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "유럽좁쌀바구미",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "꽃 필 때와 씨 맺힐 때",
+      "symptom": "꽃과 꼬투리를 갉아 씨가 줄어듦",
+      "prevention": "예찰, 돌려짓기",
+      "control": "꽃 필 무렵 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "배추벼룩잎벌레",
+      "stages": [
+        "germ"
+      ],
+      "condition": "싹 난 뒤 어릴 때, 연 4~5회 발생",
+      "symptom": "어린잎에 작은 구멍이 많이 뚫림",
+      "prevention": "배추과 이어짓기 피하기",
+      "control": "파종 때 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "배추좀나방",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "꽃 피고 씨 맺히는 때",
+      "symptom": "애벌레가 잎과 꼬투리 겉을 갉음",
+      "prevention": "예찰",
+      "control": "많을 때만 등록 약제"
+    },
+    {
+      "type": "해충",
+      "name": "무잎벌",
+      "stages": [
+        "germ"
+      ],
+      "condition": "봄~가을, 특히 가을",
+      "symptom": "애벌레가 큰 잎줄기만 남기고 갉아 먹음",
+      "prevention": "예찰, 주변 배추과 풀 정리",
+      "control": "발생 초기 등록 약제"
+    },
+    {
+      "type": "생리장해",
+      "name": "습해",
+      "stages": [
+        "germ",
+        "grow"
+      ],
+      "condition": "사흘 넘게 물에 잠길 때",
+      "symptom": "잎이 누레지고 자람이 멈춤",
+      "prevention": "고랑 깊이 25cm 배수로",
+      "control": "바로 물을 뺌"
+    },
+    {
+      "type": "생리장해",
+      "name": "동해 (얼어 죽음)",
+      "stages": [
+        "grow"
+      ],
+      "condition": "늦은 파종, 1월 평균 최저 -5°C 아래",
+      "symptom": "잎이 얼고 포기가 말라 죽음",
+      "prevention": "10월 중순까지 파종, 겨울 전 잎 6~7장",
+      "control": "봄에 웃거름으로 회복"
+    },
+    {
+      "type": "생리장해",
+      "name": "붕소 결핍",
+      "stages": [
+        "grow",
+        "harvest"
+      ],
+      "condition": "붕소를 안 준 밭",
+      "symptom": "꽃은 피나 씨가 잘 안 맺힘",
+      "prevention": "밑거름에 붕소 2kg/10a",
+      "control": "붕사 0.1~0.2% 액 잎에 뿌리기"
+    },
+    {
+      "type": "생리장해",
+      "name": "고온 결실 불량",
+      "stages": [
+        "harvest"
+      ],
+      "condition": "낮 29.5°C·밤 15°C 이상",
+      "symptom": "꼬투리에 씨가 덜 차고 수량 감소",
+      "prevention": "제때 파종해 더위 전에 수확",
+      "control": "물 주어 가뭄 겹침 막기"
+    }
+  ],
+  "manual": {
+    "basis": "유채, 기름용 노지 가을 파종 (10월 중순 씨 뿌림, 겨울나기, 6월 상순 수확), 씨 뿌린 때부터",
+    "goal": "씨 수량 최대",
+    "summary": [
+      {
+        "title": "유채는 가을에 뿌려 초여름에 거둡니다.",
+        "text": "10월 중순에 뿌리면 → 겨울 전 잎 5~7장이 되고 → 겨울을 나고 → 3월 말부터 꽃이 피어 → 6월 상순에 씨를 거둡니다."
+      },
+      {
+        "title": "늦게 뿌리면 수량이 크게 줍니다.",
+        "text": "11월에 뿌리면 제때보다 40%쯤 줄어듭니다. 늦었다면 모를 길러 옮겨 심는 편이 낫습니다."
+      },
+      {
+        "title": "물 빠짐이 가장 중요합니다.",
+        "text": "사흘만 물에 잠겨도 수량이 줄어듭니다. 뿌리기 전에 고랑을 25cm 깊이로 냅니다."
+      },
+      {
+        "title": "꽃 필 때 덥지 않아야 합니다.",
+        "text": "낮 26℃, 밤 12℃ 아래에서 씨가 잘 찹니다. 겨울 온도와 습도, 흙 수분 숫자는 ⚠ 부정확."
+      }
+    ],
+    "stages": [
+      {
+        "id": 1,
+        "name": "싹 트고 겨울 전 잎 날 때",
+        "phase": "germ",
+        "when_start": "10월 중순 씨를 뿌렸을 때",
+        "expected_days": "45일",
+        "day_temp_c": {
+          "target": 20,
+          "min": 15,
+          "max": 25
+        },
+        "night_temp_c": {
+          "target": 8.5,
+          "min": 5,
+          "max": 12,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 1200,
+          "min": 1200,
+          "max": 1500,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 6.3,
+          "min": 5.5,
+          "max": 7.0
+        },
+        "water": {
+          "text": "배수로를 먼저 내고 흙에 물기가 있을 때 뿌립니다. 싹이 난 뒤에는 물이 고이지 않게 합니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "본잎이 5~7장 나고 추위가 오면",
+        "how_change": "본잎 2~3장 때부터 2~3번 솎습니다. 잎이 모자라면 요소를 물에 타 잎에 뿌립니다.",
+        "src": [
+          "낮 온도: 농사로 유채 농작업일정 (싹 트는 적온 15~25℃, 최저 0~2℃·최고 38~40℃)",
+          "밤 온도: 밤만 따로 정한 자료 없음 ⚠ 부정확",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: Scientific Reports 2024 유채 품종 연구 (잎 1,200μmol, 꼬투리 1,500μmol에서 광합성 최대), 질소 시험 2020 (광포화점 1,150~1,583μmol)",
+          "pH: 농사로 유채 농작업일정 (5.5~7.0)",
+          "물: 농사로 유채 농작업일정 (이랑 1.2~2.2m, 고랑 깊이 25cm, 자라는 동안 약 700mm 필요), 캐나다 카놀라협회 (사흘 물에 잠기면 수량 감소)",
+          "잎 수: 농사로 유채 재배 영상 (12월 상순까지 본잎 5~6장), 제주농업기술원 유채 p.11 (겨울 전 6~7장)"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "겨울나기",
+        "phase": "dormant",
+        "when_start": "12월 추위가 올 때",
+        "expected_days": "75일",
+        "day_temp_c": {
+          "target": 5,
+          "min": 0,
+          "max": 10,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": null,
+          "min": -5,
+          "max": null
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 1200,
+          "min": 1200,
+          "max": 1500,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 6.3,
+          "min": 5.5,
+          "max": 7.0
+        },
+        "water": {
+          "text": "눈이나 비 뒤에 물이 고이지 않게 배수로를 치웁니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "2월 중하순 다시 자라기 시작하면",
+        "how_change": "웃거름으로 질소를 줍니다. 제주는 1월 하순~2월 상순에 줍니다.",
+        "src": [
+          "밤 온도: 농사로 유채 농작업일정, 제주농업기술원 유채 p.5 (1월 평균 최저기온 -5℃ 선이 가을 파종 한계)",
+          "낮 온도: 자료 없음 ⚠ 부정확",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: Scientific Reports 2024 유채 품종 연구 (잎 1,200μmol, 꼬투리 1,500μmol에서 광합성 최대), 질소 시험 2020 (광포화점 1,150~1,583μmol)",
+          "pH: 농사로 유채 농작업일정 (5.5~7.0)",
+          "물: 농사로 유채 농작업일정 (이랑 1.2~2.2m, 고랑 깊이 25cm, 자라는 동안 약 700mm 필요), 캐나다 카놀라협회 (사흘 물에 잠기면 수량 감소)"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "봄에 다시 자라 꽃대 오를 때",
+        "phase": "grow",
+        "when_start": "2월 중하순 새잎이 나올 때",
+        "expected_days": "45일",
+        "day_temp_c": {
+          "target": 15,
+          "min": 10,
+          "max": 20,
+          "uncertain": true
+        },
+        "night_temp_c": {
+          "target": 5,
+          "min": 0,
+          "max": 10,
+          "uncertain": true
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 1200,
+          "min": 1200,
+          "max": 1500,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 6.3,
+          "min": 5.5,
+          "max": 7.0
+        },
+        "water": {
+          "text": "가물면 물을 주고, 비 온 뒤에는 물을 뺍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "꽃봉오리가 열리면 (3월 말~4월 초)",
+        "how_change": "거름을 더 주지 않습니다. 균핵병을 살핍니다.",
+        "src": [
+          "낮·밤 온도: 이 때만 따로 정한 자료 없음 ⚠ 부정확",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: Scientific Reports 2024 유채 품종 연구 (잎 1,200μmol, 꼬투리 1,500μmol에서 광합성 최대), 질소 시험 2020 (광포화점 1,150~1,583μmol)",
+          "pH: 농사로 유채 농작업일정 (5.5~7.0)",
+          "물: 농사로 유채 농작업일정 (이랑 1.2~2.2m, 고랑 깊이 25cm, 자라는 동안 약 700mm 필요), 캐나다 카놀라협회 (사흘 물에 잠기면 수량 감소)",
+          "웃거름: 농사로 유채 농작업일정 (밭 질소 6.5kg/10a)"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "꽃 필 때",
+        "phase": "grow",
+        "when_start": "첫 꽃이 핀 때",
+        "expected_days": "30일",
+        "day_temp_c": {
+          "target": 23,
+          "min": 20,
+          "max": 26
+        },
+        "night_temp_c": {
+          "target": 12,
+          "min": null,
+          "max": 15
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 1200,
+          "min": 1200,
+          "max": 1500,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 6.3,
+          "min": 5.5,
+          "max": 7.0
+        },
+        "water": {
+          "text": "꽃 필 때 가물면 물을 줍니다. 꽃 필 때까지 400~500mm가 필요합니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "꽃이 거의 지고 꼬투리가 달리면",
+        "how_change": "꽃이 절반 피었을 때와 10일 뒤에 균핵병을 막습니다.",
+        "src": [
+          "온도: 캐나다 카놀라협회 (낮 최고 26℃ 아래·밤 12℃ 아래에서 수량 많음, 밤 15℃ 넘으면 감소, 29.5℃ 넘으면 피해, 꽃가루관은 20~23℃에서 잘 자람), 캐나다 농업부 시험 (알맞은 온도 23/17℃)",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: Scientific Reports 2024 유채 품종 연구 (잎 1,200μmol, 꼬투리 1,500μmol에서 광합성 최대), 질소 시험 2020 (광포화점 1,150~1,583μmol)",
+          "pH: 농사로 유채 농작업일정 (5.5~7.0)",
+          "물: 농사로 유채 농작업일정 (이랑 1.2~2.2m, 고랑 깊이 25cm, 자라는 동안 약 700mm 필요), 캐나다 카놀라협회 (사흘 물에 잠기면 수량 감소)",
+          "균핵병: 농사로 유채 농작업일정 (꽃 50% 필 때 1차, 10일 뒤 2차)"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "꼬투리 여물고 거두는 때",
+        "phase": "harvest",
+        "when_start": "꽃이 거의 졌을 때",
+        "expected_days": "35일",
+        "day_temp_c": {
+          "target": 23,
+          "min": 20,
+          "max": 26
+        },
+        "night_temp_c": {
+          "target": 12,
+          "min": null,
+          "max": 15
+        },
+        "humidity_pct": {
+          "target": 70,
+          "min": 60,
+          "max": 80,
+          "uncertain": true
+        },
+        "light": {
+          "unit": "ppfd",
+          "target": 1200,
+          "min": 1200,
+          "max": 1500,
+          "hours": null
+        },
+        "co2_ppm": null,
+        "ph": {
+          "target": 6.3,
+          "min": 5.5,
+          "max": 7.0
+        },
+        "water": {
+          "text": "장마 전에 거두도록 물 빠짐을 살핍니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+          "start_pf": {
+            "target": 2.15,
+            "min": 1.8,
+            "max": 2.5,
+            "uncertain": true
+          }
+        },
+        "next_when": "꼬투리가 황갈색, 씨가 검은색이 되면 (꽃 핀 뒤 60~65일)",
+        "how_change": "콤바인으로 거두고 바로 말려 수분을 10% 아래로 낮춥니다.",
+        "src": [
+          "온도: 캐나다 카놀라협회 (낮 최고 26℃ 아래·밤 12℃ 아래에서 수량 많음, 밤 15℃ 넘으면 감소, 29.5℃ 넘으면 피해, 꽃가루관은 20~23℃에서 잘 자람), 캐나다 농업부 시험 (알맞은 온도 23/17℃)",
+          "습도: 자료 없음 — 품종정보서 범위의 가운데 값 ⚠ 부정확",
+          "빛: Scientific Reports 2024 유채 품종 연구 (잎 1,200μmol, 꼬투리 1,500μmol에서 광합성 최대), 질소 시험 2020 (광포화점 1,150~1,583μmol)",
+          "pH: 농사로 유채 농작업일정 (5.5~7.0)",
+          "물: 농사로 유채 농작업일정 (이랑 1.2~2.2m, 고랑 깊이 25cm, 자라는 동안 약 700mm 필요), 캐나다 카놀라협회 (사흘 물에 잠기면 수량 감소)",
+          "수확: 농사로 유채 농작업일정 (6월 상중순, 씨 수분 27~35%일 때)"
+        ]
+      }
+    ],
+    "water": {
+      "text": "물이 고이지 않게 고랑을 25cm 깊이로 냅니다. 사흘 넘게 잠기면 수량이 줄어듭니다 (흙 수분 숫자는 ⚠ 부정확 — 품종정보서 범위의 가운데 값).",
+      "start_pf": {
+        "target": 2.15,
+        "min": 1.8,
+        "max": 2.5,
+        "uncertain": true
+      }
+    },
+    "alarms": [
+      {
+        "if": "겨울 기온이 영하 5℃ 아래로 계속됨",
+        "rule": "temp_c < -5",
+        "do": "어린 포기가 얼 수 있습니다. 배수로를 치우고 봄에 웃거름으로 살립니다."
+      },
+      {
+        "if": "꽃 필 때 낮 기온이 29.5℃를 넘음",
+        "rule": "temp_c > 29.5",
+        "do": "씨가 덜 찹니다. 가물면 물을 줍니다."
+      },
+      {
+        "if": "밭이 사흘 넘게 물에 잠김",
+        "rule": "flood_days >= 3",
+        "do": "바로 물을 뺍니다."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "농사로 - 유채 농작업일정 (발아 온도, 파종량, 시비량, 배수로, pH, 병해충, 수확)",
+      "url": "https://nongsaro.go.kr/portal/ps/psb/psbl/workScheduleDtl.ps?menuId=PS00087&cntntsNo=30711&sKidofcomdtySeCode=210005&totalSearchYn=Y"
+    },
+    {
+      "title": "제주특별자치도농업기술원 - 식량작물(유채) 재배기술 p.3~12 (온도 한계, 파종기, 솎음, 붕소, 병해충)",
+      "url": "https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC(%EC%9C%A0%EC%B1%84).pdf"
+    },
+    {
+      "title": "농사로 - 유채 재배 영상 (파종기, 싹 트는 날수, 겨울 전 잎 수, 기름 함량)",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=530"
+    },
+    {
+      "title": "농촌진흥청 - 유채 늦은 파종 때 모 옮겨심기 (11월 파종 수량 감소)",
+      "url": "https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1699"
+    },
+    {
+      "title": "캐나다 카놀라협회 - Canola Encyclopedia, Environmental Effects (꽃 필 때 낮·밤 온도, 침수)",
+      "url": "https://www.canolacouncil.org/?p=2302"
+    },
+    {
+      "title": "캐나다 농업부 - 유채 8계통 꽃 필 때 고온 시험 (대조 23/17℃, 고온 수량 34% 감소)",
+      "url": "https://open-science.canada.ca/handle/123456789/166"
+    },
+    {
+      "title": "Scientific Reports 2024 - 다수확 유채 품종의 빛 이용 효율 (광포화 1,200·1,500μmol)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11682425"
+    },
+    {
+      "title": "Cong 외 2020 - 질소 시비와 유채 광합성 (광포화점 1,150~1,583μmol)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7055290/"
+    },
+    {
+      "title": "농업기술길잡이47 채소병해충 p.302, 310 (양배추가루진딧물, 무잎벌)",
+      "url": null
+    }
+  ],
+  "plan": {
+    "region": "전남 해남군",
+    "facility": "노지 재배",
+    "croppingType": "기름용 가을 파종 (10월 중순 파종·6월 상순 수확)",
+    "startDate": "2027-10-12",
+    "targetYield": "",
+    "systems": [
+      "토양 재배"
+    ],
+    "hydroSubtypes": [],
+    "media": [],
+    "soil": {
+      "type": "양토"
+    },
+    "aquaponics": {
+      "waterTemp": "",
+      "do": "",
+      "ammonia": "",
+      "nitrite": ""
+    },
+    "env": {
+      "ppfd": "자연광",
+      "photoperiod": "자연 일장",
+      "spectrum": "자연광 (태양광)"
+    },
+    "schedule": [
+      {
+        "id": "s1",
+        "name": "밑거름·배수로·파종 (10월 상중순, 15일)",
+        "startMonth": 10,
+        "durationMonths": 0.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s2",
+        "name": "싹 트기·잎 자람 (10월 중순~11월, 45일)",
+        "startMonth": 10,
+        "durationMonths": 1.5,
+        "color": "amber",
+        "actualDate": ""
+      },
+      {
+        "id": "s3",
+        "name": "겨울나기·웃거름 (12월~2월, 75일)",
+        "startMonth": 12,
+        "durationMonths": 3,
+        "color": "emerald",
+        "actualDate": ""
+      },
+      {
+        "id": "s4",
+        "name": "꽃대·꽃 (3~4월, 60일)",
+        "startMonth": 3,
+        "durationMonths": 2,
+        "color": "rose",
+        "actualDate": ""
+      },
+      {
+        "id": "s5",
+        "name": "꼬투리 여묾·수확 (5월~6월 상순, 35일)",
+        "startMonth": 5,
+        "durationMonths": 1,
+        "color": "rose",
+        "actualDate": ""
+      }
+    ],
+    "fertilizer": {
+      "basal": {
+        "N": 3.5,
+        "P": 8,
+        "K": 8
+      },
+      "top": {
+        "N": 6.5,
+        "P": 0,
+        "K": 0
+      },
+      "compost": 1000,
+      "note": "밭 기준. 웃거름은 2월 하순 1회. 붕소 2kg 밑거름. 논은 밑거름 4.5-10-10, 웃거름 질소 9.5"
+    },
+    "nutrient": {
+      "none": true,
+      "note": "해당 없음 (노지 토양 재배, 배양액 대신 토양 시비)"
+    },
+    "tankVolume": 1000,
+    "nDil": 100,
+    "measuredEc": "",
+    "measuredPh": ""
+  }
+}
