@@ -341,8 +341,7 @@
       bar.className = 'no-print text-center text-[12px] py-1.5 px-3 bg-amber-50 text-amber-900 border-b border-amber-200';
       bar.innerHTML = '둘러보는 중입니다 (고쳐도 저장되지 않음). ' + (S.isSupported()
         ? '일지를 쓰려면 <b>로컬 폴더 연결</b>을 눌러 주세요.'
-        : '일지는 PC나 안드로이드 휴대폰의 Chrome에서 쓸 수 있습니다.')
-        + '<a href="../smartfarm.zip" download class="hidden sm:inline-block mx-1 underline">내 PC용 배포판 내려받기</a>';
+        : '일지는 PC나 안드로이드 휴대폰의 Chrome에서 쓸 수 있습니다.');
       document.body.prepend(bar);
       showGate(null);
       renderAll();
