@@ -1,659 +1,199 @@
 /*
- * app/library.js — 대시보드(app/index.html)에 붙는 저장 기능
+ * app/library.js — 스마트팜 재배 라이브러리: 품종 자료를 보여 주는 화면
  *
- * 대시보드의 화면과 계산은 그대로 두고, 아래만 바꾼다.
- *   1. 품종 1개 = 파일 1개: library/varieties/<작물_품종>.json
- *   2. 일지(재배 포트폴리오 탭)는 app/journal.js가 맡음. 여기서는 폴더와 고른 품종만 알려 줌
- *   3. 고치기 전 내용은 backup/에, 지운 것은 backup/deleted/로 (영구 삭제 없음)
- *   4. AI 초안 / 검증 완료 표시 (검증 완료 품종을 고치면 자동으로 AI 초안)
- * 의존: shared/storage.js (SF.storage), app/journal.js (Journal)
+ *   자료: library/all.json (품종 파일을 하나로 모은 것, tools/build_pages.py가 만듦). 읽기만 하고 고치거나 저장하지 않음
+ *   화면 틀은 index.html에 있고, 여기서는 고른 품종의 값을 채움
+ *   고쳐 쓸 수 있는 칸은 배양액 계산기의 희석 배율과 원액 양뿐. 그 화면에서만 계산하고 저장하지 않음
  */
 (() => {
   'use strict';
-  const S = SF.storage;
-  const VAR_DIR = 'library/varieties';
-
-  const written = new Map();   // 경로 → 마지막으로 쓴 내용 (바뀐 것만 저장)
-  const backedUp = new Set();  // 이번 실행에서 이미 백업한 경로
-  const content = new Map();   // 품종 id → 상태·이력 뺀 내용 (검증 완료 → 초안 판단용)
-  let writeChain = Promise.resolve();
+  const STORAGE_KEY = 'smartfarm_integrated_dashboard_v1'; // 마지막으로 본 품종과 탭만 기억
+  const SITE = 'https://super4osition.github.io/smartfarm/';
+  const ON_WEB = /^https?:$/.test(location.protocol);
 
   const $ = id => document.getElementById(id);
-  const pfEsc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const put = (id, v) => { $(id).textContent = String(v ?? '').trim() || '-'; };
 
-  // 파일 이름 규칙: 작물_품종 (띄어쓰기 붙임, 기호·밑줄 제거, 품종 없으면 '일반')
-  function fileKey(crop, variety) {
-    const clean = x => String(x || '').replace(/\s+/g, '').replace(/[\\/:*?"<>|()（）\[\]_]/g, '');
-    return clean(crop) + '_' + (clean(variety) || '일반');
-  }
-  // "상추 (청치마)" → 상추_청치마
-  function keyFromName(name) {
-    const m = String(name || '').match(/^\s*([^()]+?)\s*(?:\((.+)\))?\s*$/);
-    return m ? fileKey(m[1], m[2]) : fileKey(name, '');
-  }
-  const contentOf = c => { const x = Object.assign({}, c); delete x.portfolios; delete x.status; delete x.verified; return JSON.stringify(x); };
+  const ALL_CATEGORIES = ['엽채류', '과채류', '근채류', '인경채류', '화채류', '줄기채소류', '허브류', '관엽식물', '화훼류', '과수', '버섯류', '이끼류', '두류', '곡류', '특용작물'];
+  const ALL_PURPOSES = ['식용', '향신·약용', '관상용', '교육·실험용'];
+  const LIGHT_TRAITS = ['호광성 (강광 선호)', '반음지성 (중광 적응)', '음지성 (약광 적응)'];
+  const TEMP_TRAITS = ['호냉성 (15~20°C 선호)', '중간성 (18~25°C 적응)', '호온성 (22~30°C 선호)'];
+  const ROOT_TRAITS = ['천근성 (표층 분포)', '중근성 (중간 깊이)', '심근성 (깊은 뿌리)', '해당 없음 (뿌리 없음)'];
+
+  const CULTIVATION_SYSTEMS = ['토양 재배', '고형 배지경', '수경 재배', '분무경(에어로포닉스)', '아쿠아포닉스'];
+  const HYDRO_SUBTYPES = ['담액식(DWC)', '박막수경(NFT)', '점적식', '담수·배액식(Ebb&Flow)', '심지식'];
+  const GROWING_MEDIA = ['코코피트', '피트모스', '바이오차', '펄라이트', '버미큘라이트', '암면(락울)', '경량점토볼', '모래·자갈', '원예용 상토', '재배용 상토', '톱밥배지', '원목', '매체 없음(수경)'];
+  const SOIL_TYPES = ['사토', '사양토', '양토', '식양토', '식토'];
+
+  let crops = [], selected = null, tab = 'tab-variety';
+  const getCurrentCrop = () => crops.find(c => c.id === selected);
 
   // ------------------------------------------------------------------
-  // 폴더 연결
+  // 시작: 품종 전체를 받아 화면을 그림. 인터넷이 없으면 sw.js가 보관해 둔 것을 줌
   // ------------------------------------------------------------------
-  function showGate(msg, opts) {
-    const g = $('folder-gate');
-    if (!msg) { g.classList.add('hidden'); return; }
-    g.classList.remove('hidden');
-    $('gate-msg').innerHTML = msg;
-    $('gate-reconnect').classList.toggle('hidden', !(opts && opts.reconnect));
-    $('gate-pick').classList.toggle('hidden', !(opts && opts.pick));
-    $('gate-add').classList.toggle('hidden', !(opts && opts.add));
-    $('gate-look').classList.toggle('hidden', !(opts && opts.look));
-    $('gate-foot').classList.toggle('hidden', ON_WEB);
-  }
-  let rememberedHandle = null;
-  // 웹 주소로 열면 압축을 푼 폴더가 없어도 됨: 품종은 웹에서 읽고, 일지·사진·고친 품종만 고른 폴더에 저장 (webBase)
-  const ON_WEB = /^https?:$/.test(location.protocol);
-  let webBase = null;          // 웹에서 읽은 품종들 (작은 폴더를 쓸 때만). 품종 id → 품종
-  window.closeGate = () => showGate(null);
-
-  window.gateReconnect = async function () {
+  async function start() {
+    try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); selected = s.selectedCropId || null; tab = s.activeTab || tab; } catch (e) { /* 무시 */ }
+    if (!$(tab)) tab = 'tab-variety'; // 없어진 탭을 보던 경우
+    switchTab(tab);
+    const fail = msg => { $('load-fail').innerHTML = msg; $('load-fail').classList.remove('hidden'); document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden')); };
+    if (!ON_WEB) return fail(`이 화면은 웹 주소에서 열립니다.<br><a href="${SITE}" class="font-bold underline">${SITE}</a>`);
     try {
-      await S.reconnect(rememberedHandle);
-      if (!ON_WEB && !(await S.isProjectRoot(rememberedHandle))) {
-        const where = S.openedFrom();
-        showGate(`기억된 “<b>${rememberedHandle.name}</b>” 폴더에는 앱 파일(app, library)이 없습니다.<br>“폴더 선택”으로 다시 골라 주세요.`
-          + (where ? `<br><br><b class="text-emerald-700 break-all">${where.replace(/[&<>"]/g, '')}</b>` : ''), { pick: true });
-        return;
-      }
-      await useFolder(rememberedHandle);
-    }
-    catch (e) { showToast(e.message, 'error'); }
-  };
-  window.connectLocalDirectory = async function () {
-    if (!S.isSupported()) { showToast('이 브라우저는 폴더 저장을 지원하지 않습니다. PC의 Chrome·Edge나 안드로이드 휴대폰의 Chrome으로 열어 주세요.', 'error'); return; }
-    try { await useFolder(await S.pickFolder({ web: ON_WEB })); }
-    catch (e) {
-      if (e.name === 'AbortError') return;
-      if (e.code === 'not_project') { showGate(e.message, { pick: true, look: ON_WEB && appState.crops.length > 0 }); showToast('다른 폴더를 골랐습니다. 안내를 확인해 주세요.', 'error'); return; }
-      showToast(e.message, 'error');
-    }
-  };
-  window.disconnectLocalDirectory = async function () {
-    await Journal.connect(null);
-    localDirHandle = null;
-    $('local-folder-status').textContent = '로컬 폴더 연결';
-    $('local-sync-bar').classList.add('hidden');
-    appState.crops = []; webBase = null;
-    if (await loadPublished()) return; // 웹에서는 둘러보기로 돌아감
-    showGate('폴더 연결을 해제했습니다. 다시 쓰려면 폴더를 연결해 주세요.', { pick: true });
-  };
-  async function useFolder(handle) {
-    await Journal.connect(handle);
-    localDirHandle = handle;
-    written.clear(); content.clear(); backedUp.clear();
-    webBase = await S.isProjectRoot(handle) ? null : {};
-    const rb = $('readonly-banner'); if (rb) rb.remove();
-    $('local-folder-status').textContent = `연결됨 (${handle.name})`;
-    $('local-dir-name').textContent = handle.name;
-    $('local-sync-bar').classList.remove('hidden');
-    await syncFromLocalDirectory();
+      const r = await fetch('../library/all.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status);
+      crops = (await r.json()).varieties.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+    } catch (e) { console.error(e); return fail('품종 자료를 받지 못했습니다. 인터넷을 확인하고 이 화면을 다시 열어 주세요.'); }
+    if (!getCurrentCrop()) selected = crops[0].id;
+    render();
   }
+  const remember = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ selectedCropId: selected, activeTab: tab })); } catch (e) { /* 무시 */ } };
 
-  // ------------------------------------------------------------------
-  // 읽기: 품종 파일들 + 일지
-  // ------------------------------------------------------------------
-  window.syncFromLocalDirectory = async function () {
-    if (!localDirHandle) return;
-    const crops = [], bad = [];
-    if (webBase) { // 웹의 품종을 깔고, 폴더에 있는 품종(고친 것·직접 만든 것)으로 바꿈
-      try { webBase = await fetchPublished(); }
-      catch (e) { showToast('품종 자료를 받지 못했습니다. 인터넷을 확인하고 “다시 읽기”를 눌러 주세요.', 'error'); }
-      const mine = new Set((await S.listNames(localDirHandle, VAR_DIR, '.json')).map(f => f.replace(/\.json$/i, ''))), { removed } = await readChanges();
-      for (const [id, base] of Object.entries(webBase)) {
-        if (mine.has(id) || removed.includes(id)) continue;
-        const c = JSON.parse(JSON.stringify(base));
-        written.set(VAR_DIR + '/' + id + '.json', JSON.stringify(stripPf(c), null, 2)); content.set(id, contentOf(c));
-        crops.push(c);
-      }
-    }
-    for (const f of await S.listNames(localDirHandle, VAR_DIR, '.json')) {
-      const id = f.replace(/\.json$/i, '');
-      const path = VAR_DIR + '/' + f;
-      try {
-        const c = await S.readJSON(localDirHandle, path);
-        if (!c || typeof c.name !== 'string' || typeof c.plan !== 'object') throw new Error('대시보드 형식이 아님');
-        c.id = id;
-        if (c.status !== 'verified') c.status = 'draft';
-        written.set(path, JSON.stringify(stripPf(c), null, 2));
-        content.set(id, contentOf(c));
-        crops.push(c);
-      } catch (e) { bad.push(f); }
-    }
-    crops.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
-    await loadMyList();
-    appState.crops = crops;
-    if (!crops.some(c => c.id === appState.selectedCropId)) appState.selectedCropId = crops.length ? crops[0].id : null;
-    if (bad.length) showToast('읽지 못한 파일 ' + bad.length + '개는 건너뛰었습니다: ' + bad.join(', '), 'error');
-    if (!crops.length && webBase) {
-      showGate('품종 자료를 아직 받지 못했습니다.<br>인터넷에 연결한 뒤 이 화면을 다시 열어 주세요.', {});
-    } else if (!crops.length) {
-      showGate('라이브러리가 비어 있습니다.<br>Claude 창에서 <b>/품종 작물 품종</b>으로 만든 뒤 “폴더에서 다시 읽기”를 눌러 주세요.', {});
-    } else showGate(null);
-    await renderAll(); await countUnsynced();
-  };
-  const stripPf = c => { const x = Object.assign({}, c); delete x.portfolios; return x; };
-
-  function renderAll() {
-    renderCropSelector();
-    if (getCurrentCrop()) { renderVarietyView(); renderPlanView(); }
-    return Journal.open(getCurrentCrop());
+  function render() {
+    const c = getCurrentCrop(); if (!c) return;
+    renderCropSelector(); renderVarietyView(c); renderPlanView(c); renderManual(c); renderRefs(c);
   }
-
-  // ------------------------------------------------------------------
-  // 저장: 바뀐 파일만, 처음 고칠 때 한 번 백업
-  // ------------------------------------------------------------------
-  window.saveState = function (notify = false) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ selectedCropId: appState.selectedCropId, activeTab: appState.activeTab })); } catch (e) { /* 무시 */ }
-    if (!localDirHandle) return;
-    writeChain = writeChain.then(writeAllToLocalDirectory).catch(e => { console.error(e); showToast('폴더에 저장하지 못했습니다: ' + e.message, 'error'); });
-    if (notify) writeChain.then(() => showToast('저장되었습니다.', 'success'));
-  };
-  window.writeAllToLocalDirectory = async function () {
-    if (!localDirHandle) return;
-    let wrote = false;
-    for (const c of appState.crops) {
-      // 검증 완료 품종의 내용이 바뀌면 → AI 초안
-      const approving = !!c._approving; delete c._approving;
-      const now = contentOf(c);
-      if (content.has(c.id) && content.get(c.id) !== now && c.status === 'verified' && !approving) {
-        c.status = 'draft'; delete c.verified;
-        showToast(`'${c.name}'의 내용이 바뀌어 “AI 초안”으로 돌아갔습니다. 확인 후 다시 승인해 주세요.`, 'info');
-        if (c.id === appState.selectedCropId) renderStatus();
-      }
-      content.set(c.id, now);
-      if (await writeIfChanged(VAR_DIR + '/' + c.id + '.json', JSON.stringify(stripPf(c), null, 2))) { await noteChange('edited', c.id); wrote = true; }
-    }
-    if (wrote) await countUnsynced();
-  };
-  async function writeIfChanged(path, text) {
-    if (written.get(path) === text) return false;
-    if (!backedUp.has(path)) { await S.backupFile(localDirHandle, path); backedUp.add(path); }
-    await S.writeText(localDirHandle, path, text + '\n');
-    written.set(path, text);
-    return true;
+  window.selectCrop = function (id) { selected = id; calc = { dil: 100, vol: 1000, match: false }; remember(); render(); };
+  function renderCropSelector() { // 작물 (품종) [대분류] · 상태
+    $('crop-selector').innerHTML = crops
+      .map(c => `<option value="${esc(c.id)}" ${c.id === selected ? 'selected' : ''}>${esc(c.name)} [${(c.categories || []).join('·') || '미분류'}]${c.status !== 'verified' ? '  · AI 초안' : ''}</option>`).join('');
   }
-
-  // ------------------------------------------------------------------
-  // Update: 웹 공개판에서 새 품종·바뀐 품종만 받아 폴더에 저장 (일지·사진은 건드리지 않음)
-  //   library/my_changes.json = 내가 앱에서 고친 품종(edited)·보관함으로 옮긴 품종(removed)·Sync로 맞춘 때(synced)
-  //   고친 품종은 물어보고 바꾸고, 보관함으로 옮긴 품종은 다시 받지 않는다. 바꾸기 전 내용은 backup/에.
-  // ------------------------------------------------------------------
-  const WEB_LIBRARY = 'https://super4osition.github.io/smartfarm/library/';
-  const MY_CHANGES = 'library/my_changes.json';
-  async function readChanges() {
-    if (!(await S.exists(localDirHandle, MY_CHANGES))) return { edited: [], removed: [], synced: {} };
-    const m = await S.readJSON(localDirHandle, MY_CHANGES);
-    return { edited: m.edited || [], removed: m.removed || [], synced: m.synced || {} };
-  }
-  async function noteChange(kind, id) {
-    const m = await readChanges();
-    if (m[kind].includes(id)) return;
-    m[kind].push(id);
-    await S.writeJSON(localDirHandle, MY_CHANGES, m);
-  }
-  async function fetchWeb(path) {
-    const get = async () => { const r = await fetch(WEB_LIBRARY + path, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.text(); };
-    return get().catch(get);   // 한 번 실패하면 다시 한 번
-  }
-  // 웹의 품종 전체 (library/all.json — GitHub에 올릴 때 자동으로 만들어짐). 인터넷이 없으면 sw.js가 보관해 둔 것을 줌
-  async function fetchPublished() {
-    const r = await fetch('../library/all.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status);
-    const out = {};
-    for (const c of (await r.json()).varieties) if (c && c.id && typeof c.name === 'string' && c.plan && typeof c.plan === 'object') { if (c.status !== 'verified') c.status = 'draft'; out[c.id] = c; }
-    return out;
-  }
-  // 작은 폴더의 Update: 품종은 열 때마다 웹에서 새로 읽으므로 다시 읽기만 하고, 내가 고친 품종이 웹과 다르면 물어봄
-  async function updateWebBase() {
-    const before = Object.assign({}, webBase);
-    await writeChain; await syncFromLocalDirectory();
-    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-    const fresh = Object.keys(webBase).filter(id => !before[id]).length, changed = Object.keys(webBase).filter(id => before[id] && !same(before[id], webBase[id])).length;
-    const mine = (await S.listNames(localDirHandle, VAR_DIR, '.json')).map(f => f.replace(/\.json$/i, ''));
-    const edited = appState.crops.filter(c => mine.includes(c.id) && webBase[c.id] && contentOf(c) !== contentOf(webBase[c.id]));
-    const got = [fresh && `새 품종 ${fresh}개`, changed && `바뀐 품종 ${changed}개`].filter(Boolean).join(', ');
-    if (got) showToast(got + '를 받았습니다.', 'success'); else if (!edited.length) showToast('이미 최신입니다.', 'success');
-    if (edited.length) askReplace(edited, async () => {
-      for (const c of edited) await moveToDeleted(`${VAR_DIR}/${c.id}.json`);
-      const m = await readChanges(); m.edited = m.edited.filter(id => !edited.some(c => c.id === id)); await S.writeJSON(localDirHandle, MY_CHANGES, m);
-      await syncFromLocalDirectory();
-    });
-  }
-  const askReplace = (list, replace) => openConfirmModal('내가 고친 품종',
-    `직접 고친 품종 ${list.length}개가 웹 내용과 다릅니다: ${list.map(x => x.name).join(', ')}. 웹 내용으로 바꿀까요? (취소하면 내 내용을 그대로 두고, 바꾸면 지금 내용은 backup 폴더에 남습니다)`,
-    () => replace().then(() => showToast(`${list.length}개를 웹 내용으로 바꿨습니다.`, 'success'), e => showToast('저장하지 못했습니다: ' + e.message, 'error')));
-  // 저장 순서(writeChain)에 넣어 화면의 자동 저장과 겹치지 않게 한다
-  function saveWeb(items, replaceEdited) {
-    const job = writeChain.then(async () => {
-      for (const it of items) {
-        const path = VAR_DIR + '/' + it.id + '.json';
-        await S.backupFile(localDirHandle, path);
-        await S.writeText(localDirHandle, path, it.text);
-      }
-      if (replaceEdited) {
-        const m = await readChanges();
-        m.edited = m.edited.filter(id => !items.some(it => it.id === id));
-        await S.writeJSON(localDirHandle, MY_CHANGES, m);
-      }
-    });
-    writeChain = job.catch(() => {});
-    return job.finally(() => syncFromLocalDirectory());
-  }
-  // ------------------------------------------------------------------
-  // Sync: 내가 고친 품종(edited)만 드라이브와 맞춤 (journal.js의 Sync가 부름). 웹과 내용이 같은 품종은 올리지 않음
-  //   synced[품종 id] = { u: 지난번 맞춘 때, h: 그때 내용 지문 } → 그 뒤 이 기기에서 고쳤는지, 드라이브에서 바뀌었는지 앎
-  //   한쪽만 고쳤으면 그쪽, 둘 다 고쳤으면 나중 것(파일을 고친 때). 되돌리거나 보관함으로 옮기면 다른 기기에서도 웹 내용으로 돌아감
-  // ------------------------------------------------------------------
-  const pathOf = id => `${VAR_DIR}/${id}.json`;
-  const textOf = (c, id) => { c.id = id; if (c.status !== 'verified') c.status = 'draft'; return JSON.stringify(stripPf(c), null, 2); };
-  const isSource = () => S.dirAt(localDirHandle, '.git').then(() => true, () => false); // 품종을 만드는 원본 폴더
-  async function myVarieties(pub) { // mine: 고친 품종, same: 고쳤지만 웹과 같아진 품종
-    const m = await readChanges(), mine = {}, same = [];
-    for (const id of m.edited) {
-      if (!(await S.exists(localDirHandle, pathOf(id)))) continue;
-      const text = textOf(await S.readJSON(localDirHandle, pathOf(id)), id);
-      if (pub && pub[id] && textOf(pub[id], id) === text) { same.push(id); continue; }
-      mine[id] = { text, h: await Journal.sha(text), at: (await (await S.fileAt(localDirHandle, pathOf(id))).getFile()).lastModified };
-    }
-    return { m, mine, same };
-  }
-  let unsynced = 0; // 아직 안 맞춘 품종 수 (Sync 버튼의 숫자에 더함)
-  async function countUnsynced() {
-    if (!ON_WEB) return;
-    try {
-      const { m, mine } = await myVarieties(webBase);
-      unsynced = await isSource() ? 0 : Object.keys(mine).filter(id => (m.synced[id] || {}).h !== mine[id].h).length + Object.keys(m.synced).filter(id => !mine[id]).length;
-    } catch (e) { console.error(e); }
-    Journal.showPending();
-  }
-  // D: 드라이브 { list: { 이름표: 파일 }, get, put, retire }. 이름표 = 품종 id의 지문 (드라이브 표시 칸은 짧아 긴 이름이 안 들어감)
-  async function syncVarieties(D) {
-    const cnt = { up: 0, down: 0, gone: 0 };
-    if (await isSource()) return cnt; // Update와 같은 규칙: 원본 폴더는 건드리지 않음
-    await writeChain;
-    const pub = await fetchPublished().catch(() => { throw new Error('품종 자료를 받지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.'); });
-    const { m, mine, same } = await myVarieties(pub), base = m.synced, before = JSON.stringify(m);
-    const drop = async id => { // 내 것은 보관하고 웹 내용으로
-      if (!webBase && pub[id]) { await S.backupFile(localDirHandle, pathOf(id)); await S.writeText(localDirHandle, pathOf(id), textOf(pub[id], id) + '\n'); }
-      else { await moveToDeleted(pathOf(id)); if (await S.exists(localDirHandle, pathOf(id))) throw new Error('품종 파일을 보관함으로 옮기지 못했습니다.'); }
-      m.edited = m.edited.filter(x => x !== id); written.delete(pathOf(id)); content.delete(id);
-    };
-    let changed = false;
-    try {
-      for (const id of same) { await drop(id); changed = true; }
-      const ids = {}; // 이름표 → 품종 id
-      for (const id of [...Object.keys(mine), ...Object.keys(base), ...m.removed]) ids[await Journal.sha(id)] = id;
-      for (const key of new Set([...Object.keys(ids), ...Object.keys(D.list)])) {
-        let id = ids[key]; const x = D.list[key], my = mine[id], b = base[id];
-        const put = async () => { const u = Math.max(my.at, x ? x.u + 1 : 0); await D.put(x && !x.del ? x : null, key, id, my.text, u, my.h); base[id] = { u, h: my.h }; cnt.up++; };
-        if (!x) { if (my) await put(); else delete base[id]; continue; }
-        const edited = my && (!b || b.h !== my.h); // 지난번 맞춘 뒤 이 기기에서 고침
-        if (x.del) {
-          if (edited) await put(); else { if (my) { await drop(id); changed = true; cnt.gone++; } delete base[id]; }
-          continue;
-        }
-        if (my && my.h === x.h) { base[id] = { u: x.u, h: my.h }; continue; }
-        if (!my && b && b.u === x.u) { await D.retire(x, Math.max(Date.now(), x.u + 1)); delete base[id]; cnt.gone++; continue; }
-        if (!my && m.removed.includes(id)) { delete base[id]; continue; } // 보관함으로 옮긴 품종은 다시 받지 않음
-        const moved = !b || b.u !== x.u; // 지난번 맞춘 뒤 드라이브에서 바뀜
-        if (my && !moved) { if (edited) await put(); continue; }
-        if (edited && my.at > x.u) { await put(); continue; }
-        const c = await D.get(x); id = String((c && c.id) || '');
-        if (!id || /[\\/:*?"<>|]|^\./.test(id) || await Journal.sha(id) !== key || typeof c.name !== 'string' || !c.plan || typeof c.plan !== 'object') throw new Error('드라이브에 읽을 수 없는 품종이 있어 멈췄습니다.');
-        const text = textOf(c, id);
-        await S.backupFile(localDirHandle, pathOf(id)); await S.writeText(localDirHandle, pathOf(id), text + '\n'); changed = true;
-        if (!m.edited.includes(id)) m.edited.push(id);
-        base[id] = { u: x.u, h: await Journal.sha(text) }; cnt.down++;
-      }
-    } finally { // 중간에 끊겨도 여기까지 맞춘 것은 적어 둠
-      if (JSON.stringify(m) !== before) await S.writeJSON(localDirHandle, MY_CHANGES, m);
-      if (changed) { backedUp.clear(); await syncFromLocalDirectory(); } else await countUnsynced();
-    }
-    return cnt;
-  }
-  // 공유: 고른 품종의 읽기 페이지(v/<품종>.html) 주소를 보낸다. 휴대폰은 공유 창, PC는 링크 복사.
-  window.shareCrop = async function () {
-    const c = getCurrentCrop();
-    if (!c) { showToast('먼저 품종을 골라 주세요.', 'error'); return; }
-    const url = WEB_LIBRARY.replace(/library\/$/, 'v/') + encodeURIComponent(c.id) + '.html';
-    try {
-      const r = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
-      if (!r.ok) { showToast(`'${c.name}'은(는) 웹에 없는 품종이라 공유할 수 없습니다.`, 'error'); return; }
-    } catch (e) { showToast('웹에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.', 'error'); return; }
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      try { await navigator.share({ title: c.name + ' 재배 정보', url }); return; }
-      catch (e) { if (e.name === 'AbortError') return; /* 공유 창이 안 열리면 링크 복사 */ }
-    }
-    const edited = localDirHandle && (await readChanges().catch(() => ({ edited: [] }))).edited.includes(c.id);
-    try {
-      await navigator.clipboard.writeText(url);
-      showToast(`'${c.name}' 링크를 복사했습니다. 카카오톡이나 문자에 붙여 넣으세요.` + (edited ? ' (내가 고친 내용은 빼고 웹에 올라간 내용이 보입니다)' : ''), 'success');
-    } catch (e) { window.prompt('아래 주소를 복사해 보내세요.', url); }
-  };
-  window.updateLibrary = async function () {
-    if (!localDirHandle) { showToast('먼저 폴더를 연결해 주세요.', 'error'); return; }
-    const btn = $('update-btn');
-    btn.disabled = true; btn.textContent = '받는 중…';
-    try {
-      if (webBase) { await updateWebBase(); return; }
-      // 품종을 만드는 원본 폴더(.git 있음)는 웹보다 새것일 수 있어 덮어쓰지 않는다
-      if (await S.dirAt(localDirHandle, '.git').then(() => true, () => false)) {
-        showToast('이 폴더는 품종을 만드는 원본 폴더라 Update가 필요 없습니다.', 'info'); return;
-      }
-      await writeChain;
-      let ids;
-      try { ids = JSON.parse(await fetchWeb('index.json')).ids.filter(id => !/[\\/:*?"<>|]/.test(id)); }
-      catch (e) { showToast('웹에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.', 'error'); return; }
-      const mine = await readChanges();
-      const fresh = [], changed = [], edited = []; let failed = 0;
-      await Promise.all(ids.map(async id => {
-        let text, web;
-        try {
-          text = await fetchWeb('varieties/' + encodeURIComponent(id) + '.json');
-          web = JSON.parse(text);
-          if (typeof web.name !== 'string' || !web.plan || typeof web.plan !== 'object') throw new Error('형식');
-        } catch (e) { failed++; return; }
-        const path = VAR_DIR + '/' + id + '.json', item = { id, text, name: web.name };
-        if (!(await S.exists(localDirHandle, path))) { if (!mine.removed.includes(id)) fresh.push(item); return; }
-        const old = await S.readJSON(localDirHandle, path).catch(() => null);
-        if (JSON.stringify(old) === JSON.stringify(web)) return;
-        (mine.edited.includes(id) ? edited : changed).push(item);
-      }));
-      if (fresh.length + changed.length) await saveWeb([...fresh, ...changed]);
-      const got = [fresh.length && `새 품종 ${fresh.length}개`, changed.length && `바뀐 품종 ${changed.length}개`].filter(Boolean).join(', ');
-      if (got) showToast(got + '를 받았습니다.', 'success');
-      if (failed) showToast(`${failed}개는 받지 못했습니다. Update를 다시 눌러 주세요.`, 'error');
-      if (!got && !failed && !edited.length) showToast('이미 최신입니다.', 'success');
-      if (edited.length) askReplace(edited, () => saveWeb(edited, true));
-    } catch (e) { console.error(e); showToast('Update하지 못했습니다: ' + e.message, 'error'); }
-    finally { btn.disabled = false; btn.textContent = 'Update'; }
-  };
-
-  // ------------------------------------------------------------------
-  // 시작
-  // ------------------------------------------------------------------
-  window.initApp = async function () {
-    try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); appState.selectedCropId = s.selectedCropId || null; appState.activeTab = s.activeTab || 'tab-variety'; } catch (e) { /* 무시 */ }
-    appState.crops = [];
-    switchTab(appState.activeTab || 'tab-variety');
-    renderCropSelector();
-    const c = await S.connect();
-    if ((c.state === 'unsupported' || c.state === 'none') && await loadPublished()) return;
-    if (c.state === 'unsupported') { showGate('이 브라우저는 폴더 저장을 지원하지 않습니다.<br><b>Chrome 또는 Edge</b>로 열어 주세요.', {}); return; }
-    if (c.state === 'granted') { await useFolder(c.handle); return; }
-    const where = S.openedFrom();
-    const whereHtml = where ? `<b class="text-emerald-700 break-all">${where.replace(/[&<>"]/g, '')}</b>` : '';
-    if (c.state === 'prompt') {
-      rememberedHandle = c.handle;
-      showGate(`기억된 폴더: <b>${c.handle.name}</b><br>보안상 “다시 연결”을 한 번 눌러 주세요.`
-        + (where ? `<br><br><span class="text-xs">다른 폴더라면 “폴더 선택”으로 이 폴더를 고르세요<br>${whereHtml}</span>` : ''), { reconnect: true, pick: true });
-      return;
-    }
-    showGate(where
-      ? `처음 사용합니다.<br>“폴더 선택”을 누르고 <b>지금 이 화면을 연 폴더</b>를 골라 주세요.<br><br>${whereHtml}`
-      : '처음 사용합니다. <b>smartfarm 폴더</b>를 골라 주세요.', { pick: true });
-  };
-
-  // 웹 공개판: 폴더를 정하기 전에는 읽기 전용. 방문자가 화면에서 고쳐도 어디에도 저장되지 않음.
-  //   폴더를 고르면 그때부터 편집·저장. 내 PC에서 파일로 열면 all.json을 읽을 수 없어 기존처럼 폴더 연결.
-  async function loadPublished() {
-    if (!ON_WEB) return false;
-    try {
-      const crops = Object.values(await fetchPublished());
-      if (!crops.length) return false;
-      crops.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
-      appState.crops = crops;
-      if (!crops.some(c => c.id === appState.selectedCropId)) appState.selectedCropId = crops[0].id;
-      const bar = document.createElement('div');
-      bar.id = 'readonly-banner';
-      bar.className = 'no-print text-center text-[12px] py-1.5 px-3 bg-amber-50 text-amber-900 border-b border-amber-200';
-      bar.innerHTML = '둘러보는 중입니다 (고쳐도 저장되지 않음). ' + (S.isSupported()
-        ? '일지를 쓰려면 <b>로컬 폴더 연결</b>을 눌러 주세요.'
-        : '일지는 PC나 안드로이드 휴대폰의 Chrome에서 쓸 수 있습니다.');
-      document.body.prepend(bar);
-      showGate(null);
-      renderAll();
-      return true;
-    } catch (e) { return false; }
-  }
-
-  // 품종 고르기: 쓰던 글이 있으면 원래 품종에 먼저 저장. 저장하지 못하면 품종을 바꾸지 않음
-  window.selectCrop = async function (cropId) {
-    if (cropId !== appState.selectedCropId && !await Journal.leave()) { renderCropSelector(); switchTab('tab-portfolio'); return; }
-    appState.selectedCropId = cropId;
-    saveState(false);
-    await renderAll();
-  };
-
-  const origSwitchTab = window.switchTab;
   window.switchTab = function (tabId) {
-    origSwitchTab(tabId);
-    const b = $('btn-' + tabId), nav = b && b.parentElement; if (nav) nav.scrollLeft = b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2; // 휴대폰에서 고른 탭이 보이게
-    Journal.show();
+    tab = tabId;
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.toggle('hidden', panel.id !== tabId);
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      const isActive = btn.id === 'btn-' + tabId;
+      if (isActive) {
+        btn.classList.add('active', 'border-ivory', 'text-ivory', 'font-bold');
+        btn.classList.remove('border-transparent', 'text-emerald-200', 'hover:text-white', 'font-semibold');
+      } else {
+        btn.classList.remove('active', 'border-ivory', 'text-ivory', 'font-bold');
+        btn.classList.add('border-transparent', 'text-emerald-200', 'hover:text-white', 'font-semibold');
+      }
+    });
+    const b = $('btn-' + tabId), nav = b.parentElement; nav.scrollLeft = b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2; // 휴대폰에서 고른 탭이 보이게
+    remember();
   };
 
   // ------------------------------------------------------------------
-  // 새 품종 등록: id = 작물_품종, 같은 이름이 있으면 그 품종으로 이동
+  // 1년 주기: 1년 12개월이 되풀이되는 기준. 화방은 화방마다 한 줄에 꽃눈·꽃·수확을 이어 그리고, 나머지 단계는 한 줄씩
+  //   tools/build_pages.py의 year_bars와 같은 계산, 같은 HTML (한쪽을 고치면 다른 쪽도 고칠 것)
+  //   하루 단위(1개월 = 30일, 1년 = 360일)로 계산. 표의 첫 달은 막대가 가장 적게 끊기는 달
   // ------------------------------------------------------------------
-  function adoptNewCrop(before) {
-    const added = appState.crops.find(c => !before.has(c));
-    if (!added) return;
-    const key = keyFromName(added.name);
-    const dup = appState.crops.find(c => c !== added && c.id === key);
-    if (dup) {
-      appState.crops = appState.crops.filter(c => c !== added);
-      appState.selectedCropId = dup.id;
-      showToast(`'${dup.name}' 품종이 이미 있어 새로 만들지 않고 그 품종을 열었습니다.`, 'info');
-    } else {
-      added.id = key; added.status = 'draft'; delete added.customRecipe;
-      appState.selectedCropId = key;
-    }
-    showGate(null);
-    saveState(false);
-    renderAll();
+  const YEAR = 360, PART = { '상순': [0, 10], '초': [0, 10], '상중순': [0, 20], '중순': [10, 20], '중하순': [10, 30], '하순': [20, 30], '말': [20, 30] };
+  // 시작 월이 달 단위인 자료는 이름 속 "9월 하순~10월 중순" 같은 말이 더 정확하므로 그 말대로 그림. 달 단위 값과 한 달 넘게 다르면 쓰지 않음
+  function fineSpan(desc, a, b) {
+    const m = desc.match(/(\d+)월(?: ?(상중순|중하순|상순|중순|하순|초|말))?(?:~(\d+)월(?: ?(상중순|중하순|상순|중순|하순|초|말))?)?/);
+    if (!m || !(m[2] || m[4])) return null;
+    let x = (m[1] - 1) * 30 + (m[2] ? PART[m[2]][0] : 0), y = ((m[3] || m[1]) - 1) * 30 + (m[3] ? (m[4] ? PART[m[4]][1] : 30) : PART[m[2]][1]);
+    if (y <= x) y += YEAR;
+    return Math.abs(x - a) <= 30 && Math.abs(y - b) <= 30 ? [x, y] : null;
   }
-  for (const fn of ['registerFromCatalog', 'createCustomCrop']) {
-    const orig = window[fn];
-    window[fn] = async function (...args) {
-      if (!localDirHandle) { showToast('먼저 폴더를 연결해 주세요.', 'error'); return; }
-      if (!await Journal.leave()) return;
-      const before = new Set(appState.crops);
-      orig.apply(this, args);
-      adoptNewCrop(before);
+  // 일정 한 줄을 하루 단위 구간으로. 이름은 "1화방 꽃 (설명)" 꼴이면 줄 이름·막대 글자·설명으로 나눔
+  const isCoarse = list => list.every(s => s.startMonth * 2 % 1 === 0 && s.durationMonths * 2 % 1 === 0);
+  function spanOf(s, coarse) {
+    const desc = (s.name.match(/^.*?\s*\((.*)\)\s*$/) || [])[1] || '';
+    const a = Math.floor((s.startMonth - 1) * 30 + 0.5), b = a + Math.min(YEAR, Math.max(5, Math.floor(s.durationMonths * 30 + 0.5)));
+    return coarse && fineSpan(desc, a, b) || [a, b];
+  }
+  // 같은 화방은 한 줄로 묶고, 첫 막대부터 마지막 막대까지 가는 선으로 이음
+  function groupRows(items) {
+    const rows = [];
+    for (const s of items) {
+      const n = s.name.match(/^(.*?)\s*\((.*)\)\s*$/), name = n ? n[1] : s.name, g = name.match(/^(\d+화방)\s+(.+)$/), label = g ? g[1] : name;
+      let row = g && rows.find(r => r.group && r.label === label);
+      if (!row) rows.push(row = { label, group: !!g, segs: [] });
+      row.segs.push({ a: s.a, b: s.b, color: s.color, text: g ? g[2] : '', desc: n ? n[2] : '', item: s });
+    }
+    for (const r of rows) if (r.group) { let end = r.segs[0].a; for (const s of r.segs) { while (s.a < r.segs[0].a) { s.a += YEAR; s.b += YEAR; } end = Math.max(end, s.b); } r.link = [r.segs[0].a, Math.min(end, r.segs[0].a + YEAR)]; }
+    return rows;
+  }
+  // 한 줄의 막대. x0 = 표가 시작하는 날. 표 끝을 넘으면 앞에서 이어짐(›), 겹치는 막대는 아래 칸으로
+  function track(r, x0) {
+    const pct = d => (d / YEAR * 100).toFixed(2) + '%', lanes = [];
+    const parts = (a, b) => { const x = (((a - x0) % YEAR) + YEAR) % YEAR, y = x + b - a; return y > YEAR ? [[x, YEAR, ' out'], [0, y - YEAR, ' in']] : [[x, y, '']]; };
+    const bars = r.segs.map(s => {
+      let l = lanes.findIndex(x => x.every(([a, b]) => s.b <= a || s.a >= b)); if (l < 0) l = lanes.push([]) - 1;
+      lanes[l].push([s.a, s.b]);
+      return parts(s.a, s.b).map(([x, y, c]) => `<i class="yb-bar ${s.color}${c}" style="left:${pct(x)};width:${pct(y - x)};top:${(l * 1.5 + 0.25).toFixed(2)}em">${s.text && y - x >= 10 ? `<span${y - x < 25 ? ' class="wide"' : ''}>${esc(s.text)}</span>` : ''}</i>`).join('');
+    }).join('');
+    const link = r.link ? parts(...r.link).map(([x, y]) => `<i class="yb-link" style="left:${pct(x)};width:${pct(y - x)}"></i>`).join('') : '';
+    return `<div class="yb-track" style="height:${(lanes.length * 1.5 + 0.2).toFixed(1)}em">${link}${bars}</div>`;
+  }
+  const months = m0 => Array.from({ length: 12 }, (_, i) => `<span>${(m0 + i) % 12 + 1}월</span>`).join('');
+  function yearBars(schedule) {
+    const list = schedule || [], coarse = isCoarse(list);
+    const rows = groupRows(list.map(s => { const [a, b] = spanOf(s, coarse); return { name: s.name, color: s.color, a, b }; }));
+    for (const r of rows) for (const s of r.segs) {
+      const { a, b } = s.item, m1 = Math.floor(a / 30) % 12 + 1, m2 = (Math.ceil(b / 30) - 1) % 12 + 1;
+      const when = /\d월/.test(s.desc) ? '' : b - a > 330 ? '연중' : m1 === m2 ? `${m1}월` : `${m1}~${m2}월`;
+      s.desc = [when, s.desc].filter(Boolean).join(' · ');
+    }
+    if (!rows.length) return '';
+    // 첫 달: 끊기는 막대가 가장 적은 달. 같으면 1월, 1월이 아니면 첫 단계가 시작하는 달부터 거슬러 올라가며 가까운 달
+    const cut = (x, a, b) => (((x - a) % YEAR) + YEAR) % YEAR > 0 && (((x - a) % YEAR) + YEAR) % YEAR < b - a;
+    const cuts = x => rows.reduce((n, r) => n + (r.link ? +cut(x, ...r.link) : 0) + r.segs.filter(s => cut(x, s.a, s.b)).length, 0);
+    const first = Math.floor(rows[0].segs[0].a / 30) % 12, order = [0, ...Array.from({ length: 12 }, (_, i) => (first - i + 12) % 12)];
+    const best = Math.min(...order.map(m => cuts(m * 30))), m0 = order.find(m => cuts(m * 30) === best), x0 = m0 * 30;
+    const off = a => (((a - x0) % YEAR) + YEAR) % YEAR;
+    // 줄 순서: 자료의 차례를 지키되 표의 첫 달에 가장 가까운 단계부터 (한 바퀴 돌림)
+    const at = rows.map(r => off(r.segs[0].a)), k = at.indexOf(Math.min(...at));
+    const colors = new Set(list.map(s => s.color)), buds = rows.some(r => r.group);
+    const legend = [['amber', buds ? '준비·꽃눈' : '준비·육묘'], ['emerald', buds ? '자람·꽃' : '자람'], ['rose', buds ? '수확' : '꽃·수확']].filter(x => colors.has(x[0]));
+    return '<div class="yb"><div class="yb-row yb-head"><b></b><div class="yb-months">' + months(m0) + '</div></div>'
+      + [...rows.slice(k), ...rows.slice(0, k)].map(r => {
+        const desc = r.segs.filter(s => s.desc).map(s => `<span>${r.group ? `<b>${esc(s.text)}</b> ` : ''}${esc(s.desc)}</span>`).join('');
+        return `<div class="yb-row"><b>${esc(r.label)}</b><div>${track(r, x0)}${desc ? `<p class="yb-desc">${desc}</p>` : ''}</div></div>`;
+      }).join('')
+      + `<p class="yb-legend">${legend.map(([c, t]) => `<span><i class="${c}"></i>${t}</span>`).join('')}<span>1년 12개월 반복 기준${best ? '. ›는 같은 줄 앞에서 이어짐' : ''}</span></p></div>`;
+  }
+
+  // 재배 계획서의 막대를 누르면 그 줄 아래에 시기와 매뉴얼의 목표값을 펼침 (한 번에 하나). 인쇄에는 시기 글만 나옴
+  // 막대와 매뉴얼 단계는 이름의 낱말로 짝지음 [막대 이름, 단계 이름]. 맞는 단계가 없으면 시기만 보임
+  const STAGE_WORDS = [
+    [/파종|발아|싹|출아|출현|식재/, /씨 뿌|싹 틀|싹 ?틔울|싹 날|싹이 올라|초록 싹|싹 트고/], [/육묘|모 기르기/, /모 기를|모 굳힐|초록 싹/],
+    [/눈 트기|발아|봄순|신초/, /눈 트고|봄순|새순/], [/정식|아주심기|활착|뿌리내림|모내기|삽식/, /심은 뒤|심고|뿌리내/],
+    [/생육|생장|자람|(?<!꽃대 |벌브 고르기·)키우기|새끼치기|분얼|덩굴/, /^(?!.*(이삭 자|꽃대|꽃봉오리|열매 자|균사|봄에|다시|꽃 피울)).*(자랄|자라[며고]|자라 |키울|키우기|새끼칠|뻗을)/], [/다시 자람|재생|봄 생육/, /봄에|다시/],
+    [/꽃(?!눈|봉오리|대| 몽우리| 수확)|개화|교배/, /꽃 피(?!울|어)|꽃 필|꽃이 필|꽃가루/], [/꽃대[· ](꽃|키우기)|1화방 꽃$/, /꽃대(?! 유도)/], [/꽃대 유도/, /꽃대 유도/], [/꽃눈|화아분화/, /꽃눈/], [/꽃봉오리$|출뢰/, /꽃봉오리/],
+    [/비대|굵어짐/, /커질|굵어[질지]|클 때|주춤|열매 자랄/], [/이삭 (패기|나옴)|어린 이삭/, /이삭 (패|나오|자)/], [/여묾|여뭄|등숙/, /여물/], [/겨울나기|월동/, /겨울 ?(나|날)/], [/배양|균사/, /균사/], [/발이/, /틔우/], [/벌브/, /벌브/]
+  ];
+  function barStages(name, stages) {
+    if (/^[2-9]화방 꽃/.test(name)) return []; // 매뉴얼의 꽃 단계는 1화방 기준
+    const words = STAGE_WORDS.filter(w => w[0].test(name)).map(w => w[1]), harvest = /수확(?! ?후(?!기))|출하|따기|거두/.test(name);
+    return stages.filter(s => words.some(w => w.test(s.name)) || harvest && s.phase === 'harvest' && !(/(잎|뿌리) 수확/.test(name) && /꽃/.test(s.name)));
+  }
+  function barInfo(bar) { // 같은 줄에서 몇 번째 막대인지로 시기 글을 찾음 (표 끝에서 이어진 막대는 앞 막대와 한 짝)
+    const row = bar.closest('.yb-row'), bars = [...row.querySelectorAll('.yb-bar')], label = row.firstElementChild.textContent;
+    const i = bars.slice(0, bars.indexOf(bar) + 1).filter(b => !b.matches('.in')).length - 1;
+    const desc = row.querySelectorAll('.yb-desc span')[i], part = desc.querySelector('b');
+    return { row, pair: bars.filter((b, j) => bars.slice(0, j + 1).filter(x => !x.matches('.in')).length - 1 === i),
+      name: part ? `${label} ${part.textContent}` : label, when: desc.textContent.slice(part ? part.textContent.length : 0).trim() };
+  }
+  function toggleBar(bar) {
+    const root = $('p-year-bars'), was = bar.matches('.open'), { row, pair, name, when } = barInfo(bar);
+    root.querySelector('.yb-more')?.remove();
+    root.querySelectorAll('.open').forEach(b => { b.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); });
+    if (was) return;
+    pair.forEach(b => { b.classList.add('open'); b.setAttribute('aria-expanded', 'true'); });
+    const cell = (t, v) => v ? `<div><small>${t}</small><b>${v}</b></div>` : '';
+    row.lastElementChild.insertAdjacentHTML('beforeend', `<div class="yb-more"><p><b>${esc(name)}</b> ${esc(when)}</p>${barStages(name, (getCurrentCrop().manual || {}).stages || []).map(s => `<section><b>${esc(s.name)}</b>
+      <div class="yb-vals">${cell('낮 온도', mVal(s.day_temp_c, '℃'))}${cell('밤 온도', mVal(s.night_temp_c, '℃'))}${cell('습도', mVal(s.humidity_pct, '%'))}${cell('EC', mVal(s.ec, ''))}</div>
+      ${s.how_change ? `<p>넘어갈 때 바꾸는 법: ${esc(s.how_change)}</p>` : ''}</section>`).join('')}</div>`);
+  }
+  function renderPlanBars(p) {
+    const root = $('p-year-bars'); root.innerHTML = yearBars(p.schedule);
+    root.querySelectorAll('.yb-bar').forEach(b => { const { name, when } = barInfo(b); b.setAttribute('role', 'button'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', `${name} ${when}`); if (!b.matches('.in')) b.tabIndex = 0; });
+    root.onclick = e => { // 좁은 막대도 누르기 쉽게: 그 줄에서 가장 가까운 막대
+      const t = e.target.closest('.yb-track'); if (!t) return;
+      const far = b => { const r = b.getBoundingClientRect(); return Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)); };
+      toggleBar(e.target.closest('.yb-bar') || [...t.querySelectorAll('.yb-bar')].reduce((a, b) => far(b) < far(a) ? b : a));
     };
+    root.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.yb-bar')) { e.preventDefault(); toggleBar(e.target); } };
   }
 
   // ------------------------------------------------------------------
-  // 라이브러리 관리 창: 전체 품종 조회 · 분류별 검색 · 내 목록 편집 · 보관함 이동
-  //   내 목록 = library/my_list.json {ids:[...]} — 비어 있으면 위쪽 선택 목록에 전체 품종 표시
-  // ------------------------------------------------------------------
-  let myList = new Set();
-  const MY_LIST = 'library/my_list.json';
-  async function loadMyList() {
-    myList = new Set();
-    try { if (await S.exists(localDirHandle, MY_LIST)) (await S.readJSON(localDirHandle, MY_LIST)).ids.forEach(id => myList.add(id)); } catch (e) { /* 없으면 전체 */ }
-  }
-  async function saveMyList() { if (!localDirHandle) return; /* 웹 공개판: 이번 화면에서만 유지 */ await S.writeJSON(localDirHandle, MY_LIST, { _note: '위쪽 품종 선택 목록에 보일 품종 (비어 있으면 전체)', ids: [...myList] }); }
-
-  window.openAddCropModal = () => openLibraryManager();
-  window.openLibraryManager = function () {
-    if (!appState.crops.length) { showToast('먼저 폴더를 연결해 주세요.', 'error'); return; }
-    const cats = [...new Set(appState.crops.flatMap(c => c.categories || []))];
-    $('lib-cat').innerHTML = '<option value="ALL">전체 대분류</option>' + ALL_CATEGORIES.map(c => `<option value="${c}">${c}${cats.includes(c) ? '' : ' (없음)'}</option>`).join('') + '<option value="NONE">미분류</option>';
-    renderLibraryManager();
-    const m = $('add-crop-modal'); m.classList.remove('hidden'); m.classList.add('flex');
-    setTimeout(() => $('lib-q').focus(), 50);
-  };
-  window.renderLibraryManager = function () {
-    const q = $('lib-q').value.trim().toLowerCase(), cat = $('lib-cat').value, st = $('lib-status').value, mine = $('lib-mine').value;
-    const list = appState.crops.filter(c => {
-      const cs = c.categories || [];
-      if (cat === 'NONE' ? cs.length : (cat !== 'ALL' && !cs.includes(cat))) return false;
-      if (st !== 'ALL' && (c.status === 'verified' ? 'verified' : 'draft') !== st) return false;
-      if (mine === 'mine' && !myList.has(c.id)) return false;
-      return !q || [c.name, c.id, ...(c.aliases || [])].join(' ').toLowerCase().includes(q);
-    });
-    $('lib-count').textContent = `전체 ${appState.crops.length}개 중 ${list.length}개 · 내 목록 ${myList.size ? myList.size + '개' : '없음 (위쪽 목록에 전체 표시)'}`;
-    // 전체 선택: 지금 조회된 품종이 모두 내 목록이면 체크, 일부만이면 반쯤 표시
-    libShown = list.map(c => c.id);
-    const inMine = libShown.filter(id => myList.has(id)).length;
-    const all = $('lib-all');
-    all.checked = libShown.length > 0 && inMine === libShown.length;
-    all.indeterminate = inMine > 0 && inMine < libShown.length;
-    all.disabled = !libShown.length;
-    $('lib-tbody').innerHTML = list.length ? list.map(c => {
-      const ok = c.status === 'verified';
-      return `<tr class="border-t border-slate-100 hover:bg-slate-50">
-        <td class="py-2 px-2 text-center"><input type="checkbox" ${myList.has(c.id) ? 'checked' : ''} onchange="toggleMyList('${c.id}', this.checked)" class="w-4 h-4 rounded text-emerald-600" aria-label="내 목록"></td>
-        <td class="py-2 px-2"><span class="font-semibold text-slate-900">${pfEsc(c.name)}</span><span class="block text-[11px] text-slate-400">${pfEsc(c.id)}.json</span></td>
-        <td class="py-2 px-2">${(c.categories || []).map(x => `<span class="px-2 py-0.5 mr-1 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-800">${x}</span>`).join('') || '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 text-rose-700">미분류</span>'}</td>
-        <td class="py-2 px-2 hidden sm:table-cell text-xs text-slate-600">${(c.purposes || []).join(', ')}</td>
-        <td class="py-2 px-2">${ok ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">검증 완료</span>' : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">AI 초안</span>'}</td>
-        <td class="py-2 px-2 text-right whitespace-nowrap">
-          <button type="button" onclick="openFromLibrary('${c.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">열기</button>
-          ${localDirHandle ? `<button type="button" onclick="removeVariety('${c.id}')" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-500 hover:text-rose-600 hover:bg-rose-50">보관함으로</button>` : ''}
-        </td></tr>`;
-    }).join('') : '<tr><td colspan="6" class="py-8 text-center text-sm text-slate-500">조건에 맞는 품종이 없습니다.</td></tr>';
-  };
-  let libShown = [];
-  window.toggleAllMyList = async function (on) {
-    libShown.forEach(id => on ? myList.add(id) : myList.delete(id));
-    try { await saveMyList(); } catch (e) { showToast('내 목록을 저장하지 못했습니다: ' + e.message, 'error'); }
-    renderCropSelector(); renderLibraryManager();
-  };
-  window.toggleMyList = async function (id, on) {
-    if (on) myList.add(id); else myList.delete(id);
-    try { await saveMyList(); } catch (e) { showToast('내 목록을 저장하지 못했습니다: ' + e.message, 'error'); }
-    renderCropSelector(); renderLibraryManager();
-  };
-  window.openFromLibrary = async function (id) {
-    closeAddCropModal();
-    await selectCrop(id);
-  };
-  window.removeVariety = function (id) {
-    if (!localDirHandle) { showToast('먼저 폴더를 연결해 주세요.', 'error'); return; }
-    const c = appState.crops.find(x => x.id === id); if (!c) return;
-    openConfirmModal('품종을 보관함으로', `'${c.name}'을(를) 라이브러리에서 빼서 backup/deleted/로 옮길까요? (영구 삭제 아님, 일지·사진은 그대로 둠)`, async () => {
-      if (appState.selectedCropId === id && !await Journal.leave()) return;
-      try {
-        await writeChain;
-        await moveToDeleted(`${VAR_DIR}/${id}.json`);
-        await noteChange('removed', id); await countUnsynced();
-        appState.crops = appState.crops.filter(x => x.id !== id);
-        written.delete(`${VAR_DIR}/${id}.json`); content.delete(id);
-        if (myList.delete(id)) await saveMyList();
-        if (appState.selectedCropId === id) appState.selectedCropId = appState.crops.length ? appState.crops[0].id : null;
-        saveState(false); renderAll();
-        if (!appState.crops.length) showGate('라이브러리가 비어 있습니다.<br>Claude 창에서 <b>/품종 작물 품종</b>으로 만들어 주세요.', {});
-        else { await openLibraryManager(); }
-        showToast(`'${c.name}'을(를) 보관함(backup/deleted)으로 옮겼습니다.`, 'info');
-      } catch (e) { showToast('옮기지 못했습니다: ' + e.message, 'error'); }
-    });
-  };
-
-  // ------------------------------------------------------------------
-  // AI 초안 / 검증 완료
-  // ------------------------------------------------------------------
-  function renderStatus() {
-    const c = getCurrentCrop(); if (!c) return;
-    const ok = c.status === 'verified';
-    $('v-status-badge').innerHTML = ok
-      ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white" title="승인: ${(c.verified && c.verified.date || '').slice(0, 10)}">✔ 검증 완료</span>`
-      : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">AI 초안</span>';
-    $('v-approve-btn').classList.toggle('hidden', ok);
-  }
-  const origRenderVariety = window.renderVarietyView;
-  window.renderVarietyView = function () {
-    origRenderVariety(); renderStatus();
-    const c = getCurrentCrop(); if (!c) return;
-    $('g-temp-days').value = (c.germination && c.germination.days) || '';
-    const lt = c.tempLimit || {};
-    $('v-summary-germ-temp').textContent = (lt.min != null && lt.max != null) ? `${lt.min} ~ ${lt.max}°C` : '-';
-    // 3. 번식·육묘 기준: 번식 방식에 따라 칸 이름
-    const prop = (c.germination && c.germination.propagation) || guessPropagation(c);
-    $('g-propagation').value = prop;
-    const L = PROP_LABELS[prop] || PROP_LABELS['종자'];
-    ['g-l1', 'g-l2', 'g-l3', 'g-l4', 'g-l5', 'g-l6', 'g-l7'].forEach((id, i) => { $(id).textContent = L[i]; });
-    if (!(c.categories || []).length) $('v-status-badge').insertAdjacentHTML('beforeend', ' <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">대분류 없음 — 1-1에서 선택하세요</span>');
-    const miss = missingV2(c);
-    if (miss.length) $('v-status-badge').insertAdjacentHTML('beforeend', ` <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 no-print" title="${miss.join(', ')}">새 칸 ${miss.length}개 비어 있음 — Claude 창에서 /품종 ${pfEsc(c.name)} 보완</span>`);
-    // v2 칸 (docs/09)
-    $('v-description').value = c.description || '';
-    const tr = c.traits || {};
-    $('v-trait-photo').innerHTML = PHOTO_TRAITS.map(x => `<label class="flex items-center gap-2 text-xs text-slate-800 cursor-pointer">
-        <input type="radio" name="trait-photo-radio" ${tr.photoperiod === x ? 'checked' : ''} onchange="updateTraitField('photoperiod', '${x}')" class="text-emerald-600 focus:ring-emerald-500"><span>${x}</span></label>`).join('');
-    const lim = c.tempLimit || {};
-    $('v-limit-min').value = lim.min ?? ''; $('v-limit-max').value = lim.max ?? '';
-    $('v-spacing-plant').value = (c.spacing || {}).plant || ''; $('v-spacing-row').value = (c.spacing || {}).row || '';
-    $('v-harvest-criteria').value = (c.harvestInfo || {}).criteria || '';
-    $('p-target-yield').value = (c.plan || {}).targetYield || '';
-    renderDurations(c); renderPests(c); renderGuide(c); renderRefs(c); renderManual(c);
-    applyLock(c);
-  };
-  // 검증 완료 품종은 보기 전용. "✏️ 수정"을 눌러야 고칠 수 있음 (고치면 AI 초안으로 돌아감)
-  const editUnlocked = new Set();
-  function applyLock(c) {
-    if (c.status !== 'verified') editUnlocked.delete(c.id);
-    const locked = c.status === 'verified' && !editUnlocked.has(c.id);
-    document.querySelectorAll('#tab-variety input, #tab-variety select, #tab-variety textarea, #tab-variety button').forEach(el => { if (!el.classList.contains('lock-skip')) el.disabled = locked; });
-    $('tab-variety').classList.toggle('is-locked', locked);
-    if (c.status === 'verified') {
-      $('v-status-badge').insertAdjacentHTML('beforeend', locked
-        ? ' <button type="button" onclick="unlockVariety()" class="lock-skip no-print px-2.5 py-0.5 rounded-full text-xs font-bold border border-slate-300 text-slate-700 bg-white hover:bg-slate-50">🔒 보기 전용 · ✏️ 수정</button>'
-        : ' <span class="no-print px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">✏️ 수정 중 — 고치면 AI 초안으로 돌아갑니다</span>');
-    }
-  }
-  window.unlockVariety = function () {
-    const c = getCurrentCrop(); if (!c) return;
-    editUnlocked.add(c.id); renderVarietyView();
-  };
-  // ------------------------------------------------------------------
-  // 재배계획서: 토양 시비(토양 재배일 때만) · 배지 칸(배지경·수경일 때만)
-  //   plan.fertilizer = { basal:{N,P,K}, top:{N,P,K}, compost, note }  (kg/10a, P=P₂O₅, K=K₂O)
-  // ------------------------------------------------------------------
-  const origRenderPlan = window.renderPlanView;
-  window.renderPlanView = function () {
-    origRenderPlan();
-    const c = getCurrentCrop(); if (!c) return;
-    const sys = (c.plan && c.plan.systems) || [];
-    $('p-fert-card').classList.toggle('hidden', !sys.includes('토양 재배'));
-    $('p-media-block').classList.toggle('hidden', !sys.some(x => /배지|수경|분무|아쿠아/.test(x)));
-    const f = (c.plan && c.plan.fertilizer) || {};
-    const cell = (part, k) => `<td class="py-1.5 px-1"><input value="${pfEsc(String((f[part] || {})[k] ?? ''))}" onchange="setFert('${part}.${k}', this.value)" class="w-full text-center text-sm font-bold text-slate-900 bg-white px-2 py-1 rounded border border-slate-200"></td>`;
-    $('p-fert-tbody').innerHTML = [['basal', '밑거름'], ['top', '웃거름']].map(([part, n]) =>
-      `<tr class="border-t border-slate-100"><td class="py-1.5 px-2 text-xs font-semibold text-slate-600">${n}</td>${cell(part, 'N')}${cell(part, 'P')}${cell(part, 'K')}</tr>`).join('');
-    $('p-fert-compost').value = f.compost ?? '';
-    $('p-fert-note').value = f.note || '';
-  };
-  window.setFert = function (path, value) {
-    const c = getCurrentCrop(); if (!c) return;
-    c.plan = c.plan || {}; c.plan.fertilizer = c.plan.fertilizer || {};
-    const ks = path.split('.'); let o = c.plan.fertilizer;
-    if (ks.length === 2) { o[ks[0]] = o[ks[0]] || {}; o = o[ks[0]]; }
-    const v = String(value).trim(), n = v.replace(/,/g, '');
-    o[ks[ks.length - 1]] = ks[ks.length - 1] === 'note' ? v : (n !== '' && !isNaN(Number(n)) ? Number(n) : v);
-    saveState(true); renderPlanView();
-  };
-
-  // 기간 타임라인: 다섯 단계 일수 비율로 가로 막대
-  function renderDurations(c) {
-    const d = c.durations || {};
-    $('d-note').value = d.note || '';
-    const parts = [['germination', '발아', 'bg-amber-400'], ['seedling', '육묘', 'bg-amber-600'], ['transplant', '정식', 'bg-emerald-500'], ['growth', '생육', 'bg-emerald-700'], ['harvest', '수확', 'bg-rose-500']]
-      .map(([k, n, col]) => [n, dnum(d[k]), col]).filter(x => x[1] > 0);
-    const sum = parts.reduce((a, x) => a + x[1], 0);
-    $('d-timeline').innerHTML = sum ? parts.map(([n, v, col]) => `<div class="${col} flex items-center justify-center overflow-hidden whitespace-nowrap" style="width:${(v / sum * 100).toFixed(1)}%" title="${n} ${v}일">${v / sum > 0.08 ? `${n} ${v}일` : ''}</div>`).join('') : '';
-    $('d-timeline').classList.toggle('hidden', !sum);
-  }
-
-  // ------------------------------------------------------------------
-  // v2 칸: 품종 특성 · 일장 반응 · 한계 온도 · 재식 밀도 · 수확 기준 · 병해충 (docs/09)
+  // 품종 정보서
   // ------------------------------------------------------------------
   // 번식 방식별 3번 칸 이름 (데이터 칸은 같고 이름만 다름)
   const PROP_LABELS = {
@@ -673,71 +213,67 @@
     return '종자';
   }
   const PHOTO_TRAITS = ['장일성 (긴 낮에 개화·추대)', '단일성 (짧은 낮에 개화)', '중성 (일장 영향 적음)'];
-  function missingV2(c) {
-    const g = c.guide || {}, m = [];
-    if (!c.description) m.push('품종 특성');
-    if (!(c.traits || {}).photoperiod) m.push('일장 반응');
-    if (!c.tempLimit || c.tempLimit.min == null || c.tempLimit.max == null) m.push('생육 한계 온도');
-    if (!c.spacing || !c.spacing.plant) m.push('재식 밀도');
-    if (!c.harvestInfo || !c.harvestInfo.criteria) m.push('수확 기준');
-    if (!(c.pests || []).length) m.push('병해충');
-    if (!g.tempDay || !g.tempNight) m.push('주간·야간 온도');
-    return m;
+  const PROP_NAME = { '영양번식': '영양번식 (자묘·삽목·포기나누기)', '포자': '포자 (이끼: 포자·조각 뿌리기)', '종균': '종균 (버섯)' };
+  const LIGHT_NAME = { '광발아 (복토 얇게/무복토)': '광발아 (빛 필요)', '암발아 (충분한 복토/차광)': '암발아 (빛 억제)', '광 영향 적음 (중간성)': '광 영향 적음' };
+  // 예전 모양의 체크 표시 (보기 전용: 눌러도 바뀌지 않음)
+  const tick = (type, on, cls) => `<input type="${type}" ${on ? 'checked' : ''} tabindex="-1" onclick="return false" class="${cls}">`;
+
+  function renderVarietyView(c) {
+    const ok = c.status === 'verified', lim = c.tempLimit || {}, g = c.germination || {}, d = c.durations || {}, t = c.traits || {}, sp = c.spacing || {};
+    $('v-status-badge').innerHTML = ok
+      ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white" title="승인: ${esc((c.verified && c.verified.date || '').slice(0, 10))}">✔ 검증 완료</span>`
+      : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">AI 초안</span>';
+    put('v-crop-name', c.name); put('v-description', c.description);
+    put('v-summary-days', d.total);
+    put('v-summary-germ-temp', lim.min != null && lim.max != null ? `${lim.min} ~ ${lim.max}°C` : '');
+    put('v-summary-region', (c.region || '').split(',')[0]);
+    // 1. 분류 · 재배 목적
+    const box = (list, have) => list.map(x => `<label class="flex items-center gap-2 p-2.5 rounded-xl border text-xs sm:text-sm font-medium ${have.includes(x) ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold' : 'bg-white border-slate-200 text-slate-700'}">
+        ${tick('checkbox', have.includes(x), 'w-4 h-4 rounded text-emerald-600')}<span>${x}</span></label>`).join('');
+    $('v-categories-grid').innerHTML = box(ALL_CATEGORIES, c.categories || []);
+    $('v-purposes-grid').innerHTML = box(ALL_PURPOSES, c.purposes || []);
+    for (const [id, v] of [['v-cat-etc', c.categoryEtc], ['v-purp-etc', c.purposeEtc]]) { $(id).textContent = v ? '기타: ' + v : ''; $(id).classList.toggle('hidden', !v); }
+    // 2. 생리 특성
+    for (const [id, k, list, tone] of [['light', 'light', LIGHT_TRAITS, 'text-amber-600'], ['temp', 'temp', TEMP_TRAITS, 'text-rose-600'], ['root', 'root', ROOT_TRAITS, 'text-emerald-600'], ['photo', 'photoperiod', PHOTO_TRAITS, 'text-emerald-600']])
+      $('v-trait-' + id).innerHTML = list.map(x => `<label class="flex items-center gap-2 text-xs text-slate-800">${tick('radio', t[k] === x, tone)}<span>${x}</span></label>`).join('');
+    put('v-limit-min', lim.min); put('v-limit-max', lim.max);
+    // 3. 번식·육묘 기준: 번식 방식에 따라 칸 이름
+    const prop = g.propagation || guessPropagation(c);
+    put('g-propagation', PROP_NAME[prop] || prop);
+    (PROP_LABELS[prop] || PROP_LABELS['종자']).forEach((n, i) => { $('g-l' + (i + 1)).textContent = n; });
+    put('g-rate', g.rate); put('g-method', g.method); put('g-media', g.media); put('g-depth', g.depth);
+    put('g-light-cond', LIGHT_NAME[g.lightCondition] || g.lightCondition); put('g-temp-days', g.days); put('g-moisture', g.moisture);
+    // 4. 생육 기간 · 재식 · 수확 · 지역
+    put('d-germ', d.germination); put('d-seedling', d.seedling); put('d-transplant', d.transplant); put('d-growth', d.growth); put('d-harvest', d.harvest); put('d-total', d.total);
+    put('v-spacing-plant', sp.plant); put('v-spacing-row', sp.row); put('v-harvest-criteria', (c.harvestInfo || {}).criteria); put('v-region', c.region);
+    renderDurations(c); renderPests(c); renderGuide(c);
   }
-  // 'a.b' 경로에 글 값 저장
-  window.setVarietyValue = function (path, value) {
-    const c = getCurrentCrop(); if (!c) return;
-    const ks = path.split('.'); let o = c;
-    ks.slice(0, -1).forEach(k => { o[k] = (o[k] && typeof o[k] === 'object') ? o[k] : {}; o = o[k]; });
-    o[ks[ks.length - 1]] = String(value).trim();
-    saveState(true); renderVarietyView();
-  };
-  window.setTempLimit = function (k, text) {
-    const c = getCurrentCrop(); if (!c) return;
-    const n = String(text).match(/-?\d+(\.\d+)?/);
-    c.tempLimit = c.tempLimit || {}; c.tempLimit[k] = n ? Number(n[0]) : null;
-    saveState(true); renderVarietyView();
-  };
-  const PEST_TYPES = ['병해', '해충', '생리장해'];
+  // 기간 타임라인: 다섯 단계 일수 비율로 가로 막대
+  function renderDurations(c) {
+    const d = c.durations || {};
+    put('d-note', d.note);
+    const parts = [['germination', '발아', 'bg-amber-400'], ['seedling', '육묘', 'bg-amber-600'], ['transplant', '정식', 'bg-emerald-500'], ['growth', '생육', 'bg-emerald-700'], ['harvest', '수확', 'bg-rose-500']]
+      .map(([k, n, col]) => [n, dnum(d[k]), col]).filter(x => x[1] > 0);
+    const sum = parts.reduce((a, x) => a + x[1], 0);
+    $('d-timeline').innerHTML = sum ? parts.map(([n, v, col]) => `<div class="${col} flex items-center justify-center overflow-hidden whitespace-nowrap" style="width:${(v / sum * 100).toFixed(1)}%" title="${n} ${v}일">${v / sum > 0.08 ? `${n} ${v}일` : ''}</div>`).join('') : '';
+    $('d-timeline').classList.toggle('hidden', !sum);
+  }
+
   const PEST_TONE = { '병해': 'bg-rose-50 text-rose-800 border-rose-200', '해충': 'bg-amber-50 text-amber-800 border-amber-200', '생리장해': 'bg-sky-50 text-sky-800 border-sky-200' };
   function renderPests(c) {
     const list = c.pests || [];
     const n = t => list.filter(p => p.type === t).length;
     $('pest-count').textContent = list.length ? `병해 ${n('병해')} · 해충 ${n('해충')} · 생리장해 ${n('생리장해')}` : '등록된 항목 없음';
-    const cell = 'w-full text-xs text-slate-800 bg-white px-2 py-1 rounded border border-slate-200 focus:outline-none focus:border-rose-400 resize-y';
-    const txt = (i, k, v) => `<td class="py-1.5 px-1 align-top"><textarea rows="2" onchange="setPest(${i},'${k}',this.value)" class="${cell}">${pfEsc(v || '')}</textarea></td>`;
-    $('pest-tbody').innerHTML = list.length ? list.map((p, i) => `<tr class="border-t border-slate-100">
-        <td class="py-1.5 px-1 align-top"><select onchange="setPest(${i},'type',this.value)" class="w-full text-xs font-bold px-1.5 py-1 rounded border ${PEST_TONE[p.type] || 'border-slate-200'}">${PEST_TYPES.map(t => `<option ${p.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select></td>
-        <td class="py-1.5 px-1 align-top"><input value="${pfEsc(p.name || '')}" onchange="setPest(${i},'name',this.value)" class="w-full text-sm font-bold text-slate-900 bg-white px-2 py-1 rounded border border-slate-200"></td>
-        <td class="py-1.5 px-1 align-top">${stagesOf(c).map(([k, sn]) => `<label class="flex items-center gap-1 text-[11px] text-slate-700 cursor-pointer"><input type="checkbox" ${(p.stages || []).includes(k) ? 'checked' : ''} onchange="setPestStage(${i},'${k}',this.checked)" class="w-3.5 h-3.5 rounded text-rose-600">${sn}</label>`).join('')}</td>
-        ${txt(i, 'condition', p.condition)}${txt(i, 'symptom', p.symptom)}${txt(i, 'prevention', p.prevention)}${txt(i, 'control', p.control)}
-        <td class="py-1.5 px-1 align-top text-center no-print"><button type="button" onclick="removePest(${i})" class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50" aria-label="삭제">✕</button></td>
-      </tr>`).join('') : '<tr><td colspan="8" class="py-6 text-center text-sm text-slate-500">등록된 병해충이 없습니다. Claude 창에서 <b>/품종 … 보완</b>으로 채우거나 “＋ 병해충 추가”를 누르세요.</td></tr>';
+    const txt = v => `<td class="py-1.5 px-1 align-top"><div class="val text-xs text-slate-800 bg-white px-2 py-1 rounded border border-slate-200">${esc(v || '-')}</div></td>`;
+    $('pest-tbody').innerHTML = list.length ? list.map(p => `<tr class="border-t border-slate-100">
+        <td class="py-1.5 px-1 align-top"><span class="block text-xs font-bold px-1.5 py-1 rounded border ${PEST_TONE[p.type] || 'border-slate-200'}">${esc(p.type)}</span></td>
+        <td class="py-1.5 px-1 align-top"><div class="val text-sm font-bold text-slate-900 bg-white px-2 py-1 rounded border border-slate-200">${esc(p.name || '-')}</div></td>
+        <td class="look py-1.5 px-1 align-top">${stagesOf(c).map(([k, sn]) => `<label class="flex items-center gap-1 text-[11px] text-slate-700">${tick('checkbox', (p.stages || []).includes(k), 'w-3.5 h-3.5 rounded text-rose-600')}${sn}</label>`).join('')}</td>
+        ${txt(p.condition)}${txt(p.symptom)}${txt(p.prevention)}${txt(p.control)}
+      </tr>`).join('') : '<tr><td colspan="7" class="py-6 text-center text-sm text-slate-500">등록된 병해충이 없습니다.</td></tr>';
   }
-  window.setPest = function (i, k, v) {
-    const c = getCurrentCrop(); if (!c || !c.pests || !c.pests[i]) return;
-    c.pests[i][k] = String(v).trim(); saveState(true); renderPests(c);
-  };
-  window.setPestStage = function (i, k, on) {
-    const c = getCurrentCrop(); if (!c || !c.pests || !c.pests[i]) return;
-    const st = new Set(c.pests[i].stages || []); on ? st.add(k) : st.delete(k);
-    c.pests[i].stages = STAGES.map(x => x[0]).filter(x => st.has(x)); saveState(true);
-  };
-  window.addPest = function () {
-    const c = getCurrentCrop(); if (!c) return;
-    c.pests = c.pests || [];
-    c.pests.push({ type: '병해', name: '', stages: [], condition: '', symptom: '', prevention: '', control: '' });
-    saveState(false); renderPests(c);
-  };
-  window.removePest = function (i) {
-    const c = getCurrentCrop(); if (!c || !c.pests || !c.pests[i]) return;
-    openConfirmModal('병해충 항목 삭제', `'${c.pests[i].name || '이름 없음'}' 줄을 지울까요? (파일은 처음 고칠 때 backup/에 백업됨)`, () => {
-      c.pests.splice(i, 1); saveState(true); renderPests(c);
-    });
-  };
-
   // ------------------------------------------------------------------
-  // 재배 핵심 지표 카드 (guide) — 생애 주기 3단계, 숫자 범위만
+  // 재배 핵심 지표 카드 (guide) — 생애 주기 3단계, 숫자 범위
   //   guide = { ph:{germ:[a,b],grow:[a,b],harvest:[a,b]}, ec, co2, pf, humidity, temp, waterTemp, lux, general:[...] }
   // ------------------------------------------------------------------
   const STAGES = [['germ', '발아·육묘'], ['grow', '생육'], ['harvest', '수확']];
@@ -775,22 +311,149 @@
         <div class="p-4 flex-1">
           <div class="flex items-start justify-between mb-3"><div><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${GROUP_TONE[grp]}">${grp}</span><span class="block text-base font-bold text-slate-900 mt-1">${n}${gen}</span><span class="block text-[11px] text-slate-400">${u || '&nbsp;'}</span></div><span class="text-2xl" aria-hidden="true">${ic}</span></div>
           ${ST.map(([k, sn]) => `<div class="flex items-center justify-between gap-2 py-1 border-t border-slate-100"><span class="text-[11px] text-slate-500 shrink-0">${sn}</span>
-            <input value="${fmtR(row[k])}" onchange="setGuide('${m}','${k}',this.value)" class="min-w-0 flex-1 text-right ${m === 'lux' ? 'text-base' : 'text-lg'} font-bold text-slate-900 bg-transparent focus:bg-slate-50 rounded px-1 focus:outline-none"></div>`).join('')}
+            <b class="min-w-0 flex-1 text-right ${m === 'lux' ? 'text-base' : 'text-lg'} text-slate-900 px-1">${fmtR(row[k])}</b></div>`).join('')}
         </div><div class="h-1.5 ${bar}"></div></div>`;
     }).join('');
   }
-  window.setGuide = function (m, k, text) {
-    const c = getCurrentCrop(); if (!c) return;
-    c.guide = c.guide || {}; c.guide[m] = c.guide[m] || {};
-    const nums = String(text).replace(/,/g, '').match(/-?\d+(\.\d+)?/g);
-    c.guide[m][k] = nums ? [Number(nums[0]), Number(nums[1] ?? nums[0])] : null;
-    saveState(true); renderGuide(c);
+
+  // ------------------------------------------------------------------
+  // 재배 계획서: 맨 위에 1년 주기 막대, 그 아래 이 품종의 값. 고르는 칸이 없으므로 해당하는 것만 보여 줌
+  //   plan.fertilizer = { basal:{N,P,K}, top:{N,P,K}, compost, note }  (kg/10a, P=P₂O₅, K=K₂O)
+  // ------------------------------------------------------------------
+  function renderPlanView(c) {
+    const p = c.plan || {}, sys = p.systems || [], aq = p.aquaponics || {}, f = p.fertilizer || {};
+    const inOrder = (all, have) => [...all.filter(x => have.includes(x)), ...have.filter(x => !all.includes(x))];
+    const chips = (id, all, have, cls) => { $(id).innerHTML = inOrder(all, have).map(x => `<div class="${cls}">${esc(x)}</div>`).join(''); };
+    renderPlanBars(p);
+    put('p-region', p.region); put('p-facility', p.facility); put('p-cropping-type', p.croppingType);
+    chips('p-systems-grid', CULTIVATION_SYSTEMS, sys, 'p-2.5 rounded-xl border text-xs font-semibold bg-emerald-50 border-emerald-400 text-emerald-900');
+    chips('p-hydro-sub-grid', HYDRO_SUBTYPES, p.hydroSubtypes || [], 'p-2 rounded-lg border text-xs bg-white border-emerald-400 text-emerald-900 font-semibold');
+    $('p-hydro-block').classList.toggle('hidden', !(p.hydroSubtypes || []).length);
+    const soil = sys.includes('토양 재배'), aqua = sys.includes('아쿠아포닉스');
+    $('soil-dynamic-panel').classList.toggle('hidden', !soil); $('aquaponics-dynamic-panel').classList.toggle('hidden', !aqua);
+    chips('p-soil-types', SOIL_TYPES, [(p.soil || {}).type].filter(Boolean), 'px-3 py-1 rounded-lg text-xs font-semibold border bg-amber-600 text-white border-amber-600');
+    put('p-aqua-do', aq.do); put('p-aqua-nh3', aq.ammonia); put('p-aqua-no2', aq.nitrite);
+    chips('p-media-grid', GROWING_MEDIA, p.media || [], 'p-2 rounded-lg border text-xs bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold');
+    $('p-media-block').classList.toggle('hidden', !sys.some(x => /배지|수경|분무|아쿠아/.test(x)));
+    $('p-fert-card').classList.toggle('hidden', !soil);
+    $('p-fert-tbody').innerHTML = [['basal', '밑거름'], ['top', '웃거름']].map(([part, n]) => `<tr class="border-t border-slate-100"><td class="py-1.5 px-2 text-xs font-semibold text-slate-600">${n}</td>${['N', 'P', 'K'].map(k =>
+      `<td class="py-1.5 px-1"><div class="val text-center text-sm font-bold text-slate-900 bg-white px-2 py-1 rounded border border-slate-200">${esc((f[part] || {})[k] ?? '-')}</div></td>`).join('')}</tr>`).join('');
+    put('p-fert-compost', f.compost); put('p-fert-note', f.note);
+    renderNutrientCalculator(c);
+  }
+
+  // ------------------------------------------------------------------
+  // 배양액: 품종 파일 안의 레시피(plan.nutrient)를 읽어 용량·배율 변화만 계산
+  //   plan.nutrient = { source, ec, targets: {NO3,NH4,P,K,Ca,Mg,S (mM), Fe,Cu,B,Mn,Zn,Mo (μM)} }
+  //                 또는 { none: true, note: '해당 없음 (토양 재배)' }
+  // ------------------------------------------------------------------
+  let calc = { dil: 100, vol: 1000, match: false }; // 계산 칸의 값. 저장하지 않고, 품종을 바꾸면 처음 값으로
+  const NUTRI_MACRO = [['NO3','NO₃-N'],['NH4','NH₄-N'],['P','P'],['K','K'],['Ca','Ca'],['Mg','Mg'],['S','SO₄-S']];
+  const NUTRI_MICRO = [['Fe','Fe'],['Cu','Cu'],['B','B'],['Mn','Mn'],['Zn','Zn'],['Mo','Mo']];
+  const nutriFmt = (x, dgt) => (Number.isFinite(x) ? x : 0).toLocaleString('ko-KR', {minimumFractionDigits: dgt, maximumFractionDigits: dgt});
+  // 목표농도(mM, μM) → 비료 시비량. 몰질량은 기존 프로그램 화면 값 기준
+  function computeNutri(T, D, V) {
+    const n = k => parseFloat(T[k]) || 0;
+    const kg = (mM, mw) => mM * D * V * mw / 1e6;
+    const gram = (uM, mw) => uM * D * V / 1e6 * mw;
+    const Ca = n('Ca'), NH4 = n('NH4'), P = n('P'), K = n('K'), Mg = n('Mg'), S = n('S'), NO3 = n('NO3');
+    const CaN = Ca, NH4P = Math.min(NH4, P), NH4N = Math.max(NH4 - P, 0), KP = Math.max(P - NH4, 0);
+    const MgS = Math.min(Mg, S), K2SO4 = Math.max(S - Mg, 0), MgN = Math.max(Mg - S, 0);
+    const kRest = K - KP - 2 * K2SO4, KNO3 = Math.max(kRest, 0);
+    const no3Calc = 2 * CaN + NH4N + 2 * MgN + KNO3, dNO3 = no3Calc - NO3;
+    const HNO3 = dNO3 < -0.02 ? -dNO3 : 0;
+    const A = [], B = [], C = [];
+    if (CaN > 0) A.push(['질산칼슘', 'Ca(NO₃)₂·4H₂O', kg(CaN, 236.0), 'kg']);
+    if (NH4N > 0) A.push(['질산암모늄', 'NH₄NO₃', kg(NH4N, 80.0), 'kg']);
+    if (MgN > 0) A.push(['질산마그네슘', 'Mg(NO₃)₂·6H₂O', kg(MgN, 256.4), 'kg']);
+    if (KNO3 > 0) { A.push(['질산칼륨 (1/2)', 'KNO₃', kg(KNO3, 101.0) / 2, 'kg']); B.push(['질산칼륨 (1/2)', 'KNO₃', kg(KNO3, 101.0) / 2, 'kg']); }
+    if (n('Fe') > 0) A.push(['킬레이트철', 'Fe-EDTA (13%)', gram(n('Fe'), 55.845) / 0.13 / 1000, 'kg']);
+    if (NH4P > 0) B.push(['제1인산암모늄', 'NH₄H₂PO₄', kg(NH4P, 115.0), 'kg']);
+    if (KP > 0) B.push(['제1인산칼륨', 'KH₂PO₄', kg(KP, 136.0), 'kg']);
+    if (K2SO4 > 0) B.push(['황산칼륨', 'K₂SO₄', kg(K2SO4, 174.3), 'kg']);
+    if (MgS > 0) B.push(['황산마그네슘', 'MgSO₄·7H₂O', kg(MgS, 247.1), 'kg']);
+    [['Cu','황산구리','CuSO₄·5H₂O',249.68],['B','붕산','H₃BO₃',61.8],['Mn','황산망간','MnSO₄·5H₂O',232.0],['Zn','황산아연','ZnSO₄·7H₂O',287.5],['Mo','몰리브덴산나트륨','Na₂MoO₄·2H₂O',241.95]]
+      .forEach(([k, nm, f, mw]) => { if (n(k) > 0) B.push([nm, f, gram(n(k), mw), 'g']); });
+    // 질산 60% (비중 1.37) 환산: L = mmol/L x 배율 x 용량(L) / 1000 x 63.01 / 822
+    if (HNO3 > 0) C.push(['질산 (60%)', 'HNO₃', HNO3 * D * V / 1000 * 63.01 / 822, 'L']);
+    const done = {NO3: no3Calc + HNO3, NH4: NH4, P: P, K: K, Ca: Ca, Mg: Mg, S: S};
+    const warns = [];
+    if (kRest < -0.001) warns.push('칼륨 목표가 인산칼륨·황산칼륨만으로 이미 초과되어 K가 목표보다 ' + nutriFmt(-kRest, 2) + ' mM 많습니다.');
+    if (dNO3 > 0.02) warns.push('질산태질소가 목표보다 ' + nutriFmt(dNO3, 2) + ' mM 많게 계산됩니다. 레시피 값의 균형을 확인하세요.');
+    if (HNO3 > 0) warns.push('질산태질소 ' + nutriFmt(HNO3, 2) + ' mM이 부족해 질산(C탱크)으로 보충했습니다. 산 투입량은 근사 환산값이니 농도·취급 조건을 확인하세요.');
+    return {A, B, C, done, warns};
+  }
+
+  const recipeOf = crop => (crop && crop.plan && crop.plan.nutrient) || null;
+  function renderNutrientCalculator(crop) {
+    $('nutri-dil').value = calc.dil; $('tank-volume-input').value = calc.vol; $('tank-volume-slider').value = calc.vol;
+    nutriRenderOut(crop);
+  }
+  function nutriRenderOut(crop) {
+    const r = recipeOf(crop);
+    const badge = $('nutrient-recipe-badge');
+    const clear = msg => {
+      $('nutri-targets').innerHTML = `<p class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">${msg}</p>`;
+      ['tank-a-tbody', 'tank-b-tbody', 'tank-c-tbody'].forEach(id => { $(id).innerHTML = '<tr><td class="py-3 px-3 text-xs text-slate-400">해당 없음</td></tr>'; });
+      $('nutri-warn').innerHTML = ''; $('nutri-ec').textContent = ''; $('tank-ratio-display').textContent = '';
+    };
+    $('nutri-card').classList.toggle('nutri-none', !r || !!r.none || !r.targets);
+    if (!r || r.none || !r.targets) {
+      const note = (r && r.note) || '이 품종에는 배양액 정보가 없습니다.';
+      $('nutri-source').textContent = note;
+      badge.textContent = '배양액 해당 없음'; badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+      clear(esc(note));
+      return;
+    }
+    // "목표 EC에 맞추기"를 누르면 모든 성분을 같은 배율로 바꿔 계산 (품종 자료는 그대로)
+    const gap = nutriEcGap(crop), k = calc.match && gap ? gap.k : 1, scale = x => k === 1 ? x : Math.round(x * k * 100) / 100;
+    const T = Object.fromEntries(Object.entries(r.targets).map(([n, x]) => [n, scale(x)])); T.EC = k === 1 ? r.ec : gap.mid;
+    const D = calc.dil, V = calc.vol;
+    const R = computeNutri(T, D, V);
+    const general = /일반\)/.test(r.source || '');
+    $('nutri-source').textContent = r.source || '(출처 없음)';
+    badge.textContent = general ? '대표 레시피 (일반)' : '품종 레시피';
+    badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold ' + (general ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800');
+    $('nutri-ec').textContent = `레시피 EC ${nutriFmt(parseFloat(T.EC), 2)} dS/m`;
+    $('tank-ratio-display').textContent = `원액 ${nutriFmt(V, 0)}L씩(A·B 각각) 만들기 → 물 100L마다 A·B 각 ${Number((100 / D).toFixed(2)).toLocaleString('ko-KR')}L씩 넣기 · 최대 ${nutriFmt(V * D, 0)}L까지 사용`;
+    const th = 'px-2 py-1.5 text-center text-[11px] font-bold text-slate-500 border-b border-slate-200';
+    const num = k => `<span class="inline-block w-16 px-1 py-1 text-center text-sm rounded border border-slate-200 bg-sky-50">${T[k] ?? '-'}</span>`;
+    const tb = (title, keys, unit, calc) => `<table class="w-full mb-3"><thead><tr><th class="${th} text-left">${title}</th>${keys.map(k => `<th class="${th}">${k[1]}</th>`).join('')}</tr></thead><tbody>
+      <tr><td class="px-2 py-1.5 text-xs font-semibold text-slate-600">설정농도 (${unit})</td>${keys.map(k => `<td class="px-1 text-center">${num(k[0])}</td>`).join('')}</tr>
+      ${calc ? `<tr><td class="px-2 py-1.5 text-xs font-semibold text-slate-600">시비농도 (${unit})</td>${keys.map(k => `<td class="px-1 py-1 text-center text-sm font-bold bg-yellow-200 text-slate-900">${nutriFmt(R.done[k[0]], 2)}</td>`).join('')}</tr>` : ''}</tbody></table>`;
+    $('nutri-targets').innerHTML = tb('다량원소', NUTRI_MACRO, 'mM', true) + tb('미량원소', NUTRI_MICRO, 'μM', false);
+    const rows = (list, color) => list.length ? list.map(([nm, f, amt, u]) => `<tr class="border-t border-slate-100"><td class="py-2 px-3"><span class="block font-medium text-slate-800">${nm}</span><span class="block text-[11px] text-slate-400">${f}</span></td><td class="py-2 px-3 text-right font-bold ${color} whitespace-nowrap">${nutriFmt(amt, u === 'g' ? 1 : 2)} ${u}</td></tr>`).join('') : '<tr><td class="py-3 px-3 text-xs text-slate-400">해당 없음</td></tr>';
+    $('tank-a-tbody').innerHTML = rows(R.A, 'text-rose-700');
+    $('tank-b-tbody').innerHTML = rows(R.B, 'text-blue-700');
+    $('tank-c-tbody').innerHTML = rows(R.C, 'text-amber-700');
+    $('nutri-warn').innerHTML = (gap ? `<div class="text-xs p-2.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 flex flex-wrap items-center gap-2">
+        <span>${calc.match ? `💧 생육기 목표 EC ${gap.mid}에 맞춰 모든 성분을 ${nutriFmt(gap.k, 2)}배로 계산했습니다.` : `💧 이 레시피는 기본 농도(EC ${nutriFmt(gap.ec, 2)})입니다. 재배 핵심 지표의 생육기 목표는 EC ${gap.lo}~${gap.hi} dS/m이므로, 그대로 타면 ${gap.ec < gap.lo ? '묽습니다' : '진합니다'}.`}</span>
+        <button onclick="nutriMatchGuideEc()" class="no-print px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700">${calc.match ? '원래 레시피로' : `목표 EC ${gap.mid}에 맞추기 (모든 성분 ×${nutriFmt(gap.k, 2)})`}</button></div>` : '')
+      + R.warns.map(w => `<p class="text-xs p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">⚠️ ${w}</p>`).join('');
+  }
+  // 레시피 EC와 재배 핵심 지표(guide.ec.grow)의 차이: 0.2 넘게 벗어나면 안내
+  function nutriEcGap(crop) {
+    const r = recipeOf(crop), g = crop && crop.guide && crop.guide.ec && crop.guide.ec.grow;
+    const ec = r && parseFloat(r.ec);
+    if (!r || !r.targets || !Array.isArray(g) || !(ec > 0)) return null;
+    const [lo, hi] = g.map(Number);
+    if (!(ec < lo - 0.2 || ec > hi + 0.2)) return null;
+    const mid = Math.round((lo + hi) / 2 * 10) / 10;
+    return { ec, lo, hi, mid, k: mid / ec };
+  }
+  window.nutriMatchGuideEc = function () { calc.match = !calc.match; nutriRenderOut(getCurrentCrop()); };
+  window.nutriSetDil = function (v) { const x = parseFloat(v); if (!(x >= 1)) return; calc.dil = x; nutriRenderOut(getCurrentCrop()); };
+  window.updateTankVolume = function (v) {
+    const x = parseFloat(v); if (!(x > 0)) return; calc.vol = x;
+    for (const id of ['tank-volume-input', 'tank-volume-slider']) if (document.activeElement !== $(id)) $(id).value = x;
+    nutriRenderOut(getCurrentCrop());
   };
+
   function renderRefs(c) {
     const refs = c.references || [];
     $('refs-meta').textContent = `${c.name} · 작성 기준일 ${c.writtenDate || '-'}`;
-    $('refs-list').innerHTML = refs.length ? refs.map((r, i) => `<li class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm"><span class="text-slate-400 mr-2">${i + 1}.</span>${r.url ? `<a href="${r.url}" target="_blank" rel="noopener" class="text-emerald-700 font-semibold hover:underline">${pfEsc(r.title)} ↗</a>` : pfEsc(r.title)}</li>`).join('')
-      : `<li class="text-sm text-slate-500">등록된 참고 자료가 없습니다.${c.source ? ' (이전 출처 기록: ' + pfEsc(c.source) + ')' : ''}</li>`;
+    $('refs-list').innerHTML = refs.length ? refs.map((r, i) => `<li class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm"><span class="text-slate-400 mr-2">${i + 1}.</span>${r.url ? `<a href="${r.url}" target="_blank" rel="noopener" class="text-emerald-700 font-semibold hover:underline">${esc(r.title)} ↗</a>` : esc(r.title)}</li>`).join('')
+      : `<li class="text-sm text-slate-500">등록된 참고 자료가 없습니다.${c.source ? ' (이전 출처 기록: ' + esc(c.source) + ')' : ''}</li>`;
   }
   // ===== 재배 매뉴얼 (docs/09 6절, v4) — 단계별 맞출 값. 숫자 칸 {target,min,max}, null = 자료 없음, "off" = 하지 않음 =====
   let manualStage = {};
@@ -806,12 +469,12 @@
     if (hi) return `${x.target}${unit}${u}${sm(`${x.max}${unit} 이하면 괜찮음`)}`;
     return `${x.target}${unit}${u}${sm('괜찮은 범위: 자료 없음')}`;
   }
-  const mOff = t => `<span class="text-sm font-semibold text-slate-600">${pfEsc(t)}</span>`;
+  const mOff = t => `<span class="text-sm font-semibold text-slate-600">${esc(t)}</span>`;
   function mLight(L) {
     if (L == null) return null;
     if (L === 'off') return mOff('켜지 않음');
     const unit = L.unit === 'lux' ? ' lux' : ' µmol';
-    const hrs = L.hours ? L.hours.replace('-', '~') : '';
+    const hrs = typeof L.hours === 'number' ? `하루 ${L.hours}시간` : L.hours ? L.hours.replace('-', '~') : '';
     const bo = L.blackout_hours ? `<small class="block text-xs font-normal text-slate-500">빛 가림(검은 막): ${L.blackout_hours.replace('-', '~')}</small>` : '';
     if (L.target == null && L.min == null && bo) return `빛 가림${bo}`;
     if (L.fill_when_below) return `${L.min}${unit} 이상<small class="block text-xs font-normal text-slate-500">${hrs}. 햇빛이 이보다 약하면 LED가 켜져 채움</small>${bo}`;
@@ -828,7 +491,7 @@
     if (n == null) return null;
     if (n === 'off') return mOff('켜지 않음');
     const t = Array.isArray(n.times_per_night) ? (n.note || n.times_per_night.join('→') + '번') : `하룻밤 ${n.times_per_night}번`;
-    return `${pfEsc(t)}<small class="block text-xs font-normal text-slate-500">1시간마다 ${n.minutes_each}분 켜기${n.lux ? ', ' + n.lux + ' lux' : ''}</small>`;
+    return `${esc(t)}<small class="block text-xs font-normal text-slate-500">1시간마다 ${n.minutes_each}분 켜기${n.lux ? ', ' + n.lux + ' lux' : ''}</small>`;
   }
   function manualJson(c) {
     const m = c.manual; const strip = o => { const r = {}; for (const k in o) if (k !== 'src' && !k.endsWith('_note')) r[k] = o[k]; return r; };
@@ -841,235 +504,148 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (c.id || c.name) + '.json'; a.click();
   };
   window.pickManualStage = function (i) { const c = getCurrentCrop(); manualStage[c.id] = i; renderManual(c); };
-  function renderManual(c) {
+  function renderManual(c, all) { // all = 인쇄: 모든 단계의 값을 차례로
     const root = $('manual-root'); if (!root) return;
     const m = c.manual;
+    const card = 'bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow';
+    const row = (label, html) => `<tr class="border-b border-slate-100"><td class="py-2.5 pr-3 w-36 font-bold text-slate-800 align-top">${label}</td>${html ? `<td class="py-2.5 text-[15px] font-bold text-emerald-800">${html}</td>` : '<td class="py-2.5 text-sm font-semibold text-slate-400">자료 없음</td>'}</tr>`;
+    const env = (c.plan || {}).env || {}, lightCard = `<div class="${card}"><h3 class="font-bold text-slate-900">💡 빛 <span class="text-xs font-normal text-slate-500">— 모든 단계 공통</span></h3>
+        <table class="w-full mt-2 text-sm">${row('보광·LED 광량 PPFD (µmol/m²/s)', esc(env.ppfd))}${row('일장 (명기/암기 h)', esc(env.photoperiod))}${row('광 스펙트럼 <span class="whitespace-nowrap">(적색:청색)</span>', esc(env.spectrum))}</table></div>`;
     if (!m || !(m.stages || []).length) {
       root.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 card-shadow text-sm text-slate-500"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">재배 매뉴얼</span>
-        <p class="mt-3">${pfEsc(c.name)}은(는) 아직 재배 매뉴얼이 없습니다.</p></div>`;
+        <p class="mt-3">${esc(c.name)}은(는) 아직 재배 매뉴얼이 없습니다.</p></div>${lightCard}`;
       return;
     }
     const st = m.stages; let i = manualStage[c.id] ?? 0; if (i >= st.length) i = 0;
-    const s = st[i]; const water = s.water || m.water;
-    const card = 'bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow';
-    const row = (label, html) => `<tr class="border-b border-slate-100"><td class="py-2.5 pr-3 w-36 font-bold text-slate-800 align-top">${label}</td>${html ? `<td class="py-2.5 text-[15px] font-bold text-emerald-800">${html}</td>` : '<td class="py-2.5 text-sm font-semibold text-slate-400">자료 없음</td>'}</tr>`;
-    root.innerHTML = `
-      <div class="${card}"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">재배 매뉴얼</span>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">${pfEsc(c.name)} 키우기 — 핵심</h2>
-        <p class="text-xs text-slate-500 mt-0.5">기준: ${pfEsc(m.basis || '-')} · 목표: ${pfEsc(m.goal || '-')}</p>
-        <ul class="mt-3 space-y-1.5 list-disc pl-5 text-sm text-slate-700">${(m.summary || []).map(x => `<li><b class="text-slate-900">${pfEsc(x.title)}</b> ${pfEsc(x.text)}</li>`).join('')}</ul></div>
-      <div class="${card}"><h3 class="font-bold text-slate-900">단계 <span class="text-xs font-normal text-slate-500">— 누르면 그 단계의 값이 아래에 나옵니다</span></h3>
-        <div class="mt-3 flex gap-2 overflow-x-auto">${st.map((t, j) => `<button onclick="pickManualStage(${j})" class="lock-skip flex-1 min-w-[150px] text-left rounded-xl px-3 py-2.5 border ${j === i ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-emerald-50 border-emerald-100 text-slate-800 hover:bg-emerald-100'}"><b class="block text-sm">${j + 1}. ${pfEsc(t.name)}${t.year ? ` <span class="font-normal opacity-80">(${t.year}년째)</span>` : ''}</b><span class="block text-xs opacity-80 mt-0.5">${pfEsc(t.when_start || '')}</span></button>`).join('')}</div></div>
-      <div class="${card}"><h3 class="font-bold text-slate-900">${i + 1}. ${pfEsc(s.name)}${s.year ? ` (${s.year}년째)` : ''} — 맞출 값</h3>
+    const stageCard = s => { const water = s.water || m.water; return `<div class="${card}"><h3 class="font-bold text-slate-900">${st.indexOf(s) + 1}. ${esc(s.name)}${s.year ? ` (${s.year}년째)` : ''} — 맞출 값${all && s.when_start ? ` <span class="text-xs font-normal text-slate-500">${esc(s.when_start)}</span>` : ''}</h3>
         <table class="w-full mt-2 text-sm">
           ${row('낮 온도', mVal(s.day_temp_c, '℃'))}${row('밤 온도', mVal(s.night_temp_c, '℃'))}${row('습도', mVal(s.humidity_pct, '%'))}
           ${row('빛', mLight(s.light))}${row('탄산가스', mCo2(s.co2_ppm))}${s.night_light !== undefined ? row('밤 전등', mNight(s.night_light)) : ''}
           ${s.ec !== undefined ? row('양액 농도 (EC)', mVal(s.ec, '')) : ''}${s.ph !== undefined ? row('양액 산도 (pH)', mVal(s.ph, '')) : ''}
-          ${row('물 주기', water === 'off' ? mOff('주지 않음') : water ? pfEsc(water.text || '') : null)}
+          ${row('물 주기', water === 'off' ? mOff('주지 않음') : water ? esc(water.text || '') : null)}
         </table>
         <div class="mt-3 rounded-xl bg-slate-100 p-3 text-sm text-slate-700 space-y-0.5">
-          <div><b>얼마나:</b> ${pfEsc(s.expected_days || '자료 없음')}</div>
-          <div><b>다음 단계로 넘어가는 때:</b> ${pfEsc(s.next_when || '-')}</div>
-          <div><b>넘어갈 때 바꾸는 법:</b> ${pfEsc(s.how_change || '-')}</div></div>
-        <div class="mt-3 text-xs text-slate-500">📚 근거<br>${(s.src || []).map(x => '· ' + pfEsc(x)).join('<br>')}${water && water !== 'off' && water.src ? '<br>· 물 주기: ' + pfEsc(water.src) : ''}</div></div>
+          <div><b>얼마나:</b> ${esc(s.expected_days || '자료 없음')}</div>
+          <div><b>다음 단계로 넘어가는 때:</b> ${esc(s.next_when || '-')}</div>
+          <div><b>넘어갈 때 바꾸는 법:</b> ${esc(s.how_change || '-')}</div></div>
+        <div class="mt-3 text-xs text-slate-500">📚 근거<br>${(s.src || []).map(x => '· ' + esc(x)).join('<br>')}${water && water !== 'off' && water.src ? '<br>· 물 주기: ' + esc(water.src) : ''}</div></div>`; };
+    root.innerHTML = `
+      <div class="${card}"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">재배 매뉴얼</span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">${esc(c.name)} 키우기 — 핵심</h2>
+        <p class="text-xs text-slate-500 mt-0.5">기준: ${esc(m.basis || '-')} · 목표: ${esc(m.goal || '-')}</p>
+        <ul class="mt-3 space-y-1.5 list-disc pl-5 text-sm text-slate-700">${(m.summary || []).map(x => `<li><b class="text-slate-900">${esc(x.title)}</b> ${esc(x.text)}</li>`).join('')}</ul></div>
+      <div class="${card} no-print"><h3 class="font-bold text-slate-900">단계 <span class="text-xs font-normal text-slate-500">— 누르면 그 단계의 값이 아래에 나옵니다</span></h3>
+        <div class="mt-3 flex gap-2 overflow-x-auto">${st.map((t, j) => `<button onclick="pickManualStage(${j})" class="flex-1 min-w-[150px] text-left rounded-xl px-3 py-2.5 border ${j === i ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-emerald-50 border-emerald-100 text-slate-800 hover:bg-emerald-100'}"><b class="block text-sm">${j + 1}. ${esc(t.name)}${t.year ? ` <span class="font-normal opacity-80">(${t.year}년째)</span>` : ''}</b><span class="block text-xs opacity-80 mt-0.5">${esc(t.when_start || '')}</span></button>`).join('')}</div></div>
+      ${(all ? st : [st[i]]).map(stageCard).join('')}
+      ${lightCard}
       ${(m.alarms || []).length ? `<div class="${card}"><h3 class="font-bold text-slate-900">⚠️ 위험 알림 <span class="text-xs font-normal text-slate-500">— 모든 단계 공통</span></h3>
-        <table class="w-full mt-2 text-sm">${m.alarms.map(a => `<tr class="border-b border-slate-100"><td class="py-2 font-bold">${pfEsc(a.if)}</td><td class="py-2"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 whitespace-nowrap">위험</span></td><td class="py-2">${pfEsc(a.do)}</td></tr>`).join('')}</table></div>` : ''}
-      <div class="text-right pt-2"><button onclick="downloadManualJson()" class="lock-skip px-4 py-2 rounded-lg border border-emerald-600 text-emerald-700 font-bold text-sm bg-white hover:bg-emerald-50">⬇ AI용 JSON 코드 내려받기</button></div>`;
-  }
-  const origSelectorRender = window.renderCropSelector;
-  window.renderCropSelector = function () {
-    origSelectorRender();
-    const sel = $('crop-selector'); if (!sel) return;
-    // 표시 체계: 작물 (품종) [대분류] · 상태
-    [...sel.options].forEach(o => {
-      const c = appState.crops.find(x => x.id === o.value); if (!c) return;
-      const posts = Journal.count(c.id);
-      if (myList.size && !myList.has(c.id) && c.id !== appState.selectedCropId && !posts) { o.remove(); return; }
-      const cats = (c.categories || []).join('·') || '미분류';
-      o.textContent = c.name + (posts ? ` · 일지 ${posts}` : '') + ` [${cats}]` + (c.status !== 'verified' ? '  · AI 초안' : '');
-    });
-    // 일지가 있는 품종을 맨 위에 모음 (휴대폰에서 바로 찾게)
-    const mine = [...sel.options].filter(o => Journal.count(o.value));
-    if (mine.length) { const g = document.createElement('optgroup'), v = sel.value; g.label = '일지가 있는 품종'; g.append(...mine); sel.prepend(g); sel.value = v; }
-  };
-  window.approveCurrentCrop = function () {
-    const c = getCurrentCrop(); if (!c) return;
-    openConfirmModal('검증 완료로 승인', `'${c.name}'의 품종 정보서·재배계획서 내용을 확인했고, 검증 완료로 승인할까요?`, () => {
-      c.status = 'verified'; c.verified = { date: S.localIso() }; c._approving = true;
-      saveState(false); renderStatus(); renderCropSelector();
-      showToast('검증 완료로 승인했습니다.', 'success');
-    });
-    const ok = $('confirm-ok'); ok.textContent = '승인'; ok.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition';
-  };
-  // 확인 창: 원본은 창을 닫으면서 실행할 동작을 먼저 지워 버려 "확인"이 동작하지 않던 문제 수정
-  window.openConfirmModal = function (title, message, onConfirm) {
-    $('confirm-title').textContent = title;
-    $('confirm-message').textContent = message;
-    const modal = $('confirm-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');
-    $('confirm-ok').onclick = () => { closeConfirmModal(); if (typeof onConfirm === 'function') onConfirm(); };
-    $('confirm-cancel').onclick = closeConfirmModal;
-  };
-  const origClose = window.closeConfirmModal;
-  window.closeConfirmModal = function () { origClose(); const ok = $('confirm-ok'); ok.textContent = '확인'; ok.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition'; };
-
-  // ------------------------------------------------------------------
-  // 포트폴리오 생육 단계 목록: 품종의 번식 방식(대분류)에 맞게
-  // ------------------------------------------------------------------
-  const PF_STAGES = {
-    '종자': ['파종·발아기', '육묘기', '정식·활착기', '생육기', '수확기'],
-    '영양번식': ['번식·발근기', '육묘기', '정식·활착기', '생육·개화기', '수확기'],
-    '접목묘': ['휴면·전정기', '눈 트기·전엽기', '개화·수정기', '적과·과실 비대기', '착색·수확기', '수확 후 관리기'],
-    '종균': ['접종기', '균사 배양기', '발이 유도기', '자실체 생육기', '수확기'],
-    '포자': ['포자·조각 뿌리기', '자리 잡기', '덮여 퍼지기', '수확기']
-  };
-  const PF_COMMON = '병해충 방제 및 환경 점검';
-  function pfStageList(c) {
-    const prop = (c.germination && c.germination.propagation) || guessPropagation(c);
-    const list = [...(PF_STAGES[prop] || PF_STAGES['종자']), PF_COMMON];
-    return list;
-  }
-  // 게시글의 생육 단계 이름 → 품종 지표 단계(germ·grow·harvest). 공통 점검 글·수확 후 관리는 범위 없음
-  function phaseOfStage(st) {
-    if (!st || st === PF_COMMON || /수확 후/.test(st)) return null;
-    if (/수확/.test(st)) return 'harvest';
-    if (/발아|육묘|번식|접종|균사|포자|자리 잡기|휴면|눈 트기/.test(st)) return 'germ';
-    return 'grow';
+        <table class="w-full mt-2 text-sm">${m.alarms.map(a => `<tr class="border-b border-slate-100"><td class="py-2 font-bold">${esc(a.if)}</td><td class="py-2"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 whitespace-nowrap">위험</span></td><td class="py-2">${esc(a.do)}</td></tr>`).join('')}</table></div>` : ''}
+      <div class="text-right pt-2 no-print"><button onclick="downloadManualJson()" class="px-4 py-2 rounded-lg border border-emerald-600 text-emerald-700 font-bold text-sm bg-white hover:bg-emerald-50">⬇ AI용 JSON 코드 내려받기</button></div>`;
   }
 
-  async function moveToDeleted(path) {
+  // ------------------------------------------------------------------
+  // 품종 라이브러리 창: 전체 품종 조회 · 분류별 검색
+  // ------------------------------------------------------------------
+  window.openLibraryManager = function () {
+    if (!crops.length) return;
+    const cats = [...new Set(crops.flatMap(c => c.categories || []))];
+    $('lib-cat').innerHTML = '<option value="ALL">전체 대분류</option>' + ALL_CATEGORIES.map(c => `<option value="${c}">${c}${cats.includes(c) ? '' : ' (없음)'}</option>`).join('') + '<option value="NONE">미분류</option>';
+    renderLibraryManager();
+    const m = $('add-crop-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    setTimeout(() => $('lib-q').focus(), 50);
+  };
+  window.renderLibraryManager = function () {
+    const q = $('lib-q').value.trim().toLowerCase(), cat = $('lib-cat').value, st = $('lib-status').value;
+    const list = crops.filter(c => {
+      const cs = c.categories || [];
+      if (cat === 'NONE' ? cs.length : (cat !== 'ALL' && !cs.includes(cat))) return false;
+      if (st !== 'ALL' && (c.status === 'verified' ? 'verified' : 'draft') !== st) return false;
+      return !q || [c.name, c.id, ...(c.aliases || [])].join(' ').toLowerCase().includes(q);
+    });
+    $('lib-count').textContent = `전체 ${crops.length}개 중 ${list.length}개`;
+    $('lib-tbody').innerHTML = list.length ? list.map(c => {
+      const ok = c.status === 'verified';
+      return `<tr class="border-t border-slate-100 hover:bg-slate-50">
+        <td class="py-2 px-2"><span class="font-semibold text-slate-900">${esc(c.name)}</span><span class="block text-[11px] text-slate-400">${esc(c.id)}.json</span></td>
+        <td class="py-2 px-2">${(c.categories || []).map(x => `<span class="px-2 py-0.5 mr-1 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-800">${x}</span>`).join('') || '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 text-rose-700">미분류</span>'}</td>
+        <td class="py-2 px-2 hidden sm:table-cell text-xs text-slate-600">${(c.purposes || []).join(', ')}</td>
+        <td class="py-2 px-2">${ok ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">검증 완료</span>' : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">AI 초안</span>'}</td>
+        <td class="py-2 px-2 text-right whitespace-nowrap">
+          <button type="button" onclick="openFromLibrary('${c.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">열기</button>
+        </td></tr>`;
+    }).join('') : '<tr><td colspan="5" class="py-8 text-center text-sm text-slate-500">조건에 맞는 품종이 없습니다.</td></tr>';
+  };
+  window.closeAddCropModal = () => { const m = $('add-crop-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+  window.openFromLibrary = id => { closeAddCropModal(); selectCrop(id); };
+
+  // 공유: 고른 품종의 읽기 페이지(v/<품종>.html) 주소를 보낸다. 휴대폰은 공유 창, PC는 링크 복사.
+  window.shareCrop = async function () {
+    const c = getCurrentCrop();
+    if (!c) { showToast('먼저 품종을 골라 주세요.', 'error'); return; }
+    const url = SITE + 'v/' + encodeURIComponent(c.id) + '.html';
     try {
-      if (!(await S.exists(localDirHandle, path))) return;
-      const dest = 'backup/deleted/' + path.replace(/\.([^./]+)$/, '__' + S.fileStamp() + '.$1');
-      await S.moveFile(localDirHandle, path, dest);
-    } catch (e) { console.error('보관함 이동 실패', path, e); }
-  }
-
-
-  // ------------------------------------------------------------------
-  // 배양액: 품종 파일 안의 레시피(plan.nutrient)를 읽어 용량·배율 변화만 계산
-  //   plan.nutrient = { source, ec, targets: {NO3,NH4,P,K,Ca,Mg,S (mM), Fe,Cu,B,Mn,Zn,Mo (μM)} }
-  //                 또는 { none: true, note: '해당 없음 (토양 재배)' }
-  //   계산 공식(computeNutri)은 기존 대시보드 것을 그대로 쓴다.
-  // ------------------------------------------------------------------
-  const recipeOf = crop => (crop && crop.plan && crop.plan.nutrient) || null;
-  window.renderNutrientCalculator = function (crop) {
-    const volume = Math.max(1, parseFloat(crop.plan && crop.plan.tankVolume) || 1000);
-    $('tank-volume-input').value = volume;
-    $('tank-volume-slider').value = Math.min(5000, Math.max(50, volume));
-    $('nutri-dil').value = (crop.plan && crop.plan.nDil) || 100;
-    $('measured-ec').value = (crop.plan && crop.plan.measuredEc) || '';
-    $('measured-ph').value = (crop.plan && crop.plan.measuredPh) || '';
-    nutriRenderOut(crop);
-  };
-  window.nutriRenderOut = function (crop) {
-    const r = recipeOf(crop);
-    const badge = $('nutrient-recipe-badge');
-    const clear = msg => {
-      $('nutri-targets').innerHTML = `<p class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">${msg}</p>`;
-      ['tank-a-tbody', 'tank-b-tbody', 'tank-c-tbody'].forEach(id => { $(id).innerHTML = '<tr><td class="py-3 px-3 text-xs text-slate-400">해당 없음</td></tr>'; });
-      $('nutri-warn').innerHTML = ''; $('nutri-ec').textContent = ''; $('tank-ratio-display').textContent = '';
-    };
-    $('nutri-card').classList.toggle('nutri-none', !r || !!r.none || !r.targets);
-    if (!r || r.none || !r.targets) {
-      const note = (r && r.note) || '이 품종에는 배양액 정보가 없습니다.';
-      $('nutri-source').textContent = note;
-      badge.textContent = '배양액 해당 없음'; badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
-      clear(note + ' 필요하면 Claude 창에서 “/품종 ' + crop.name.replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim() + ' 배양액 추가”로 넣을 수 있습니다.');
-      return;
+      const r = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
+      if (!r.ok) { showToast(`'${c.name}'은(는) 웹에 없는 품종이라 공유할 수 없습니다.`, 'error'); return; }
+    } catch (e) { showToast('웹에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.', 'error'); return; }
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ title: c.name + ' 재배 정보', url }); return; }
+      catch (e) { if (e.name === 'AbortError') return; /* 공유 창이 안 열리면 링크 복사 */ }
     }
-    const T = Object.assign({ EC: r.ec }, r.targets);
-    const D = Math.max(1, parseFloat(crop.plan.nDil) || 100), V = Math.max(1, parseFloat(crop.plan.tankVolume) || 1000);
-    const R = computeNutri(T, D, V);
-    const general = /일반\)/.test(r.source || '');
-    $('nutri-source').textContent = r.source || '(출처 없음)';
-    badge.textContent = general ? '대표 레시피 (일반)' : '품종 레시피';
-    badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold ' + (general ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800');
-    $('nutri-ec').textContent = `레시피 EC ${nutriFmt(parseFloat(T.EC), 2)} dS/m`;
-    $('tank-ratio-display').textContent = `원액 ${nutriFmt(V, 0)}L씩(A·B 각각) 만들기 → 물 100L마다 A·B 각 ${Number((100 / D).toFixed(2)).toLocaleString('ko-KR')}L씩 넣기 · 최대 ${nutriFmt(V * D, 0)}L까지 사용`;
-    const th = 'px-2 py-1.5 text-center text-[11px] font-bold text-slate-500 border-b border-slate-200';
-    const inp = k => `<input type="number" step="any" value="${T[k] ?? ''}" onchange="nutriSetTarget('${k}', this.value)" class="w-16 px-1 py-1 text-center text-sm rounded border border-slate-200 bg-sky-50">`;
-    const tb = (title, keys, unit, calc) => `<table class="w-full mb-3"><thead><tr><th class="${th} text-left">${title}</th>${keys.map(k => `<th class="${th}">${k[1]}</th>`).join('')}</tr></thead><tbody>
-      <tr><td class="px-2 py-1.5 text-xs font-semibold text-slate-600">설정농도 (${unit})</td>${keys.map(k => `<td class="px-1 text-center">${inp(k[0])}</td>`).join('')}</tr>
-      ${calc ? `<tr><td class="px-2 py-1.5 text-xs font-semibold text-slate-600">시비농도 (${unit})</td>${keys.map(k => `<td class="px-1 py-1 text-center text-sm font-bold bg-yellow-200 text-slate-900">${nutriFmt(R.done[k[0]], 2)}</td>`).join('')}</tr>` : ''}</tbody></table>`;
-    $('nutri-targets').innerHTML = tb('다량원소', NUTRI_MACRO, 'mM', true) + tb('미량원소', NUTRI_MICRO, 'μM', false);
-    const rows = (list, color) => list.length ? list.map(([nm, f, amt, u]) => `<tr class="border-t border-slate-100"><td class="py-2 px-3"><span class="block font-medium text-slate-800">${nm}</span><span class="block text-[11px] text-slate-400">${f}</span></td><td class="py-2 px-3 text-right font-bold ${color} whitespace-nowrap">${nutriFmt(amt, u === 'g' ? 1 : 2)} ${u}</td></tr>`).join('') : '<tr><td class="py-3 px-3 text-xs text-slate-400">해당 없음</td></tr>';
-    $('tank-a-tbody').innerHTML = rows(R.A, 'text-rose-700');
-    $('tank-b-tbody').innerHTML = rows(R.B, 'text-blue-700');
-    $('tank-c-tbody').innerHTML = rows(R.C, 'text-amber-700');
-    const ecHint = nutriEcGap(crop);
-    $('nutri-warn').innerHTML = (ecHint ? `<div class="text-xs p-2.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 flex flex-wrap items-center gap-2">
-        <span>💧 이 레시피는 기본 농도(EC ${nutriFmt(ecHint.ec, 2)})입니다. 재배 핵심 지표의 생육기 목표는 EC ${ecHint.lo}~${ecHint.hi} dS/m이므로, 그대로 타면 ${ecHint.ec < ecHint.lo ? '묽습니다' : '진합니다'}.</span>
-        <button onclick="nutriMatchGuideEc()" class="no-print px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700">목표 EC ${ecHint.mid}에 맞추기 (모든 성분 ×${nutriFmt(ecHint.k, 2)})</button></div>` : '')
-      + R.warns.map(w => `<p class="text-xs p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">⚠️ ${w}</p>`).join('');
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(`'${c.name}' 링크를 복사했습니다. 카카오톡이나 문자에 붙여 넣으세요.`, 'success');
+    } catch (e) { window.prompt('아래 주소를 복사해 보내세요.', url); }
   };
-  // 레시피 EC와 재배 핵심 지표(guide.ec.grow)의 차이: 0.2 넘게 벗어나면 안내
-  function nutriEcGap(crop) {
-    const r = recipeOf(crop), g = crop && crop.guide && crop.guide.ec && crop.guide.ec.grow;
-    const ec = r && parseFloat(r.ec);
-    if (!r || !r.targets || !Array.isArray(g) || !(ec > 0)) return null;
-    const [lo, hi] = g.map(Number);
-    if (!(ec < lo - 0.2 || ec > hi + 0.2)) return null;
-    const mid = Math.round((lo + hi) / 2 * 10) / 10;
-    return { ec, lo, hi, mid, k: mid / ec };
+  function showToast(message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const styles = {
+      success: 'bg-emerald-800 text-white border-emerald-600',
+      error: 'bg-rose-800 text-white border-rose-600',
+      info: 'bg-slate-800 text-white border-slate-600'
+    };
+    const icons = {
+      success: 'fa-circle-check text-emerald-300',
+      error: 'fa-circle-xmark text-rose-300',
+      info: 'fa-circle-info text-sky-300'
+    };
+
+    const toast = document.createElement('div');
+    toast.className = `px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 ${styles[type] || styles.info}`;
+    toast.innerHTML = `<span class="${icons[type] || icons.info} not-italic leading-none" aria-hidden="true">•</span><span>${message}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(8px)';
+      setTimeout(() => toast.remove(), 300);
+    }, 3200);
   }
-  // 버튼: 모든 성분 농도를 같은 배율로 올리고(내리고) 레시피 EC를 목표값으로 = 품종 기본 데이터 고치기
-  window.nutriMatchGuideEc = function () {
-    const crop = getCurrentCrop(); const gap = nutriEcGap(crop); if (!gap) return;
-    openConfirmModal('목표 EC에 맞추기', `모든 성분 농도를 ${nutriFmt(gap.k, 2)}배로 바꾸고 레시피 EC를 ${gap.mid}로 저장합니다. 성분 비율은 그대로입니다.`, () => {
-      const r = recipeOf(crop);
-      Object.keys(r.targets).forEach(k => { r.targets[k] = Math.round(r.targets[k] * gap.k * 100) / 100; });
-      r.ec = gap.mid;
-      if (!/목표 EC에 맞춤/.test(r.source || '')) r.source = (r.source || '') + ` · 목표 EC ${gap.mid}에 맞춤(×${nutriFmt(gap.k, 2)})`;
-      saveState(true); nutriRenderOut(crop);
-    });
-  };
-  // 목표 농도 고치기 = 품종 기본 데이터 고치기
-  window.nutriSetTarget = function (k, v) {
-    const crop = getCurrentCrop(); const r = recipeOf(crop); if (!r || !r.targets) return;
-    const x = parseFloat(v);
-    if (k === 'EC') r.ec = Number.isFinite(x) ? x : 0; else r.targets[k] = Number.isFinite(x) ? x : 0;
-    saveState(true); nutriRenderOut(crop);
-  };
+
 
   // ------------------------------------------------------------------
-  // 인쇄 준비: 입력칸을 글자로 바꾸고(잘림 방지), 포트폴리오는 전체 게시글을 펼쳐서 인쇄
+  // 인쇄: 품종 정보서 + 재배 계획서 + 재배 매뉴얼. 계산 칸은 글자로 바꿔 찍음
   // ------------------------------------------------------------------
+  let printTitleBackup = null;
   function preparePrint() {
     cleanupPrint();
-    const cur = getCurrentCrop();
-    if (cur) $('print-crop-title').textContent = `대상 품종: ${cur.name} [${(cur.categories || []).join('·')}]`;
-    // 인쇄 범위: 포트폴리오 탭에서 인쇄 → 게시판에서 조회한 글만 / 그 밖의 탭 → 품종 정보서 + 재배계획서 (참고 자료는 인쇄 안 함)
-    const pfMode = appState.activeTab === 'tab-portfolio';
-    document.body.classList.add(pfMode ? 'print-pf' : 'print-docs');
-    // PDF로 저장할 때 파일 이름 = 문서 제목 → 작물_품종_대분류 (예: 딸기_설향_과채류, 포트폴리오는 끝에 _재배포트폴리오)
-    if (cur) {
-      printTitleBackup = document.title;
-      document.title = [cur.id, ...(cur.categories || []), ...(pfMode ? ['재배포트폴리오'] : [])].join('_').replace(/[\\/:*?"<>|]/g, '');
-    }
+    const cur = getCurrentCrop(); if (!cur) return;
+    document.body.classList.add('print-docs'); renderManual(cur, true);
+    $('print-crop-title').textContent = `대상 품종: ${cur.name} [${(cur.categories || []).join('·')}]`;
     $('print-date').textContent = `출력일: ${new Date().toLocaleDateString('ko-KR')}`;
-    document.querySelectorAll('main input, main select, main textarea').forEach(el => {
-      const t = (el.type || '').toLowerCase();
-      if (['checkbox', 'radio', 'range', 'file', 'hidden', 'button'].includes(t) || el.closest('.no-print')) return;
-      let v = el.tagName === 'SELECT' ? (el.selectedOptions[0] ? el.selectedOptions[0].textContent : '') : el.value;
-      v = String(v || '').trim();
-      if (!v && /etc-text$/.test(el.id)) { el.classList.add('pv-src'); return; } // 비어 있는 '기타' 칸은 인쇄하지 않음
-      const span = document.createElement('span');
-      span.className = 'print-value' + (el.closest('td') || el.closest('#guide-cards') || el.parentElement.tagName === 'SPAN' ? ' inline' : '');
-      // 계기판 범위 값은 '~' 뒤에서만 줄바꿈 (예: 20,000~ / 40,000)
-      span.textContent = v ? (el.closest('#guide-cards') ? v.replace('~', '~​') : v) : '—';
+    // PDF로 저장할 때 파일 이름 = 문서 제목 → 작물_품종_대분류 (예: 딸기_설향_과채류)
+    printTitleBackup = document.title;
+    document.title = [cur.id, ...(cur.categories || [])].join('_').replace(/[\\/:*?"<>|]/g, '');
+    document.querySelectorAll('main input[type="number"]').forEach(el => {
+      const span = document.createElement('span'); span.className = 'print-value'; span.textContent = el.value || '—';
       el.classList.add('pv-src'); el.after(span);
     });
-    if (pfMode && !printReady) Journal.buildPrint(); // Ctrl+P로 바로 연 경우
-    printReady = false;
   }
-  let printTitleBackup = null, printReady = false;
-  window.prepareAndPrint = async function () {
-    if (appState.activeTab === 'tab-portfolio') { if (!await Journal.preparePrint()) return; printReady = true; }
-    window.print();
-  };
   function cleanupPrint() {
     if (printTitleBackup !== null) { document.title = printTitleBackup; printTitleBackup = null; }
-    document.body.classList.remove('print-pf', 'print-docs');
+    if (document.body.classList.contains('print-docs')) renderManual(getCurrentCrop());
+    document.body.classList.remove('print-docs');
     document.querySelectorAll('.print-value').forEach(s => s.remove());
     document.querySelectorAll('.pv-src').forEach(el => el.classList.remove('pv-src'));
   }
@@ -1084,5 +660,6 @@
   window.addEventListener('beforeprint', preparePrint);
   window.addEventListener('afterprint', cleanupPrint);
 
-  window.SFLibrary = { syncVarieties, unsynced: () => unsynced, fileKey, keyFromName, stagesFor: pfStageList, phaseOf: phaseOfStage }; // 시험, journal.js에서 씀
+  window.SFLibrary = { yearBars }; // 시험에서 씀 (build_pages.py와 같은지)
+  start();
 })();

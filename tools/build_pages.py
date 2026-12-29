@@ -9,7 +9,7 @@ tools/build_pages.py — 품종 JSON → 읽기용 HTML 페이지 (웹 공개판
 - 자바스크립트 없이 글자·표만으로 된 페이지 → AI 수집 로봇·전자책(EPUB) 단말기에서 그대로 읽힌다.
 - 원본 JSON은 읽기만 한다 (고치지 않음).
 """
-import hashlib, json, os, re, sys, html, shutil
+import hashlib, json, math, os, re, sys, html, shutil
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -54,6 +54,97 @@ def days(s):
 
 def field(label, value):
     return f'<div class="field"><dt>{e(label)}</dt><dd>{e(value) if value not in (None, "") else "—"}</dd></div>'
+
+
+YEAR = 360  # 하루 단위 계산: 1개월 = 30일
+PART = {'상순': (0, 10), '초': (0, 10), '상중순': (0, 20), '중순': (10, 20), '중하순': (10, 30), '하순': (20, 30), '말': (20, 30)}
+FINE = '상중순|중하순|상순|중순|하순|초|말'
+
+
+def fine_span(desc, a, b):
+    """이름 속 "9월 하순~10월 중순" 같은 말을 날짜로 (달 단위 값과 한 달 넘게 다르면 쓰지 않음)"""
+    m = re.search(rf'(\d+)월(?: ?({FINE}))?(?:~(\d+)월(?: ?({FINE}))?)?', desc)
+    if not m or not (m[2] or m[4]):
+        return None
+    x = (int(m[1]) - 1) * 30 + (PART[m[2]][0] if m[2] else 0)
+    y = (int(m[3] or m[1]) - 1) * 30 + ((PART[m[4]][1] if m[4] else 30) if m[3] else PART[m[2]][1])
+    if y <= x:
+        y += YEAR
+    return (x, y) if abs(x - a) <= 30 and abs(y - b) <= 30 else None
+
+
+def year_bars(schedule):
+    """1년 주기 막대. app/library.js의 yearBars와 같은 계산, 같은 HTML (한쪽을 고치면 다른 쪽도 고칠 것)"""
+    sched = schedule or []
+    coarse = all(s['startMonth'] * 2 % 1 == 0 and s['durationMonths'] * 2 % 1 == 0 for s in sched)
+    rows = []
+    for s in sched:
+        n = re.match(r'^(.*?)\s*\((.*)\)\s*$', s['name'])
+        name, desc = (n[1], n[2]) if n else (s['name'], '')
+        a = math.floor((s['startMonth'] - 1) * 30 + 0.5)
+        b = a + min(YEAR, max(5, math.floor(s['durationMonths'] * 30 + 0.5)))
+        if coarse:
+            a, b = fine_span(desc, a, b) or (a, b)
+        g = re.match(r'^(\d+화방)\s+(.+)$', name)
+        label = g[1] if g else name
+        row = next((r for r in rows if r['group'] and r['label'] == label), None) if g else None
+        if not row:
+            row = {'label': label, 'group': bool(g), 'segs': [], 'link': None}
+            rows.append(row)
+        m1, m2 = a // 30 % 12 + 1, (-(-b // 30) - 1) % 12 + 1
+        when = '' if re.search(r'\d월', desc) else '연중' if b - a > 330 else f'{m1}월' if m1 == m2 else f'{m1}~{m2}월'
+        row['segs'].append({'a': a, 'b': b, 'color': s['color'], 'text': g[2] if g else '',
+                            'desc': ' · '.join(x for x in (when, desc) if x)})
+    if not rows:
+        return ''
+    for r in rows:  # 화방 줄은 첫 막대부터 마지막 막대까지 가는 선으로 이음
+        if r['group']:
+            a0 = end = r['segs'][0]['a']
+            for s in r['segs']:
+                while s['a'] < a0:
+                    s['a'] += YEAR
+                    s['b'] += YEAR
+                end = max(end, s['b'])
+            r['link'] = (a0, min(end, a0 + YEAR))
+    # 표의 첫 달: 끊기는 막대가 가장 적은 달. 같으면 1월, 1월이 아니면 첫 단계가 시작하는 달부터 거슬러 올라가며 가까운 달
+    cut = lambda x, a, b: 0 < (x - a) % YEAR < b - a
+    cuts = lambda x: sum((bool(r['link']) and cut(x, *r['link'])) + sum(cut(x, s['a'], s['b']) for s in r['segs']) for r in rows)
+    first = rows[0]['segs'][0]['a'] // 30 % 12
+    order = [0] + [(first - i) % 12 for i in range(12)]
+    best = min(cuts(m * 30) for m in order)
+    m0 = next(m for m in order if cuts(m * 30) == best)
+    off = lambda a: (a - m0 * 30) % YEAR
+    # 줄 순서: 자료의 차례를 지키되 표의 첫 달에 가장 가까운 단계부터 (한 바퀴 돌림)
+    at = [off(r['segs'][0]['a']) for r in rows]
+    k = at.index(min(at))
+    pct = lambda d: f'{d / YEAR * 100:.2f}%'
+
+    def parts(a, b):
+        x = off(a)
+        y = x + b - a
+        return [(x, YEAR, ' out'), (0, y - YEAR, ' in')] if y > YEAR else [(x, y, '')]
+    out = ['<div class="yb"><div class="yb-row yb-head"><b></b><div class="yb-months">'
+           + ''.join(f'<span>{(m0 + i) % 12 + 1}월</span>' for i in range(12)) + '</div></div>']
+    for r in rows[k:] + rows[:k]:
+        lanes, bars = [], ''  # 같은 줄에서 겹치는 막대는 아래 칸으로
+        for s in r['segs']:
+            i = next((i for i, x in enumerate(lanes) if all(s['b'] <= a or s['a'] >= b for a, b in x)), len(lanes))
+            if i == len(lanes):
+                lanes.append([])
+            lanes[i].append((s['a'], s['b']))
+            for x, y, c in parts(s['a'], s['b']):
+                wide = ' class="wide"' if y - x < 25 else ''
+                text = f'<span{wide}>{e(s["text"])}</span>' if s['text'] and y - x >= 10 else ''
+                bars += f'<i class="yb-bar {s["color"]}{c}" style="left:{pct(x)};width:{pct(y - x)};top:{i * 1.5 + 0.25:.2f}em">{text}</i>'
+        link = ''.join(f'<i class="yb-link" style="left:{pct(x)};width:{pct(y - x)}"></i>' for x, y, _ in parts(*r['link'])) if r['link'] else ''
+        desc = ''.join('<span>' + (f'<b>{e(s["text"])}</b> ' if r['group'] else '') + e(s['desc']) + '</span>' for s in r['segs'] if s['desc'])
+        out.append(f'<div class="yb-row"><b>{e(r["label"])}</b><div><div class="yb-track" style="height:{len(lanes) * 1.5 + 0.2:.1f}em">{link}{bars}</div>'
+                   + (f'<p class="yb-desc">{desc}</p>' if desc else '') + '</div></div>')
+    buds, colors = any(r['group'] for r in rows), {s['color'] for s in sched}
+    legend = [('amber', '준비·꽃눈' if buds else '준비·육묘'), ('emerald', '자람·꽃' if buds else '자람'), ('rose', '수확' if buds else '꽃·수확')]
+    out.append('<p class="yb-legend">' + ''.join(f'<span><i class="{c}"></i>{t}</span>' for c, t in legend if c in colors)
+               + f'<span>1년 12개월 반복 기준{". ›는 같은 줄 앞에서 이어짐" if best else ""}</span></p></div>')
+    return ''.join(out)
 
 
 def share_card(title, desc, path):
@@ -108,15 +199,23 @@ def page(v):
     w(field('재배 목적', ', '.join(v.get('purposes') or [])))
     w('</dl>')
 
-    # 1. 생리 특성
-    w('<section><h2><span>1</span>작물 생리 특성</h2><div class="traits">')
+    # 1. 1년 주기
+    bars = year_bars(p.get('schedule'))
+    if bars:
+        w('<section><h2><span>1</span>1년 주기</h2>')
+        if p.get('croppingType'):
+            w(f'<p class="sub">{e(p["croppingType"])}</p>')
+        w(bars + '</section>')
+
+    # 2. 생리 특성
+    w('<section><h2><span>2</span>작물 생리 특성</h2><div class="traits">')
     for key, label, tone in [('light', '광 특성', 'amber'), ('temp', '온도 적응', 'rose'),
                              ('root', '뿌리 발달', 'emerald'), ('photoperiod', '일장 반응', 'sky')]:
         w(f'<div class="trait {tone}"><h3>{label}</h3><p>{e(v["traits"].get(key))}</p></div>')
     w('</div></section>')
 
-    # 2. 번식·육묘
-    w('<section><h2><span>2</span>번식·육묘 기준</h2><dl class="grid2">')
+    # 3. 번식·육묘
+    w('<section><h2><span>3</span>번식·육묘 기준</h2><dl class="grid2">')
     for k, label in [('propagation', '번식 방식'), ('rate', '발아율·활착률'), ('method', '파종·번식 방법'),
                      ('media', '파종 매체'), ('depth', '파종 깊이'), ('lightCondition', '발아 광 조건'),
                      ('days', '발아 소요일')]:
@@ -124,9 +223,9 @@ def page(v):
     w('</dl>')
     w(f'<p class="tip"><b>수분 관리</b> {e(g.get("moisture"))}</p></section>')
 
-    # 3. 생육 기간
+    # 4. 생육 기간
     total = sum(days(v['durations'].get(k)) for k, _, _ in DUR) or 1
-    w('<section><h2><span>3</span>단계별 생육 기간</h2>')
+    w('<section><h2><span>4</span>단계별 생육 기간</h2>')
     w('<div class="timeline" role="img" aria-label="단계별 생육 기간 막대">')
     for k, label, tone in DUR:
         d = days(v['durations'].get(k))
@@ -142,8 +241,8 @@ def page(v):
       f'{field("줄 간격", (v["spacing"].get("row") or "") + " cm")}'
       f'{field("수확 기준", v["harvestInfo"].get("criteria"))}</dl></section>')
 
-    # 4. 재배 핵심 지표
-    w('<section><h2><span>4</span>재배 핵심 지표</h2>')
+    # 5. 재배 핵심 지표
+    w('<section><h2><span>5</span>재배 핵심 지표</h2>')
     w('<p class="sub">생육 단계별 목표 범위입니다. <i class="gen">일반</i> 표시는 작물 고유 자료가 없어 엽채류·시설원예 일반값을 쓴 항목입니다.</p>')
     w('<table class="guide"><thead><tr><th>항목</th>' + ''.join(f'<th>{s}</th>' for _, s in STAGES) + '</tr></thead><tbody>')
     for k, label, unit in GUIDE:
@@ -155,8 +254,8 @@ def page(v):
         w(f'<tr><th scope="row">{label}{u}{tag}</th>' + ''.join(f'<td data-stage="{s}">{rng(val.get(sk))}</td>' for sk, s in STAGES) + '</tr>')
     w('</tbody></table></section>')
 
-    # 5. 병해충
-    w('<section><h2><span>5</span>병해충·생리장해</h2>')
+    # 6. 병해충
+    w('<section><h2><span>6</span>병해충·생리장해</h2>')
     stage_name = dict(STAGES)
     for t in PEST_ORDER:
         items = [x for x in v.get('pests') or [] if x.get('type') == t]
@@ -172,29 +271,13 @@ def page(v):
         w('</div>')
     w('</section>')
 
-    # 6. 재배계획 기본값
-    w('<section><h2><span>6</span>재배계획 기본값</h2>')
+    # 7. 재배계획 기본값
+    w('<section><h2><span>7</span>재배계획 기본값</h2>')
     w('<p class="sub">대표 작형 기준 예시입니다. 지역·시설에 맞춰 조정하세요.</p><dl class="grid2">')
     w(field('대표 작형', p.get('croppingType')) + field('시설', p.get('facility')) + field('지역', p.get('region'))
       + field('재배 방식', ', '.join(p.get('systems') or [])) + field('재배 매체', ', '.join(p.get('media') or []))
       + field('광 설정', p['env'].get('ppfd')))
     w('</dl>')
-    sched = p.get('schedule') or []
-    if sched:
-        w('<h3>연간 재배 일정</h3><table class="months"><thead><tr><th>단계</th>'
-          + ''.join(f'<th>{m}</th>' for m in range(1, 13)) + '</tr></thead><tbody>')
-        for s in sched:
-            a, n = s['startMonth'], s['durationMonths']
-            cells = []
-            for m in range(1, 13):
-                # 해를 넘기는 일정도 표시 (예: 12월 시작 4개월)
-                off = (m - a) % 12
-                full = off < int(n) or (off == int(n) and n % 1)
-                half = off == int(n) and n % 1
-                cls = f' class="on {s["color"]}{" half" if half else ""}"' if full else ''
-                cells.append(f'<td{cls}></td>')
-            w(f'<tr><th scope="row">{e(s["name"])}</th>{"".join(cells)}</tr>')
-        w('</tbody></table>')
     fz = p.get('fertilizer') or {}
     if fz.get('basal'):
         w('<h3>토양 시비량 <small>kg/10a · 성분량</small></h3><table class="plain"><thead><tr><th></th><th>질소(N)</th><th>인산(P₂O₅)</th><th>칼리(K₂O)</th></tr></thead><tbody>')
@@ -212,8 +295,8 @@ def page(v):
         w(''.join(f'<td>{num(nu["targets"].get(k))}</td>' for k, _, _ in NUTR) + '</tr></tbody></table>')
     w('</section>')
 
-    # 7. 참고 자료
-    w('<section><h2><span>7</span>참고 자료</h2><ol class="refs">')
+    # 8. 참고 자료
+    w('<section><h2><span>8</span>참고 자료</h2><ol class="refs">')
     for r in v.get('references') or []:
         t = e(r.get('title'))
         w(f'<li><a href="{e(r["url"])}">{t}</a></li>' if r.get('url') else f'<li>{t}</li>')

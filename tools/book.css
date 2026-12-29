@@ -76,15 +76,24 @@ th small { color: var(--sub); font-weight: 400; margin-left: .2rem; }
 i.gen { font-style: normal; font-size: .68rem; font-weight: 700; color: var(--amber-tx); background: var(--amber-bg);
   border: 1px solid var(--amber-bd); border-radius: .3rem; padding: 0 .25rem; margin-left: .25rem; vertical-align: .1em; }
 
-.months th, .months td { padding: .35rem .1rem; font-size: .75rem; }
-.months thead th:first-child { width: 34%; }
-.months tbody th { font-size: .8rem; padding-left: .5rem; }
-.months td.on.amber { background: var(--amber); } .months td.on.emerald { background: var(--emerald); }
-.months td.on.rose { background: var(--rose); }
-.months { table-layout: fixed; }
-.months td.on.half.amber { background: linear-gradient(90deg, var(--amber) 50%, #fff 50%); }
-.months td.on.half.emerald { background: linear-gradient(90deg, var(--emerald) 50%, #fff 50%); }
-.months td.on.half.rose { background: linear-gradient(90deg, var(--rose) 50%, #fff 50%); }
+/* 1년 주기 막대 (app/index.html의 .yb와 같은 모양) */
+.yb { font-size: .85rem; line-height: 1.5; }
+.yb-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 0 .8em; padding: .5em 0; border-top: 1px solid var(--line); break-inside: avoid; }
+.yb-head { padding: 0 0 .3em; border: 0; }
+.yb-months { display: grid; grid-template-columns: repeat(12, 1fr); font-size: .82em; color: var(--sub); }
+.yb-months span { padding-left: .15em; border-left: 1px solid #cbd5e1; white-space: nowrap; }
+.yb-track { position: relative; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 12)); }
+.yb-link { position: absolute; top: .9em; height: .2em; background: #cbd5e1; }
+.yb-bar { position: absolute; height: 1.35em; border-radius: .3em; overflow: hidden; font-style: normal; font-weight: 700; text-align: center; white-space: nowrap; }
+.yb-bar span { font-size: .85em; line-height: 1.6; }
+.yb-bar.out { border-radius: .3em 0 0 .3em; } .yb-bar.in { border-radius: 0 .3em .3em 0; }
+.yb-bar.out::after, .yb-bar.in::before { content: '›'; position: absolute; top: 0; line-height: 1.25; }
+.yb-bar.out::after { right: .15em; } .yb-bar.in::before { left: .15em; }
+.yb .amber { background: var(--amber); color: #451a03; } .yb .emerald { background: #4C7264; color: #fff; } .yb .rose { background: #f43f5e; color: #fff; }
+.yb-desc { margin: .15em 0 0; font-size: .92em; color: var(--sub); }
+.yb-desc span { margin-right: .9em; } .yb-desc b { color: var(--ink); }
+.yb-legend { display: flex; flex-wrap: wrap; gap: .3em 1.2em; margin: 0; padding-top: .6em; border-top: 1px solid var(--line); font-size: .92em; color: var(--sub); }
+.yb-legend i { display: inline-block; width: .9em; height: .9em; margin-right: .4em; border-radius: .2em; vertical-align: -.1em; }
 
 .nutr th, .nutr td { padding: .3rem .15rem; font-size: .75rem; }
 .nutr th small { display: block; margin: 0; }
@@ -122,9 +131,9 @@ a { color: var(--accent); }
   .guide tbody th { padding: 0 0 .2rem; }
   .guide td { display: flex; justify-content: space-between; padding: .1rem 0; text-align: right; }
   .guide td::before { content: attr(data-stage); color: var(--sub); font-size: .82rem; }
-  .months thead th:first-child { width: 32%; }
-  .months tbody th { font-size: .72rem; padding-left: .3rem; }
-  .months thead th { padding: .3rem 0; font-size: .62rem; letter-spacing: -.05em; }
+  .yb-row { grid-template-columns: 1fr; } .yb-head > b { display: none; }
+  .yb-months span { padding-left: 1px; letter-spacing: -.08em; }
+  .yb-bar .wide { display: none; }
   .nutr { display: block; overflow-x: auto; }
 }
 
