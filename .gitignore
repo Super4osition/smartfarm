@@ -18,6 +18,13 @@ reference/
 journal/
 backup/
 
+# GrowLog 기록 (이 폴더를 기록 폴더로 골라도 공개되지 않게)
+growlog/
+GrowLog/
+
+# 내부 조사·보고서
+research/
+
 # 빈 폴더 표시용 파일
 app/.gitkeep
 shared/.gitkeep
