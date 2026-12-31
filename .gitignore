@@ -24,6 +24,7 @@ GrowLog/
 
 # 내부 조사·보고서
 research/
+도메인.md
 
 # 빈 폴더 표시용 파일
 app/.gitkeep
